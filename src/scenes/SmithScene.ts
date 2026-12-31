@@ -104,7 +104,8 @@ export class SmithScene extends CounterScene {
       item: w.id,
       coin: weaponPrice(w),
       ...(g.inventory.count(w.id) > 0 ? { why: "You have one" } : {}),
-      about: `${w.name}: damage ${w.damage}.`,
+      about: w.name,
+      stats: [{ mark: "damage", value: w.damage }],
       run: () =>
         this.act(
           { kind: "smith-buy", what: "weapon", id: w.id },
@@ -162,7 +163,8 @@ export class SmithScene extends CounterScene {
       ...(g.inventory.count(b.id) > 0 || g.equipment.wornBoots() === b.id
         ? { why: "You have them" }
         : {}),
-      about: `${b.name}: defense ${b.defense}, immunity ${b.immunity}.`,
+      about: `${b.name}. Immunity ${b.immunity}.`,
+      stats: [{ mark: "shield", value: b.defense }],
       run: () =>
         this.act(
           { kind: "smith-buy", what: "boots", id: b.id },

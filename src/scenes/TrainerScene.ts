@@ -57,7 +57,8 @@ export class TrainerScene extends CounterScene {
       item: w.id,
       note: "free",
       ...(g.inventory.count(w.id) > 0 ? { why: "You have one" } : {}),
-      about: `${w.name}: ${FAMILY_TALK[w.family]} Damage ${w.damage}.`,
+      about: `${w.name}: ${FAMILY_TALK[w.family]}`,
+      stats: [{ mark: "damage", value: w.damage }],
       run: () => this.take(w.id, w.name),
     }));
     const kept = g.combat.kept.map((l, i): CounterRow => ({
@@ -75,7 +76,10 @@ export class TrainerScene extends CounterScene {
         item: r.id,
         coin: r.shop?.price ?? 0,
         ...(locked ? { why: locked.replace(/\.$/, "") } : {}),
-        about: `${r.name}: defense ${r.defense ?? 0}.`,
+        about: r.name,
+        ...(r.defense
+          ? { stats: [{ mark: "shield" as const, value: r.defense }] }
+          : {}),
         run: () =>
           this.told(buyRing(g, r.id), `You take the ${r.name.toLowerCase()}.`),
       };

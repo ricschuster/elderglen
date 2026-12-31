@@ -20,6 +20,7 @@ import { BackpackGrid, PACK_COLS, PACK_W } from "./backpack-grid";
 import type { FarmScene } from "./FarmScene";
 import { dispatch, followGuest } from "./guestlive";
 import { fitIcon } from "./icon-fit";
+import { dayPips, mark, type Drawn } from "./marks";
 import { frame, hintLine, Menu, type Row } from "./panel";
 import { picture } from "./pixel-marks";
 import { addPortrait } from "./portrait";
@@ -70,9 +71,25 @@ export interface CounterRow {
   five?: boolean;
   /** What it is or does, for the line under the goods. */
   about?: string;
+  /** Damage or defense, on the row and on the line under the goods. */
+  stats?: readonly CounterStat[];
+  /** Work under way, as day pips at the row's end. */
+  days?: { left: number; total: number };
+  /** The larger picture for the band under a list with `band` (a texture key). */
+  big?: string | undefined;
   /** Buy `n`, or do it. A faded row runs too, so that `run` can say no in words. */
   run: (n: number) => void;
 }
+
+/** A number of a weapon, boot or ring, shown as its mark and the number (note 167). */
+export interface CounterStat {
+  mark: "damage" | "shield";
+  value: number;
+}
+
+const STAT_WORDS = { damage: "Damage", shield: "Defense" } as const;
+/** One mark and its number, with the gap after them. */
+const STAT_W = 66;
 
 /** A sale: what it earned, why it was refused, or "sent" while a guest waits for the host. */
 export type Sale = { earned: number } | { refused: string } | "sent";
@@ -93,6 +110,8 @@ export interface CounterView {
   rows: () => CounterRow[];
   /** What the counter buys. A counter that buys nothing shows the backpack faded. */
   buys?: CounterBuys;
+  /** A shorter list, with a band under it for the picked row's larger picture. */
+  band?: boolean;
   /** A second purse under the coin, for a counter that also takes something else. */
   purseNote?: () => string;
 }
@@ -104,6 +123,8 @@ const WELL = 144;
 const LIST_X = LEFT_X + LEFT_W + 12;
 const LIST_W = 916 - LIST_X;
 const WORDS_Y = TOP_Y + WELL + 40;
+/** The band's picture, left of the words about the row. */
+const BAND = { y: 238, w: 120, h: 84 };
 const PACK_X = 44;
 const PACK_Y = 326;
 const SIDE_X = PACK_X + PACK_W + 18;
@@ -133,6 +154,9 @@ export abstract class CounterScene extends Phaser.Scene {
   private warned: string | undefined;
   /** The line between the list and the backpack that says what the picked thing is. */
   private about!: Phaser.GameObjects.Text;
+  private aboutStats: Drawn[] = [];
+  private bigShown: Phaser.GameObjects.Image | undefined;
+  private aboutX = LIST_X;
 
   init(): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
@@ -150,6 +174,9 @@ export abstract class CounterScene extends Phaser.Scene {
     this.tapped = false;
     this.sellButtons = [];
     this.warned = undefined;
+    this.aboutStats = [];
+    this.bigShown = undefined;
+    this.aboutX = view.band ? LIST_X + BAND.w + 12 : LIST_X;
     followGuest(
       this,
       () => this.refresh(),
@@ -170,12 +197,13 @@ export abstract class CounterScene extends Phaser.Scene {
     ).setY(488);
     this.drawKeeper();
     this.add.text(LIST_X, TOP_Y, view.title, TEXT.title);
-    this.about = this.add.text(LIST_X, 285, "", {
+    if (view.band) inset(this, LIST_X, BAND.y, BAND.w, BAND.h);
+    this.about = this.add.text(this.aboutX, view.band ? 244 : 285, "", {
       ...TEXT.body,
       color: INK.inkSoft,
-      wordWrap: { width: LIST_W },
+      wordWrap: { width: LIST_X + LIST_W - this.aboutX },
       lineSpacing: -2,
-      maxLines: 2,
+      maxLines: view.band ? 3 : 2,
     });
     this.buyMenu = new Menu(this, {
       x: LIST_X,
@@ -184,7 +212,7 @@ export abstract class CounterScene extends Phaser.Scene {
       title: "",
       highTitle: true,
       rowH: 52,
-      visible: 4,
+      visible: view.band ? 3 : 4,
       onCursor: () => {
         this.column = 0;
         this.tapped = false;
@@ -392,6 +420,8 @@ export abstract class CounterScene extends Phaser.Scene {
   /** Say what a thing on sale is. */
   private describeRow(at: number): void {
     const row = this.rows[at];
+    this.showStats(row?.stats);
+    this.showBig(row?.big);
     if (!row) return void this.about.setText("");
     if (row.about !== undefined || !row.item)
       return void this.about.setText(row.about ?? "");
@@ -415,6 +445,8 @@ export abstract class CounterScene extends Phaser.Scene {
     const at = this.hover ?? (this.column === 1 ? this.slotAt : undefined);
     if (at === undefined) return this.describeRow(this.buyMenu.cursor);
     const g = this.state;
+    this.showStats();
+    this.showBig();
     const stack = g.inventory.slot(at);
     if (!stack) return void this.about.setText("");
     const { id } = stack;
@@ -432,6 +464,54 @@ export abstract class CounterScene extends Phaser.Scene {
     const words = ABOUT[id] ?? (tip.kind === "Item" ? "" : tip.text);
     this.about.setText(
       `${tip.name}: ${[price, hallLine(g, id)].filter(Boolean).join(" ")}\n${words.replace(/\n/g, " ")}`,
+    );
+  }
+
+  /** One mark and number for each stat, from `x` on. */
+  private drawStats(
+    stats: readonly CounterStat[],
+    x: number,
+    mid: number,
+    focus = false,
+  ): Drawn[] {
+    return stats.map((stat, i) => {
+      const at = x + i * STAT_W;
+      const words = `${STAT_WORDS[stat.mark]} ${stat.value}`;
+      const made = mark(this, at, mid - 16, stat.mark, words);
+      const value = this.add
+        .text(at + 36, mid - 1, String(stat.value), TEXT.number)
+        .setOrigin(0, 0.5);
+      if (focus && i === 0) made.tip.focus(true);
+      return {
+        ...made,
+        objects: [...made.objects, value],
+        destroy: () => {
+          made.destroy();
+          value.destroy();
+        },
+      };
+    });
+  }
+
+  /** The stats of the described thing, with its words moved over beside them. */
+  private showStats(stats: readonly CounterStat[] = []): void {
+    for (const s of this.aboutStats.splice(0)) s.destroy();
+    const used = stats.length * STAT_W;
+    this.about
+      .setX(this.aboutX + used)
+      .setWordWrapWidth(LIST_X + LIST_W - this.aboutX - used);
+    this.aboutStats = this.drawStats(stats, this.aboutX, 303);
+  }
+
+  /** The picked row's picture in the band, at its own size. */
+  private showBig(key?: string): void {
+    this.bigShown?.destroy();
+    this.bigShown = undefined;
+    if (!this.view.band || !key) return;
+    this.bigShown = this.add.image(
+      LIST_X + BAND.w / 2,
+      BAND.y + BAND.h / 2,
+      key,
     );
   }
 
@@ -454,12 +534,41 @@ export abstract class CounterScene extends Phaser.Scene {
     if (row.note) price.push({ text: row.note, icon: "" });
     if (row.tokens !== undefined)
       price.push({ text: `${row.tokens} tokens`, icon: "" });
+    const { stats, days } = row;
     return {
       label: row.name,
+      ...(stats || days
+        ? {
+            draw: (x: number, y: number, w: number, h: number, on: boolean) => {
+              const made: ReturnType<typeof mark | typeof dayPips>[] = [];
+              if (days) {
+                const at = x + w - days.total * 32 - 12;
+                made.push(
+                  dayPips(this, at, y + h / 2 - 16, days.left, days.total),
+                );
+              }
+              const words: { destroy(): void }[] = [];
+              if (stats) {
+                // Right of the name, whose width only a text can tell.
+                const name = this.add.text(0, 0, row.name, TEXT.body);
+                const left = x + 52 + name.width + 14;
+                name.destroy();
+                words.push(...this.drawStats(stats, left, y + h / 2, on));
+              }
+              made[0]?.tip.focus(on);
+              return [
+                ...words,
+                ...(made.flatMap((m) => m.objects) as { destroy(): void }[]),
+              ];
+            },
+          }
+        : {}),
       ...(row.art
         ? { art: row.art }
         : { icon: row.icon ?? iconKey(row.item ?? "") ?? "" }),
-      detail: why ?? (row.have === undefined ? "" : `have ${row.have}`),
+      detail: days
+        ? ""
+        : (why ?? (row.have === undefined ? "" : `have ${row.have}`)),
       price,
       faded: why !== undefined,
       buttons: row.five ? [{ text: "x5", run: () => this.buy(at, 5) }] : [],

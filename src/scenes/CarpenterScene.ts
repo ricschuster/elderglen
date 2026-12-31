@@ -16,6 +16,7 @@ import {
   furnitureProblem,
 } from "../core/furniture";
 import {
+  BUILD_DAYS,
   HOUSE_UPGRADE_NAMES,
   RENOVATIONS,
   WAITING_ROOMS_LINE,
@@ -32,6 +33,10 @@ import {
   nextBuildingUpgrade,
   upgradeProblem,
   IRON_BAR,
+  BARN_BUILD_DAYS,
+  COOP_BUILD_DAYS,
+  SILO_BUILD_DAYS,
+  STABLE_BUILD_DAYS,
 } from "../core/animals";
 import {
   moveProblem,
@@ -71,6 +76,12 @@ const goodsOf = (cost: object): GoodsPrice[] =>
       : [],
   );
 
+const WORK_DAYS = {
+  coop: COOP_BUILD_DAYS,
+  barn: BARN_BUILD_DAYS,
+  stable: STABLE_BUILD_DAYS,
+};
+
 const OUT_LINE =
   "The carpenter is busy with your house. New building work must wait.";
 
@@ -107,8 +118,9 @@ export class CarpenterScene extends CounterScene {
     title: string,
     keeper: CounterId,
     rows: () => CounterRow[],
+    band = false,
   ): void {
-    this.openCounter({ title, keeper, rows });
+    this.openCounter({ title, keeper, rows, band });
     // The placement screen reports back here, then the counter shows the result.
     this.events.off("placed");
     this.events.on("placed", (text: string) => this.say(text));
@@ -119,7 +131,12 @@ export class CarpenterScene extends CounterScene {
   }
 
   private work(): void {
-    this.counter("Building work", "carpenter-work", () => this.workRows());
+    this.counter(
+      "Building work",
+      "carpenter-work",
+      () => this.workRows(),
+      true,
+    );
     if (homeViewOf(this.state).build) this.say(OUT_LINE);
   }
 
@@ -137,6 +154,7 @@ export class CarpenterScene extends CounterScene {
       icon?: string;
       /** A building's own picture (a texture key), in place of `icon`. */
       picture?: string | undefined;
+      big?: string | undefined;
       have?: number;
       coin?: number;
       goods?: readonly GoodsPrice[];
@@ -225,25 +243,35 @@ export class CarpenterScene extends CounterScene {
     const cost = nextUpgrade(h.tier);
     const rows: CounterRow[] = [];
     const pictures = carpenterPictures(this, g);
-    const wood = iconKey("wood") ?? "";
+    const large = carpenterPictures(this, g, 80);
+    // A building's row icon and the band's picture.
+    const both = (
+      of: (p: typeof pictures) => string | undefined,
+      plain = iconKey("wood") ?? "",
+    ) => ({ picture: of(pictures) ?? plain, big: of(large) });
+    const bothIcon = (of: (p: typeof pictures) => string | undefined) => ({
+      icon: of(pictures) ?? iconKey("wood") ?? "",
+      big: of(large),
+    });
     // A guest's house is their cabin.
     const style = h.cabin?.style;
-    const house = (tier: number) =>
-      (style ? pictures.cabin(style, tier) : pictures.house(tier)) ?? wood;
+    const house = (tier: number) => (p: typeof pictures) =>
+      style ? p.cabin(style, tier) : p.house(tier);
     const home = style ? "Cabin" : "House";
     if (h.build) {
       const days = `Ready in ${h.build.daysLeft} day${h.build.daysLeft === 1 ? "" : "s"}`;
       rows.push({
         name: "Work on your house",
-        icon: house(h.tier + 1),
+        ...bothIcon(house(h.tier + 1)),
         why: days,
+        days: { left: h.build.daysLeft, total: BUILD_DAYS },
         about: OUT_LINE,
         run: () => this.refuse(`${days}.`),
       });
     } else if (!cost) {
       rows.push({
         name: "No more house upgrades yet",
-        icon: house(h.tier),
+        ...bothIcon(house(h.tier)),
         why: "All done",
         about: "Your house is as big as it gets.",
         run: () => this.refuse("Your house is as big as it gets."),
@@ -256,7 +284,7 @@ export class CarpenterScene extends CounterScene {
           () => this.order(),
           {
             about: `Work on your own ${home.toLowerCase()}, which stays where it is. Three days.`,
-            picture: house(h.tier + 1),
+            ...both(house(h.tier + 1)),
             coin: cost.coin,
             goods,
             problem: h.upgradeProblem(),
@@ -273,7 +301,7 @@ export class CarpenterScene extends CounterScene {
             `Cabin outside: ${CABIN_STYLE_NAMES[style]}`,
             () => this.restyle(style),
             {
-              picture: pictures.cabin(style, h.tier),
+              ...both((p) => p.cabin(style, h.tier)),
               about: worn
                 ? "How your cabin looks now."
                 : "Free, changed at once.",
@@ -289,10 +317,10 @@ export class CarpenterScene extends CounterScene {
           ? undefined
           : playerNameOf(currentSession(), c.ownerKey);
       const noun = who === undefined ? "empty cabin" : `${who}'s cabin`;
-      const picture = pictures.cabin(c.style, c.tier);
+      const look = both((p) => p.cabin(c.style, c.tier));
       rows.push(
         this.row(`Move the ${noun}`, () => this.placeCabin(c.id), {
-          picture,
+          ...look,
           about: "Free, and everything in it comes along.",
         }),
       );
@@ -302,7 +330,7 @@ export class CarpenterScene extends CounterScene {
             `${this.demolishing === c.id ? "Sure? " : ""}Demolish the ${noun}`,
             () => this.demolish(c.id, who),
             {
-              picture,
+              ...look,
               about:
                 who === undefined
                   ? "Free to take down."
@@ -313,12 +341,8 @@ export class CarpenterScene extends CounterScene {
     }
     // The coop and barn stand at the carpenter's. Young animals and hay are
     // the Forest farmstead keeper's (note 72).
-    const look = (id: Building, tier: number) =>
-      id === "coop"
-        ? pictures.coop(tier)
-        : id === "barn"
-          ? pictures.barn(tier)
-          : pictures.stable();
+    const look = (id: Building, tier: number) => (p: typeof pictures) =>
+      id === "coop" ? p.coop(tier) : id === "barn" ? p.barn(tier) : p.stable();
     const tierNow = (id: Building) =>
       id === "coop" ? g.animals.tier : id === "barn" ? g.animals.barnTier : 1;
     if (g.animals.build) {
@@ -326,8 +350,9 @@ export class CarpenterScene extends CounterScene {
       const days = `Ready in ${b.daysLeft} day${b.daysLeft === 1 ? "" : "s"}`;
       rows.push({
         name: `${BUILDINGS[b.building].name} work under way`,
-        icon: look(b.building, b.tier) ?? wood,
+        ...bothIcon(look(b.building, b.tier)),
         why: days,
+        days: { left: b.daysLeft, total: WORK_DAYS[b.building] },
         about: "The carpenter is at work on it.",
         run: () => this.refuse(`${days}.`),
       });
@@ -343,7 +368,7 @@ export class CarpenterScene extends CounterScene {
               id === "stable"
                 ? "Comes with a horse. You choose where it stands."
                 : "You choose where it stands.",
-            picture: look(id, 1),
+            ...both(look(id, 1)),
             coin: info.cost.coin,
             goods,
             problem: buildingProblem(g, id),
@@ -353,10 +378,10 @@ export class CarpenterScene extends CounterScene {
       }
       const gone = removeProblem(g, id);
       const back = refundOf(g, id);
-      const picture = look(id, tierNow(id));
+      const stands = both(look(id, tierNow(id)));
       rows.push(
         this.row(`Move the ${info.noun}`, () => this.place(id, "move"), {
-          picture,
+          ...stands,
           about: "Free, and everything in it comes along.",
           problem: moveProblem(g, id),
         }),
@@ -366,7 +391,7 @@ export class CarpenterScene extends CounterScene {
           `${this.removing === id ? "Sure? " : ""}Take down the ${info.noun}`,
           () => this.remove(id),
           {
-            picture,
+            ...stands,
             about:
               id === "stable"
                 ? `You get back ${back.coin}g, ${back.hardwood} hardwood and ${back.iron} iron bars, and the horse leaves.`
@@ -380,7 +405,7 @@ export class CarpenterScene extends CounterScene {
         rows.push(
           this.row(up.name, () => this.orderUpgrade(id), {
             about: "More room and more animals.",
-            picture: look(id, tierNow(id) + 1),
+            ...both(look(id, tierNow(id) + 1)),
             coin: up.coin,
             goods: goodsOf({ wood: up.wood, stone: up.stone }),
             problem: upgradeProblem(g, id),
@@ -394,19 +419,22 @@ export class CarpenterScene extends CounterScene {
           "Move the greenhouse",
           () => this.place("greenhouse", "move"),
           {
-            picture: pictures.greenhouse(),
+            ...both((p) => p.greenhouse()),
             about:
               "Free, and its soil, crops, sprinklers and trees come along.",
           },
         ),
       );
-    this.siloRows(rows, pictures.silo() ?? iconKey("stone") ?? "");
+    this.siloRows(
+      rows,
+      both((p) => p.silo(), iconKey("stone") ?? ""),
+    );
     // The fish pond (note 93): any number, each placed on the farm.
     rows.push(
       this.row("Fish pond", () => this.placePond(), {
         about: `Dug in ${POND_BUILD_DAYS} days. You choose where it stands.`,
         icon: "stone",
-        picture: pictures.pond(),
+        ...both((p) => p.pond()),
         coin: POND_COST.coin,
         goods: goodsOf(POND_COST),
         problem: pondOrderProblem(g),
@@ -416,14 +444,20 @@ export class CarpenterScene extends CounterScene {
   }
 
   /** The silo's rows: order it, watch it built, or move it and take it down. */
-  private siloRows(rows: CounterRow[], picture: string): void {
+  private siloRows(
+    rows: CounterRow[],
+    look: { picture: string; big: string | undefined },
+  ): void {
+    const { picture, big } = look;
     const g = this.state;
     if (g.animals.siloDays > 0) {
       const days = `Ready in ${g.animals.siloDays} day${g.animals.siloDays === 1 ? "" : "s"}`;
       rows.push({
         name: "Silo work under way",
         icon: picture,
+        big,
         why: days,
+        days: { left: g.animals.siloDays, total: SILO_BUILD_DAYS },
         about: "The carpenter is at work on it.",
         run: () => this.refuse(`${days}.`),
       });
@@ -431,7 +465,7 @@ export class CarpenterScene extends CounterScene {
       rows.push(
         this.row("Silo", () => this.orderBuilding("silo"), {
           about: "Keeps hay for the animals. You choose where it stands.",
-          picture,
+          ...look,
           coin: SILO_COST.coin,
           goods: goodsOf(SILO_COST),
           problem: orderProblem(g, "silo"),
@@ -441,7 +475,7 @@ export class CarpenterScene extends CounterScene {
       const back = refundOf(g, "silo");
       rows.push(
         this.row("Move the silo", () => this.place("silo", "move"), {
-          picture,
+          ...look,
           about: "Free, and the hay comes along.",
           problem: moveProblem(g, "silo"),
         }),
@@ -449,7 +483,7 @@ export class CarpenterScene extends CounterScene {
           `${this.removing === "silo" ? "Sure? " : ""}Take down the silo`,
           () => this.remove("silo"),
           {
-            picture,
+            ...look,
             about: `You get back ${back.coin}g, ${back.stone} stone, ${back.clay} clay and ${back.copper} copper bars.`,
             problem: removeProblem(g, "silo"),
           },
