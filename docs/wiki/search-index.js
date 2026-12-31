@@ -743,13 +743,13 @@ window.WIKI_INDEX = [
     name: "A bigger pack",
     cat: "How to play",
     path: "howto.html#bigger-pack",
-    kw: "A bigger backpack is on display in the general store, in its own spot. Use it to see the next size and its price.",
+    kw: "The general store shows a bigger backpack in its own spot. Use it to see the next size and its price.",
   },
   {
     name: "The farm cave",
     cat: "How to play",
     path: "howto.html#cave",
-    kw: "The cave on your farm is open from the first day. Walk right in. It is empty to start with.",
+    kw: "Your farm cave is open from the first day. Walk right in. It is empty to start with.",
   },
   {
     name: "Controls",
@@ -767,13 +767,13 @@ window.WIKI_INDEX = [
     name: "Courting and marriage",
     cat: "How to play",
     path: "howto.html#courting",
-    kw: "Some people can be courted. A bouquet from the general store asks them, at eight hearts. At ten hearts, a promise token asks for their hand. A peddler sells it on rainy days. You need the first bigger house before you can marry.",
+    kw: "Some people can be courted. Give a bouquet from the general store at eight hearts. At ten hearts, give a promise token. A peddler sells it on rainy days. You need the first bigger house before you can marry.",
   },
   {
     name: "Crafting",
     cat: "How to play",
     path: "howto.html#crafting",
-    kw: "The Crafting page of the menu shows what you can make and what it takes. It uses what is in your pack. A workbench also uses the chests beside it. New recipes come with skill levels, bundles, orders and friends.",
+    kw: "The Crafting page shows what you can make and what it takes. It uses your pack. A workbench also uses the chests beside it. New recipes come with skill levels, bundles, orders and friends.",
   },
   {
     name: "Farming",
@@ -815,7 +815,7 @@ window.WIKI_INDEX = [
     name: "Machines",
     cat: "How to play",
     path: "howto.html#machines",
-    kw: "Set a machine down, hold what goes in, and use it on the machine. Each takes its own time, day and night. Come back when it shows what it made.",
+    kw: "Set a machine down. Hold what goes in and use it on the machine. Each takes its own time, day and night. It shows when it is done.",
   },
   {
     name: "The valley map",
@@ -833,13 +833,13 @@ window.WIKI_INDEX = [
     name: "Clothes and rings",
     cat: "How to play",
     path: "howto.html#pack-page",
-    kw: "Open the menu with menu and look at the Pack page. Open the menu and look at the Pack page. Your farmer stands in the middle, with spaces around them for a hat, shirt, pants, boots and two rings.",
+    kw: "Open the menu with menu and look at the Pack page. Open the menu and look at the Pack page. Your farmer has spaces for a hat, shirt, pants, boots and two rings.",
   },
   {
     name: "Friends and gifts",
     cat: "How to play",
     path: "howto.html#people",
-    kw: "Stand by someone and press action to talk. Hold an item to give it. Tap someone to talk. Hold an item to give it. You can give each person one gift a day and two a week. The Social page shows how close you are. A closed door to a private room opens once you have two hearts with the one who sleeps there.",
+    kw: "Stand by someone and press action to talk. Hold an item to give it. Tap someone to talk. Hold an item to give it. You can give each person one gift a day and two a week. The Social page shows how close you are. Two hearts with someone opens the door to their private room.",
   },
   {
     name: "Your pet",
@@ -851,7 +851,7 @@ window.WIKI_INDEX = [
     name: "Your saves",
     cat: "How to play",
     path: "howto.html#saves",
-    kw: "Saves is on the title screen and in Options. Each card can be played, copied, saved to a file or deleted. Backups lets you restore an earlier day. You can also load a save from a file.",
+    kw: "Saves is on the title screen and in Options. Play, copy, delete or save a card to a file. Backups restores an earlier day. You can also load a save from a file.",
   },
   {
     name: "Selling and sleep",

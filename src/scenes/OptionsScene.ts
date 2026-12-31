@@ -19,6 +19,7 @@ import {
   frame,
   isHosted,
   Menu,
+  MESSAGE_Y,
   type Row,
   UI_SIZE_KEY,
   WORLD_ZOOM_KEY,
@@ -32,6 +33,7 @@ import { stepPercent, UI_MAX, UI_MIN, ZOOM_MAX, ZOOM_MIN } from "../core/view";
 import { browserSettingsStore, loadDeviceSettings } from "./storage";
 import { audio } from "../audio/engine";
 import { currentSession, GuestSession, isGuest } from "../net/session";
+import type { MarkName } from "../core/marks";
 import credits from "../content/audio-credits.json";
 
 export const PROFILE_NAMES: Record<Profile, string> = {
@@ -79,6 +81,8 @@ export class OptionsScene extends Phaser.Scene {
     this.card = [];
     const { message, close } = frame(this, "Options", () => this.escape());
     this.message = message;
+    // The menu page's key caps stand higher, so the line above them does too.
+    if (isHosted(this)) message.setY(MESSAGE_Y - 5);
     this.say("");
     this.hint = hintLine(this, "");
     // One button at the foot: the frame's Close, or one of our own as a menu tab.
@@ -253,13 +257,20 @@ export class OptionsScene extends Phaser.Scene {
     );
   }
 
+  /** A group's mark stands by its first row (note 167); the others stay in line with it. */
+  private group(mark: MarkName, rows: Row[]): Row[] {
+    return rows.map((row, i) => ({ ...row, icon: i === 0 ? mark : "" }));
+  }
+
   private mainRows(): Row[] {
     const s = this.settings;
-    const rows: Row[] = [
+    const screen = this.group("screen", [
       this.percentRow("World zoom", "worldZoom", ZOOM_MIN, ZOOM_MAX),
       this.percentRow("UI size", "uiSize", UI_MIN, UI_MAX),
       ...this.windowRows(),
-      ...this.soundRows(),
+    ]);
+    const sound = this.group("sound", this.soundRows());
+    const game = this.group("game", [
       {
         label: "Fishing assist",
         detail: "bigger bar, calmer fish",
@@ -320,20 +331,25 @@ export class OptionsScene extends Phaser.Scene {
           },
         })),
       },
+    ]);
+    const controls = this.group("controls", [
       {
         label: "Controls for this device",
         detail: PROFILE_NAMES[s.profile],
         buttons: [{ text: "Open", run: () => this.showPage("controls") }],
       },
-    ];
+    ]);
     // A guest's farm is the host's, so there is nothing here for them to manage.
-    if (!isGuest())
-      rows.push({
-        label: "Saves",
-        detail: "copy, save to file, load, backups",
-        buttons: [{ text: "Open", run: () => this.openSaves() }],
-      });
-    return rows;
+    const saves = isGuest()
+      ? []
+      : this.group("game", [
+          {
+            label: "Saves",
+            detail: "copy, save to file, load, backups",
+            buttons: [{ text: "Open", run: () => this.openSaves() }],
+          },
+        ]);
+    return [...screen, ...sound, ...game, ...controls, ...saves];
   }
 
   /** The controls page: the profile, its hints box, and its schemes or keys. */
@@ -404,7 +420,7 @@ export class OptionsScene extends Phaser.Scene {
         ],
       });
     }
-    return rows;
+    return this.group("controls", rows);
   }
 
   /** The card of controls over this screen (note 148). */

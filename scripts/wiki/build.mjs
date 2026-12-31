@@ -170,7 +170,14 @@ export function load() {
     planned,
     howto: {
       keys: howtoText.keys,
-      rows: [...content("guide-howto"), ...howtoText.extra],
+      rows: [
+        // The game's lines carry pictures too: the wiki takes the words.
+        ...content("guide-howto").map((h) => ({
+          ...h,
+          lines: h.lines.map((l) => l.text ?? l),
+        })),
+        ...howtoText.extra,
+      ],
     },
     guidePlaces: content("guide-places"),
     text,
