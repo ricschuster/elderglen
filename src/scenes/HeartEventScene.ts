@@ -19,6 +19,7 @@ import { paintHall } from "./hall-draw";
 import { propKind, propTexture } from "./story-props";
 import Phaser from "phaser";
 import { Rainfall } from "./rainfall";
+import { Snowfall } from "./snowfall";
 import { isOutdoorMap } from "../core/blocking";
 import { audio } from "../audio/engine";
 import { isSfx } from "../core/audio";
@@ -179,6 +180,8 @@ export class HeartEventScene extends Phaser.Scene {
   private canopies: StageCanopies | undefined;
   /** Falling rain over an outdoor stage (note 161). */
   private rain?: Rainfall;
+  /** Falling snow over an outdoor stage (note 162). */
+  private snow?: Snowfall;
 
   constructor() {
     super("heart-event");
@@ -208,6 +211,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.releaseArt = undefined;
     this.canopies = undefined;
     this.rain = undefined;
+    this.snow = undefined;
     this.extra = [];
     this.awaitTap = undefined;
     this.over = false;
@@ -527,13 +531,11 @@ export class HeartEventScene extends Phaser.Scene {
         .filter((a) => a.box.visible)
         .map((a) => ({ x: a.box.x, y: a.baseY })),
     );
-    if (this.cam)
-      this.rain?.update(
-        this.time.now,
-        this.cam.worldView,
-        this.state.weather,
-        true,
-      );
+    if (this.cam) {
+      const view = this.cam.worldView;
+      this.rain?.update(this.time.now, view, this.state.weather, true);
+      this.snow?.update(this.time.now, view, this.state.weather, true);
+    }
   }
 
   private speakerName(who: string): string {
@@ -633,6 +635,8 @@ export class HeartEventScene extends Phaser.Scene {
     if (isOutdoorMap(map, id)) {
       this.rain = new Rainfall((image) => this.world(image));
       this.rain.load(this, map);
+      this.snow = new Snowfall((image) => this.world(image));
+      this.snow.load(this);
     }
     this.layoutStage();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layoutStage, this);

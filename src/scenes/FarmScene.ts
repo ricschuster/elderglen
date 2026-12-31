@@ -209,6 +209,7 @@ import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
 import { Rainfall } from "./rainfall";
+import { Snowfall } from "./snowfall";
 import { WoodLight } from "./woodlight";
 import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
@@ -824,6 +825,8 @@ export class FarmScene extends Phaser.Scene {
   fireflies = new Fireflies((image) => this.uiCamera.ignore(image));
   /** Falling rain and its splashes (note 161, look only). */
   rainfall = new Rainfall((image) => this.uiCamera.ignore(image));
+  /** Falling snow (note 162, look only). */
+  snowfall = new Snowfall((image) => this.uiCamera.ignore(image));
   /** The Secret Woods' dim green light and sun shafts (note 147 M6, look only). */
   woodLight = new WoodLight((o) => this.uiCamera.ignore(o));
   ground!: Phaser.GameObjects.Graphics;
@@ -1747,6 +1750,7 @@ export class FarmScene extends Phaser.Scene {
       isRaining(this.state.weather),
     );
     this.rainfall.load(this, this.map);
+    this.snowfall.load(this);
     this.woodLight.load(this, this.mapId, this.map.tileSize);
     this.millWheel.load(
       this,
@@ -6477,6 +6481,12 @@ export class FarmScene extends Phaser.Scene {
         : darknessIndoors(season, minutes);
     this.drawRainCast(raining);
     this.rainfall.update(
+      this.time.now,
+      this.cameras.main.worldView,
+      this.state.weather,
+      outdoors,
+    );
+    this.snowfall.update(
       this.time.now,
       this.cameras.main.worldView,
       this.state.weather,

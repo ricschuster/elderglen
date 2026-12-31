@@ -15,7 +15,7 @@ export const DEPTH = {
   above: 800,
   /** Swings, sparks and floating numbers. */
   fx: 900,
-  /** Falling rain: over the rain cast (night - 2 and - 1) so it reads, under the night so lamps light it. */
+  /** Falling rain and snow (notes 161, 162): over the rain cast (night - 2 and - 1) so it reads, under the night so lamps light it. */
   rain: 999.5,
   /** The dusk wash, and the light rings over it. */
   night: 1000,
