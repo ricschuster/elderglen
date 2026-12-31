@@ -46,20 +46,63 @@ export interface RainView {
   height: number;
 }
 
-/** The size of the region drops land in: the view, and as far past it as a falling drop can still be seen from. */
-function region(view: RainView, kind: RainKind): { w: number; h: number } {
-  const lean = RAIN.kinds[kind].slant * RAIN.height;
+/**
+ * The size of the region that falling things land in (rain here, snow in `snowfall.ts`): the view, and as far past it
+ * as one can still be seen from. `lean` is how far sideways it travels in its fall of `height` px.
+ */
+export function fallRegion(
+  view: RainView,
+  lean: number,
+  height: number,
+  margin: number,
+): { w: number; h: number } {
   return {
-    w: Math.ceil(view.width + lean + 2 * RAIN.margin),
-    h: Math.ceil(view.height + RAIN.height + 2 * RAIN.margin),
+    w: Math.ceil(view.width + lean + 2 * margin),
+    h: Math.ceil(view.height + height + 2 * margin),
   };
 }
+
+/** How many a region of this size holds at `density` per 100 by 100 px, at most `max`. */
+export const poolCount = (
+  density: number,
+  w: number,
+  h: number,
+  max: number,
+): number => Math.min(max, Math.round((density * w * h) / 10_000));
+
+const mod = (a: number, n: number): number => ((a % n) + n) % n;
+
+/**
+ * A landing spot in the region round the view, from two rolls of 0 to 1. It is fixed in the world while the wrap
+ * holds it, so what falls does not slide with the camera.
+ */
+export function wrapSpot(
+  out: { landX: number; landY: number },
+  view: RainView,
+  margin: number,
+  w: number,
+  h: number,
+  rollX: number,
+  rollY: number,
+): void {
+  const left = Math.floor(view.x) - margin;
+  const top = Math.floor(view.y) - margin;
+  out.landX = left + mod(Math.floor(rollX * 1_000_000) - left, w);
+  out.landY = top + mod(Math.floor(rollY * 1_000_000) - top, h);
+}
+
+const region = (view: RainView, kind: RainKind) =>
+  fallRegion(
+    view,
+    RAIN.kinds[kind].slant * RAIN.height,
+    RAIN.height,
+    RAIN.margin,
+  );
 
 /** How many drops a view of this size needs. */
 export function dropCount(view: RainView, kind: RainKind): number {
   const { w, h } = region(view, kind);
-  const n = Math.round((RAIN.kinds[kind].density * w * h) / 10_000);
-  return Math.min(RAIN.maxDrops, n);
+  return poolCount(RAIN.kinds[kind].density, w, h, RAIN.maxDrops);
 }
 
 export interface Drop {
@@ -83,8 +126,6 @@ export const newDrop = (): Drop => ({
   frame: 0,
 });
 
-const mod = (a: number, n: number): number => ((a % n) + n) % n;
-
 /** Drop `i` at `t` ms, written into `out` so that a frame makes nothing. */
 export function dropAt(
   i: number,
@@ -104,12 +145,15 @@ export function dropAt(
 
   // A new spot each cycle, fixed in the world while the wrap holds it.
   const { w, h } = region(view, kind);
-  const left = Math.floor(view.x) - RAIN.margin;
-  const top = Math.floor(view.y) - RAIN.margin;
-  const baseX = Math.floor(hash01(seed, i, cycle, 63) * 1_000_000);
-  const baseY = Math.floor(hash01(seed, i, cycle, 64) * 1_000_000);
-  out.landX = left + mod(baseX - left, w);
-  out.landY = top + mod(baseY - top, h);
+  wrapSpot(
+    out,
+    view,
+    RAIN.margin,
+    w,
+    h,
+    hash01(seed, i, cycle, 63),
+    hash01(seed, i, cycle, 64),
+  );
 
   const rest = into < fall ? RAIN.height * (1 - into / fall) : 0;
   out.x = Math.round(out.landX - slant * rest);
