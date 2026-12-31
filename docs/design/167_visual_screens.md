@@ -273,3 +273,9 @@ work shows three rows and a band with the picked building's larger picture; work
 help line is key caps and a Help card (H). Bin: coin and number. Shipped: cells with coin sums and the purse plate. Pond:
 the wanted item with its count. Social: birthday as season picture and day, gift log as cells with faces (a heart for
 loved). Pack and Gallery say how to tap and drag while a pointer is in use (`pointerLine` in `marks.ts`).
+
+**V11a, small screens (2026-12-31).** Lift: a plate a floor, two lines a band with its ore rocks, unreached floors
+empty, a pin on the deepest, where the cursor starts. Bed: tomorrow's weather picture. Mend: a wood cell with have and
+need (the footbridge is tiles only, so it has no picture). Cart: the stops as buttons on the valley map. Lost and found:
+item cells and one button. Ledger: you, the fee's coin and the other one, the sentence on hover. Pack offer: both
+backpacks as slot blocks over the keeper's question.

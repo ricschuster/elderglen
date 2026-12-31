@@ -20,7 +20,7 @@ import { frame, hintLine } from "./panel";
 import { picture } from "./pixel-marks";
 import { addPortrait } from "./portrait";
 import { STATE_KEY } from "./state";
-import { button, COLOR, INK, inset, TEXT } from "./ui-kit";
+import { button, COLOR, INK, inset, portraitWell, TEXT } from "./ui-kit";
 
 const FARMER_KEY = "ledger-farmer";
 
@@ -171,11 +171,11 @@ export class LedgerScene extends Phaser.Scene {
   private line(line: Line, y: number): void {
     const before = this.children.length;
     inset(this, 36, y, 888, 100);
-    inset(this, 52, y + 10, 80, 80);
+    portraitWell(this, 52, y + 10, 80);
     this.add.image(92, y + 50, FARMER_KEY, "down-0").setScale(2);
     if (line.spouse) addPortrait(this, line.spouse, 252, y + 10, 80, true);
     else {
-      inset(this, 252, y + 10, 80, 80);
+      portraitWell(this, 252, y + 10, 80);
       if (line.label !== "Nothing joined")
         mark(this, 276, y + 34, "players", "Another player");
     }

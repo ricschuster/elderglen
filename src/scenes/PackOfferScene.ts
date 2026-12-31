@@ -33,7 +33,7 @@ export class PackOfferScene extends Phaser.Scene {
     const who = keeperShown(g, "store");
     const leave = { text: "Close", run: () => this.close() };
     const had = g.inventory.size;
-    const offer = `A bigger backpack? You have ${g.money}g.`;
+    const offer = `Room for more? You have ${g.money}g.`;
     ask(this, who, offer, [
       {
         text: `A bigger backpack: ${pack.cost}g${short ? ` (${short})` : ""}`,
