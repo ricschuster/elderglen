@@ -1,16 +1,22 @@
 {
-  "_note": "Villager looks on the shared bodies (note 121, villagers section). Drafted by Claude 2026-12-05 for the owner to edit. People and gender come from note 20. skin is an index 0 to 7 into the people's list in skin-tones.json. hair is a hairstyle id (art/people/<body>/people-<body>-hair-<id>-*). child: true draws the halfling child body (ruling 19). outfit is the garment the villager will wear when the garments package lands (ruling 20); until then only the shirt and trousers colours show.",
+  "_note": "Villager looks on the shared bodies (note 121, villagers section). Drafted by Claude 2026-12-05 for the owner to edit. People and gender come from note 20. skin is an index 0 to 7 into the people's list in skin-tones.json. hair is a hairstyle id (art/people/<body>/people-<body>-hair-<id>-*). child: true draws the halfling child body (ruling 19). outfit is the garment the villager wears (ruling 20); it is drawn only when outfitColour is given (art-source/people/outfit-seed.py), else only the shirt and trousers colours show. Optional: faceItems and facialHair (accessory ids of note 121; facial hair takes the hair colour) and tints (one colour for a face item).",
   "looks": {
     "odette": {
       "body": "halfling-f",
-      "skin": 1,
+      "skin": 0,
       "hair": "bun",
-      "hairColour": "#8a4a24",
+      "hairColour": "#94461e",
       "eyes": "#5a3a22",
-      "shirt": "#c8503c",
+      "shirt": "#b0362c",
       "pants": "#5a4a3a",
       "boots": "#4a3a2a",
-      "outfit": "apron"
+      "outfit": "apron",
+      "outfitColour": "#48ace0",
+      "faceItems": ["earring-stud", "blush"],
+      "tints": {
+        "earring-stud": "#e8cc5d",
+        "blush": "#efb09a"
+      }
     },
     "dorrie": {
       "body": "halfling-f",
@@ -48,14 +54,16 @@
     },
     "bramwell": {
       "body": "halfling-m",
-      "skin": 3,
+      "skin": 1,
       "hair": "crop",
-      "hairColour": "#2e2420",
+      "hairColour": "#2a1a1a",
       "eyes": "#3a2a1a",
-      "shirt": "#7a6a5a",
+      "shirt": "#62504c",
       "pants": "#3a3a40",
       "boots": "#2e2a28",
-      "outfit": "apron"
+      "outfit": "apron",
+      "outfitColour": "#6c88a4",
+      "facialHair": ["sideburns-thin"]
     },
     "hattie": {
       "body": "halfling-f",
@@ -95,23 +103,30 @@
       "body": "elf-f",
       "skin": 0,
       "hair": "long",
-      "hairColour": "#e8dca8",
+      "hairColour": "#f4e6b0",
       "eyes": "#4a8a8a",
-      "shirt": "#f0ece0",
-      "pants": "#7a9ab0",
+      "shirt": "#f2efe6",
+      "pants": "#e4e0d4",
       "boots": "#7a6a5a",
-      "outfit": "dress"
+      "outfit": "dress",
+      "outfitColour": "#d8a830"
     },
     "dunmar": {
       "body": "dwarf-m",
-      "skin": 2,
-      "hair": "side-part",
-      "hairColour": "#7a7470",
+      "skin": 1,
+      "hair": "low-tail",
+      "hairColour": "#c4ccc0",
       "eyes": "#3a2a1a",
-      "shirt": "#3a4a6a",
+      "shirt": "#2a5ca0",
       "pants": "#4a3a2a",
       "boots": "#2e2a28",
-      "outfit": "vest"
+      "outfit": "vest",
+      "outfitColour": "#801c24",
+      "facialHair": ["beard-long", "moustache"],
+      "faceItems": ["glasses-round"],
+      "tints": {
+        "glasses-round": "#c79c38"
+      }
     },
     "tilda": {
       "body": "halfling-f",
@@ -238,14 +253,19 @@
     },
     "dilly": {
       "body": "halfling-f",
-      "skin": 3,
+      "skin": 1,
       "hair": "braids-two",
-      "hairColour": "#8a5a2a",
+      "hairColour": "#a86a28",
       "eyes": "#4a6a3a",
-      "shirt": "#6a8a3a",
-      "pants": "#6a5038",
+      "shirt": "#2a8c2c",
+      "pants": "#2c70b4",
       "boots": "#4a3020",
-      "outfit": "overalls"
+      "outfit": "overalls",
+      "outfitColour": "#3484c4",
+      "faceItems": ["freckles-few"],
+      "tints": {
+        "freckles-few": "#b4714c"
+      }
     },
     "rosmarin": {
       "body": "wizard-f",
@@ -271,14 +291,15 @@
     },
     "korvi": {
       "body": "dwarf-f",
-      "skin": 3,
+      "skin": 2,
       "hair": "braid",
-      "hairColour": "#9a3a1e",
+      "hairColour": "#c05a18",
       "eyes": "#3a2a1a",
-      "shirt": "#6a4a3a",
+      "shirt": "#52201c",
       "pants": "#3a3a40",
       "boots": "#2e2a28",
-      "outfit": "apron"
+      "outfit": "apron",
+      "outfitColour": "#b8ac9c"
     },
     "marl": {
       "body": "dwarf-m",

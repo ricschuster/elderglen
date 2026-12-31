@@ -16,7 +16,7 @@ const sheet = (b: string, id: string) =>
   `art/people/${b}/people-${b}-acc-${id}`;
 
 describe("people facial hair", () => {
-  it("has the six items of the note", () => {
+  it("has the six items of the note and the villager's thin sideburns", () => {
     expect([...FACIAL_HAIR]).toEqual([
       "stubble",
       "moustache",
@@ -24,6 +24,7 @@ describe("people facial hair", () => {
       "beard-long",
       "beard-braided",
       "sideburns",
+      "sideburns-thin",
     ]);
     for (const id of FACIAL_HAIR) expect(id in FACE_ITEMS).toBe(false);
   });

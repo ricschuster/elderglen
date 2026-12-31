@@ -16,6 +16,9 @@ from export_story import sheet  # noqa: E402
 
 px = glimpse.px
 SRC = os.path.join(glimpse.SRC, "portraits")
+# Drawn from the pencil pictures and approved in the shared palette's own colours (owner, 2026-12-31). The
+# `home` palette is for the land: it greys the browns and turns the blues teal, Dilly's hair and overalls both.
+TRUE_COLOURS = {"aurelle", "bramwell", "dilly", "dunmar", "korvi", "odette"}
 
 
 def main():
@@ -26,7 +29,7 @@ def main():
             raise SystemExit(f"{path}: {idx.shape[1]} by {idx.shape[0]}, a portrait is 64 by 64")
         pics.append(("portrait-" + os.path.basename(path)[:-len(".png")], idx))
     home = px.variant_palette("home")
-    sheet("portraits", pics, lambda key: home, "portraits")
+    sheet("portraits", pics, lambda key: px.PAL if key[len("portrait-"):] in TRUE_COLOURS else home, "portraits")
 
 
 if __name__ == "__main__":

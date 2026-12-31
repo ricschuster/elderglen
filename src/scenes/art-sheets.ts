@@ -30,7 +30,12 @@ import { DEBUG_TOOLS } from "../core/debugtools";
 // `people-<body>-acc-<id>`) stay out too, for the picker package to load the same way.
 const pngs = {
   ...import.meta.glob<string>(
-    ["/art/**/*.png", "!/art/people/*/*-hair-*", "!/art/people/*/*-acc-*"],
+    [
+      "/art/**/*.png",
+      "!/art/people/*/*-hair-*",
+      "!/art/people/*/*-acc-*",
+      "!/art/people/*/*-outfit-*",
+    ],
     {
       query: "?url",
       import: "default",
@@ -45,7 +50,12 @@ const pngs = {
 };
 const names = {
   ...import.meta.glob<unknown>(
-    ["/art/**/*.json", "!/art/people/*/*-hair-*", "!/art/people/*/*-acc-*"],
+    [
+      "/art/**/*.json",
+      "!/art/people/*/*-hair-*",
+      "!/art/people/*/*-acc-*",
+      "!/art/people/*/*-outfit-*",
+    ],
     {
       import: "default",
       eager: true,
@@ -57,13 +67,22 @@ const names = {
   }),
 };
 
-const lazyHairPngs = import.meta.glob<string>("/art/people/*/*-hair-*.png", {
-  query: "?url",
-  import: "default",
-});
-const lazyHairNames = import.meta.glob<unknown>("/art/people/*/*-hair-*.json", {
-  import: "default",
-});
+const lazyPeoplePngs = import.meta.glob<string>(
+  [
+    "/art/people/*/*-hair-*.png",
+    "/art/people/*/*-acc-*.png",
+    "/art/people/*/*-outfit-*.png",
+  ],
+  { query: "?url", import: "default" },
+);
+const lazyPeopleNames = import.meta.glob<unknown>(
+  [
+    "/art/people/*/*-hair-*.json",
+    "/art/people/*/*-acc-*.json",
+    "/art/people/*/*-outfit-*.json",
+  ],
+  { import: "default" },
+);
 
 /**
  * The sheets of the given hairstyles (back and front) on the given bodies, loaded on demand
@@ -72,21 +91,34 @@ const lazyHairNames = import.meta.glob<unknown>("/art/people/*/*-hair-*.json", {
 export async function hairSheets(
   pairs: readonly { body: string; style: string }[],
 ): Promise<Sheet[]> {
+  return layerSheets(
+    pairs
+      .filter((p) => p.style !== "short")
+      .flatMap(({ body, style }) =>
+        ["back", "front"].map((part) => ({
+          body,
+          layer: `hair-${style}-${part}`,
+        })),
+      ),
+  );
+}
+
+/** The same for single layers (accessories and garments), by layer name. */
+export async function layerSheets(
+  layers: readonly { body: string; layer: string }[],
+): Promise<Sheet[]> {
   const out: Sheet[] = [];
-  for (const { body, style } of pairs) {
-    if (style === "short") continue;
-    for (const part of ["back", "front"]) {
-      const base = `/art/people/${body}/people-${body}-hair-${style}-${part}`;
-      const png = lazyHairPngs[`${base}.png`];
-      const json = lazyHairNames[`${base}.json`];
-      if (!png || !json) {
-        console.warn(`art: no hair sheet ${base}`);
-        continue;
-      }
-      const file = await json();
-      if (!isNameFile(file)) continue;
-      out.push({ name: sheetName(base), url: await png(), file });
+  for (const { body, layer } of layers) {
+    const base = `/art/people/${body}/people-${body}-${layer}`;
+    const png = lazyPeoplePngs[`${base}.png`];
+    const json = lazyPeopleNames[`${base}.json`];
+    if (!png || !json) {
+      console.warn(`art: no sheet ${base}`);
+      continue;
     }
+    const file = await json();
+    if (!isNameFile(file)) continue;
+    out.push({ name: sheetName(base), url: await png(), file });
   }
   return out;
 }

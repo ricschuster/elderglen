@@ -21,6 +21,13 @@ Everything else is code and is under the PolyForm Noncommercial License 1.0.0
 in `LICENSE`. Both licences are non-commercial, so using the two together needs
 no special care.
 
+## Pencil portraits: not under this licence
+
+The original pencil drawings of the villagers are Copyright (c) 2026 S. Schuster. All rights reserved.
+They are not part of this repository, and the Creative Commons licence above does not cover them: ask before
+copying, sharing or adapting them. The 64 by 64 pixel portraits made from them for the game, with the artist's
+permission, are content like the rest and are under CC BY-NC 4.0; credit S. Schuster for the drawing.
+
 ## Third party assets
 
 None at the moment. A third party asset keeps its own licence and is listed in
