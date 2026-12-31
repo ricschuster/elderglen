@@ -95,6 +95,11 @@ Lightning Rod pages where marked, otherwise ours and unchecked):
   rain and no storms, as in Stardew. Winter snow replaces it: 30 percent of
   days (ours, the saved pages give no chance). Snow is only a look and a
   forecast, since no crop grows outdoors.
+- Windy days (note 166, ours): 12.5 percent of days in spring and 20 percent in fall (`WINDY_CHANCE`), none in summer
+  or winter, never day 1 or a festival day. Gusts have 2.5 to 7.5 s of calm between them (`WIND.windyCalmMs`), a tree
+  sways about every 5 s (`CROWN.windy`, as in a storm). Petals and leaves (`DRIFT`): 1.6 per 100 by 100 px, at most 110,
+  42 to 70 px a second downwind, 2.6 to 4.6 s a flight, 30 percent land and lie 1.4 s, a gust pushes up to 14 px. The
+  wind sound is at 0.5 (storm 0.8, winter 1).
 - Storms: a rain day in spring, summer or fall is a thunderstorm 25 percent of
   the time (ours). A storm waters the plots like rain and the forecast names
   it. Storms never happen in winter, and a festival day is always sunny, so a

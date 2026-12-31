@@ -1,6 +1,7 @@
 # 166 Windy days
 
-Status: settled 2026-12-31 (owner: "windy days would be great ... Lets make those happen"), not built yet.
+Status: built 2026-12-31, waits on the owner's look. Settled 2026-12-31 (owner: "windy days would be great ... Lets make
+those happen").
 
 ## Why
 
@@ -25,3 +26,18 @@ The owner likes the trees swaying seldom on a normal day and wants lots of sway 
 
 Stardew has windy days in spring, with pink petals in the air, and in fall, and its sunny day heart events can happen on them (its saved wiki
 pages). The chances, the pictures and the rules here are ours.
+
+## Built
+
+- The roll (`src/core/weather.ts`): a windy day is the top end of the one roll that decides rain, so no number is drawn
+  more and rain and storms fall on the same days as before. `isFairDry` takes sunny and windy, and songs, the bridge
+  scene, heart events and the light in the woods use it.
+- The wind (`src/core/ambient.ts`): a `windy` crown row as the storm's, gusts with 2.5 to 7.5 s of calm (else 7 to 21 s),
+  and one way a day (`windDir`). Other weathers sway as before.
+- Petals and leaves: the maths and numbers in `src/core/drift.ts` (`DRIFT`, listed in `07_tuning_numbers.md`), drawn by
+  `src/scenes/drift.ts` in the farm scene and in outdoor heart events. In summer (debug) they are petals; in winter
+  none fly. A gust pushes them on where the trees sway.
+- Told ahead: `forecastWords` (bed, weather glass, road news), a morning report line, the icon `ui-weather-wind`.
+- Trees sway only on farm maps so far (note 163), so elsewhere a windy day shows in what flies.
+- `node scripts/playtest/windy-look.mjs <dir>` takes the pictures. Cost on a headless desktop: the drift's own time is
+  about 0.05 ms a frame. Not measured on the tablets.
