@@ -47,6 +47,8 @@ export const WIND = {
   band: 80,
   slant: 0.35,
   calmMs: 7000,
+  /** The calm between gusts on a windy day (note 166). */
+  windyCalmMs: 2500,
   flutterMs: 650,
   amp: { tree: 1, grass: 1 } as Readonly<Record<SwayKind, number>>,
 } as const;
@@ -62,6 +64,8 @@ export const CROWN = {
   calm: { slotMs: 24000, odds: 0.2, full: 0.4, gust: 0.12 },
   rain: { slotMs: 6500, odds: 0.55, full: 0.8, gust: 0.55 },
   storm: { slotMs: 4000, odds: 0.8, full: 1, gust: 0.9 },
+  /** As a storm; its gusts also come more often (`WIND.windyCalmMs`). */
+  windy: { slotMs: 4000, odds: 0.8, full: 1, gust: 0.9 },
   /** How long a rustle lasts. */
   leanMs: [1600, 2400] as const,
   amp: 2,
@@ -110,11 +114,16 @@ export interface Gust {
   dir: 1 | -1;
 }
 
+/** The way the wind blows on a day, 1 east or -1 west: trees, grass and what drifts agree on it (note 166). */
+export const windDir = (day: number): 1 | -1 =>
+  hash01(WIND_DIR_SEED, day) < 0.5 ? 1 : -1;
+const WIND_DIR_SEED = seedOf("wind");
+
 /** The wind over one map: seeded gusts, each a band crossing the map, calm between. */
 export class WindField {
-  /** Time from one gust's slot to the next's (ms). */
-  readonly cycle: number;
   readonly travel: number;
+  /** The one way it blows on a windy day; undefined any other day. */
+  private blow?: 1 | -1;
 
   constructor(
     readonly seed: number,
@@ -124,7 +133,17 @@ export class WindField {
   ) {
     this.travel =
       ((width + WIND.slant * height + 2 * WIND.band) / WIND.speed) * 1000;
-    this.cycle = this.travel + 2 * WIND.calmMs;
+  }
+
+  /** Today's weather: a windy day has more gusts, all one way (note 166). */
+  setDay(weather: string, day: number): void {
+    this.blow = weather === "windy" ? windDir(day) : undefined;
+  }
+
+  /** Time from one gust's slot to the next's (ms). */
+  get cycle(): number {
+    const calm = this.blow ? WIND.windyCalmMs : WIND.calmMs;
+    return this.travel + 2 * calm;
   }
 
   /**
@@ -136,7 +155,7 @@ export class WindField {
     return {
       start: n * this.cycle + hash01(this.seed, n, 1) * slack * 0.5,
       travel: this.travel,
-      dir: hash01(this.seed, n, 2) < 0.5 ? 1 : -1,
+      dir: this.blow ?? (hash01(this.seed, n, 2) < 0.5 ? 1 : -1),
     };
   }
 
@@ -191,7 +210,9 @@ export class WindField {
         ? CROWN.storm
         : weather === "rainy"
           ? CROWN.rain
-          : CROWN.calm;
+          : weather === "windy"
+            ? CROWN.windy
+            : CROWN.calm;
     const k = Math.floor(t / this.cycle);
     for (const n of [k, k - 1]) {
       if (hash01(this.seed, x, y, 173 + (n % 97)) >= air.gust) continue;
@@ -211,7 +232,7 @@ export class WindField {
         CROWN.gapMs +
         h(76) * (air.slotMs - ms - 2 * CROWN.gapMs),
       ms,
-      dir: h(77) < 0.5 ? 1 : -1,
+      dir: this.blow ?? (h(77) < 0.5 ? 1 : -1),
       full: h(78) < air.full,
     };
     if (!within(own, t)) return undefined;

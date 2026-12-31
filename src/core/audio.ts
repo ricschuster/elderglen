@@ -262,10 +262,12 @@ export function chooseAmbient(info: AudioInfo): AmbientLayer[] {
       out.push({ id: "birds", level: L.birds });
     if (!raining && night && info.season !== "winter")
       out.push({ id: "crickets", level: L.crickets });
-    if (info.season === "winter" || info.weather === "stormy")
+    const windy = info.weather === "windy";
+    if (info.season === "winter" || info.weather === "stormy" || windy)
       out.push({
         id: "wind",
-        level: info.weather === "stormy" ? L.windStorm : L.wind,
+        level:
+          info.weather === "stormy" ? L.windStorm : windy ? L.windDay : L.wind,
       });
   }
   if (raining)

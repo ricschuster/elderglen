@@ -20,6 +20,7 @@ import { propKind, propTexture } from "./story-props";
 import Phaser from "phaser";
 import { Rainfall } from "./rainfall";
 import { Snowfall } from "./snowfall";
+import { Drift } from "./drift";
 import { makeRainCast, showRainCast, type RainCast } from "./rain-cast";
 import { isOutdoorMap } from "../core/blocking";
 import { audio } from "../audio/engine";
@@ -185,6 +186,7 @@ export class HeartEventScene extends Phaser.Scene {
   private rain?: Rainfall;
   /** Falling snow over an outdoor stage (note 162). */
   private snow?: Snowfall;
+  private drift?: Drift;
   /** The grey of a rainy day over an outdoor stage, as on the farm (note 161). */
   private rainCast: RainCast = [];
 
@@ -217,6 +219,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.canopies = undefined;
     this.rain = undefined;
     this.snow = undefined;
+    this.drift = undefined;
     this.rainCast = [];
     this.extra = [];
     this.awaitTap = undefined;
@@ -541,6 +544,15 @@ export class HeartEventScene extends Phaser.Scene {
       const view = this.cam.worldView;
       this.rain?.update(this.time.now, view, this.state.weather, true);
       this.snow?.update(this.time.now, view, this.state.weather, true);
+      const { day } = this.state.day.clock;
+      this.drift?.update(
+        this.time.now,
+        view,
+        this.state.weather,
+        dateOf(day).season,
+        day,
+        true,
+      );
       showRainCast(this.rainCast, view, isRaining(this.state.weather));
     }
   }
@@ -644,6 +656,8 @@ export class HeartEventScene extends Phaser.Scene {
       this.rain.load(this, map);
       this.snow = new Snowfall((image) => this.world(image));
       this.snow.load(this);
+      this.drift = new Drift((image) => this.world(image));
+      this.drift.load(this);
       this.rainCast = makeRainCast(this).map((r) => this.world(r));
     }
     this.layoutStage();

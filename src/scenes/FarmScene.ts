@@ -127,7 +127,7 @@ import {
   nightTint,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
-import { isRaining } from "../core/weather";
+import { isRaining, isFairDry } from "../core/weather";
 import {
   festivalOfMap,
   festivalDayToday,
@@ -210,6 +210,7 @@ import { Fireflies } from "./fireflies";
 import { Rainfall } from "./rainfall";
 import { makeRainCast, showRainCast, type RainCast } from "./rain-cast";
 import { Snowfall } from "./snowfall";
+import { Drift } from "./drift";
 import { WoodLight } from "./woodlight";
 import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
@@ -827,6 +828,7 @@ export class FarmScene extends Phaser.Scene {
   rainfall = new Rainfall((image) => this.uiCamera.ignore(image));
   /** Falling snow (note 162, look only). */
   snowfall = new Snowfall((image) => this.uiCamera.ignore(image));
+  drift = new Drift((image) => this.uiCamera.ignore(image));
   /** The Secret Woods' dim green light and sun shafts (note 147 M6, look only). */
   woodLight = new WoodLight((o) => this.uiCamera.ignore(o));
   ground!: Phaser.GameObjects.Graphics;
@@ -1750,6 +1752,7 @@ export class FarmScene extends Phaser.Scene {
     );
     this.rainfall.load(this, this.map);
     this.snowfall.load(this);
+    this.drift.load(this);
     this.woodLight.load(this, this.mapId, this.map.tileSize);
     this.millWheel.load(
       this,
@@ -3542,6 +3545,9 @@ export class FarmScene extends Phaser.Scene {
     const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
     const now = this.time.now;
     this.touch.touch(keys, now, dir);
+    this.ambient
+      .windField()
+      ?.setDay(this.state.weather, this.state.day.clock.day);
     this.fadeLayer.refresh(
       this.touch.update(now, this.cameras.main.worldView, this.state.weather),
     );
@@ -6469,13 +6475,23 @@ export class FarmScene extends Phaser.Scene {
       this.state.weather,
       outdoors,
     );
+    const wind = this.ambient.windField();
+    this.drift.update(
+      this.time.now,
+      this.cameras.main.worldView,
+      this.state.weather,
+      season,
+      this.state.day.clock.day,
+      outdoors,
+      wind && ((t, x, y) => wind.strength(t, x, y)),
+    );
     this.woodLight.update(
       this.time.now,
       this.cameras.main.worldView,
       season,
       minutes,
       raining,
-      this.state.weather === "sunny",
+      isFairDry(this.state.weather),
     );
     const shaft = windowLight(season, minutes);
     const patch = raining ? shaft * WINDOW_RAIN : shaft;
