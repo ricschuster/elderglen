@@ -641,4 +641,3 @@ The strip ends in straight cuts on the grass, and its color and movement are not
 - **Old saves:** `layoutRev` stays 2, because a rebuild would stand felled trees up again. On every load,
   `src/core/relayout.ts` moves the player's chests, placed things, planted trees, goods, horse and resume spot off water to
   the nearest open tile; wild litter on water goes.
-
