@@ -266,3 +266,10 @@ is on hover and Tab. The farm prompt draws the Action key as a key cap.
 sewing table from the Hatter's art; a click places an item, a click on a slot takes it back. Dye: worn pieces, a
 preview, three colour bars, six pot slots (filled by themselves, or picked from the pack). Showing: nine table places
 over the backpack, kinds and value as marks with words. `slot-cursor.ts` is the key cursor both share.
+
+**V11b, the nearly visual screens (2026-12-31).** Damage and defense are a mark and a number on the shop row and under
+the list (`CounterRow.stats`); immunity has no mark and stays in words, and item tooltips had no such numbers. Building
+work shows three rows and a band with the picked building's larger picture; work under way has day pips. The chest's long
+help line is key caps and a Help card (H). Bin: coin and number. Shipped: cells with coin sums and the purse plate. Pond:
+the wanted item with its count. Social: birthday as season picture and day, gift log as cells with faces (a heart for
+loved). Pack and Gallery say how to tap and drag while a pointer is in use (`pointerLine` in `marks.ts`).
