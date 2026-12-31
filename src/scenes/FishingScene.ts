@@ -143,6 +143,10 @@ const SIDE = { w: 400, text: 232 };
 const SLOT_Y = 76;
 const TEXT_Y = 136;
 const INFO_Y = 242;
+/** The buttons stand under the words: as high as `top` when they are few, never lower than `low`. */
+const ROWS = { top: 232, low: 336, step: 48, gap: 12 };
+/** The key caps' middle, inside the frame's foot. */
+const KEYS_Y = 468;
 /** The bar's track, from the panel's left edge. */
 const TRACK = { x: 296, y: 84, w: 44, h: 340 };
 
@@ -210,8 +214,14 @@ export class FishingScene extends Phaser.Scene {
     const x = this.left + 40;
     const back = panel(this, this.left, 0, SIDE.w, MENU_H).setInteractive();
     this.add.text(x, 44, "Fishing", TEXT.title);
-    button(this, this.left + 226, 436, 134, 44, "Stop fishing", () =>
-      this.close(),
+    this.stop = button(
+      this,
+      this.left + 226,
+      ROWS.top + 2 * ROWS.step,
+      134,
+      44,
+      "Stop fishing",
+      () => this.close(),
     );
     this.input.keyboard?.on("keydown-ESC", () => this.close());
     this.meter = this.add.graphics();
@@ -228,14 +238,18 @@ export class FishingScene extends Phaser.Scene {
     this.slots = [];
     this.slotWords = [];
     this.slotAt = -1;
-    this.keys = hintLine(this, "", { x: this.left + 22, y: 496 });
+    this.keys = hintLine(this, "", { x: this.left + 22, y: KEYS_Y });
     this.buttons = [];
-    this.waiter = button(this, x, 336, 200, 44, "Wait for the fish", () =>
+    this.waiter = button(this, x, ROWS.top, 200, 44, "Wait for the fish", () =>
       this.waitForFish(),
     );
-    this.tackleButton(x, 436, "Bait", () => this.cycleBait());
-    this.tackleButton(x, 388, "Lure", () => this.addLure());
-    this.tackleButton(x + 104, 388, "No lure", () => this.dropLure());
+    this.tackleButton(x, ROWS.top + 2 * ROWS.step, "Bait", () =>
+      this.cycleBait(),
+    );
+    this.tackleButton(x, ROWS.top + ROWS.step, "Lure", () => this.addLure());
+    this.tackleButton(x + 104, ROWS.top + ROWS.step, "No lure", () =>
+      this.dropLure(),
+    );
     this.bang = this.add
       .text(this.left + TRACK.x + TRACK.w / 2, 240, "!", {
         ...fontPx(10),
@@ -428,6 +442,26 @@ export class FishingScene extends Phaser.Scene {
           !this.cfg.guest,
       ),
     );
+    this.placeButtons();
+  }
+
+  /** The waiting button, the lure row and the bait and stop row, under the words. */
+  private placeButtons(): void {
+    // With no words above them, the second lines take their place.
+    this.info.setY(this.text.text ? INFO_Y : TEXT_Y);
+    const words = Math.max(
+      this.text.y + this.text.height,
+      this.info.y + this.info.height,
+    );
+    const top = Math.min(ROWS.low, Math.max(ROWS.top, words + ROWS.gap));
+    const rows = [
+      [this.waiter],
+      [this.buttons[1], this.buttons[2]],
+      [this.buttons[0], this.stop],
+    ];
+    rows.forEach((row, i) => {
+      for (const b of row) b?.move(b.face.x, Math.round(top + i * ROWS.step));
+    });
   }
 
   /** A slot for the rod, and one each for the bait and lures it takes, with words on each. */
@@ -501,6 +535,7 @@ export class FishingScene extends Phaser.Scene {
 
   /** The way to pass the time, while it is of use. */
   private waiter!: ReturnType<typeof button>;
+  private stop!: ReturnType<typeof button>;
 
   private fit(refusal: string | undefined, done: string): void {
     this.info.setText(refusal ?? done);
