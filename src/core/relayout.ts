@@ -122,7 +122,14 @@ function ashore(
   }
   const horse = g.animals.horse.parked;
   if ((g.at?.map === id && wet(g.at)) || (horse?.map === id && wet(horse)))
-    movePeople(g, id, map, holds, w, reachFrom(map, holds, () => false));
+    movePeople(
+      g,
+      id,
+      map,
+      holds,
+      w,
+      reachFrom(map, holds, () => false),
+    );
 }
 
 /**
