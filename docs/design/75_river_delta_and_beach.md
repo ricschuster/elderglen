@@ -157,7 +157,8 @@ Forest and Mountain, note 43).
 
 ## Debris and trees
 
-Ten trees to chop on the north meadows since the reshape (note 147 M4; ruling 3 there); willows and reeds are cosmetic. Driftwood twigs, 20, and a few
+Every tree marker can be chopped, 41 in all (owner, 2026-12-31, note 72; before that only the ten on the north
+meadows, note 147 M4). Reeds are scenery. Driftwood twigs, 20, and a few
 rocks, 12, hand placed. No weeds beyond a handful in the marsh meadow.
 
 ## Map contract needs

@@ -25,8 +25,8 @@ it is a placeholder: the farm carries the trees and there is no Forest map.
 3. **A lake, no river.** The river is one line from the Mountain to the delta
    (note 19, decision 1), so the Forest has the lake only. One water kind,
    `forest-lake` (note 71, contract need 1).
-4. **Six groves of choppable trees and a cosmetic border** make the steady wood
-   supply (below). Tree types follow note 43 and SC-30: oak and maple here, pine
+4. **Six groves of choppable trees, with the trees round them choppable too,** make the
+   steady wood supply (below; changed 2026-12-31). Tree types follow note 43 and SC-30: oak and maple here, pine
    on the Mountain.
 5. **The farmstead is in the north-east, the hermit in the south-west, the
    Wanderer's camp by the farm road,** matching the valley map
@@ -107,13 +107,19 @@ it needs a steady supply and room for it.
 | G5 | x 88 to 112, y 44 to 58 | maple | 26 |
 | G6 | x 88 to 112, y 92 to 112 | maple | 26 |
 
-That is about 150 choppable trees: about 110 mature, 25 young and 15 seedlings.
-A cosmetic border of about 60 more trees and bushes, which cannot be chopped,
-frames the map edges and the cliff (as the farm border, note 43).
+That is about 150 trees in the groves. The other trees about the map bring it to 345.
 
-- **Start stock.** 110 mature trees give about 19 wood each with the stump (12
-  to 16, then 4 to 9, note 36), so about 2,100 wood waiting, plus the young
-  ones. That is a lot, on purpose: energy is the limit, not trees (note 43).
+Owner's ruling, 2026-12-31: every tree in the Forest, on the Mountain, the delta and the cove can be chopped
+(Stardew). Too many show trees had crept in with the finished art, and they looked the same as the real ones.
+There are no show trees here. Hearthwell keeps its own, as Stardew's town does. The map
+now has 277 mature, 51 young (stage 4) and 17 seedlings (stages 2 and 3): 203 oak, 118
+maple and 24 pine.
+
+- **Start stock.** 277 mature trees give about 19 wood each with the stump (12
+  to 16, then 4 to 9, note 36), so about 5,300 wood waiting, plus the young
+  ones. Energy is the limit, not trees (note 43).
+- **A number to watch.** The supply is now well over twice what this note planned
+  (about 2,100), and every spot regrows. Watch in play whether wood is too easy.
 - **Renewal.** Trees outside the farm regrow by the rule already settled in
   SC-30: 20 percent a night once the stump is removed, then the normal growth
   stages (note 36, median 24 days). A fully cleared grove is back to mature in
@@ -187,7 +193,7 @@ stump already exist.
    weeds. The Mountain exit stays unauthored, ending in
    scenery. The Secret Woods exit, entry and log were added by #639 (note 73:
    the log is two objects at (7, 15) and (7, 16), a two wide corridor). `placeholder: true`.
-3. **Trees:** the six groves, the cosmetic border, regrowth outside the farm.
+3. **Trees:** the six groves, the border, regrowth outside the farm.
 4. **Forage:** the table and cap, the onion bank.
 5. **Farmstead:** exterior, paddocks, the keeper's house interior and the animal
    shop (replacing the stand-in for buying animals). Labels, not names.
@@ -218,7 +224,8 @@ and all counts (152 choppable trees with the same kinds, 40 rocks, 50 twigs, 60 
 - **Lake** (541 tiles, same zone): cliffs on the north shore, a headland at (59, 29) with a small bay east of it, a walkable jetty
   at x 61 to 62, y 18 to 22. The jetty is water that does not block, and counts as path so nothing sprouts on it.
 - **Groves** stand in clumps, in their boxes but for G4: it moved north, so that the Seedswap Fair's ground (x 68 to 83, y 12 to 33)
-  is an open green all year. No tree, rock, twig or weed belongs there. 193 more trees are for show, and cannot be chopped.
+  is an open green all year. No tree, rock, twig or weed belongs there. 193 more trees stand about the map; they were for show
+  until 2026-12-31 and can be chopped now.
 - **Woods** 3 to 13 tiles deep along every border. Rock ledges, in runs of 4 to 8 columns: north of the log (foot y 11 to 13), over the lake
   (foot y 11 to 14), at (47 to 61, 77 to 82) and in the east at (102 to 119, 34 to 42).
 - **Log:** two by two tiles, x 7 to 8, y 15 to 16, one flag and one drop as before.

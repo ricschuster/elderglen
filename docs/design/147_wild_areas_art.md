@@ -39,6 +39,8 @@ Valley will enjoy it.
 - **Cliffs from wall cells** on any map: the face stands on the foot of the wall mass, with sides, back edge and corners.
 - **Fixed scenery** is a marker of kind `scenery` with an `art` name: a depth sorted picture with a ground shadow. What blocks the player
   stays in the `collision` layer. Trees that cannot be chopped are cosmetic tree markers.
+  Since 2026-12-31 (owner) the Forest, Mountain, delta and cove have none: too many had crept in with the finished art, and
+  they looked the same as the real ones (note 72). The Quarry's eleven remain.
 - **All four seasons** for every picture that changes with the season (note 120).
 
 ## Packages
