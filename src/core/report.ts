@@ -8,6 +8,7 @@ import { divorceReportLines } from "./divorce";
 import { childReportLines } from "./children";
 import { spouseReportLines } from "./spouse";
 import { SUMMIT_TEXT } from "./summit";
+import { momentLine } from "./spousevoice";
 
 const windyLine = (r: SleepReport): string =>
   r.season === "spring"
@@ -199,28 +200,38 @@ const NEWS: [RegExp, Read][] = [
     /stayed up too late/,
     () => card("mark:mood-low", "Passed out, too late", "night"),
   ],
-  [/kept (\d+)g for their help/, (m) => card("coin", `-${m[1]}g`, "night")],
+  [
+    /kept (\d+)g for their help/,
+    (m) => card("coin", `Help cost ${m[1]}g`, "night"),
+  ],
   [
     /cost you nothing|asked for nothing/,
     () => card("coin", "No charge", "night"),
   ],
   [
     /^Lost for good: (\d+) (.+)\.$/,
-    (m) => card(itemPicture(m[2]!), `${m[1]} lost`, "lost"),
+    (m) =>
+      card(itemPicture(m[2]!), `${m[1]} ${m[2]!.toLowerCase()} lost`, "lost"),
   ],
-  [/^The trainer keeps them/, () => card("face:maren", "Buy back", "lost")],
-  [/^(\d+) crops? withered/, (m) => card("mark:withered", `${m[1]} withered`)],
+  [
+    /^The trainer keeps them/,
+    () => card("face:maren", "Trainer has them", "lost"),
+  ],
+  [
+    /^(\d+) crops? withered/,
+    (m) => card("mark:withered", `${plural(m[1]!, "crop", "crops")} withered`),
+  ],
   [
     /^Order filled: (.+?)\. (\d+)g paid\./,
     (m) => card("coin", `${m[1]} +${m[2]}g`, "order"),
   ],
   [
     /^The (.+) order ran out of time/,
-    (m) => card("mark:clock", `${m[1]}: too late`, "late"),
+    (m) => card("mark:clock", `${m[1]} ran out`, "late"),
   ],
   [
     /^The request "(?:Hand in|Gather) (\d+) (.+)" ran out of time/,
-    (m) => card(itemPicture(m[2]!), `${m[1]}: too late`, "late"),
+    (m) => card(itemPicture(m[2]!), `${m[2]} request over`, "late"),
   ],
   [
     /^Your (.+) tree cannot grow/,
@@ -253,32 +264,47 @@ const NEWS: [RegExp, Read][] = [
     /^(.+) hatched in the coop/,
     (m) => card(`animal:${m[1]}`, `${m[1]} hatched`, "young"),
   ],
-  [/incubator is ready/, () => card("item:egg", "Coop full", "young")],
+  [
+    /incubator is ready/,
+    () => card("item:egg", "Egg waits, coop full", "young"),
+  ],
   [
     /^There is something waiting in the (barn|coop)/,
-    (m) => card(`farm:${m[1] as "barn" | "coop"}`, "1 to take", "waiting"),
+    (m) =>
+      card(
+        `farm:${m[1] as "barn" | "coop"}`,
+        `${m[1] === "barn" ? "Barn" : "Coop"}: 1 to collect`,
+        "waiting",
+      ),
   ],
   [
     /^There are (\d+) things waiting in the (barn|coop)/,
     (m) =>
-      card(`farm:${m[2] as "barn" | "coop"}`, `${m[1]} to take`, "waiting"),
+      card(
+        `farm:${m[2] as "barn" | "coop"}`,
+        `${m[2] === "barn" ? "Barn" : "Coop"}: ${m[1]} to collect`,
+        "waiting",
+      ),
   ],
   [
     /went without hay/,
     (m) => {
       const n = /^\d+/.exec(m.input)?.[0] ?? "1";
-      return card("mark:hungry", `${n} unfed`, "animals");
+      return card(
+        "mark:hungry",
+        `${plural(n, "animal", "animals")} unfed`,
+        "animals",
+      );
     },
   ],
-  [/slept outside\. They/, () => card("tab:animals", "Slept out", "animals")],
+  [
+    /slept outside\. They/,
+    () => card("tab:animals", "Animals slept out", "animals"),
+  ],
   [
     /^(.+) found no hay for (\d+|one)/,
     (m) =>
-      card(
-        "mark:hungry",
-        `${m[2] === "one" ? 1 : m[2]} without hay`,
-        "animals",
-      ),
+      card("mark:hungry", `No hay for ${m[2] === "one" ? 1 : m[2]}`, "animals"),
   ],
   [
     /^(.+?) (watered|fed) .*this morning\.$/,
@@ -295,20 +321,20 @@ const NEWS: [RegExp, Read][] = [
   [/finished your fish pond/, () => card("mark:fish", "Pond ready", "pond")],
   [
     /fish ponds? ha(?:s|ve) something/,
-    () => card("mark:fish", "Pond: take", "pond"),
+    () => card("mark:fish", "Collect from pond", "pond"),
   ],
-  [/asking for something/, () => card("mark:fish", "Pond: a wish", "pond")],
+  [/asking for something/, () => card("mark:fish", "Pond fish asking", "pond")],
   [/^Your horse spent the night/, () => card("farm:stable", "Horse is back")],
-  [/left a furnace/, () => card("item:furnace", "A furnace")],
+  [/left a furnace/, () => card("item:furnace", "Furnace by house")],
   [
     /^Achievement: (.+)\. The hatter/,
-    (m) => card("tab:collections", m[1]!, "achievements"),
+    (m) => card("tab:collections", `Earned: ${m[1]}`, "achievements"),
   ],
   [
     /^Collections: (\d+) percent/,
-    (m) => card("tab:collections", `${m[1]}%`, "achievements"),
+    (m) => card("tab:collections", `Collections ${m[1]}% done`, "achievements"),
   ],
-  [/^There is mail/, () => card("mark:letter", "Mail")],
+  [/^There is mail/, () => card("mark:letter", "New mail")],
   [
     /^Your (.+) is ready at the smithy/,
     (m) =>
@@ -328,7 +354,11 @@ const NEWS: [RegExp, Read][] = [
   [
     /^(?:You are engaged|Engaged) to (.+?)\. The wedding is (?:tomorrow|in (\d+) days)/,
     (m) =>
-      card(face(m[1]!), m[2] ? plural(m[2], "day", "days") : "Tomorrow", "wed"),
+      card(
+        face(m[1]!),
+        m[2] ? `Wedding in ${m[2]} days` : "Wedding tomorrow",
+        "wed",
+      ),
   ],
   [
     /^The wedding with (.+) is put off/,
@@ -338,7 +368,26 @@ const NEWS: [RegExp, Read][] = [
     /filed for divorce|divorce from/,
     () => card("mark:letter", "Divorce", "wed"),
   ],
+  [
+    /nursery! (.+?) has come to stay/,
+    (m) => card("heart", `${m[1]} arrived`, "young"),
+  ],
+  [
+    /^Your children stay with you/,
+    () => card("heart", "Children stay here", "wed"),
+  ],
+  [/^The steward walked over/, () => card("tab:map", "Steward at gate")],
+  // What the spouse answered at night, quoted: `Name: "..."`.
+  [/^([^:."]+): "/, (m) => card(face(m[1]!), `${m[1]} replied`)],
 ];
+
+/** The spouse's gift is told in their own voice, so it is matched whole, not by its words. */
+function spouseGift(line: string): NewsCard | undefined {
+  const giver = VILLAGERS.find(
+    (v) => line === momentLine(v.id, "perk", v.name),
+  );
+  return giver && card("item:elderfruit", `Gift from ${giver.name}`);
+}
 
 /**
  * The picture and short words for a line of the morning report. It reads the words, as a guest's
@@ -349,7 +398,7 @@ export function newsCard(line: string): NewsCard {
     const m = re.exec(line);
     if (m) return read(m);
   }
-  return card("mark:letter-open", line);
+  return spouseGift(line) ?? card("mark:letter-open", line);
 }
 
 /** The cards in rows: those of one group together, where the first of them stood. */

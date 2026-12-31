@@ -14,18 +14,21 @@ describe("news cards", () => {
     ).toEqual({ picture: "item:tool:can", short: "Watering can ready" });
     expect(
       newsCard("Someone helped you home and kept 50g for their help."),
-    ).toMatchObject({ picture: "coin", short: "-50g" });
+    ).toMatchObject({ picture: "coin", short: "Help cost 50g" });
     expect(newsCard("3 crops withered when the season ended.")).toMatchObject({
       picture: "mark:withered",
-      short: "3 withered",
+      short: "3 crops withered",
     });
     expect(newsCard("2 of your animals went without hay.")).toMatchObject({
       picture: "mark:hungry",
-      short: "2 unfed",
+      short: "2 animals unfed",
     });
     expect(
       newsCard('The request "Gather 4 Wild grape" ran out of time.'),
-    ).toMatchObject({ picture: "item:grape", short: "4: too late" });
+    ).toMatchObject({
+      picture: "item:grape",
+      short: "Wild grape request over",
+    });
     expect(newsCard("Something new.").short).toBe("Something new.");
   });
 
@@ -38,8 +41,8 @@ describe("news cards", () => {
     ]);
     expect(rows.map((r) => r.map((c) => c.short))).toEqual([
       ["Slept well"],
-      ["Pocketful", "Angler"],
-      ["Mail"],
+      ["Earned: Pocketful", "Earned: Angler"],
+      ["New mail"],
     ]);
     expect(rows[1]![1]!.words).toMatch(/Angler/);
   });
