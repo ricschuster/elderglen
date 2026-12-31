@@ -125,7 +125,6 @@ import {
   lampsLit,
   WINDOW_RAIN,
   nightTint,
-  rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
 import { isRaining } from "../core/weather";
@@ -209,6 +208,7 @@ import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
 import { Rainfall } from "./rainfall";
+import { makeRainCast, showRainCast, type RainCast } from "./rain-cast";
 import { Snowfall } from "./snowfall";
 import { WoodLight } from "./woodlight";
 import { nightTintOn } from "../core/woodlight";
@@ -846,8 +846,7 @@ export class FarmScene extends Phaser.Scene {
   /** Dusk over the farm: fades in toward nightfall, which moves by season. */
   protected night!: Phaser.GameObjects.RenderTexture;
   /** The rain cast layers (note 129 ruling 9): a multiply and an additive full-view rectangle. */
-  private rainMul?: Phaser.GameObjects.Rectangle;
-  private rainAdd?: Phaser.GameObjects.Rectangle;
+  private rainCast: RainCast = [];
   map!: FarmMap;
   /** The building tier the map was loaded at: the house rooms built so far. */
   protected tier = 0;
@@ -1783,26 +1782,8 @@ export class FarmScene extends Phaser.Scene {
     this.events.once("shutdown", () =>
       this.game.renderer.off(restored, redraw),
     );
-    {
-      const { mul, add } = rainLayers();
-      const hex = (c: number[]) => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
-      const layer = (c: number[], mode: number, depth: number) => {
-        const r = this.add
-          .rectangle(0, 0, 16, 16, hex(c))
-          .setOrigin(0)
-          .setBlendMode(mode)
-          .setVisible(false)
-          .setDepth(depth);
-        world.push(r);
-        return r;
-      };
-      this.rainMul = layer(
-        mul.map((m) => Math.round(255 * m)),
-        Phaser.BlendModes.MULTIPLY,
-        DEPTH.night - 2,
-      );
-      this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
-    }
+    this.rainCast = makeRainCast(this);
+    world.push(...this.rainCast);
     this.halos = [];
     this.lampsWereOn = undefined;
     this.headOffsets.clear();
@@ -6479,7 +6460,7 @@ export class FarmScene extends Phaser.Scene {
       : this.floor !== undefined
         ? 1
         : darknessIndoors(season, minutes);
-    this.drawRainCast(raining);
+    showRainCast(this.rainCast, this.cameras.main.worldView, raining);
     this.rainfall.update(
       this.time.now,
       this.cameras.main.worldView,
@@ -6576,25 +6557,6 @@ export class FarmScene extends Phaser.Scene {
       }
     }
     this.drawHalos(depth, ts);
-  }
-
-  /** The rainy day cast over the outdoor view (note 129 ruling 9): a multiply and an additive layer under the night. */
-  private drawRainCast(on: boolean): void {
-    const mul = this.rainMul;
-    const add = this.rainAdd;
-    if (!mul || !add) return;
-    if (!on) {
-      mul.setVisible(false);
-      add.setVisible(false);
-      return;
-    }
-    const view = this.cameras.main.worldView;
-    const w = Math.ceil(view.width) + 2;
-    const h = Math.ceil(view.height) + 2;
-    for (const r of [mul, add])
-      r.setPosition(Math.floor(view.x) - 1, Math.floor(view.y) - 1)
-        .setSize(w, h)
-        .setVisible(true);
   }
 
   /** True when placed lamps burn: dusk or later outdoors, and always indoors (they light themselves, note 131 ruling 3; the indoor dark map fades their pools in). */

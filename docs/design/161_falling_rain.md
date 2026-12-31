@@ -41,5 +41,7 @@ Built 2026-12-31.
   it as well.
 - `node scripts/playtest/rain-look.mjs <dir>` takes the pictures and checks the sprite counts.
 
-Left: heart events have no daytime rain colour (they had none before), so the rain falls there over the sunny colours.
-The cost on the tablets is not measured (about 370 drops at rain and 620 in a storm in a 1280 by 720 window at 100% zoom).
+Outdoor heart events also have the rainy day colours of the farm (`src/scenes/rain-cast.ts`, shared by both). Only the
+songs and tales played live darken for the night there, so other events at night show the rainy day colours.
+
+Left: the cost on the tablets is not measured (about 370 drops at rain and 620 in a storm in a 1280 by 720 window at 100% zoom).
