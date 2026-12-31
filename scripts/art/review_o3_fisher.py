@@ -29,7 +29,7 @@ def load(n, winter=False):
 
 def fisher(state, winter=False, props=False):
     b = load("fisher-hut-winter" if winter else "fisher-hut", winter)
-    out = b.copy()
+    out = b.crop((16, 0, 160, 144))  # without the islet shoulders, which the props do not touch
     out.alpha_composite(load("fisher-hut-door-" + state, winter))
     if props:
         p = load("fisher-hut-props", winter)

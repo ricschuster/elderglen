@@ -1069,6 +1069,12 @@ const PIECES = {
     shadow: 0,
     seeThrough: true,
   },
+  // Afloat and tied up: the water under it blocks already, and stays fishable.
+  "rowboat-moored": {
+    size: [72, 34],
+    footprint: null,
+    shadow: 0,
+  },
   "rowboat-beached": {
     size: [62, 34],
     footprint: [3, 1],
