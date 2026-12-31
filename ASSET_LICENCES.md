@@ -25,6 +25,7 @@ content licence in `LICENSE-CONTENT.md` (CC BY-NC 4.0). The one exception is the
 | Seeded creature sheet                      | `art/creatures/`              | CC BY-NC 4.0 |
 | People layer sheets (note 15 body)         | `art/people/`                 | CC BY-NC 4.0 |
 | Villager portraits (note 15)               | `art/portraits/`              | CC BY-NC 4.0 |
+| Pencil drawings of villagers (not in repo) | S. Schuster, 2026 | All rights reserved |
 | Witch test drawing (not used in game yet)  | `art-source/`, `public/art/`  | CC BY-NC 4.0 |
 | Pixel portrait and autotile tests          | `art-source/` subfolders      | CC BY-NC 4.0 |
 | Fonts                                      | The browser's monospace       | Not shipped  |
