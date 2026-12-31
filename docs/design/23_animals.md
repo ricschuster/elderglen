@@ -94,7 +94,9 @@ the base coop, chickens only. Everything else here is still unbuilt.
   tile on the map yet). It hatches after 6 nights into a young chicken or duck,
   named by default (rename at the bench). With no room in the coop it waits and
   the morning report says so. The Coopmaster's half time is not built.
-- **Bench screen.** `BarnScene` is the coop bench screen for the barn's animals.
+- **Bench screen, gone since 2026-12-31 (note 167).** The bench, hopper, incubator and heater are worked by hand in the
+  room (`src/core/animal-room.ts`), and a petted animal opens its card, where it is named.
+- First built: `BarnScene` was the coop bench screen for the barn's animals.
 - **Left out:** the heater, professions, auto-collect, per-animal map
   interaction, sheep regrowing wool a day sooner at high friendship, the keeper
   selling animals, animal art.
