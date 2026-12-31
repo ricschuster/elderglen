@@ -643,7 +643,13 @@ export function frame(
   const money = scene.add
     .text(720, hosted ? 54 : 48, "", TEXT.body)
     .setOrigin(0, 0);
-  const message = scene.add.text(48, MESSAGE_Y, "", TEXT.body);
+  // A menu page's key caps stand higher (`hintY`), so the line above them does too.
+  const message = scene.add.text(
+    48,
+    MESSAGE_Y + hintY(scene) - HINT_Y,
+    "",
+    TEXT.body,
+  );
   if (hosted) return { money, message, back };
   const close = button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);

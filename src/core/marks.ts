@@ -39,6 +39,10 @@ export const MARKS = [
   "key-enter",
   "key-esc",
   "key-space",
+  "key-updown",
+  "key-leftright",
+  "letter",
+  "letter-open",
 ] as const;
 export type MarkName = (typeof MARKS)[number];
 
@@ -57,6 +61,12 @@ export interface HintPart {
 const POINTER =
   /^(?:tap|click|hover|drag|hold|right-click|press|swipe|(?:the )?wheel)$/i;
 const POINTER_WORDS = /\b(?:tap|click|drag|wheel|swipe|hover)\b/i;
+
+/** Both arrows of one axis, written as a pair, are one cap that shows just that axis. */
+const PAIRS: [RegExp, MarkName][] = [
+  [/^(?:up,down|down,up)$/i, "key-updown"],
+  [/^(?:left,right|right,left)$/i, "key-leftright"],
+];
 
 function capFor(token: string): KeyCap | undefined {
   if (/^(?:arrows|up|down|left|right)$/i.test(token))
@@ -86,7 +96,11 @@ export function parseHint(text: string): HintPart[] {
             .slice(0, colon)
             .split(/\s*(?:,|\/|\bor\b|\band\b)\s*/i)
             .filter(Boolean);
-    const caps = tokens.map(capFor);
+    const arrows = tokens.filter((t) => !POINTER.test(t)).join();
+    const pair = PAIRS.find(([test]) => test.test(arrows))?.[1];
+    const caps = tokens.map((t): KeyCap | undefined =>
+      pair && !POINTER.test(t) ? { mark: pair } : capFor(t),
+    );
     const isKeys =
       tokens.length > 0 &&
       tokens.every((t, i) => caps[i] !== undefined || POINTER.test(t));

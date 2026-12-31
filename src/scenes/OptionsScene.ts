@@ -19,7 +19,6 @@ import {
   frame,
   isHosted,
   Menu,
-  MESSAGE_Y,
   type Row,
   UI_SIZE_KEY,
   WORLD_ZOOM_KEY,
@@ -81,8 +80,6 @@ export class OptionsScene extends Phaser.Scene {
     this.card = [];
     const { message, close } = frame(this, "Options", () => this.escape());
     this.message = message;
-    // The menu page's key caps stand higher, so the line above them does too.
-    if (isHosted(this)) message.setY(MESSAGE_Y - 5);
     this.say("");
     this.hint = hintLine(this, "");
     // One button at the foot: the frame's Close, or one of our own as a menu tab.

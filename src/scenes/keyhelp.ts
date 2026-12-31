@@ -9,6 +9,8 @@ const FALLBACK: Partial<Record<MarkName, string>> = {
   "key-enter": "Ent",
   "key-esc": "Esc",
   "key-space": "___",
+  "key-updown": "^v",
+  "key-leftright": "<>",
 };
 
 /**
@@ -31,6 +33,8 @@ export function markImage(
 }
 
 const CAP = 32;
+/** Room a wide cap keeps at each side of its word. */
+const CAP_PAD = 10;
 const GAP = 16;
 
 /**
@@ -74,30 +78,43 @@ export class KeyHelp extends Phaser.GameObjects.Container {
     let row = rows[0]!;
     for (const part of parseHint(this.line)) {
       if (part.keys.length > 0 && !keys) continue;
-      const items: (Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle)[] =
-        [];
+      const items: Phaser.GameObjects.GameObject[] = [];
       const labels: Phaser.GameObjects.Text[] = [];
       let w = 0;
       for (const cap of part.keys) {
-        const wide = cap.mark === "key-wide" ? CAP * 2 : CAP;
-        items.push(
-          markImage(
-            scene,
-            w + wide / 2,
-            mid,
-            cap.mark,
-            CAP,
-          ) as Phaser.GameObjects.Image,
-        );
         const label =
           cap.label ??
           (scene.textures.exists(cap.mark) ? undefined : FALLBACK[cap.mark]);
-        if (label)
-          labels.push(
-            scene.add
-              .text(w + wide / 2, mid - 2, label, TEXT.body)
-              .setOrigin(0.5),
+        const words = label
+          ? scene.add.text(0, mid - 2, label, TEXT.body).setOrigin(0.5)
+          : undefined;
+        let wide = CAP;
+        if (cap.mark === "key-wide")
+          // In whole art pixels, two units each.
+          wide = Math.max(
+            CAP * 2,
+            Math.ceil(((words?.width ?? 0) + 2 * CAP_PAD) / 4) * 4,
           );
+        items.push(
+          wide > CAP * 2 && scene.textures.exists(cap.mark)
+            ? // A long word ("Backspace") stretches the cap's flat middle.
+              scene.add
+                .nineslice(
+                  w + wide / 2,
+                  mid,
+                  cap.mark,
+                  undefined,
+                  wide / 2,
+                  16,
+                  4,
+                  4,
+                  0,
+                  0,
+                )
+                .setScale(2)
+            : markImage(scene, w + wide / 2, mid, cap.mark, CAP),
+        );
+        if (words) labels.push(words.setX(w + wide / 2));
         w += wide + 2;
       }
       if (part.words) {
@@ -114,7 +131,7 @@ export class KeyHelp extends Phaser.GameObjects.Container {
       if (max && row.w > 0 && row.w + GAP + w > max)
         rows.push((row = { items: [], w: 0 }));
       const start = row.w > 0 ? row.w + GAP : 0;
-      for (const o of [...items, ...labels]) {
+      for (const o of [...items, ...labels] as Phaser.GameObjects.Image[]) {
         o.x += start;
         row.items.push(o);
       }

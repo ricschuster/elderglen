@@ -743,7 +743,8 @@ UI = [
 MARKS = ("clock day-full day-empty fed hungry petted unpetted mood-good mood-fine mood-low "
          "shield damage tick pin fish mine visit skill-farming skill-foraging skill-mining "
          "skill-fishing skill-combat withered sound screen controls game players "
-         "key key-wide key-arrows key-enter key-esc key-space").split()
+         "key key-wide key-arrows key-enter key-esc key-space key-updown key-leftright "
+         "letter letter-open").split()
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
 # The songbird and the butterflies (step 12.18), drawn on the shared palette.

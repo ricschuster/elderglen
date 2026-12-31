@@ -19,7 +19,7 @@ describe("parseHint", () => {
   it("reads several keys for one word, and two spaces between parts", () => {
     expect(
       short("Up and Down: move  J or Esc: close  1-5: press  Tab: side"),
-    ).toEqual(["arrows|move", "J+esc|close", "1-5|press", "Tab|side"]);
+    ).toEqual(["updown|move", "J+esc|close", "1-5|press", "Tab|side"]);
   });
 
   it("drops what is about the pointer and keeps the key", () => {
@@ -27,12 +27,18 @@ describe("parseHint", () => {
       short(
         "Drag, Up and Down, or the wheel: scroll (1 of 9)   Tap or Enter: open   Space or press and hold: fill",
       ),
-    ).toEqual(["arrows|scroll (1 of 9)", "enter|open", "space|fill"]);
+    ).toEqual(["updown|scroll (1 of 9)", "enter|open", "space|fill"]);
     expect(
       short(
         "Tap a pack item to donate one.   Wheel or swipe: scroll.   Hold or right-click: split",
       ),
     ).toEqual([]);
+  });
+
+  it("shows one axis of arrows as its own cap", () => {
+    expect(
+      short("Up and Down: pick   Left and Right: page   Up, Down, Left: go"),
+    ).toEqual(["updown|pick", "leftright|page", "arrows|go"]);
   });
 
   it("keeps words that name no key", () => {
