@@ -1,0 +1,27 @@
+# 163 Tree sway: a ripple through the crown
+
+Status: settled 2026-12-31, not built yet. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
+
+## Why
+
+Owner, in play, 2026-12-31: "sway looks better than before but still a bit choppy." The top 40 percent of the crown shifts one
+pixel at once, holds for 3 to 5 seconds and jumps back (`CROWN` and `leanAt` in `src/core/ambient.ts`), with nothing in between.
+
+## Design
+
+1. **Ripple (owner's choice).** A lean starts at the top row and runs down through the crown, a few rows at a time, over about a
+   second. It goes back the same way. Each row still moves by one whole pixel, so the art stays crisp.
+2. **The edge of the ripple is uneven:** it moves down in clumps of 1 to 4 rows with small differences in time, not as a straight line
+   sweeping over the tree.
+3. **It never tears:** rows next to each other differ by at most one pixel. The lowest part of the crown and the trunk stand still.
+4. **The strength runs out:** some leans stop part of the way down, as today's `mid` share does, so not every lean looks the same.
+5. **A tree is seldom frozen while leaning:** the hold at the end is short, about half a second to a second and a half.
+6. **Fruit goes with its row,** and so do snow and blossom. Faded trees (you are behind them) move the same way.
+7. **Kept:** each tree in its own time, a gust crossing the map, more movement in rain and storm, bare winter crowns still, the shake
+   from chopping, and grass and flowers as they are.
+8. **Cost:** only trees on screen that are leaning cost anything. It must hold on the tablets.
+
+Considered: smooth bending between pixels (blurs or shimmers beside the pixel art), and no sway from wind (Stardew, from memory,
+not checked).
+
+## Built
