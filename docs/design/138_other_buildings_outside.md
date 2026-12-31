@@ -641,3 +641,21 @@ The strip ends in straight cuts on the grass, and its color and movement are not
 - **Old saves:** `layoutRev` stays 2, because a rebuild would stand felled trees up again. On every load,
   `src/core/relayout.ts` moves the player's chests, placed things, planted trees, goods, horse and resume spot off water to
   the nearest open tile; wild litter on water goes.
+
+### The lake goes round the hut (owner, 2026-12-31)
+
+Owner, in play: the hut fits the water now, but "nobody would actually build a hut there": it stands over the tiniest bit of water with solid ground beside it.
+"We should extend the lake or water also north (behind the hut)."
+
+**Design:**
+
+1. **The hut is out in the lake, not over a ditch.** The strip of grass behind it (row 33, and what shows of rows 34 to 38) becomes lake, joined to the
+   open water in the north and west. The lake also comes round the right side, one to two tiles wide, and meets the inlet at the front.
+2. **The burrow sits on its own small islet:** the turf mound rises straight from the water with a low earth and stone foot and a few
+   reeds, and the timber front stands on its posts before it. No lawn shows round it.
+3. **The only way in is the front:** the steps and their dry ground stay as they are, as do the door, the path and every heart event mark.
+4. **A reason to live there:** a small boat lies tied at the mooring post by the hut's left side, where the fisher steps in.
+5. **It is a real shore:** curved like the rest of the lake, right in all four seasons (winter ice as on the rest of the lake), at night and in rain. The new water
+   can be fished where a player can reach it. The spot behind the hut can no longer be walked to, so its marker goes.
+6. Trees, forage, the casks, the lamp and old saves: nothing stands in the new water, and what a player left there moves to dry
+   ground as it does now.
