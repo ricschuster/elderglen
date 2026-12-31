@@ -191,5 +191,5 @@ each draw, so each light has the radius its data gives.
 
 The owner: outdoor heart events get dark at night. `darkenStage` in `src/scenes/HeartEventScene.ts` now runs for every event on an outdoor map, not
 only for live songs and tales. A live event is lit for the clock's hour. A replay is lit for the middle of the event's own window
-(`replayMinutes`), and shows an ordinary day when it has none. Look script: `scripts/playtest/event-night-look.mjs`. A lamp someone
+(`replayMinutes`), and shows an ordinary day when it has none; one played from the debug menu is lit for the clock's hour, so any hour can be tried. Look script: `scripts/playtest/event-night-look.mjs`. A lamp someone
 holds or sets down in an event casts no light of its own yet.

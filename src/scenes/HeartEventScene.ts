@@ -719,7 +719,9 @@ export class HeartEventScene extends Phaser.Scene {
    * time of day, whatever the clock says, and an ordinary day when it has none.
    */
   private stageMinutes(id: string): number | undefined {
-    if (this.replay) return replayMinutes(this.event);
+    // From the debug menu the clock counts, so any hour can be tried.
+    if (this.replay && this.returnTo !== "debug")
+      return replayMinutes(this.event);
     // Lamplight Evening is drawn at dusk here too, whatever the clock says.
     return drawnMinutes(this.state, id, hallRestored(this.state.hall));
   }
