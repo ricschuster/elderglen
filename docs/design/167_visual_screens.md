@@ -255,3 +255,9 @@ has no coverings (they are not in its stock), so no swatches. The hat box has th
 tick on the worn one, and shirts and trousers behind a Clothes tab (Tab key). Achievements are hat badges, dark until
 earned, with a coin on the ones for sale, a goal picture and a bar (`progress` in `achievements.ts`). Down from a grid
 reaches the buttons under it (`link-row.ts`).
+
+**V9, fishing, morning report, farm prompt (2026-12-31).** Fishing: slots for rod, bait and lures (only those the
+rod has) with words on each; a click on the bait slot changes the bait, on a lure slot fits or takes off. The how-to
+words show only before the first catch; then key caps at the foot. Report: `newsCard` in `src/core/report.ts` reads
+each line (so a guest's words work too) into a picture and a few words; lines of one kind share a row, the whole line
+is on hover and Tab. The farm prompt draws the Action key as a key cap.

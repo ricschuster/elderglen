@@ -146,6 +146,8 @@ export function initReading(farm: FarmScene): (now: number) => void {
     }
 
     let line = "";
+    let cap = "";
+    let words = "";
     let at: Spot | undefined;
     if (offer && settings.prompts) {
       at = offer.tile;
@@ -153,12 +155,13 @@ export function initReading(farm: FarmScene): (now: number) => void {
       const weapon = held.kind === "item" && isWeapon(held.id);
       const mode = touch ? touchMode(partsFor(farm.scheme, weapon)) : "key";
       const covered = tip && tile && tile.x === at.x && tile.y === at.y;
-      if (!covered && (mode !== "tap" || tapActs(farm, at)))
-        line = promptLine(
-          offer.words,
-          mode,
-          keyLabel(settings.bindings.action ?? "KeyX"),
-        );
+      if (!covered && (mode !== "tap" || tapActs(farm, at))) {
+        const label = keyLabel(settings.bindings.action ?? "KeyX");
+        line = promptLine(offer.words, mode, label);
+        // With a key, it is drawn as a key cap beside the words.
+        cap = mode === "key" ? label : "";
+        words = cap ? offer.words : line;
+      }
     }
     const key = line && at ? `${line}|${farm.mapId}:${at.x},${at.y}` : "";
     if (settled(prompt, key, now, PROMPT_MS) && at) {
@@ -168,11 +171,12 @@ export function initReading(farm: FarmScene): (now: number) => void {
       // Things stand a tile taller than their tile; a person has a name above that.
       const tall = offer?.person ? 1.75 : 1;
       farm.hud.showPrompt(
-        line,
+        words,
         under
           ? box
           : { ...box, y: box.y - tall * box.h, h: box.h * (1 + tall) },
         under,
+        cap,
       );
     } else farm.hud.hidePrompt();
   };
