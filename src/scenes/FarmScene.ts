@@ -208,6 +208,7 @@ import { CanopyFade, FadeLayer } from "./canopy";
 import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
+import { Rainfall } from "./rainfall";
 import { WoodLight } from "./woodlight";
 import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
@@ -821,6 +822,8 @@ export class FarmScene extends Phaser.Scene {
   /** The sawmill's turning water wheel in the village river (note 126, WH1, look only). */
   millWheel = new MillWheel((image) => this.uiCamera.ignore(image));
   fireflies = new Fireflies((image) => this.uiCamera.ignore(image));
+  /** Falling rain and its splashes (note 161, look only). */
+  rainfall = new Rainfall((image) => this.uiCamera.ignore(image));
   /** The Secret Woods' dim green light and sun shafts (note 147 M6, look only). */
   woodLight = new WoodLight((o) => this.uiCamera.ignore(o));
   ground!: Phaser.GameObjects.Graphics;
@@ -1743,6 +1746,7 @@ export class FarmScene extends Phaser.Scene {
       dateOf(this.state.day.clock.day).season,
       isRaining(this.state.weather),
     );
+    this.rainfall.load(this, this.map);
     this.woodLight.load(this, this.mapId, this.map.tileSize);
     this.millWheel.load(
       this,
@@ -6472,6 +6476,12 @@ export class FarmScene extends Phaser.Scene {
         ? 1
         : darknessIndoors(season, minutes);
     this.drawRainCast(raining);
+    this.rainfall.update(
+      this.time.now,
+      this.cameras.main.worldView,
+      this.state.weather,
+      outdoors,
+    );
     this.woodLight.update(
       this.time.now,
       this.cameras.main.worldView,

@@ -18,6 +18,8 @@ import { bridgeState } from "../core/bridge";
 import { paintHall } from "./hall-draw";
 import { propKind, propTexture } from "./story-props";
 import Phaser from "phaser";
+import { Rainfall } from "./rainfall";
+import { isOutdoorMap } from "../core/blocking";
 import { audio } from "../audio/engine";
 import { isSfx } from "../core/audio";
 import { finishWedding, isWeddingId, weddingEvent } from "../core/courtship";
@@ -175,6 +177,8 @@ export class HeartEventScene extends Phaser.Scene {
   private story: StoryScene | undefined;
   private props = new Map<string, Prop>();
   private canopies: StageCanopies | undefined;
+  /** Falling rain over an outdoor stage (note 161). */
+  private rain?: Rainfall;
 
   constructor() {
     super("heart-event");
@@ -203,6 +207,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.cam = undefined;
     this.releaseArt = undefined;
     this.canopies = undefined;
+    this.rain = undefined;
     this.extra = [];
     this.awaitTap = undefined;
     this.over = false;
@@ -522,6 +527,13 @@ export class HeartEventScene extends Phaser.Scene {
         .filter((a) => a.box.visible)
         .map((a) => ({ x: a.box.x, y: a.baseY })),
     );
+    if (this.cam)
+      this.rain?.update(
+        this.time.now,
+        this.cam.worldView,
+        this.state.weather,
+        true,
+      );
   }
 
   private speakerName(who: string): string {
@@ -617,6 +629,11 @@ export class HeartEventScene extends Phaser.Scene {
     if (id === HALL_ART_MAP) this.dressHall();
     if (live && json.layers.some((l) => l.name === "objects"))
       this.darkenStage(id, json, holds, art);
+    const map = maps.getWith(id, holds, 0);
+    if (isOutdoorMap(map, id)) {
+      this.rain = new Rainfall((image) => this.world(image));
+      this.rain.load(this, map);
+    }
     this.layoutStage();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layoutStage, this);
     const first =
