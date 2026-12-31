@@ -22,7 +22,7 @@ Stardew also shows falling snow on snowy days (from memory, not checked). The dr
 
 ## Built
 
-Built 2026-12-31.
+Built 2026-12-31. The owner liked it and asked for 25 to 50 percent more flakes: 21 per 100 by 100 px, from 15 (40 percent more).
 
 - `src/core/snowfall.ts` holds the maths and the numbers (`SNOW`, listed in `07_tuning_numbers.md`). The landing region,
   the pool count and the wrap are shared with the rain (`src/core/rainfall.ts`).
@@ -32,4 +32,4 @@ Built 2026-12-31.
 - Same depth as the rain streaks: under the night layer. The farm scene and outdoor heart events update it.
 - `node scripts/playtest/snow-look.mjs <dir>` takes the pictures and checks the sprite counts.
 
-Left: the cost on the tablets is not measured (about 470 flakes in a 1280 by 720 window at 100% zoom).
+Left: the cost on the tablets is not measured (about 650 flakes in a 1280 by 720 window at 100% zoom).

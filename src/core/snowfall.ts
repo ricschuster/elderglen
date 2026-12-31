@@ -9,7 +9,7 @@ import type { Weather } from "./weather";
  */
 export const SNOW = {
   /** Flakes per 100 by 100 world px of the region they land in. */
-  density: 15,
+  density: 21,
   /**
    * The flakes by size in world px: `share` of the pool, `speed` of fall in px a second, `sway` the most px to each
    * side of the middle line.
@@ -34,7 +34,7 @@ export const SNOW = {
   /** Flakes land this far past the view's edges too, for their sway and a camera that moves. */
   margin: 16,
   /** The most flakes the pool ever holds, however large the view. */
-  maxFlakes: 900,
+  maxFlakes: 1260,
 } as const;
 
 export const snows = (weather: Weather): boolean => weather === "snowy";

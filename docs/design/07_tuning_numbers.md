@@ -1228,7 +1228,7 @@ step for that player only, even on a very good day ("Cooking").
 
 `SNOW` in `src/core/snowfall.ts`.
 
-- 15 flakes per 100 by 100 px of the landing region, at most 900.
+- 21 flakes per 100 by 100 px of the landing region, at most 1,260.
 - Sizes 1, 2 and 3 px: 20%, 45% and 35% of them, 14, 19 and 25 px a second, sway up to 2, 3 and 4 px to each side.
 - Fall height 70 px, speed spread 20%, one sway 2200 to 4200 ms.
 - Comes into sight over 400 ms, fades out where it lands over 700 ms, rest 40 ms. Landing margin past the view 16 px.
