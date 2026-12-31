@@ -1,6 +1,6 @@
 # 163 Tree sway: a ripple through the crown
 
-Status: settled 2026-12-31, not built yet. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
+Status: built 2026-12-31, waits on the owner's look. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
 
 ## Why
 
@@ -25,3 +25,13 @@ Considered: smooth bending between pixels (blurs or shimmers beside the pixel ar
 not checked).
 
 ## Built
+
+- `rippleSteps` in `src/core/ambient.ts` works out a lean's pictures once, from the crown's rows and a seed from the tree and
+  the lean: clumps of 1 to 4 rows (smaller on a short crown), 0.9 s down, a hold of 0.5 to 1.5 s, and the top goes back first,
+  so the return runs down too. Full leans reach 70 percent of the bending rows, part way ones 40 percent. Numbers in `CROWN`.
+- Only neighbouring clumps go out of order, so a tree is at most 5 sprites (mostly 2 or 3). Spare band sprites are reused.
+- When a lean starts is unchanged; it now ends sooner than the 3 to 4.8 s it has to itself.
+- Young and fruit trees ripple too (before, only their top band moved).
+- Sway is only on farm maps (as before): the trees of the Forest map stand still.
+- Look and cost: `node scripts/playtest/sway-look.mjs` (`PERF=1` for the cost). Home farm in a storm, headless desktop: the
+  sway's own time a frame 0.38 ms before, 0.44 ms after; frame time unchanged. Not measured on the tablets.
