@@ -279,3 +279,10 @@ empty, a pin on the deepest, where the cursor starts. Bed: tomorrow's weather pi
 need (the footbridge is tiles only, so it has no picture). Cart: the stops as buttons on the valley map. Lost and found:
 item cells and one button. Ledger: you, the fee's coin and the other one, the sentence on hover. Pack offer: both
 backpacks as slot blocks over the keeper's question.
+
+**V13a, review fixes (2026-12-31).** Achievement badges show the goal's picture with a small number where two goals
+share one, faded until earned; the hat stays in the panel and money is the purse plate (the shipping goals had named
+a missing item). Morning report words are plain, and a test feeds every line core can write. Fishing buttons follow
+the words and the caps stand inside the frame. Orders days are one mark and a number, furnace counts stand beside the
+cells, pack words on Rings and boots open under the cell, the skill title has words, profession card numbers are tested
+against the rules.
