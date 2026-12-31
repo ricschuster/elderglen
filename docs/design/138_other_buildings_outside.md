@@ -1,7 +1,8 @@
 # 138 The other buildings: the outsides
 
 Status: settled 2026-12-18d (owner rulings below). PRIORITIES item 5c step 2 (owner,
-2026-12-17d: outsides first, then interiors by note 133 sets). Note 126 covered the village and
+2026-12-17d: outsides first, then interiors by note 133 sets). The lake round the fisher's hut (last section) is built and waits
+on the owner's look. Note 126 covered the village and
 note 137 the farm buildings.
 
 ## Scope
@@ -659,3 +660,15 @@ Owner, in play: the hut fits the water now, but "nobody would actually build a h
    can be fished where a player can reach it. The spot behind the hut can no longer be walked to, so its marker goes.
 6. Trees, forage, the casks, the lamp and old saves: nothing stands in the new water, and what a player left there moves to dry
    ground as it does now.
+
+### Built (2026-12-31, the islet)
+
+- **Map** (`scripts/maps/reshape-delta-5.mjs`): the lake takes rows 33 to 38 from x 39 to 50 (row 33 to 51), and the north
+  shore and x 49 and 50 of row 39 join it to the inlet. The `behind-fisher` marker is gone; nothing else read it. Four reeds
+  of the old north shore went, four new clumps stand by the islet and the east shore, and the foxglove moved to (52, 32).
+- **Pictures:** `fisher-hut.png` is 176 wide now (`objects/fisher-hut-islet.py`): the turf mound comes down to the water at
+  both ends behind the timber front, with a low earth and stone foot, a dark waterline and reeds. The door overlays and
+  props are unchanged. The fisher's boat (`scenery/rowboat-moored.py`, from the beached rowboat) lies left of the mooring
+  post with a rope to it, with snow in winter.
+- **Old saves:** `layoutRev` stays 2; `src/core/relayout.ts` lifts things off the new water as before.
+- **Open:** in Rushie's lake heart events the story's own boat shows as well as the moored one.

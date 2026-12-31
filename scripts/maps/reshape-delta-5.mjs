@@ -55,6 +55,7 @@ map.move(at("scenery", 50, 33, "foxglove").o, 52, 32);
 // Reeds along the new shore and close in by the islet.
 map.scenery("reeds-a", 50, 34, { flip: true });
 map.scenery("reeds-c", 50, 38);
+map.scenery("reeds-a", 50, 36);
 map.scenery("reeds-b", 40, 34, { flip: true });
 map.scenery("rowboat-moored", 36, 40);
 

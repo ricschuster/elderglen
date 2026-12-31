@@ -23,7 +23,7 @@
   "width": 100,
   "height": 70,
   "nextlayerid": 17,
-  "nextobjectid": 640,
+  "nextobjectid": 641,
   "properties": [
     {
       "name": "placeholder",
@@ -11678,6 +11678,26 @@
         },
         {
           "id": 638,
+          "name": "reeds-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 808,
+          "y": 584,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "reeds-a"
+            }
+          ]
+        },
+        {
+          "id": 639,
           "name": "reeds-b",
           "class": "scenery",
           "type": "scenery",
@@ -11702,7 +11722,7 @@
           ]
         },
         {
-          "id": 639,
+          "id": 640,
           "name": "rowboat-moored",
           "class": "scenery",
           "type": "scenery",
