@@ -1,7 +1,13 @@
 import type Phaser from "phaser";
-import { CROWN, type CrownLean, crownStill } from "../core/ambient";
 import {
-  crownBands,
+  type CrownLean,
+  crownStill,
+  hash01,
+  rippleAt,
+  type RippleStep,
+  rippleSteps,
+} from "../core/ambient";
+import {
   type Band,
   bendBands,
   combinedOffset,
@@ -20,7 +26,12 @@ import { treePartKeys } from "../core/treeart";
 export interface SwaySource {
   live(t: number): boolean;
   sway(t: number, x: number, y: number, kind: "tree" | "grass"): number;
-  crown(t: number, x: number, y: number, weather?: string): CrownLean;
+  crown(
+    t: number,
+    x: number,
+    y: number,
+    weather?: string,
+  ): CrownLean | undefined;
 }
 
 /** The part of the world on screen, in map pixels: the sway moves only what is in it. */
@@ -158,8 +169,10 @@ interface Entry {
   layout: Band[];
   /** Split for a lean in the wind, not a shake. */
   leaning?: boolean;
-  /** The pose drawn now, while split: the pieces are laid out only when it changes. */
-  pose?: string;
+  /** The pose drawn now, while split: a shake's offset or a ripple's step. */
+  pose?: number | Band[];
+  /** The ripple of the lean the tree is in, or was last in, made once a lean. */
+  ripple?: { start: number; dir: number; steps: RippleStep[] };
 }
 
 /**
@@ -171,8 +184,9 @@ interface Entry {
  * sideways by whole pixels. Each frame only the sprites with a live wobble are touched.
  *
  * The wind (step 11.7b) moves the same top part: while a gust blows, the weeds, tufts and
- * bushes on screen get its lean added to any wobble. Trees have their own slow 1 px crown
- * lean (`WindField.crown`, note 146 G9), in calm weather too; a shake takes its place.
+ * bushes on screen get its lean added to any wobble. Trees have their own 1 px crown lean
+ * (`WindField.crown`, note 146 G9), in calm weather too, which runs down the crown as a
+ * ripple (note 163); a shake takes its place.
  * A sprite is split only while it is out of its rest pose, and its pieces are laid out
  * only when the pose changes.
  */
@@ -180,6 +194,8 @@ export class TouchMotion {
   private entries = new Map<string, Entry>();
   private wobbles = new Wobbles();
   private tracker = new TouchTracker();
+  /** Copies out of use, hidden, for the next sprite that splits. */
+  private spare: Phaser.GameObjects.Image[] = [];
   /** The keys drawn split now (moving, or wobbling through 0). */
   private splitKeys = new Set<string>();
   /** The wind, on a farm with the glimpse art on; undefined elsewhere (no sway). */
@@ -264,8 +280,8 @@ export class TouchMotion {
       return changed;
     const { moving, ended } =
       this.wobbles.size > 0 ? this.wobbles.step(t) : { moving: [], ended: [] };
-    // The offset of the top part; a tree leaning in the wind also its middle's.
-    const want = new Map<string, { dx: number; mid?: number }>();
+    // The offset of the top part; a tree leaning in the wind has its ripple's bands.
+    const want = new Map<string, { dx: number; bands?: Band[] }>();
     for (const [key, dx] of moving) want.set(key, { dx });
     if (wind) {
       const gust = wind.live(t);
@@ -287,12 +303,9 @@ export class TouchMotion {
           if (wobble || crownStill(e.bend?.rest ?? e.image.texture.key))
             continue;
           const lean = wind.crown(t, x, y, weather);
-          // A young tree is too small for a middle band.
-          if (lean.top !== 0)
-            want.set(key, {
-              dx: lean.top,
-              mid: e.kind === "tree" ? lean.mid : 0,
-            });
+          if (!lean) continue;
+          const bands = rippleAt(this.rippleOf(e, key, lean), t - lean.start);
+          if (bands) want.set(key, { dx: lean.dir, bands });
         } else {
           const lean = wind.sway(t, x, y, swayKindOf(e.kind));
           if (lean !== 0 || wobble)
@@ -301,7 +314,7 @@ export class TouchMotion {
       }
     }
     for (const key of ended) if (!want.has(key)) this.restKey(key, changed);
-    for (const [key, { dx, mid }] of want) {
+    for (const [key, { dx, bands }] of want) {
       const e = this.entries.get(key);
       if (!e?.image.active) {
         this.wobbles.drop(key);
@@ -312,17 +325,16 @@ export class TouchMotion {
         continue;
       }
       // A shake draws a grown tree from its two pictures, a lean from the one.
-      const leaning = mid !== undefined;
+      const leaning = bands !== undefined;
       if (e.bend && e.leaning !== leaning) this.rest(e);
       if (!e.bend) this.split(e, key, leaning);
-      const pose = `${dx},${mid ?? "bend"}`;
+      const pose = bands ?? dx;
       if (e.pose !== pose) {
         const { top, bottom } = e.bend!;
+        // A copy: laying out stretches the end bands over the picture's empty rows.
         this.layout(
           e,
-          mid === undefined
-            ? bendBands(top, bottom, dx)
-            : crownBands(top, bottom, dx, mid, CROWN.topShare, CROWN.stillFrom),
+          bands?.map((b) => ({ ...b })) ?? bendBands(top, bottom, dx),
         );
         e.pose = pose;
         changed.push(e.image);
@@ -345,15 +357,43 @@ export class TouchMotion {
     const e = key === undefined ? undefined : this.entries.get(key);
     if (!e?.bend || e.image !== image) return undefined;
     const h = image.frame.height;
-    const still = e.bend.parts
-      ? 0
-      : (e.layout.find((b) => b.dx === 0)?.from ?? e.bend.bottom);
+    const bands = this.drawnBands(e.bend, e.layout);
     return [
-      { key: e.bend.still, from: still, to: h, dx: 0 },
-      ...e.layout
-        .filter((b) => e.bend?.parts || b.dx !== 0)
-        .map((b) => ({ key: e.bend!.moving, ...b })),
+      {
+        key: e.bend.still,
+        from: e.bend.parts ? 0 : (bands[bands.length - 1]?.to ?? 0),
+        to: h,
+        dx: 0,
+      },
+      ...bands.map((b) => ({ key: e.bend!.moving, ...b })),
     ];
+  }
+
+  /**
+   * The bands drawn as copies over the still part: all of them for a tree's two pictures,
+   * else all down to the last moved one, under which the picture itself draws.
+   */
+  private drawnBands(bend: Bend, bands: Band[]): Band[] {
+    if (bend.parts) return bands;
+    let n = bands.length;
+    while (n > 0 && bands[n - 1]!.dx === 0) n--;
+    return bands.slice(0, n);
+  }
+
+  /** The steps of the ripple for `lean`, worked out once a lean (note 163). */
+  private rippleOf(e: Entry, key: string, lean: CrownLean): RippleStep[] {
+    const old = e.ripple;
+    if (old && old.start === lean.start && old.dir === lean.dir)
+      return old.steps;
+    // The rows are the split picture's, so split to learn them.
+    if (e.bend && !e.leaning) this.rest(e);
+    if (!e.bend) this.split(e, key, true);
+    const { top, bottom } = e.bend!;
+    const { x, y } = e.image;
+    const seed = Math.floor(hash01(Math.floor(lean.start), x, y) * 0x100000000);
+    const steps = rippleSteps(top, bottom, lean, seed);
+    e.ripple = { start: lean.start, dir: lean.dir, steps };
+    return steps;
   }
 
   private restKey(key: string, changed?: Phaser.GameObjects.Image[]): void {
@@ -434,25 +474,10 @@ export class TouchMotion {
     // The crown's empty rows above and below the bend go with its end bands.
     bands[0]!.from = 0;
     if (bend.parts) bands[bands.length - 1]!.to = h;
-    const drawn = bend.parts ? bands : bands.filter((b) => b.dx !== 0);
-    if (!bend.parts)
-      image.setCrop(
-        0,
-        bands.find((b) => b.dx === 0)?.from ?? bend.bottom,
-        w,
-        h,
-      );
-    while (e.bands.length < drawn.length) {
-      const copy = image.scene.add
-        .image(image.x, image.y, bend.moving)
-        .setOrigin(image.originX, image.originY)
-        .setFlipX(image.flipX)
-        .setDepth(image.depth);
-      if (image.isTinted) copy.setTint(image.tintTopLeft);
-      this.adopt(copy);
-      e.bands.push(copy);
-    }
-    while (e.bands.length > drawn.length) e.bands.pop()!.destroy();
+    const drawn = this.drawnBands(bend, bands);
+    if (!bend.parts) image.setCrop(0, drawn[drawn.length - 1]?.to ?? 0, w, h);
+    while (e.bands.length < drawn.length) e.bands.push(this.copy(image, bend));
+    while (e.bands.length > drawn.length) this.release(e.bands.pop()!);
     drawn.forEach((b, i) =>
       e.bands[i]!.setCrop(0, b.from, w, b.to - b.from).setPosition(
         image.x + b.dx,
@@ -462,10 +487,37 @@ export class TouchMotion {
     e.layout = bands;
   }
 
+  /** A copy of `image` to draw a band with, a spare one if there is one in its scene. */
+  private copy(
+    image: Phaser.GameObjects.Image,
+    bend: Bend,
+  ): Phaser.GameObjects.Image {
+    let copy = this.spare.pop();
+    while (copy && (!copy.active || copy.scene !== image.scene))
+      copy = this.spare.pop();
+    if (copy) copy.setTexture(bend.moving).setVisible(true).clearTint();
+    else {
+      copy = image.scene.add.image(image.x, image.y, bend.moving);
+      this.adopt(copy);
+    }
+    copy
+      .setOrigin(image.originX, image.originY)
+      .setFlipX(image.flipX)
+      .setDepth(image.depth);
+    if (image.isTinted) copy.setTint(image.tintTopLeft);
+    return copy;
+  }
+
+  private release(copy: Phaser.GameObjects.Image): void {
+    if (!copy.active) return;
+    copy.setVisible(false);
+    this.spare.push(copy);
+  }
+
   /** Back to one whole picture. */
   private rest(e: Entry): void {
     if (!e.bend) return;
-    for (const band of e.bands) band.destroy();
+    for (const band of e.bands) this.release(band);
     e.bands = [];
     e.layout = [];
     e.pose = undefined;

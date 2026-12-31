@@ -9,6 +9,8 @@
  * to the touch wobble's (`src/core/touchmotion.ts`) on the same split sprite.
  */
 
+import type { Band } from "./touchmotion";
+
 /** A seed from a text (the map id), FNV-1a. */
 export function seedOf(text: string): number {
   let h = 0x811c9dc5;
@@ -52,48 +54,135 @@ export const WIND = {
 } as const;
 
 /**
- * A tree's crown (note 146 G9): it leans 1 px and comes back, slowly, each tree in its
- * own time, the top first and the middle `lagMs` later and back `lagMs` sooner. Each
- * `slotMs` a tree leans once with `odds`; `mid` is the share of leans the middle joins.
- * A passing gust leans `gust` of the trees it reaches, its way. Rain and storm are livelier.
- * Placeholder numbers.
+ * A tree's crown (note 146 G9, note 163): it leans 1 px and comes back, each tree in its
+ * own time. The lean runs down the crown from the top row as a ripple, holds a moment and
+ * goes back the same way (`rippleSteps`). Each `slotMs` a tree leans once with `odds`;
+ * `full` is the share of leans that run all the way down to the still rows, the rest stop
+ * part way. A passing gust leans `gust` of the trees it reaches, its way. Rain and storm
+ * are livelier. Placeholder numbers.
  */
 export const CROWN = {
-  calm: { slotMs: 12000, odds: 0.3, mid: 0.4, gust: 0.4 },
-  rain: { slotMs: 8500, odds: 0.55, mid: 0.8, gust: 0.55 },
-  storm: { slotMs: 6500, odds: 0.8, mid: 1, gust: 0.7 },
+  calm: { slotMs: 12000, odds: 0.3, full: 0.4, gust: 0.4 },
+  rain: { slotMs: 8500, odds: 0.55, full: 0.8, gust: 0.55 },
+  storm: { slotMs: 6500, odds: 0.8, full: 1, gust: 0.7 },
+  /** The time a lean has to itself; the ripple is over by its end. */
   leanMs: [3000, 4800] as const,
-  lagMs: 600,
+  /** The ripple's time from the top row to the still rows; a lean stopping part way takes less. */
+  runMs: 900,
+  /** How long a lean stays at its furthest. */
+  holdMs: [500, 1500] as const,
+  /** A clump of rows moves up to this much off its place in the ripple. */
+  jitterMs: 70,
+  /** The most rows that move as one. */
+  clumpRows: 4,
   /** A tree's own delay after a gust reaches it, up to this. */
   gustLagMs: 700,
   /** An own lean keeps this far from a gust's lean, so the two never meet. */
   gapMs: 400,
-  /** Where the top band ends and the still rows begin, as shares of the bending rows. */
+  /** Where a part way lean and a full one stop, as shares of the bending rows. */
   topShare: 0.4,
   stillFrom: 0.7,
 } as const;
 
-/** The lean of a crown's top band and middle band in whole pixels: -1, 0 or 1. */
+/** One lean of one tree: when it starts, its time, its way, and whether it runs all the way down. */
 export interface CrownLean {
-  top: number;
-  mid: number;
-}
-
-const STILL: CrownLean = { top: 0, mid: 0 };
-
-/** One lean of one tree: when it starts, how long, its way, and whether the middle joins. */
-interface Lean {
   start: number;
   ms: number;
   dir: 1 | -1;
-  mid: boolean;
+  full: boolean;
 }
 
-function leanAt(l: Lean, t: number): CrownLean | undefined {
-  const u = t - l.start;
-  if (u < 0 || u >= l.ms) return undefined;
-  const mid = l.mid && u >= CROWN.lagMs && u < l.ms - CROWN.lagMs;
-  return { top: l.dir, mid: mid ? l.dir : 0 };
+const within = (l: CrownLean, t: number): boolean =>
+  t >= l.start && t < l.start + l.ms;
+
+/** How the crown is drawn from `at` ms into a lean until the next step. */
+export interface RippleStep {
+  at: number;
+  bands: Band[];
+}
+
+/**
+ * The ripple of one lean (note 163) over the rows `top` to `bottom - 1`, the last of
+ * which is by the trunk: the rows the lean reaches are cut into clumps of 1 to
+ * `clumpRows`, each moving 1 px at its own moment, the top one first, and back again in
+ * the same order after the hold. The steps are every change of the picture, the first at
+ * 0 and the last at rest, so a frame only has to find its step. `seed` is the tree's and
+ * the lean's own.
+ */
+export function rippleSteps(
+  top: number,
+  bottom: number,
+  lean: CrownLean,
+  seed: number,
+): RippleStep[] {
+  const span = bottom - top;
+  const still: RippleStep = {
+    at: 0,
+    bands: span > 0 ? [{ from: top, to: bottom, dx: 0 }] : [],
+  };
+  if (span < 2) return [still];
+  const fullRows = Math.max(1, Math.round(span * CROWN.stillFrom));
+  const rows = lean.full
+    ? fullRows
+    : Math.max(1, Math.round(span * CROWN.topShare));
+  const run = (CROWN.runMs * rows) / fullRows;
+  const jitter = CROWN.jitterMs;
+  // A short crown still moves in at least three steps.
+  const most = Math.min(CROWN.clumpRows, Math.max(1, Math.floor(rows / 3)));
+  const clumps: { from: number; to: number; on: number; off: number }[] = [];
+  let lastOn = 0;
+  for (let from = 0, i = 0; from < rows; i++) {
+    const to = Math.min(rows, from + 1 + Math.floor(hash01(seed, i, 1) * most));
+    const at = (run * from) / rows;
+    const on =
+      i === 0
+        ? 0
+        : Math.max(20, Math.round(at + (hash01(seed, i, 2) * 2 - 1) * jitter));
+    lastOn = Math.max(lastOn, on);
+    clumps.push({ from, to, on, off: at });
+    from = to;
+  }
+  const [lo, hi] = CROWN.holdMs;
+  const hold = Math.min(
+    lo + (hi - lo) * hash01(seed, 0, 3),
+    lean.ms - 2 * CROWN.runMs - 3 * jitter,
+  );
+  clumps.forEach((c, i) => {
+    const late = i === 0 ? 0 : 20 + hash01(seed, i, 4) * 2 * jitter;
+    c.off = Math.round(lastOn + hold + c.off + late);
+  });
+  // Only neighbouring clumps may go out of order, so the edge stays in few pieces.
+  for (const edge of ["on", "off"] as const)
+    for (let i = 2, before = 0; i < clumps.length; i++) {
+      before = Math.max(before, clumps[i - 2]![edge]);
+      clumps[i]![edge] = Math.max(clumps[i]![edge], before);
+    }
+  const times = [...new Set(clumps.flatMap((c) => [c.on, c.off]))].sort(
+    (a, b) => a - b,
+  );
+  return times.map((at) => {
+    const bands: Band[] = [];
+    const add = (from: number, to: number, dx: number) => {
+      const last = bands[bands.length - 1];
+      if (last && last.dx === dx) last.to = to;
+      else if (to > from) bands.push({ from, to, dx });
+    };
+    for (const c of clumps)
+      add(top + c.from, top + c.to, at >= c.on && at < c.off ? lean.dir : 0);
+    add(top + rows, bottom, 0);
+    return { at, bands };
+  });
+}
+
+/** The step of a ripple that draws `u` ms into its lean, or undefined while the crown is whole. */
+export function rippleAt(
+  steps: readonly RippleStep[],
+  u: number,
+): Band[] | undefined {
+  let i = steps.length - 1;
+  while (i >= 0 && steps[i]!.at > u) i--;
+  const bands = steps[i]?.bands;
+  return bands?.some((b) => b.dx !== 0) ? bands : undefined;
 }
 
 /**
@@ -164,7 +253,7 @@ export class WindField {
   }
 
   /** The lean gust `n` gives the tree with its foot at (x, y). */
-  private gustLean(n: number, x: number, y: number): Lean {
+  private gustLean(n: number, x: number, y: number): CrownLean {
     const g = this.gust(n);
     const along = (g.dir === 1 ? x : this.width - x) + WIND.slant * y;
     const reach = g.start + ((along + WIND.band) / WIND.speed) * 1000;
@@ -173,15 +262,20 @@ export class WindField {
       start: reach + hash01(this.seed, x, y, 71 + (n % 97)) * CROWN.gustLagMs,
       ms: lo + (hi - lo) * 0.25 * hash01(this.seed, x, y, 72),
       dir: g.dir,
-      mid: true,
+      full: true,
     };
   }
 
   /**
-   * The lean of the crown of the tree with its foot at (x, y) at `t`, in the day's
-   * weather: a gust's lean, else the tree's own now and then, else still.
+   * The lean the crown of the tree with its foot at (x, y) is in at `t`, in the day's
+   * weather: a gust's lean, else the tree's own now and then, else none.
    */
-  crown(t: number, x: number, y: number, weather: string = "sunny"): CrownLean {
+  crown(
+    t: number,
+    x: number,
+    y: number,
+    weather: string = "sunny",
+  ): CrownLean | undefined {
     const air =
       weather === "stormy"
         ? CROWN.storm
@@ -191,16 +285,16 @@ export class WindField {
     const k = Math.floor(t / this.cycle);
     for (const n of [k, k - 1]) {
       if (hash01(this.seed, x, y, 173 + (n % 97)) >= air.gust) continue;
-      const lean = leanAt(this.gustLean(n, x, y), t);
-      if (lean) return lean;
+      const lean = this.gustLean(n, x, y);
+      if (within(lean, t)) return lean;
     }
     const phase = hash01(this.seed, x, y, 73) * air.slotMs;
     const slot = Math.floor((t + phase) / air.slotMs);
     const h = (i: number) => hash01(this.seed ^ Math.imul(x, 8191), y, slot, i);
-    if (h(74) >= air.odds) return STILL;
+    if (h(74) >= air.odds) return undefined;
     const [lo, hi] = CROWN.leanMs;
     const ms = lo + (hi - lo) * h(75);
-    const own: Lean = {
+    const own: CrownLean = {
       start:
         slot * air.slotMs -
         phase +
@@ -208,10 +302,9 @@ export class WindField {
         h(76) * (air.slotMs - ms - 2 * CROWN.gapMs),
       ms,
       dir: h(77) < 0.5 ? 1 : -1,
-      mid: h(78) < air.mid,
+      full: h(78) < air.full,
     };
-    const lean = leanAt(own, t);
-    if (!lean) return STILL;
+    if (!within(own, t)) return undefined;
     const near = [k - 1, k, k + 1].some((n) => {
       const g = this.gustLean(n, x, y);
       return (
@@ -219,7 +312,7 @@ export class WindField {
         g.start < own.start + own.ms + CROWN.gapMs
       );
     });
-    return near ? STILL : lean;
+    return near ? undefined : own;
   }
 
   /**
