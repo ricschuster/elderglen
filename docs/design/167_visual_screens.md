@@ -237,3 +237,9 @@ requests and order posters are not villagers, so no face is shown.
 a card's words. Skills: a mark, level and bar a skill, what it gives on the mark, a picture for each profession, and the
 house, mine floor and elderfruit as picture and number. Rings and boots: slots and pack cells with the shield.
 Special Items: a grid with a panel; the Furniture Catalog has a new icon (`icon-good-catalogue`).
+
+**V6, the journal (2026-12-31).** `src/core/journal.ts` makes one kind of card for all four tabs (`JournalCard`: picture,
+needs, rewards, place, progress, words), and `JournalScene` draws it; the old text lines are gone. A goal's picture and needs
+are data in `goals.json`. The words are whole sentences that fit two lines; the rest is behind "More". Tab goes round a card's
+pictures for their words. Projects lists every bundle, done ones ticked. A letter not read yet shows only that it waits in
+the mailbox. New marks: `key-updown`, `key-leftright`, `letter`, `letter-open`.

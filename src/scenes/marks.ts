@@ -321,7 +321,7 @@ export function dayPips(
 }
 
 /**
- * An item's cell with "have/need" under it, faded when short, its name on hover. `size` is the
+ * An item's cell with "have/need" under it, faded when short, its name (or `words`) on hover. `size` is the
  * cell's side (a multiple of 16); the whole piece is 24 units taller.
  */
 export function itemNeed(
@@ -332,6 +332,7 @@ export function itemNeed(
   have: number,
   need: number,
   size = 64,
+  words: Words = () => itemTip(item)?.name,
 ): Drawn & { tip: Tip } {
   const short = have < need;
   const before = scene.children.length;
@@ -347,6 +348,6 @@ export function itemNeed(
   cell.hit.removeInteractive();
   return {
     ...drawn(objects, size),
-    tip: tipOn(cell.hit, () => itemTip(item)?.name),
+    tip: tipOn(cell.hit, words),
   };
 }

@@ -3,8 +3,11 @@ import {
   MAP_SIZE,
   VALLEY_AREAS,
   VALLEY_ROADS,
+  sightOf,
   type Sight,
 } from "../core/valleymap";
+import type { GameState } from "../core/save";
+import { holdsOf } from "../core/worldflags";
 
 /**
  * The drawn map of the home valley (note 56): ink and wash on the vellum, one art
@@ -556,6 +559,17 @@ function border(c: Ctx): void {
 }
 
 export const COMPASS_AT: Pt = [20, 152];
+
+/** What the player knows of each place. */
+export function valleySights(g: GameState): Record<string, Sight> {
+  const holds = holdsOf(g);
+  return Object.fromEntries(
+    VALLEY_AREAS.map((a) => [
+      a.id,
+      sightOf(a, holds, (id) => g.guide.visited(id)),
+    ]),
+  );
+}
 
 /** Draw the map for what the player knows, and give the texture's key. */
 export function paintValleyMap(

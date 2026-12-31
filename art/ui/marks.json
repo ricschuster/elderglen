@@ -1,8 +1,5 @@
 {
-  "cell": [
-    32,
-    16
-  ],
+  "cell": [32, 16],
   "names": [
     "clock",
     "day-full",
@@ -44,157 +41,43 @@
     "letter-open"
   ],
   "sizes": {
-    "clock": [
-      16,
-      16
-    ],
-    "day-full": [
-      16,
-      16
-    ],
-    "day-empty": [
-      16,
-      16
-    ],
-    "fed": [
-      16,
-      16
-    ],
-    "hungry": [
-      16,
-      16
-    ],
-    "petted": [
-      16,
-      16
-    ],
-    "unpetted": [
-      16,
-      16
-    ],
-    "mood-good": [
-      16,
-      16
-    ],
-    "mood-fine": [
-      16,
-      16
-    ],
-    "mood-low": [
-      16,
-      16
-    ],
-    "shield": [
-      16,
-      16
-    ],
-    "damage": [
-      16,
-      16
-    ],
-    "tick": [
-      16,
-      16
-    ],
-    "pin": [
-      16,
-      16
-    ],
-    "fish": [
-      16,
-      16
-    ],
-    "mine": [
-      16,
-      16
-    ],
-    "visit": [
-      16,
-      16
-    ],
-    "skill-farming": [
-      16,
-      16
-    ],
-    "skill-foraging": [
-      16,
-      16
-    ],
-    "skill-mining": [
-      16,
-      16
-    ],
-    "skill-fishing": [
-      16,
-      16
-    ],
-    "skill-combat": [
-      16,
-      16
-    ],
-    "withered": [
-      16,
-      16
-    ],
-    "sound": [
-      16,
-      16
-    ],
-    "screen": [
-      16,
-      16
-    ],
-    "controls": [
-      16,
-      16
-    ],
-    "game": [
-      16,
-      16
-    ],
-    "players": [
-      16,
-      16
-    ],
-    "key": [
-      16,
-      16
-    ],
-    "key-wide": [
-      32,
-      16
-    ],
-    "key-arrows": [
-      16,
-      16
-    ],
-    "key-enter": [
-      16,
-      16
-    ],
-    "key-esc": [
-      16,
-      16
-    ],
-    "key-space": [
-      16,
-      16
-    ],
-    "key-updown": [
-      16,
-      16
-    ],
-    "key-leftright": [
-      16,
-      16
-    ],
-    "letter": [
-      16,
-      16
-    ],
-    "letter-open": [
-      16,
-      16
-    ]
+    "clock": [16, 16],
+    "day-full": [16, 16],
+    "day-empty": [16, 16],
+    "fed": [16, 16],
+    "hungry": [16, 16],
+    "petted": [16, 16],
+    "unpetted": [16, 16],
+    "mood-good": [16, 16],
+    "mood-fine": [16, 16],
+    "mood-low": [16, 16],
+    "shield": [16, 16],
+    "damage": [16, 16],
+    "tick": [16, 16],
+    "pin": [16, 16],
+    "fish": [16, 16],
+    "mine": [16, 16],
+    "visit": [16, 16],
+    "skill-farming": [16, 16],
+    "skill-foraging": [16, 16],
+    "skill-mining": [16, 16],
+    "skill-fishing": [16, 16],
+    "skill-combat": [16, 16],
+    "withered": [16, 16],
+    "sound": [16, 16],
+    "screen": [16, 16],
+    "controls": [16, 16],
+    "game": [16, 16],
+    "players": [16, 16],
+    "key": [16, 16],
+    "key-wide": [32, 16],
+    "key-arrows": [16, 16],
+    "key-enter": [16, 16],
+    "key-esc": [16, 16],
+    "key-space": [16, 16],
+    "key-updown": [16, 16],
+    "key-leftright": [16, 16],
+    "letter": [16, 16],
+    "letter-open": [16, 16]
   }
 }

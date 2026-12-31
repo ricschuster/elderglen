@@ -14,14 +14,12 @@ import {
 import type { GameState } from "../core/save";
 import {
   areaOf,
-  sightOf,
   stepArea,
   VALLEY_AREAS,
   type Sight,
   type ValleyArea,
 } from "../core/valleymap";
 import { legWords } from "../core/homeway";
-import { holdsOf } from "../core/worldflags";
 import { dressedLook } from "../core/look";
 import { playerLook } from "../core/mirror";
 import { personLookOf } from "./art";
@@ -30,7 +28,7 @@ import type { FarmScene } from "./FarmScene";
 import { footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
 import { button, INK, TEXT, type UiButton } from "./ui-kit";
-import { COMPASS_AT, paintValleyMap } from "./valley-map-draw";
+import { COMPASS_AT, paintValleyMap, valleySights } from "./valley-map-draw";
 
 /** Where the drawing stands in the menu box, and its units per art pixel. */
 const MAP_X = 48;
@@ -91,13 +89,7 @@ export class MapScene extends Phaser.Scene {
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Map", () => undefined);
-    const holds = holdsOf(g);
-    this.sights = Object.fromEntries(
-      VALLEY_AREAS.map((a) => [
-        a.id,
-        sightOf(a, holds, (id) => g.guide.visited(id)),
-      ]),
-    );
+    this.sights = valleySights(g);
     this.shown = VALLEY_AREAS.filter((a) => this.sights[a.id] !== "hidden");
     const farm = this.scene.get("farm") as FarmScene;
     this.here = areaOf(farm.mapId, Math.floor((farm.player?.x ?? 0) / 16));
