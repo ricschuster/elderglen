@@ -108,11 +108,16 @@ describe("the River delta map (note 75, steps 1 to 4)", () => {
     expect(delta.isWater(82, 59)).toBe(true);
   });
 
-  it("starts with 20 twigs, 12 rocks and a handful of weeds, and 41 trees to chop", () => {
+  it("starts with 20 twigs, 12 rocks and a handful of weeds, and 41 trees placed by hand", () => {
     expect(delta.litter.twigs.length).toBe(20);
     expect(delta.rocks.length).toBe(12);
     expect(delta.litter.weeds.length).toBe(8);
-    expect(delta.trees.length).toBe(41);
+    // The trees of the thick woods (note 165) stand on opened cells.
+    const placed = delta.trees.filter(
+      (t) => !delta.openWoods.has(`${t.x},${t.y}`),
+    );
+    expect(placed.length).toBe(41);
+    expect(delta.trees.length).toBe(97);
   });
 
   it("has every label it needs", () => {

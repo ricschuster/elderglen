@@ -2523,12 +2523,17 @@ function meadowMapOf(
   const layer = (name: string) => env.json.layers.find((l) => l.name === name);
   const objects = layer("objects");
   const soil = layer("soil");
+  // The opened woods (note 165) are a wood's floor still: no meadow there or round its trees.
+  const open = layer(OPEN_WOODS_LAYER);
+  const opened = (x: number, y: number) =>
+    open !== undefined && env.tile(x, y, open) === 1;
   const trees = (layer("markers")?.objects ?? [])
     .filter((o) => (o.class ?? o.type) === "tree" || standingTreeOf(o))
     .map((o) => ({
       x: Math.floor(o.x / env.ts),
       y: Math.floor(o.y / env.ts),
-    }));
+    }))
+    .filter((t) => !opened(t.x, t.y));
   const object = (x: number, y: number) =>
     objects ? env.tile(x, y, objects) : 0;
   const blocked = detailBlocked(env);
@@ -2545,10 +2550,14 @@ function meadowMapOf(
     width: env.width,
     height: env.height,
     grass: (x, y) =>
-      isGrass(x, y) && object(x, y) === 0 && !blocked(x, y) && !bySea(x, y),
+      isGrass(x, y) &&
+      object(x, y) === 0 &&
+      !opened(x, y) &&
+      !blocked(x, y) &&
+      !bySea(x, y),
     edge: (x, y) => {
       const id = object(x, y);
-      return id === TILE.tree || id === TILE.wall;
+      return id === TILE.tree || id === TILE.wall || opened(x, y);
     },
     water: (x, y) => env.tile(x, y) === TILE.water,
     trees,

@@ -22,7 +22,8 @@ const MAPS = {
     ],
     keep: [],
   },
-  delta: { keep: [] },
+  // The lake round the fisher's hut stays as the owner approved it, its woods with it.
+  delta: { keep: [[39, 30, 53, 41]] },
 };
 
 /** A drawn tree's marker kind. No map places mahogany (note 36), so a yew is a pine. */
