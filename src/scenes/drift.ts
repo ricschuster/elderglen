@@ -18,16 +18,32 @@ import { DEPTH } from "./depth";
  */
 const SHAPES: Record<DriftKind, string[][]> = {
   petal: [
-    [".lll.", "llmmd", ".mdd."],
-    [".l.", "llm", "lmd", ".d."],
-    [".mmm.", "mmlld", ".dll."],
-    ["llmd."],
+    [".lll..", "lllmm.", "llmmmd", ".mmmd.", "..dd.."],
+    ["..ll", ".llm", "llmd", "lmd.", ".d.."],
+    ["..mm..", ".mmlld", "mmllll", ".dllm.", "..dd.."],
+    ["lll...", ".mmmmd", "...dd."],
   ],
   leaf: [
-    ["...ll.", ".lllmd", "llmmmd", ".mmmd.", "d.dd.."],
-    ["..l.", ".llm", "llmd", "lmd.", "md..", "d..."],
-    [".ll...", "lllmm.", "lmmmmd", ".dmmd.", "..dd.d"],
-    ["llllm.", ".mmmdd", "d....."],
+    [
+      "....lll.",
+      "..lllmmd",
+      ".llmmmmd",
+      "llmdmmd.",
+      "lmmmmd..",
+      ".ddd....",
+      "d.......",
+    ],
+    ["...ll", "..llm", ".llmd", ".lmmd", "lmmd.", ".md..", "d...."],
+    [
+      ".lll....",
+      "llmmmm..",
+      "lmmmmmm.",
+      ".dmmdmmd",
+      "..dmmmmd",
+      "....ddd.",
+      ".......d",
+    ],
+    ["lll.....", ".lmmmmm.", "...ddmmd", "d....dd."],
   ],
 };
 

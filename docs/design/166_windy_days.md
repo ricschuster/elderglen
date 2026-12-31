@@ -38,6 +38,7 @@ pages). The chances, the pictures and the rules here are ours.
   `src/scenes/drift.ts` in the farm scene and in outdoor heart events. In summer (debug) they are petals; in winter
   none fly. A gust pushes them on where the trees sway.
 - Told ahead: `forecastWords` (bed, weather glass, road news), a morning report line, the icon `ui-weather-wind`.
-- Trees sway only on farm maps so far (note 163), so elsewhere a windy day shows in what flies.
+- Trees sway on the farm and in the wild areas (note 163). In the village a windy day shows in what flies.
+- The first petals and leaves (3 to 6 px, half as many) could hardly be seen, so they are now 4 to 8 px and twice as many.
 - `node scripts/playtest/windy-look.mjs <dir>` takes the pictures. Cost on a headless desktop: the drift's own time is
   about 0.05 ms a frame. Not measured on the tablets.

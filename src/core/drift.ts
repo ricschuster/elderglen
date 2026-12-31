@@ -10,7 +10,7 @@ import type { Weather } from "./weather";
  */
 export const DRIFT = {
   /** Pieces per 100 by 100 world px of the region they cross: a scatter, never a curtain. */
-  density: 1.6,
+  density: 3.4,
   /** Downwind, in px a second. */
   speed: [42, 70],
   /** One flight from coming into sight to landing or fading, in ms. */
@@ -32,7 +32,7 @@ export const DRIFT = {
   fadeMs: 500,
   restMs: 40,
   margin: 16,
-  maxPieces: 110,
+  maxPieces: 240,
   /** Colors and turning pictures of each kind. */
   colors: 3,
   frames: 4,
