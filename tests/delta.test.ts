@@ -369,11 +369,18 @@ describe("the fisher's hut on the water (note 138, owner 2026-12-31)", () => {
       }
   });
 
-  it("can be walked to its door and its back strip", () => {
+  it("can be walked to its door", () => {
     const door = delta.exits.find((e) => e.id === "fisher")!;
     expect(delta.isWater(door.x, door.y)).toBe(false);
     expect(reached.has(`${door.x},${door.y}`)).toBe(true);
-    expect(reached.has("40,34")).toBe(true);
-    expect(reached.has("48,35")).toBe(true);
+  });
+
+  it("stands out in the lake, with water behind it and on both sides", () => {
+    for (let y = 33; y <= 38; y++)
+      for (let x = 39; x <= 50; x++) {
+        expect(delta.waterKindAt(x, y)).toBe("marsh-lake");
+        expect(delta.isBlocked(x, y)).toBe(true);
+      }
+    expect(delta.isPad(40, 34)).toBe(false);
   });
 });
