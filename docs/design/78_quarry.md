@@ -247,6 +247,6 @@ as before.
   and the bench by the pool (34, 38). The rails and the ways between the benches take none either (`paths` layer).
 - **Rocks** start in fields: the widest under the lookout's bench with the copper, others by the spoil heaps and in the cut. New
   ones come up on any open tile, about 1,270 are walkable against 2,240 before.
-- **Trees:** eleven for show (birch and pine). The night still brings oak and maple seeds.
+- **Trees:** eleven (birch and pine), for show at first; all can be chopped since 2026-12-31 (owner, note 72). The night still brings oak and maple seeds.
 - **Post:** the `stonekeeper` service at (9, 9) is a carved waymark stone; the placeholder scroll is gone.
 - **South edge:** the rock runs on under the toolbar (`src/scenes/rock-margin.ts`) in place of a black strip.

@@ -14,7 +14,7 @@ import { mayTap, TAPPER } from "../src/core/tapper";
 import { MATURE_STAGE, treeTiles } from "../src/core/trees";
 
 /** Note 72: every tree of these maps can be chopped; Hearthwell keeps its show trees. */
-const OPEN = ["forest", "mountain", "delta", "cove"] as const;
+const OPEN = ["forest", "mountain", "delta", "cove", "quarry"] as const;
 
 describe("show trees", () => {
   it.each(OPEN)("%s has none, and every tree takes the axe", (id) => {
@@ -51,8 +51,6 @@ describe("a save from when trees were for show", () => {
     w.ground.drop(felled!.x, felled!.y, TAPPER, 2);
     for (const t of w.trees.each()) if (t !== tapped) t.cosmetic = true;
     kept!.planted = true;
-    const quarry = g.areas.quarry!.trees.save();
-    for (const t of g.areas.quarry!.trees.each()) expect(t.cosmetic).toBe(true);
 
     const loaded = deserialize(serialize(g))!;
     const after = loaded.areas.forest!;
@@ -67,8 +65,6 @@ describe("a save from when trees were for show", () => {
     expect(after.ground.at(felled!.x, felled!.y)).toEqual(
       w.ground.at(felled!.x, felled!.y),
     );
-    // The Quarry's map still marks its trees for show, so they stay so.
-    expect(loaded.areas.quarry!.trees.save()).toEqual(quarry);
   });
 });
 

@@ -4295,11 +4295,6 @@
               "name": "kind",
               "type": "string",
               "value": "maple"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4325,11 +4320,6 @@
               "name": "kind",
               "type": "string",
               "value": "maple"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4355,11 +4345,6 @@
               "name": "kind",
               "type": "string",
               "value": "maple"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4385,11 +4370,6 @@
               "name": "kind",
               "type": "string",
               "value": "maple"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4415,11 +4395,6 @@
               "name": "kind",
               "type": "string",
               "value": "pine"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4445,11 +4420,6 @@
               "name": "kind",
               "type": "string",
               "value": "maple"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4475,11 +4445,6 @@
               "name": "kind",
               "type": "string",
               "value": "maple"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4505,11 +4470,6 @@
               "name": "kind",
               "type": "string",
               "value": "pine"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4535,11 +4495,6 @@
               "name": "kind",
               "type": "string",
               "value": "maple"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4565,11 +4520,6 @@
               "name": "kind",
               "type": "string",
               "value": "pine"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -4595,11 +4545,6 @@
               "name": "kind",
               "type": "string",
               "value": "pine"
-            },
-            {
-              "name": "cosmetic",
-              "type": "bool",
-              "value": true
             }
           ]
         },

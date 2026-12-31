@@ -851,5 +851,5 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Fruit trees fade** with their fruit and shadow when you walk behind them. Approved in play, 2026-12-31.
 - **Falling rain** (note 161): streaks, splashes, storms and rain at night. Approved in play, 2026-12-31. Its speed on the tablets
   is not measured yet.
-- **The wild areas' art** (note 147): Mountain, delta, quarry and cove approved in play, 2026-12-31. The fisher's hut in the delta still has
+- **The wild areas' art** (note 147): Forest, Mountain, delta, quarry and cove approved in play, 2026-12-31. The fisher's hut in the delta still has
   to meet the water.

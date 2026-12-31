@@ -99,8 +99,8 @@ describe("the Quarry map (note 78)", () => {
       [36, 40],
     ] as const)
       expect(quarry.isPad(x, y)).toBe(true);
-    // The trees are for show: nobody logs in the Quarry on day one.
-    expect(quarry.trees.every((t) => t.cosmetic)).toBe(true);
+    // Every tree can be chopped, as on the other wild maps (owner, 2026-12-31).
+    expect(quarry.trees.some((t) => t.cosmetic)).toBe(false);
   });
 
   it("has a pool of rain water that takes no pot", () => {
