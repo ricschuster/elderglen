@@ -2,9 +2,9 @@ import type Phaser from "phaser";
 import { counterName, type CounterEntry } from "../core/festivals";
 import { hatById } from "../core/hats";
 import type { GameState } from "../core/save";
-import { bodyFrame } from "../core/body";
-import { hatCell, playerBody } from "./art-body";
+import { playerBody } from "./art-body";
 import type { CounterRow } from "./CounterScene";
+import { hatPicture, pictureImage } from "./wear-art";
 
 /**
  * How a market or festival counter's line looks on the shop screen (note 153): its item with how
@@ -22,14 +22,8 @@ export function entryLook(
   return {
     about: `${hat.name}: a hat to wear.`,
     art: (x, y) => {
-      const f = bodyFrame("down", false, 0, false);
-      const cell = hatCell(f.dir, 0, playerBody());
-      return [
-        scene.add
-          .image(x + 20, y + 36, cell.key)
-          .setScale(2)
-          .setTint(Number.parseInt(hat.color.slice(1), 16)),
-      ];
+      const p = hatPicture(scene, hat.id, hat.color, playerBody());
+      return [pictureImage(scene, x + 20, y + 20, p, 32)];
     },
   };
 }

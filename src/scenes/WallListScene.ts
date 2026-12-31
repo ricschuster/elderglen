@@ -8,7 +8,8 @@ import type { GameState } from "../core/save";
 import { frame, Menu, type Row } from "./panel";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { STATE_KEY } from "./state";
-import { hatCell, playerBody } from "./art-body";
+import { hatPicture, pictureImage } from "./wear-art";
+import { playerBody } from "./art-body";
 import { creatureTexture } from "./art-creatures";
 import { fitIcon } from "./icon-fit";
 import { mark, progressBar, tipOn } from "./marks";
@@ -234,11 +235,8 @@ export class WallListScene extends Phaser.Scene {
     if (reward.kind !== "hat") return itemIcon(this, x, y, reward.id, 32);
     const hat = hatById(reward.id);
     if (!hat) return undefined;
-    const cell = hatCell("down", 0, playerBody());
-    return this.add
-      .image(x, y + 18, cell.key)
-      .setScale(2)
-      .setTint(Number.parseInt(hat.color.slice(1), 16));
+    const p = hatPicture(this, hat.id, hat.color, playerBody());
+    return pictureImage(this, x, y, p, 32);
   }
 
   private close(): void {
