@@ -60,6 +60,17 @@ function slotIcon(item: BundleItem): string | undefined {
   );
 }
 
+/** The mark a bundle wears in the hall's list: its reward, a coin, or else its first good. */
+export function bundleIcon(scene: Phaser.Scene, b: BundleDef): string {
+  const prize = b.reward.item;
+  return (
+    (prize && iconKey(prize.id)) ??
+    (b.reward.money
+      ? picture(scene, "mark-coin")
+      : (slotIcon(b.items[0]!) ?? ""))
+  );
+}
+
 /**
  * One hall room's hand-in page, drawn over the hall map and opened from the room's scroll
  * (note 150). The bundles stand on the left, the picked one's goods as icon slots on the right,
@@ -352,7 +363,7 @@ export class HallScene extends Phaser.Scene {
     this.bundleMenu.setRows(
       bundles.map((b) => ({
         label: b.name,
-        icon: this.bundleIcon(b),
+        icon: bundleIcon(this, b),
         detail: hall.complete(b.id)
           ? "Done"
           : `${hall.handedIn(b.id).length} of ${b.required}`,
@@ -379,16 +390,6 @@ export class HallScene extends Phaser.Scene {
     this.dropHats();
     this.pack.setVisible(true);
     this.pack.draw(this.column === 1 ? this.slotAt : undefined);
-  }
-
-  private bundleIcon(b: BundleDef): string {
-    const prize = b.reward.item;
-    return (
-      (prize && iconKey(prize.id)) ??
-      (b.reward.money
-        ? picture(this, "mark-coin")
-        : (slotIcon(b.items[0]!) ?? ""))
-    );
   }
 
   private drawGoods(bundle: BundleDef): void {
