@@ -204,7 +204,7 @@ import {
   cottageOpenTiles,
 } from "../core/cottage";
 import { CanopyFade, FadeLayer } from "./canopy";
-import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
+import { TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
 import { Rainfall } from "./rainfall";
@@ -3524,8 +3524,8 @@ export class FarmScene extends Phaser.Scene {
 
   /**
    * The touch motion this frame (note 119 step 11.7a): the weed or tall grass under the
-   * feet, the bush walked into (the faced tile while moving towards it) and the trees
-   * stood under start their wobble on entry; then the live wobbles move, with the wind's
+   * feet, the bush walked into (the faced tile while moving towards it) start their wobble
+   * on entry (walking behind a tree does not move it, note 163); then the live wobbles move, with the wind's
    * sway added (step 11.7b), and the ambient water, butterflies and birds.
    */
   protected touchUpdate(v: Vec): void {
@@ -3538,10 +3538,6 @@ export class FarmScene extends Phaser.Scene {
       const k = tileKey(ahead.x, ahead.y);
       for (const key of [`t:${k}`, `b:${k}`])
         if (this.touch.kindOf(key) === "bush") keys.push(key);
-    }
-    for (const image of this.fadeLayer.covering()) {
-      const key = image.getData(TOUCH_KEY_DATA) as string | undefined;
-      if (key) keys.push(key);
     }
     const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
     const now = this.time.now;

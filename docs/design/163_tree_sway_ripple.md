@@ -1,6 +1,6 @@
 # 163 Tree sway: a ripple through the crown
 
-Status: built 2026-12-31, waits on the owner's look. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
+Status: the ripple was turned down by the owner (2026-12-31); replaced by the rustle in the last section, which waits on the look. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
 
 ## Why
 
@@ -41,7 +41,20 @@ not checked).
 Settled, not built yet. Until now only farm maps have it (`touchOf` in `src/scenes/farm-draw.ts`). Build it after note 165, which adds
 about 300 trees to the Forest, so that the speed is measured with all of them.
 
-1. The trees of the Forest, Mountain, delta, cove and Quarry lean with the same ripple, gusts and rates as the farm's.
+1. The trees of the Forest, Mountain, delta, cove and Quarry rustle with the same movement, gusts and rates as the farm's.
 2. The solid outer woods sway as the farm's edge woods do, so the band does not stand out by being still.
-3. They shake when chopped or brushed past, as on the farm, and so do the bushes and weeds that already do so there.
+3. They shake when chopped, as on the farm, and so do the bushes and weeds that already do so there.
 4. Only trees on screen cost anything. Measure the Forest's thickest part in a storm, before and after.
+
+## The rustle replaces the ripple (owner, 2026-12-31)
+
+Owner, in play: "you just move parts of the crown around in bands", finer than before "but still clearly look like bands/rows of tree
+pixels moved one band at a time". And: "moving behind a tree does move the crown too. We should probably ditch that, but that
+movement looks better than your current sway."
+
+1. **The wind uses the movement the owner likes:** the whole crown bends at once over a still trunk, swings back past the
+   middle and dies away, as when a tree is chopped. No rows run down the tree any more.
+2. **A little slower than a chop:** 3 swings a second for 0.65 to 0.95 s (a chop: 4 for 0.5 s). Most are 1 px in calm weather;
+   gusts, and all in a storm, 2 px (`CROWN`, `crownOffset` in `src/core/ambient.ts`).
+3. **Walking behind a tree no longer moves it.** Chopping still does, and weeds, tall grass and bushes still rustle.
+4. When trees move stays as it was, except that rain and storm rustle them more often, as each rustle is shorter.

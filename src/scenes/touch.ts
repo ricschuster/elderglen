@@ -1,12 +1,5 @@
 import type Phaser from "phaser";
-import {
-  type CrownLean,
-  crownStill,
-  hash01,
-  rippleAt,
-  type RippleStep,
-  rippleSteps,
-} from "../core/ambient";
+import { type CrownLean, crownOffset, crownStill } from "../core/ambient";
 import {
   type Band,
   bendBands,
@@ -167,12 +160,8 @@ interface Entry {
   bands: Phaser.GameObjects.Image[];
   /** The rows each band copy draws now, and its offset. */
   layout: Band[];
-  /** Split for a lean in the wind, not a shake. */
-  leaning?: boolean;
-  /** The pose drawn now, while split: a shake's offset or a ripple's step. */
-  pose?: number | Band[];
-  /** The ripple of the lean the tree is in, or was last in, made once a lean. */
-  ripple?: { start: number; dir: number; steps: RippleStep[] };
+  /** The offset drawn now, while split. */
+  pose?: number;
 }
 
 /**
@@ -184,9 +173,9 @@ interface Entry {
  * sideways by whole pixels. Each frame only the sprites with a live wobble are touched.
  *
  * The wind (step 11.7b) moves the same top part: while a gust blows, the weeds, tufts and
- * bushes on screen get its lean added to any wobble. Trees have their own 1 px crown lean
- * (`WindField.crown`, note 146 G9), in calm weather too, which runs down the crown as a
- * ripple (note 163); a shake takes its place.
+ * bushes on screen get its lean added to any wobble. Trees have their own crown rustle
+ * (`WindField.crown`, notes 146 G9 and 163), in calm weather too, which bends the crown the
+ * way a shake does; a shake takes its place.
  * A sprite is split only while it is out of its rest pose, and its pieces are laid out
  * only when the pose changes.
  */
@@ -280,9 +269,9 @@ export class TouchMotion {
       return changed;
     const { moving, ended } =
       this.wobbles.size > 0 ? this.wobbles.step(t) : { moving: [], ended: [] };
-    // The offset of the top part; a tree leaning in the wind has its ripple's bands.
-    const want = new Map<string, { dx: number; bands?: Band[] }>();
-    for (const [key, dx] of moving) want.set(key, { dx });
+    // The offset of each top part, and the trees rustling in the wind.
+    const want = new Map<string, number>(moving);
+    const rustling = new Set<string>();
     if (wind) {
       const gust = wind.live(t);
       for (const [key, e] of this.entries) {
@@ -300,43 +289,40 @@ export class TouchMotion {
         const wobble = want.get(key);
         if (tree) {
           // A shake is the whole move; a bare winter crown stands still.
-          if (wobble || crownStill(e.bend?.rest ?? e.image.texture.key))
+          if (
+            wobble !== undefined ||
+            crownStill(e.bend?.rest ?? e.image.texture.key)
+          )
             continue;
           const lean = wind.crown(t, x, y, weather);
           if (!lean) continue;
-          const bands = rippleAt(this.rippleOf(e, key, lean), t - lean.start);
-          if (bands) want.set(key, { dx: lean.dir, bands });
+          const dx = crownOffset(lean, t - lean.start);
+          // Split all through the rustle, also as it swings through the middle.
+          want.set(key, dx);
+          rustling.add(key);
         } else {
           const lean = wind.sway(t, x, y, swayKindOf(e.kind));
-          if (lean !== 0 || wobble)
-            want.set(key, { dx: combinedOffset(wobble?.dx ?? 0, lean) });
+          if (lean !== 0 || wobble !== undefined)
+            want.set(key, combinedOffset(wobble ?? 0, lean));
         }
       }
     }
     for (const key of ended) if (!want.has(key)) this.restKey(key, changed);
-    for (const [key, { dx, bands }] of want) {
+    for (const [key, dx] of want) {
       const e = this.entries.get(key);
       if (!e?.image.active) {
         this.wobbles.drop(key);
         continue;
       }
-      if (dx === 0 && !this.wobbles.has(key)) {
+      if (dx === 0 && !this.wobbles.has(key) && !rustling.has(key)) {
         this.restKey(key, changed);
         continue;
       }
-      // A shake draws a grown tree from its two pictures, a lean from the one.
-      const leaning = bands !== undefined;
-      if (e.bend && e.leaning !== leaning) this.rest(e);
-      if (!e.bend) this.split(e, key, leaning);
-      const pose = bands ?? dx;
-      if (e.pose !== pose) {
+      if (!e.bend) this.split(e, key);
+      if (e.pose !== dx) {
         const { top, bottom } = e.bend!;
-        // A copy: laying out stretches the end bands over the picture's empty rows.
-        this.layout(
-          e,
-          bands?.map((b) => ({ ...b })) ?? bendBands(top, bottom, dx),
-        );
-        e.pose = pose;
+        this.layout(e, bendBands(top, bottom, dx));
+        e.pose = dx;
         changed.push(e.image);
       }
       for (const band of e.bands)
@@ -380,22 +366,6 @@ export class TouchMotion {
     return bands.slice(0, n);
   }
 
-  /** The steps of the ripple for `lean`, worked out once a lean (note 163). */
-  private rippleOf(e: Entry, key: string, lean: CrownLean): RippleStep[] {
-    const old = e.ripple;
-    if (old && old.start === lean.start && old.dir === lean.dir)
-      return old.steps;
-    // The rows are the split picture's, so split to learn them.
-    if (e.bend && !e.leaning) this.rest(e);
-    if (!e.bend) this.split(e, key, true);
-    const { top, bottom } = e.bend!;
-    const { x, y } = e.image;
-    const seed = Math.floor(hash01(Math.floor(lean.start), x, y) * 0x100000000);
-    const steps = rippleSteps(top, bottom, lean, seed);
-    e.ripple = { start: lean.start, dir: lean.dir, steps };
-    return steps;
-  }
-
   private restKey(key: string, changed?: Phaser.GameObjects.Image[]): void {
     const e = this.entries.get(key);
     if (e?.bend) changed?.push(e.image);
@@ -407,11 +377,9 @@ export class TouchMotion {
    * Start drawing the sprite in pieces (note 119 step 12.19). A grown tree with its two
    * pictures in the sheets draws its trunk picture whole and its crown in bands over it;
    * any other sprite draws its own picture cropped to the rows under the bend, and its
-   * rows above in bands. A lean in the wind (`leaning`) takes the second way for every
-   * tree, so a leaning tree costs one more picture to draw, over the crown's rows.
+   * rows above in bands.
    */
-  private split(e: Entry, key: string, leaning: boolean): void {
-    e.leaning = leaning;
+  private split(e: Entry, key: string): void {
     const { image } = e;
     const rest = image.texture.key;
     const textures = image.scene.textures;
@@ -421,12 +389,9 @@ export class TouchMotion {
       e.kind === "tree" &&
       textures.exists(parts.trunk) &&
       textures.exists(parts.crown);
-    const crownRows = () => {
+    if (two) {
       const crown = textures.get(parts.crown);
-      return paintedRows(crown, crown.get());
-    };
-    if (two && !leaning) {
-      const [top, last] = crownRows();
+      const [top, last] = paintedRows(crown, crown.get());
       bend = {
         rest,
         still: parts.trunk,
@@ -438,19 +403,14 @@ export class TouchMotion {
       image.setTexture(parts.trunk);
     } else {
       const h = image.frame.height;
-      let [top] = paintedRows(image.texture, image.frame);
+      const [top] = paintedRows(image.texture, image.frame);
       const { row, hung } = e.opts;
       const picture = hung?.length ? hungKey(image, hung) : rest;
       if (picture !== rest) {
         image.setTexture(picture);
         for (const p of hung!) p.setVisible(false);
       }
-      let bottom = Math.min((row ?? splitRow(e.kind, h, top)) + 1, h);
-      if (two) {
-        const [first, last] = crownRows();
-        top = first;
-        bottom = last + 1;
-      }
+      const bottom = Math.min((row ?? splitRow(e.kind, h, top)) + 1, h);
       bend = {
         rest,
         still: picture,

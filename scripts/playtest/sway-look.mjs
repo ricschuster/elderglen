@@ -1,8 +1,8 @@
-// Look shots for the ripple down a swaying crown (note 163): a big tree, a fruit tree and a
+// Look shots for a crown's rustle in the wind (note 163): a big tree, a fruit tree and a
 // gust over the forest as GIFs at real speed, stills of one lean, and the sway's cost in a
 // storm on the home farm. The sway's clock is frozen and stepped, so every frame is exact.
 // Needs `npm run dev` and ffmpeg. PERF=1 measures the cost only.
-// Output: art-source/build/review/sway2-* (REVIEW_DIR overrides the folder).
+// Output: art-source/build/review/sway3-* (REVIEW_DIR overrides the folder).
 //   node scripts/playtest/sway-look.mjs
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -10,7 +10,7 @@ import { launch, log, sleepMs, OUT } from "./lib.mjs";
 
 const REVIEW = process.env.REVIEW_DIR ?? "art-source/build/review";
 const PERF = process.env.PERF === "1";
-const FPS = 20;
+const FPS = 25;
 fs.mkdirSync(REVIEW, { recursive: true });
 
 const { b, p, errs } = await launch({
@@ -120,7 +120,7 @@ try {
     });
     log(`perf farm storm ${JSON.stringify(got)}`);
   } else {
-    const dir = `${OUT}/shots/sway2`;
+    const dir = `${OUT}/shots/sway3`;
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
     // The world rectangle `r` as it is on screen at sway clock `t`.
@@ -182,13 +182,13 @@ try {
       ]);
       log(`${REVIEW}/${name}.gif ${n} frames`);
     };
-    // The first full lean of the tree at (x, y) in the calm, long enough to show a hold.
+    // The first full rustle of the tree at (x, y) in the calm.
     const lean = (at) =>
       farm((f, s, { x, y }) => {
         const wind = f.ambient.windField();
         for (let t = 0; t < 900000; t += 50) {
           const l = wind.crown(t, x, y, "sunny");
-          if (l?.full && l.ms > 3200 && l.dir === 1) return l;
+          if (l?.full && l.dir === 1) return l;
         }
       }, at);
     const around = (t) => ({
@@ -208,29 +208,16 @@ try {
     await stand(big.x + 56, big.y + 20);
     const l = await lean(big);
     log(`tree ${big.tex} ${big.w}x${big.h}, lean ${Math.round(l.ms)} ms`);
-    await gif("sway2-tree-3x", around(big), l.start - 300, l.start + l.ms, 3);
-    // Stills of the same lean, at steps of its ripple.
+    await gif(
+      "sway3-tree-3x",
+      around(big),
+      l.start - 500,
+      l.start + l.ms + 700,
+      3,
+    );
+    // Stills of the same lean, at steps of its swing.
     await frame(around(big), l.start + 10, `${dir}/warm.png`);
-    const times = await farm((f, s, key) => {
-      const steps = f.touch.entries.get(key).ripple.steps;
-      const rows = (st) =>
-        st.bands.reduce((n, x) => n + (x.dx ? x.to - x.from : 0), 0);
-      const most = Math.max(...steps.map(rows));
-      const full = steps.findIndex((st) => rows(st) === most);
-      const pick = (a, b, share) =>
-        steps[Math.round(a + (b - a) * share)].at + 1;
-      const end = steps.length - 1;
-      return [
-        -200,
-        1,
-        pick(0, full, 0.35),
-        pick(0, full, 0.7),
-        steps[full].at + 1,
-        pick(full + 1, end, 0.25),
-        pick(full + 1, end, 0.65),
-        steps[end].at + 1,
-      ];
-    }, big.key);
+    const times = [-200, 40, 90, 160, 240, 330, 480, 1000];
     for (const [i, u] of times.entries())
       await frame(around(big), l.start + u, `${dir}/s${i}.png`);
     execFileSync("ffmpeg", [
@@ -245,9 +232,9 @@ try {
       `${scaled(around(big), 3)},pad=iw+12:ih:6:0:white,tile=${times.length}x1`,
       "-frames:v",
       "1",
-      `${REVIEW}/sway2-frames.png`,
+      `${REVIEW}/sway3-frames.png`,
     ]);
-    log(`${REVIEW}/sway2-frames.png at ${times.join(", ")} ms`);
+    log(`${REVIEW}/sway3-frames.png at ${times.join(", ")} ms`);
 
     // A gust: the moment most trees near one lean at once.
     const mid = list.sort((a, c) => near(list, c) - near(list, a))[0];
@@ -272,7 +259,7 @@ try {
       { list, mid },
     );
     log(`gust: ${best.n} trees leaning at once`);
-    await gif("sway2-forest", view, best.t - 2000, best.t + 2800, 2);
+    await gif("sway3-forest", view, best.t - 2000, best.t + 2800, 2);
 
     // A fruit tree with its fruit, on the farm.
     await enter("farm", "sunny");
@@ -331,7 +318,7 @@ try {
     const fl = await lean(fruit);
     log(`fruit tree with ${fruit.fruit} fruit`);
     await gif(
-      "sway2-fruit-3x",
+      "sway3-fruit-3x",
       around(fruit),
       fl.start - 300,
       fl.start + fl.ms,

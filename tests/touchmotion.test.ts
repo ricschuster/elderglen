@@ -1,11 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  CROWN,
-  crownStill,
-  rippleAt,
-  rippleSteps,
-  WindField,
-} from "../src/core/ambient";
+import { CROWN, crownOffset, crownStill, WindField } from "../src/core/ambient";
 import {
   bendBands,
   MAX_OFFSET,
@@ -221,102 +215,28 @@ describe("the crown's lean (note 146 G9)", () => {
   });
 });
 
-describe("the ripple down a crown (note 163)", () => {
-  // Saplings to big trees: the rows from the top of the paint to the trunk.
-  const spans = [4, 7, 12, 22, 40, 64];
-  const cases = spans.flatMap((span) =>
-    Array.from({ length: 60 }, (_, seed) => {
-      const lean = {
-        start: 0,
-        ms: 3000 + 30 * seed,
-        dir: seed % 2 ? (1 as const) : (-1 as const),
-        full: seed % 3 !== 0,
-      };
-      return { span, lean, steps: rippleSteps(5, 5 + span, lean, seed) };
-    }),
-  );
-  const rowsOf = (bands: { from: number; to: number; dx: number }[]) =>
-    bands.flatMap((b) => Array<number>(b.to - b.from).fill(b.dx));
+describe("the crown's rustle (note 163)", () => {
+  const lean = { start: 0, ms: 800, dir: 1 as const, full: true };
+  const at = (l: Parameters<typeof crownOffset>[0]) =>
+    Array.from({ length: l.ms + 100 }, (_, u) => crownOffset(l, u));
 
-  it("never tears: whole rows, neighbours at most 1 px apart", () => {
-    for (const { span, lean, steps } of cases)
-      for (const { bands } of steps) {
-        const rows = rowsOf(bands);
-        expect(rows).toHaveLength(span);
-        expect(bands[0]!.from).toBe(5);
-        rows.forEach((dx, i) => {
-          expect([0, lean.dir]).toContain(dx);
-          expect(Math.abs(dx - (rows[i - 1] ?? dx))).toBeLessThanOrEqual(1);
-        });
-      }
+  it("swings its way first, then back past the middle, and dies away", () => {
+    const px = at(lean);
+    expect(px.find((d) => d !== 0)).toBeGreaterThan(0);
+    expect(Math.max(...px)).toBe(CROWN.amp);
+    expect(Math.min(...px)).toBe(-1);
+    expect(px.slice(lean.ms).every((d) => d === 0)).toBe(true);
   });
 
-  it("starts at the top row and returns to rest within the lean's time", () => {
-    for (const { lean, steps } of cases) {
-      expect(steps[0]!.at).toBe(0);
-      expect(steps[0]!.bands[0]).toMatchObject({ from: 5, dx: lean.dir });
-      const end = steps[steps.length - 1]!;
-      expect(end.bands.every((b) => b.dx === 0)).toBe(true);
-      expect(end.at).toBeLessThanOrEqual(lean.ms);
-      expect(rippleAt(steps, end.at)).toBeUndefined();
-    }
-  });
-
-  it("keeps the lowest rows still and stops some leans part way", () => {
-    for (const { span, lean, steps } of cases) {
-      const share = lean.full ? CROWN.stillFrom : CROWN.topShare;
-      const reach = Math.max(1, Math.round(span * share));
-      const moved = new Set(
-        steps.flatMap((s) =>
-          rowsOf(s.bands).flatMap((dx, i) => (dx ? [i] : [])),
-        ),
-      );
-      expect(Math.max(...moved)).toBe(reach - 1);
-      expect(reach).toBeLessThan(span);
-    }
-  });
-
-  it("runs down and back in about a second, with a short hold between", () => {
-    for (const { span, lean, steps } of cases) {
-      if (!lean.full || span < 12) continue;
-      const moved = steps.map((s) => rowsOf(s.bands).filter((d) => d).length);
-      const most = Math.max(...moved);
-      const there = moved.indexOf(most);
-      const hold = steps[there + 1]!.at - steps[there]!.at;
-      expect(steps[there]!.at).toBeGreaterThan(500);
-      expect(steps[there]!.at).toBeLessThan(1100);
-      expect(hold).toBeGreaterThanOrEqual(500);
-      expect(hold).toBeLessThanOrEqual(1500);
-    }
-  });
-
-  it("is uneven, in clumps, not a straight sweep, and in few pieces", () => {
-    const big = cases.filter((c) => c.span === 40 && c.lean.full);
-    // A ragged edge: some step has a still clump above a moved one.
-    expect(big.some((c) => c.steps.some((s) => s.bands.length > 3))).toBe(true);
-    for (const c of cases)
-      for (const s of c.steps) expect(s.bands.length).toBeLessThanOrEqual(5);
-    const sizes = new Set(
-      big.flatMap((c) =>
-        c.steps.slice(1).map((s, i) => {
-          const before = rowsOf(c.steps[i]!.bands);
-          return rowsOf(s.bands).filter((dx, r) => dx !== before[r]).length;
-        }),
-      ),
-    );
-    expect(sizes.size).toBeGreaterThan(2);
-  });
-
-  it("is deterministic from its seed", () => {
-    const lean = { start: 0, ms: 3200, dir: 1 as const, full: true };
-    expect(rippleSteps(0, 40, lean, 3)).toEqual(rippleSteps(0, 40, lean, 3));
-    expect(rippleSteps(0, 40, lean, 3)).not.toEqual(
-      rippleSteps(0, 40, lean, 4),
+  it("never jumps more than a pixel at a time", () => {
+    const px = at(lean);
+    px.forEach((d, i) =>
+      expect(Math.abs(d - (px[i - 1] ?? 0))).toBeLessThanOrEqual(1),
     );
   });
 
-  it("stands a crown of one row still", () => {
-    const lean = { start: 0, ms: 3200, dir: 1 as const, full: true };
-    expect(rippleAt(rippleSteps(0, 1, lean, 1), 500)).toBeUndefined();
+  it("swings one pixel when it is a small one, and the other way for the other wind", () => {
+    expect(Math.max(...at({ ...lean, full: false }))).toBe(1);
+    expect(at({ ...lean, dir: -1 }).find((d) => d !== 0)).toBeLessThan(0);
   });
 });
