@@ -14,7 +14,9 @@ session log here; the handoffs hold that.
    - **The wind cannot be heard** on a windy day (note 166; it is set to 0.5, a storm's to 0.8).
    - **Footsteps are very faint** as well (note 150, comment 13). Look at both sounds together.
 2. **Design with the owner:** the next build work.
-3. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
+3. **Hat art** (note 167): nearly all hats share one drawn shape and differ only in colour, so the new hat grid looks samey. Needs new hat shapes
+   for every body. Small leftovers of the visual screens are in handoff `2026-12-31c.md`.
+4. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
@@ -22,19 +24,21 @@ What is not built yet is in `PRIORITIES_LATER.md`.
 
 In this order. Nothing here blocks the build work above.
 
-1. **Play comments, round two** (note 150): all 25 built or answered. List in handoff `2026-12-28b.md`.
-2. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
+1. **The visual screens** (note 167, built 2026-12-31): open the Journal, the coop and barn, hats, achievements, sewing and fishing. Judge: can you
+   read each screen from its pictures, and which picture did you not understand? Sheets: `art-source/build/review/visual-final-*.png`.
+2. **Play comments, round two** (note 150): all 25 built or answered. List in handoff `2026-12-28b.md`.
+3. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.
    What scripts have already checked is in `PLAYCHECKS.md`.
-3. **Choppable thick woods** (note 165): Forest, Mountain, delta. Not looked at yet. Judge: does the ground open up well as you chop in,
+4. **Choppable thick woods** (note 165): Forest, Mountain, delta. Not looked at yet. Judge: does the ground open up well as you chop in,
    and is it clear which outer trees stay?
-4. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
-5. **On the tablet:** the control schemes (note 27, SC-188), touch, and the speed of the falling rain and snow (notes 161, 162).
-6. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.
+5. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
+6. **On the tablet:** the control schemes (note 27, SC-188), touch, and the speed of the falling rain and snow (notes 161, 162).
+7. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.
 
 ## Milestone order (ADR 0020)
 
-M3, M3b and M3c are built and wait on the owner's play (list above, item 2). Then M4 multiplayer (paused until
+M3, M3b and M3c are built and wait on the owner's play (list above, item 3). Then M4 multiplayer (paused until
 then: #973, #1161, #1193), M3d polish (started early), M5 and M6. Table: `docs/design/03_milestones.md`.
 
 ## Later
