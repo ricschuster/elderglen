@@ -73,6 +73,8 @@ away, the lighter nights. Not tried yet: holding a key to work a row, the mine's
   - Ruling: left and right stay as they are. Facing down or up the three tools are seen along the swing, centered on the
     handle: the hoe's blade shows its broad face, the axe blade is edge on (a narrow tall wedge), the pickaxe shows one point,
     short and thick. Facing up the head lands beside and above the farmer, so it can be seen. Each tier keeps its icon's metal.
+  - Owner (2026-12-31): "do the watering can too". Facing down the can is seen from the front, its spout and rose towards the
+    viewer. Facing up it is held ahead, the body hiding its middle: the handle shows on one side, the spout and rose on the other.
 - **13:** steps follow the ground under the feet (grass, earth, sand, stone, wood, bridge boards, tilled soil, snow, water).
 - **14:** the bar shakes and flashes from 20 down, with a sound; the words come at 20, 10 and 0; at 0 a box says that more
   work ends in passing out. The morning after says why.
@@ -119,7 +121,7 @@ The rules every rewritten line follows. They go before the older voice rules (no
 | 5, 6 | Built and checked in the game. Setting `hints`, off by default |
 | 7, 9, 21, 22, 23 | Built and checked in the game (`scripts/playtest/round5.mjs`). 21: the prompt now also names the person pointed at |
 | 8 | Rewritten everywhere: talk, letters, heart events, story scenes, spouses, festivals, lore, songs, goals, code lines; US spelling. Five talks opened in the game: text fits |
-| 12 | Built (`swingpose`, `toolswing`): effects land at the impact, tested on real digging, watering, chopping and stone. Facing down and up: own tool views (`swingart`), waits on the owner's look. Left: the watering can is still a side view facing down and up |
+| 12 | Built (`swingpose`, `toolswing`): effects land at the impact, tested on real digging, watering, chopping and stone. Facing down and up: own tool views (`swingart`), waits on the owner's look. The watering can has its own front and back views facing down and up (owner: "do the watering can too"), held in both hands, the water leaving its rose; waits on the owner's look |
 | 13 | Built and unit tested: steps follow the tile (`src/core/surface.ts`; snow uses the sand recording), fertilizer, sitting, getting off the horse, placing a building and the ledge chest have sounds. Not yet heard by the owner |
 | 14 | Built and seen in the game: bar shakes, words below 20 and 10, a box at 0, pass-out at -15 |
 | 16 | Built: starter in the store for 100g, name tips, tall grass redrawn, the spiky weed is now a broad-leaved dock, icon |
