@@ -3,11 +3,18 @@
  * spot, and the tool's own icon turned round that hand. Both are baked at one game pixel on first
  * use, from the approved idle cell and the icon, so every body, look and tool tier works without
  * drawn sheets. Facing down or up, the hoe, axe and pickaxe are seen along the swing instead, from
- * the hand placed heads in `src/core/swingart.ts` and the icon's metal tones. The poses and times are in `src/core/swingpose.ts`.
+ * the hand placed heads in `src/core/swingart.ts` and the icon's metal tones, and the watering can has
+ * its front and back views there. The poses and times are in `src/core/swingpose.ts`.
  */
 import type Phaser from "phaser";
 import { type BodyDir, lookTones, sheetCell } from "../core/body";
-import { type ChopTool, metalRamp, toolView } from "../core/swingart";
+import {
+  CANS,
+  canView,
+  type ChopTool,
+  metalRamp,
+  toolView,
+} from "../core/swingart";
 import {
   CHOP_MS,
   pourDrops,
@@ -149,7 +156,7 @@ export class ToolSwing {
     const top = this.shoulderRow(s.facing);
     const hx = p.hand[0];
     const hy = p.planted ? GROUND_TOP + p.hand[1] : top + p.hand[1] + p.dip;
-    const pose = `${hx},${hy},${p.angle},${p.dip},${p.lean},${p.nod},${p.two},${p.behind}`;
+    const pose = `${hx},${hy},${p.angle},${p.dip},${p.lean},${p.nod},${p.two},${p.behind},${p.grip}`;
     const body = `swing:${who.join()}:${s.facing}:${pose}`;
     if (!this.scene.textures.exists(body))
       this.bakeBody(body, s.facing, p, hx, hy, top);
@@ -159,7 +166,7 @@ export class ToolSwing {
     this.hat.y += p.dip + p.nod;
     this.hat.x += p.flip ? -p.lean : p.lean;
 
-    const seen = `${p.angle}:${p.length}:${p.view}:${p.reach}`;
+    const seen = `${p.angle}:${p.length}:${p.view}:${p.reach}:${p.can}`;
     const tool = `swing-tool:${s.kind}:${s.icon}:${seen}:${look.skin}:${p.behind}`;
     if (!this.scene.textures.exists(tool))
       this.bakeTool(tool, s.kind, s.icon, p);
@@ -177,8 +184,14 @@ export class ToolSwing {
     this.drops.clear();
     if (s.kind !== "pour" || !this.pouring) return;
     const a = (p.angle * Math.PI) / 180;
-    const sx = SPOUT.x * Math.cos(a) - SPOUT.y * Math.sin(a);
-    const sy = SPOUT.x * Math.sin(a) + SPOUT.y * Math.cos(a);
+    let sx = SPOUT.x * Math.cos(a) - SPOUT.y * Math.sin(a);
+    let sy = SPOUT.x * Math.sin(a) + SPOUT.y * Math.cos(a);
+    // Seen from the front or back, the water leaves the rose of that picture.
+    if (p.can) {
+      const { rose } = CANS[s.facing as "down" | "up"][p.can];
+      sx = rose.x - 1;
+      sy = rose.y;
+    }
     this.drops.setDepth(depth).fillStyle(DROP);
     for (const d of pourDrops(s.ms))
       this.drops.fillRect(
@@ -375,8 +388,10 @@ export class ToolSwing {
       const e = p.elbows[i];
       return e ? [[e[0], top + e[1] + lift]] : [];
     };
-    const lower: [number, number] = [hx, hy];
-    const upper: [number, number] = [hx + ux, hy + uy];
+    // One hand above the other on a handle, or side by side on the can.
+    const g = p.grip;
+    const lower: [number, number] = [hx + (g ?? 0), hy];
+    const upper: [number, number] = g ? [hx - g, hy] : [hx + ux, hy + uy];
     const arm = (points: [number, number][], shade: number) => {
       const spots: [number, number][] = [points[0]!];
       for (let k = 1; k < points.length; k++) {
@@ -547,6 +562,15 @@ export class ToolSwing {
     }
   }
 
+  /** The watering can from the front or back, in the metal of this tier's icon. */
+  private drawCan(out: Ctx, icon: string, facing: BodyDir, p: SwingPose): void {
+    const ramp = metalRamp(this.pixels("icon-can"), this.pixels(icon));
+    for (const c of canView(facing as "down" | "up", p.can!, ramp)) {
+      out.fillStyle = c.colour;
+      out.fillRect(TOOL_R + c.x, TOOL_R + c.y, 1, 1);
+    }
+  }
+
   /** The tool's baked picture for a pose, the fingers over the handle. */
   private bakeTool(
     key: string,
@@ -558,7 +582,8 @@ export class ToolSwing {
     const tex = this.scene.textures.createCanvas(key, size, size);
     if (!tex) return;
     const out = tex.getContext();
-    if (p.view) this.drawView(out, icon, p);
+    if (p.can) this.drawCan(out, icon, this.now!.facing, p);
+    else if (p.view) this.drawView(out, icon, p);
     else this.turnIcon(out, kind, icon, p);
     if (!p.behind) {
       const skin = lookTones(playerLook().skin, "s");
@@ -568,8 +593,13 @@ export class ToolSwing {
         out.fillStyle = skin[2]!;
         out.fillRect(TOOL_R + x, TOOL_R + y, 1, 1);
       };
-      fingers(0, 0);
-      if (p.two) fingers(...upperHand(p));
+      if (p.grip) {
+        fingers(-p.grip, 0);
+        fingers(p.grip, 0);
+      } else {
+        fingers(0, 0);
+        if (p.two) fingers(...upperHand(p));
+      }
     }
     tex.refresh();
   }

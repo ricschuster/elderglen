@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  CANS,
+  canView,
   type ChopTool,
   HEADS,
   metalRamp,
@@ -8,6 +10,7 @@ import {
 import { swingArc } from "../src/core/swingfx";
 import {
   CHOP_MS,
+  POUR,
   POUR_MS,
   pourDrops,
   ROD_MS,
@@ -40,7 +43,8 @@ describe("swingPose", () => {
       for (let t = 0; t < 400; t += 5)
         expect(swingPose("chop", d, t, true)!.two).toBe(true);
       expect(swingPose("sweep", d, 0)!.two).toBe(false);
-      expect(swingPose("pour", d, 0)!.two).toBe(false);
+      // The can takes both hands only when seen from the front or back.
+      expect(swingPose("pour", d, 0)!.two).toBe(d === "down" || d === "up");
     }
   });
 
@@ -136,5 +140,55 @@ describe("hoe, axe and pickaxe seen along the swing", () => {
     const plain = ["#000000", "", "#222222", "#222222", "#9e4120", "#eeeeee"];
     const tier = ["#110000", "", "#330000", "#330000", "#9e4120", "#ff0000"];
     expect(metalRamp(plain, tier)).toEqual(["#110000", "#330000", "#ff0000"]);
+  });
+});
+
+describe("the watering can facing down or up", () => {
+  const ramp = ["0", "1", "2", "3", "4"];
+
+  it("pours, then levels, with both hands round the middle", () => {
+    for (const d of ["down", "up"] as const) {
+      const pour = swingPose("pour", d, 0)!;
+      const level = swingPose("pour", d, POUR_MS.pour)!;
+      expect([pour.can, level.can]).toEqual(["pour", "level"]);
+      expect(pour.hand[0]).toBe(7);
+      expect(pour.grip).toBeGreaterThan(0);
+      expect(pour.behind).toBe(d === "up");
+      expect(swingPose("pour", d, POUR_MS.level)).toBeUndefined();
+    }
+  });
+
+  it("leaves the side view as it was", () => {
+    for (const d of ["left", "right"] as const)
+      for (const [ms, key] of [
+        [0, "pour"],
+        [POUR_MS.pour, "level"],
+      ] as const) {
+        const p = swingPose("pour", d, ms)!;
+        expect([...p.hand, p.angle]).toEqual(POUR.right[key]);
+        expect(p.can).toBeUndefined();
+        expect(p.grip).toBeUndefined();
+        expect(p.two).toBe(false);
+      }
+  });
+
+  it("draws rows of one width in the five tones, with the water leaving the can", () => {
+    for (const d of ["down", "up"] as const)
+      for (const v of ["pour", "level"] as const) {
+        const { rows, left, top, rose } = CANS[d][v];
+        for (const row of rows) {
+          expect(row.length).toBe(rows[0]!.length);
+          expect(row).toMatch(/^[.oabcd]+$/);
+        }
+        const px = canView(d, v, ramp);
+        expect(Math.min(...px.map((c) => c.x))).toBeGreaterThanOrEqual(left);
+        expect(Math.min(...px.map((c) => c.y))).toBe(top);
+        expect(px.some((c) => c.x === rose.x && c.y === rose.y)).toBe(true);
+      }
+  });
+
+  it("pours from below the hands towards the viewer, and from above them facing away", () => {
+    expect(CANS.down.pour.rose.y).toBeGreaterThan(0);
+    expect(CANS.up.pour.rose.y).toBeLessThan(0);
   });
 });

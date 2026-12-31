@@ -176,3 +176,134 @@ export function toolView(
   });
   return [...out.values()];
 }
+
+/**
+ * The watering can facing down or up (note 150). `level` is upright, `pour` is tipped. The rows are
+ * as in `HEADS`; `left` and `top` place the first pixel from the point between the two hands, and
+ * `rose` is where the water leaves. The can has five tones, so `o` and `a` to `d`.
+ */
+export type CanView = "pour" | "level";
+
+export interface CanPicture {
+  rows: readonly string[];
+  left: number;
+  top: number;
+  rose: { x: number; y: number };
+}
+
+export const CANS: Record<"down" | "up", Record<CanView, CanPicture>> = {
+  // From the front: the handle arched between the hands, the spout and its rose towards the viewer.
+  down: {
+    level: {
+      left: -6,
+      top: -1,
+      rose: { x: 0, y: 10 },
+      rows: [
+        "..oooooooo..",
+        ".oddddddcbo.",
+        ".ocoooooobo.",
+        ".oco....obo.",
+        ".oooooooooo.",
+        "oddaaaaaacbo",
+        "oddddccccbbo",
+        "odcooooooboo",
+        "ocodadaddobo",
+        "ocoddadadoao",
+        "ocodadaddoao",
+        "obbooooooaao",
+        ".obbbbbbaao.",
+        "..oooooooo..",
+      ],
+    },
+    pour: {
+      left: -6,
+      top: -1,
+      rose: { x: 0, y: 15 },
+      rows: [
+        "..oooooooo..",
+        ".oddddddcbo.",
+        ".ocoooooobo.",
+        ".oco....obo.",
+        ".oddddccbbo.",
+        "oddbaaaabcao",
+        "oddddccccbbo",
+        "odccccccbbao",
+        ".occcbbbbao.",
+        "..oooccaooo.",
+        "....odbo....",
+        "..ooodcbooo.",
+        ".oddddddccbo",
+        "oddadaddadbo",
+        "odddadaddcbo",
+        "odcadcadcbbo",
+        ".obbbbbbbbo.",
+        "..oooooooo..",
+      ],
+    },
+  },
+  // From behind: the body hides the middle, so the handle shows on one side and the spout on the other.
+  up: {
+    level: {
+      left: -12,
+      top: -5,
+      rose: { x: 9, y: -3 },
+      rows: [
+        "..................oooo..",
+        ".................odddco.",
+        "................oddddcbo",
+        "................occcbbao",
+        ".................obbbao.",
+        "....ooooooooooooocdao...",
+        "...oddddddddddddccdao...",
+        "..ooooooooooooooooooo...",
+        ".ooodccccccccccccccbbo..",
+        "oddodccccccccccccccbbo..",
+        "od.odcccccccccccccbbbo..",
+        "od.odcccccccccccccbbbo..",
+        "oddodccccccccccccbbbao..",
+        ".oooobcccccccccbbbbao...",
+        ".....oooooooooooooooo...",
+      ],
+    },
+    pour: {
+      left: -12,
+      top: -8,
+      rose: { x: 9, y: -6 },
+      rows: [
+        "..................oooo..",
+        ".................odddco.",
+        "................oddddcbo",
+        "................occcbbao",
+        ".................obbbao.",
+        ".................ocdao..",
+        "................ocdao...",
+        "................ocdao...",
+        "....ooooooooooooocdao...",
+        "...oddddddddddddccdao...",
+        "..ooooooooooooooooooo...",
+        ".ooodccccccccccccccbbo..",
+        "oddodccccccccccccccbbo..",
+        "od.odcccccccccccccbbbo..",
+        "od.odcccccccccccccbbbo..",
+        "oddodccccccccccccbbbao..",
+        ".oooobcccccccccbbbbao...",
+        ".....oooooooooooooooo...",
+      ],
+    },
+  },
+};
+
+/** The can's pixels from the point between the hands (0, 0). */
+export function canView(
+  facing: "down" | "up",
+  view: CanView,
+  ramp: readonly string[],
+): { x: number; y: number; colour: string }[] {
+  const { rows, left, top } = CANS[facing][view];
+  return rows.flatMap((row, j) =>
+    [...row].flatMap((c, i) => {
+      const k = "oabcd".indexOf(c);
+      return k < 0 ? [] : [{ x: left + i, y: top + j, colour: ramp[k]! }];
+    }),
+  );
+}
