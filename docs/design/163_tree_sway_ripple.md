@@ -75,4 +75,3 @@ movement looks better than your current sway."
   before (only the outer woods), 0.39 to 0.52 ms after; 95th percentile 0.4 to 0.5 ms before, 0.6 to 0.7 ms after. Whole
   frames (software drawing, in steps of 17 ms): median 50 to 67 ms and 95th percentile 67 ms both ways, so no change
   that can be told. Not measured on the tablets.
-
