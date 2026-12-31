@@ -5,6 +5,8 @@ import {
   buyHat,
   checkAchievements,
   hatsOnSale,
+  met,
+  progress,
 } from "../src/core/achievements";
 import { craft } from "../src/core/crafting";
 import { CROPS } from "../src/core/crops";
@@ -119,5 +121,18 @@ describe("achievements", () => {
     expect(
       deserialize(JSON.stringify(raw))!.achievements.has("pocketful"),
     ).toBe(true);
+  });
+});
+
+describe("goal bars", () => {
+  it("is full exactly when the goal is met", () => {
+    const g = newGame();
+    for (const a of ACHIEVEMENTS) {
+      const { value, max } = progress(g, a);
+      expect(max, a.id).toBeGreaterThan(0);
+      expect(value >= max, a.id).toBe(met(g, a));
+    }
+    g.cave.earnings = 20000;
+    expect(progress(g, ACHIEVEMENTS[0]!)).toEqual({ value: 15000, max: 15000 });
   });
 });

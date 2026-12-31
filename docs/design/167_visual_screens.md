@@ -249,3 +249,9 @@ category opens as cells, bundles by their hall mark, slayer creatures, skills, e
 be looked at, though they still do not count). Profession: two cards with a picture, a number, the name and the sentence;
 the badges and pictures are in `profession-badge.ts`. Cave choice: a slice of each cave from the cave art, and what it gives
 as cells. Cake: dish cells over the backpack, pick and then put on the table.
+
+**V5, catalogue, hats and achievements (2026-12-31).** All three are picture grids with a detail panel. The catalogue
+has no coverings (they are not in its stock), so no swatches. The hat box has the farmer wearing the picked hat, a
+tick on the worn one, and shirts and trousers behind a Clothes tab (Tab key). Achievements are hat badges, dark until
+earned, with a coin on the ones for sale, a goal picture and a bar (`progress` in `achievements.ts`). Down from a grid
+reaches the buttons under it (`link-row.ts`).

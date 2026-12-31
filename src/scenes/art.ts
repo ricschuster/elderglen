@@ -681,9 +681,18 @@ export function paintFigure(
   scene: Phaser.Scene,
   key: string,
   look: PlayerLook,
+  hatted = false,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintBody(scene, key, body, personLookOf(look), look.hairStyle);
+  paintBody(
+    scene,
+    key,
+    body,
+    personLookOf(look),
+    look.hairStyle,
+    undefined,
+    hatted,
+  );
 }
 
 /** Another player's figure, with their own face and clothes (note 158). Returns its texture key. */

@@ -308,20 +308,20 @@ await step("requests", async () => {
 });
 
 await step("hat-box-collections", async () => {
-  // Rows are hats, then Achievements, Collections, Requests: try each row.
-  let opened = false;
-  for (let n = 0; n < 12 && !opened; n++) {
-    await overlay("hats");
-    for (let i = 0; i < n; i++) {
-      await p.keyboard.press("ArrowDown");
-      await sleepMs(40);
-    }
-    await p.keyboard.press("Enter");
-    await sleepMs(300);
-    opened = (await active()).includes("collections");
-    if (!opened) await close();
+  // Down off the hat grid reaches Rings, Achievements, Collections, Requests.
+  await overlay("hats");
+  for (const key of [
+    ...Array(8).fill("ArrowDown"),
+    "ArrowRight",
+    "ArrowRight",
+  ]) {
+    await p.keyboard.press(key);
+    await sleepMs(40);
   }
-  if (!opened) throw new Error("no hat box row opened collections");
+  await p.keyboard.press("Enter");
+  await sleepMs(300);
+  if (!(await active()).includes("collections"))
+    throw new Error("the hat box did not open collections");
   await shot("collections-from-hats");
   await close();
 });
