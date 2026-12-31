@@ -856,3 +856,4 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Falling snow** (note 162): approved 2026-12-31 ("snow looks great now!"), after 40 percent more flakes at the owner's wish. Speed on the tablets not measured yet.
 - **Tool swing** (note 150): left and right, then the hoe's, axe's and pickaxe's own views facing up and down. All approved in play, 2026-12-31.
   The watering can gets the same treatment.
+- **Tree shade goes with the tree** (note 164) and **the watering can facing down** (note 150): approved 2026-12-31. Cuthbert's event in rain, with everyone equally bright: approved 2026-12-31.

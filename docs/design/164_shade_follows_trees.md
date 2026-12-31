@@ -1,6 +1,6 @@
 # 164 Tree shade goes when the tree goes
 
-Status: built 2026-12-31, waits on the owner's look. Changes the clump pools of note 125 (step 4 and step 6 T3), on every map that paints them.
+Status: built and approved 2026-12-31. Changes the clump pools of note 125 (step 4 and step 6 T3), on every map that paints them.
 
 ## Why
 
