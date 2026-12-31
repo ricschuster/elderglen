@@ -243,3 +243,9 @@ needs, rewards, place, progress, words), and `JournalScene` draws it; the old te
 are data in `goals.json`. The words are whole sentences that fit two lines; the rest is behind "More". Tab goes round a card's
 pictures for their words. Projects lists every bundle, done ones ticked. A letter not read yet shows only that it waits in
 the mailbox. New marks: `key-updown`, `key-leftright`, `letter`, `letter-open`.
+
+**V8, collections, profession, cave, cake (2026-12-31).** Collections: the total and each category are bars; every
+category opens as cells, bundles by their hall mark, slayer creatures, skills, elderfruit and faces with hearts (friends can
+be looked at, though they still do not count). Profession: two cards with a picture, a number, the name and the sentence;
+the badges and pictures are in `profession-badge.ts`. Cave choice: a slice of each cave from the cave art, and what it gives
+as cells. Cake: dish cells over the backpack, pick and then put on the table.
