@@ -35,10 +35,7 @@ All files are under `src/scenes/`.
 | `valley-map-draw.ts` | (module) | The drawn valley map with its places |
 | `purse.ts` | `Purse` | The money plate with the coin |
 | `pager.ts` | `Pager` | Back and More for long pages |
-| `InfoTabs.ts` | `SocialScene.drawHearts` | Drawn hearts; private today, to be moved into the kit |
-
-Two small pieces are missing and are asked for by many rows below: a shared **progress bar with a number**
-(Skills draws its own) and shared **drawn hearts**.
+| `marks.ts` | `hearts`, `progressBar` | Drawn hearts and a bar with a number (see Kit API) |
 
 ## Ranking
 
@@ -187,6 +184,30 @@ and the key caps `key` (blank, for a letter), `key-wide` (blank, 32x16), `key-ar
 | V12 | Options, saves, guide |
 | V13 | An independent review of every screen against this note, and fixes |
 
+## Kit API
+
+In `src/scenes/marks.ts` unless said. Coordinates are the scene's own, `x`, `y` the left top. Each drawing helper
+returns `{ objects, width, destroy() }`; add `objects` to your own list if the screen redraws.
+
+| Function | What, and an example |
+| --- | --- |
+| `hearts(scene, x, y, filled, total, { unit, slots, part, words })` | Drawn hearts, grey past `total` up to `slots`: `hearts(this, 48, 90, 3, 5, { words: "3 of 5 hearts" })` |
+| `progressBar(scene, x, y, w, value, max, { label, h })` | A bar in a well, 20 high; `label` true or words; `.set(value, max)`: `progressBar(this, 48, 120, 400, 7, 30, { label: true })` |
+| `mark(scene, x, y, name, words, size)` | A picture from the marks sheet with words, size 32 (16, 32, 48, 64): `mark(this, 48, 150, "hungry", "Hungry")` |
+| `tipOn(object, words, { bounds })` | Words for any object on hover and held finger; call `.focus(on)` for the key cursor: `tipOn(cell.hit, "Copper bar").focus(true)` |
+| `dayPips(scene, x, y, left, total, { size, words })` | Day pips, words "2 days left" by default: `dayPips(this, 48, 190, 2, 7)` |
+| `itemNeed(scene, x, y, item, have, need, size)` | Item cell with `have/need` under it (`size` + 24 high), faded when short: `itemNeed(this, 48, 230, "wood", 120, 300)` |
+| `hintLine(scene, "Arrows: move   Esc: close", at)` (`panel.ts`) | Key caps for the keys; `at` is `{ x, y, centre, maxWidth }`; returns a `KeyHelp` with `setText` |
+| `markImage(scene, x, y, name, size)` (`keyhelp.ts`) | The bare picture, centred, no words |
+| `keyboardLast()`, `onInputMode(fn)` (`input-mode.ts`) | Whether the keyboard was the last input, and word of a change |
+
+- Names are `MarkName` (`src/core/marks.ts`, which also has `parseHint` and `barFill`).
+- A thing with words becomes interactive and takes the presses over it. On a row that acts on a tap, give the thing the
+  row's own `pointerup`.
+- The words of a focused thing show only while the keyboard is in use.
+- A help line is written for keys as before, parts two spaces apart. Parts and alternatives about tapping, clicking,
+  dragging or the wheel are dropped; a part with no key stays as plain words.
+
 ## Built
 
 **V2, the set of marks (2026-12-31).** 34 pictures in `art/ui/marks.png` with `marks.json`, every name also a texture
@@ -194,3 +215,6 @@ key; 32 by 16 cells, each picture's own size in `sizes`. `day` is two pictures, 
 `art-source/ui/mark-<name>.png` (edit them with px), written out by `marks_art()` in `scripts/art/export_glimpse.py`.
 Fed is a heaped bowl and hungry an empty one; petted is a hand with a full heart and unpetted a pale hand with a hollow
 one; the three moods differ in mouth and eyes, not only in colour. A letter fits the caps' flat face, pixel rows 2 to 11.
+
+**V1, the shared kit (2026-12-31).** The pieces under "Kit API"; Social and Skills use the hearts and the bar. Every
+written help line, the centred "Enter: yes   Esc: no" ones and the Journal foot are now key caps.
