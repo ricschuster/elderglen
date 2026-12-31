@@ -1214,3 +1214,12 @@ are 3, 6, 10, 6 and 3, so the average is unchanged. Change per step: rare fish w
 chance 8%, each creature drop chance 8%. A chance that a very good day would push past 1 is left
 alone. The market lantern's rare fish lift multiplies on top. A food or drink luck effect adds one
 step for that player only, even on a very good day ("Cooking").
+
+## Falling rain (note 161, built 2026-12-31, placeholders)
+
+`RAIN` in `src/core/rainfall.ts`.
+
+- Rain: 11 drops per 100 by 100 px of the landing region, 230 px a second, slant 0.25, streak 10 px high.
+- Storm: 18 drops, 320 px a second, slant 0.5, streak 12 px.
+- Fall height 90 px, speed spread 12%, splash 180 ms in 3 frames at 70% of landings, rest 40 ms.
+- Landing margin past the view 16 px, at most 900 drops.

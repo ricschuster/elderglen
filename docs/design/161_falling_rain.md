@@ -1,6 +1,6 @@
 # 161 Falling rain
 
-Status: being built 2026-12-31.
+Status: built 2026-12-31, waiting on the owner's look.
 
 ## Why
 
@@ -27,3 +27,19 @@ Stardew also shows falling streaks and small ground splashes (from memory, not c
 Not included: falling snow on snowy days. That is a question for the owner.
 
 ## Built
+
+Built 2026-12-31.
+
+- `src/core/rainfall.ts` holds the maths and the numbers (`RAIN`, listed in `07_tuning_numbers.md`). Drops are fixed in the
+  world and wrapped round a region a little larger than the view. A drop takes a new seeded spot each time it falls.
+- `src/scenes/rainfall.ts` draws them: one streak and one splash sprite per drop, textures made in code. The pool grows only
+  if the view does. Nothing lands on water as a splash (a ring shows instead) or off the built map.
+- Depths (`src/scenes/depth.ts`): streaks at 999.5, over the rain cast (998, 999) and under the night layer (1000), so they
+  keep their contrast by day and lamps light them at night. Splashes and rings at 8, over ground marks and under anything
+  that stands.
+- The farm scene updates it with the rain cast, so the carpenter's placement view has rain too. Outdoor heart events have
+  it as well.
+- `node scripts/playtest/rain-look.mjs <dir>` takes the pictures and checks the sprite counts.
+
+Left: heart events have no daytime rain colour (they had none before), so the rain falls there over the sunny colours.
+The cost on the tablets is not measured (about 370 drops at rain and 620 in a storm in a 1280 by 720 window at 100% zoom).
