@@ -24,7 +24,7 @@ import { GEM_ITEMS } from "../core/gems";
 import { creatureTexture } from "./art-creatures";
 import { fitIcon } from "./icon-fit";
 import { markImage } from "./keyhelp";
-import { dayPips, mark, progressBar, tipOn } from "./marks";
+import { mark, progressBar, tipOn } from "./marks";
 import { coinNumber } from "./row-bits";
 import { itemCell } from "./ui-items";
 
@@ -239,21 +239,13 @@ export class OrdersScene extends Phaser.Scene {
       out.push(cell);
     }
 
-    // Pips up to a week; past that they are too many to count, so one pip and the number.
-    if (def.windowDays <= 7)
-      out.push(
-        ...dayPips(this, x + 668, mid - 8, left, def.windowDays, {
-          size: 16,
-          words: days,
-        }).objects,
-      );
-    else
-      out.push(
-        ...mark(this, x + 680, mid - 16, "day-full", days).objects,
-        this.add
-          .text(x + 718, mid - 1, String(left), TEXT.body)
-          .setOrigin(0, 0.5),
-      );
+    // A week of pips does not fit beside the button at a size that reads: one full day and the number.
+    out.push(
+      ...mark(this, x + 680, mid - 16, "day-full", days).objects,
+      this.add
+        .text(x + 718, mid - 1, String(left), TEXT.body)
+        .setOrigin(0, 0.5),
+    );
     if (on) tip.focus(true);
     return out;
   }
