@@ -767,6 +767,11 @@ export class FarmMap {
         }
       }
     }
+    // A door over water is a way in, not water (note 138, the steps of the fisher's hut).
+    for (const e of exits)
+      for (let y = e.y; y < e.y + e.h; y++)
+        for (let x = e.x; x < e.x + e.w; x++) water[y * width + x] = false;
+
     return new FarmMap(
       width,
       height,
