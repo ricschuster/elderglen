@@ -23,13 +23,14 @@ import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT } from "./ui-kit";
+import { INK, TEXT } from "./ui-kit";
 import { iconKey } from "./art";
-import { itemNeed, mark, progressBar, tipOn } from "./marks";
+import { mark, progressBar, tipOn } from "./marks";
+import { itemCell } from "./ui-items";
 
 const ROW_H = 55;
-/** An `itemNeed` of size 32 with its count. */
-const NEED_H = 52;
+/** The side of an ore or coal cell. Its count stands beside it: under it, the row cut it (note 167). */
+const CELL = 32;
 
 /** Words for a span of game minutes, such as "2 h 30 min". */
 function span(minutes: number): string {
@@ -148,7 +149,7 @@ export class FurnaceScene extends Phaser.Scene {
         // Greyed with no word why, while bars of another kind lay in it (note 148, player m9).
         detail: otherKind ? "Take the other bars out first." : undefined,
         draw: (x, y, _w, h, on) =>
-          this.drawRecipe(x, y + (h - NEED_H) / 2, bar, on),
+          this.drawRecipe(x, y + (h - CELL) / 2, bar, on),
         dim:
           g.inventory.count(bar.ore) < orePerBatch(bar) ||
           g.inventory.count(COAL) < coalFor(bar) ||
@@ -265,31 +266,35 @@ export class FurnaceScene extends Phaser.Scene {
   ): { destroy(): void }[] {
     const g = this.state;
     const time = span(smeltMinutes(g.skills, bar.minutes));
-    const ore = itemNeed(
-      this,
-      x + 250,
-      y,
-      bar.ore,
-      g.inventory.count(bar.ore),
-      orePerBatch(bar),
-      32,
-    );
-    const coal = itemNeed(
-      this,
-      x + 340,
-      y,
-      COAL,
-      g.inventory.count(COAL),
-      coalFor(bar),
-      32,
-    );
+    const ore = this.need(x + 250, y, bar.ore, orePerBatch(bar));
+    const coal = this.need(x + 340, y, COAL, coalFor(bar));
     const need = `${orePerBatch(bar)} ${oreName(bar.ore)}, ${coalFor(bar)} coal, ${time}`;
-    const clock = mark(this, x + 430, y + 12, "clock", need);
+    const clock = mark(this, x + 430, y, "clock", need);
     const words = this.add
-      .text(x + 468, y + NEED_H / 2 - 1, time, TEXT.body)
+      .text(x + 468, y + CELL / 2 - 1, time, TEXT.body)
       .setOrigin(0, 0.5);
     if (on) clock.tip.focus(true);
-    return [...ore.objects, ...coal.objects, ...clock.objects, words];
+    return [...ore, ...coal, ...clock.objects, words];
+  }
+
+  /** An ore or coal cell with "have/need" beside it, faded when short, its name on hover. */
+  private need(
+    x: number,
+    y: number,
+    item: string,
+    need: number,
+  ): { destroy(): void }[] {
+    const have = this.state.inventory.count(item);
+    const short = have < need;
+    const cell = itemCell(this, x, y, { item, dimmed: short }, CELL / 16);
+    const count = this.add
+      .text(x + CELL + 4, y + CELL / 2 - 1, `${have}/${need}`, {
+        ...TEXT.number,
+        color: short ? INK.danger : INK.ink,
+      })
+      .setOrigin(0, 0.5);
+    tipOn(cell.hit, itemById(item)?.name ?? item);
+    return [cell, count];
   }
 
   /** What can go into the shipping bin to make room: the stack worth least that sells at all. */
