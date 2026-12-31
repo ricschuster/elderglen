@@ -141,13 +141,16 @@ export class FurnaceScene extends Phaser.Scene {
         ],
       },
     ];
+    let told = false;
     for (const bar of BARS) {
       const otherKind = job !== undefined && job.bar !== bar.id;
+      const first = otherKind && !told;
+      told ||= otherKind;
       rows.push({
         label: bar.name,
         icon: iconKey(bar.id) ?? "",
-        // Greyed with no word why, while bars of another kind lay in it (note 148, player m9).
-        detail: otherKind ? "Take the other bars out first." : undefined,
+        // Greyed with no word why, while bars of another kind lay in it (note 148, player m9). Said once.
+        detail: first ? "Take the other bars out first." : undefined,
         draw: (x, y, _w, h, on) =>
           this.drawRecipe(x, y + (h - CELL) / 2, bar, on),
         dim:

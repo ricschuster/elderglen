@@ -15,8 +15,8 @@ import { itemCell, itemIcon } from "./ui-items";
 
 const CELL = 64;
 const STEP = 72;
-const WORN_Y = 116;
-const PACK_Y = 232;
+const WORN_Y = 132;
+const PACK_Y = 240;
 const PACK_X = 48;
 const COLS = 12;
 /** The worn places: the two rings, then the boots. */

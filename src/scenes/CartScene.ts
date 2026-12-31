@@ -58,6 +58,10 @@ export class CartScene extends Phaser.Scene {
       .setOrigin(0)
       .setScale(VIEW.s)
       .setCrop(0, CUT.y, 328, CUT.h);
+    this.add
+      .rectangle(VIEW.x, VIEW.y, 328 * VIEW.s, CUT.h * VIEW.s, 0, 0)
+      .setOrigin(0)
+      .setStrokeStyle(4, COLOR.ink);
     this.stops = cartDestinations(this.from, this.state.day.clock.day);
     for (const stop of this.stops) {
       const at = this.pinAt(stop, "pin", stop.name);

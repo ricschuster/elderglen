@@ -232,7 +232,7 @@ export class ChestScene extends Phaser.Scene {
       y: 476,
     });
     this.card = [];
-    button(this, 660, 462, 104, 40, "Help", () => this.toggleHelp());
+    button(this, 692, 448, 104, 44, "Help", () => this.toggleHelp());
     this.input.keyboard?.on("keydown-H", () => this.toggleHelp());
     const kb = this.input.keyboard;
     kb?.on("keydown-LEFT", () => this.step(-1, 0));

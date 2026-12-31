@@ -238,7 +238,10 @@ export class FishingScene extends Phaser.Scene {
     this.slots = [];
     this.slotWords = [];
     this.slotAt = -1;
-    this.keys = hintLine(this, "", { x: this.left + 22, y: KEYS_Y });
+    this.keys = hintLine(this, "", {
+      x: this.left + (this.rod.lures > 0 ? 24 : 40),
+      y: KEYS_Y,
+    });
     this.buttons = [];
     this.waiter = button(this, x, ROWS.top, 200, 44, "Wait for the fish", () =>
       this.waitForFish(),

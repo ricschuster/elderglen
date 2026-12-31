@@ -278,6 +278,7 @@ export class FestivalScene extends Phaser.Scene {
   }
 
   private showingPanel(): void {
+    hintLine(this, "Arrows: move   Enter: put or take back   Esc: close");
     const net = currentSession();
     const day = this.state.day.clock.day;
     // In a session the table is the farm's one: it starts as the host has it, and each change is sent.

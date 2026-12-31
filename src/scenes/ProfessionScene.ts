@@ -12,7 +12,7 @@ import { markImage } from "./keyhelp";
 import { picture } from "./pixel-marks";
 import { CARDS } from "./profession-badge";
 import { itemIcon } from "./ui-items";
-import { button, TEXT, INK } from "./ui-kit";
+import { button, COLOR, TEXT, INK } from "./ui-kit";
 
 const SKILL_NAMES = {
   farming: "Farming",
@@ -94,13 +94,13 @@ export class ProfessionScene extends Phaser.Scene {
           .setScale(pic.mark === "coin" ? 6 : 7);
       else markImage(this, at, y, pic.mark, 64);
     });
-    if (card.join)
-      this.add
-        .text(x, y, card.join === "arrow" ? "\u2192" : "+", {
-          ...TEXT.title,
-          color: INK.ink,
-        })
-        .setOrigin(0.5);
+    if (card.join === "arrow") {
+      this.add.rectangle(x - 8, y, 28, 8, COLOR.ink);
+      this.add.triangle(x + 14, y, 0, 0, 0, 24, 16, 12, COLOR.ink);
+    } else if (card.join) {
+      this.add.rectangle(x, y, 20, 8, COLOR.ink);
+      this.add.rectangle(x, y, 8, 20, COLOR.ink);
+    }
   }
 
   private pick(

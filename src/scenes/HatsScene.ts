@@ -6,12 +6,13 @@ import { playerLook } from "../core/mirror";
 import type { GameState } from "../core/save";
 import { frame, hintLine, LIST_BOTTOM } from "./panel";
 import { paintFigure, paintPlayer } from "./art";
+import { wornShape } from "./pack-worn";
 import { STATE_KEY } from "./state";
 import { dispatch, followGuest } from "./guestlive";
 import { CellGrid, detailPanel } from "./item-grid";
 import { linkRow, type LinkRow } from "./link-row";
 import { markImage } from "./keyhelp";
-import { button, COLOR, inset, TEXT } from "./ui-kit";
+import { button, COLOR, inset } from "./ui-kit";
 import type { CellLook } from "./ui-items";
 import {
   garmentPicture,
@@ -207,7 +208,7 @@ export class HatsScene extends Phaser.Scene {
         const p = this.picture(e);
         const image = p
           ? pictureImage(this, x, y, p, 52)
-          : this.add.text(x, y, "No\nhat", TEXT.small).setOrigin(0.5);
+          : wornShape(this, "hat", x, y, undefined);
         if (this.isWorn(e)) {
           const tick = markImage(this, x + 18, y + 18, "tick", 32);
           image.once("destroy", () => tick.destroy());

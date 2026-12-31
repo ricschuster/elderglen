@@ -9,7 +9,7 @@ import { STATE_KEY } from "./state";
 import { button, COLOR, INK, TEXT } from "./ui-kit";
 import { itemCell } from "./ui-items";
 
-const GRID = { x: 36, y: 100, cols: 14, rows: 4, size: 64 };
+const GRID = { x: 48, y: 100, cols: 13, rows: 4, size: 64 };
 
 /**
  * The lost and found box in the village hall (note 110): the things of a player whose cabin the host demolished

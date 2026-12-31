@@ -109,6 +109,10 @@ export class BinScene extends Phaser.Scene {
       () => this.back(),
     );
     this.money = money;
+    const coin = this.add
+      .image(money.x - 18, money.y + 12, picture(this, "mark-coin"))
+      .setScale(2);
+    tipOn(coin, "Your money");
     this.message = message;
     this.pays = this.add.text(48, 424, "", {
       ...TEXT.body,
@@ -316,7 +320,7 @@ export class BinScene extends Phaser.Scene {
 
   private draw(): void {
     const g = this.state;
-    this.money.setText(`Money ${g.money}g`);
+    this.money.setText(`${g.money}g`);
     for (const o of this.drawn.splice(0)) o.destroy();
     const split = settlementSplitText(pendingByPlayer(g.bin.each()));
     this.pays.setText("Tonight");

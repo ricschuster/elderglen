@@ -562,7 +562,7 @@ export class PackScene extends Phaser.Scene {
       [
         farm,
         look.name,
-        `Funds: ${this.state.money} gold`,
+        `${this.state.money}g`,
         dateText(this.state.day.clock.day),
       ].filter(Boolean),
     );
