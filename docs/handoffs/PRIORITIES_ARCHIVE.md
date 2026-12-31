@@ -849,3 +849,5 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   interiors, the farm herd, young fruit trees, and night light in rain and in the mines. All approved, 2026-12-31. The rain's
   colour is fine, but rain must be seen falling: note 161.
 - **Fruit trees fade** with their fruit and shadow when you walk behind them. Approved in play, 2026-12-31.
+- **Falling rain** (note 161): streaks, splashes, storms and rain at night. Approved in play, 2026-12-31. Its speed on the tablets
+  is not measured yet.
