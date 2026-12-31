@@ -56,9 +56,10 @@ export class SkillsScene extends Phaser.Scene {
       `${total} / ${MAX_LEVEL * 5}`,
       TEXT.body,
     );
-    tipOn(sum, `Skill levels: ${total} of ${MAX_LEVEL * 5}`);
+    const rank = `Your title, ${skillTitle(total)}, grows with your skill levels.\nSkill levels: ${total} of ${MAX_LEVEL * 5}`;
+    const head = [tipOn(title, rank), tipOn(sum, rank)];
     /** The words the arrow keys step through: a line a skill, then the foot. */
-    const lines: Tip[][] = [];
+    const lines: Tip[][] = [[head[0]!]];
     skillRows(g.skills).forEach((row, i) => {
       const y = ROW_Y + i * ROW_STEP;
       const tips: Tip[] = [
