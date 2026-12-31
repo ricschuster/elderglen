@@ -22,7 +22,7 @@ import {
   scoreTable,
 } from "../core/showing";
 import { clockText } from "../core/clock";
-import { footWords, frame, fullPanel, Menu } from "./panel";
+import { frame, fullPanel, Menu, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { currentSession } from "../net/session";
 import type { ScreenRef } from "../core/screens";
@@ -110,12 +110,7 @@ export class FestivalScene extends Phaser.Scene {
     this.input.keyboard?.on("keydown-ENTER", () => {
       if (!this.inside) go();
     });
-    this.add
-      .text(480, 484, footWords("Enter: yes   Esc: no"), {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      })
-      .setOrigin(0.5);
+    hintLine(this, "Enter: yes   Esc: no", { y: 472, centre: true });
     this.asking = [yes, no].flat();
   }
 

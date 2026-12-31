@@ -4,6 +4,7 @@ import { hallMark } from "./hall-mark";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
+import { KeyHelp } from "./keyhelp";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { titleZoom } from "../core/titleview";
 import { dragFirst, isDrag } from "../core/dragscroll";
@@ -155,15 +156,21 @@ export function hintY(scene: Phaser.Scene): number {
 export const footWords = (text: string): string =>
   deviceWords(text, loadDeviceSettings().profile === "touch");
 
-/** The line of keys at the foot of a screen. */
+/**
+ * The line of keys at the foot of a screen, as key caps (note 167). `at` moves it off the usual
+ * place; `centre` makes `x` its middle.
+ */
 export function hintLine(
   scene: Phaser.Scene,
   text: string,
-): Phaser.GameObjects.Text {
-  return scene.add.text(48, hintY(scene), footWords(text), {
-    ...TEXT.body,
-    color: INK.inkSoft,
-  });
+  at: { x?: number; y?: number; centre?: boolean; maxWidth?: number } = {},
+): KeyHelp {
+  return new KeyHelp(
+    scene,
+    at.x ?? (at.centre ? MENU_W / 2 : 48),
+    at.y ?? hintY(scene),
+    at,
+  ).setText(text);
 }
 
 export interface MenuOptions {

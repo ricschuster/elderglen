@@ -21,6 +21,7 @@ import { currentSession, HostSession, sendWorldIntent } from "../net/session";
 import { buildRuleLabel, buildRuleOf, nextBuildRule } from "../core/buildrule";
 import { escTaken, takeEsc } from "./escape";
 import { frame } from "./panel";
+import { hearts as heartRow } from "./marks";
 import { addPortrait } from "./portrait";
 import { paintOther } from "./art";
 import { tintForSlot } from "./remoteplayers";
@@ -318,18 +319,9 @@ export class SocialScene extends Phaser.Scene {
     unit = 3,
     part = 0,
   ): void {
-    for (let h = 0; h < 10; h++) {
-      const key =
-        h < n ? "ui-heart-full" : h < cap ? "ui-heart-empty" : "ui-heart-grey";
-      const at = x + h * (7 * unit + unit);
-      add(icon(this, at, y, key, unit));
-      // The next heart fills from the left, past its outline at once, so a first talk or gift shows.
-      if (h === n && h < cap && part > 0) {
-        const next = icon(this, at, y, "ui-heart-full", unit);
-        const w = 1 + Math.ceil((next.frame.width - 2) * part);
-        add(next.setCrop(0, 0, w, next.frame.height));
-      }
-    }
+    for (const o of heartRow(this, x, y, n, cap, { unit, part, slots: 10 })
+      .objects)
+      add(o);
   }
 
   private box(

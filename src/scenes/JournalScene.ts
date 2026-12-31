@@ -16,7 +16,7 @@ import {
 import { currentGoal, openGoals, pinGoal } from "../core/goals";
 import { isDrag } from "../core/dragscroll";
 import type { GameState } from "../core/save";
-import { closeWindow, footWords, frame } from "./panel";
+import { closeWindow, frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
 import { button, COLOR, inset, TEXT } from "./ui-kit";
@@ -53,7 +53,7 @@ export class JournalScene extends Phaser.Scene {
   /** A request waiting on the yes or no after Cancel. */
   private confirming: string | undefined;
   private drag = { y: 0, top: 0, moved: false };
-  private more!: Phaser.GameObjects.Text;
+  private more!: ReturnType<typeof hintLine>;
 
   constructor() {
     super("journal");
@@ -85,10 +85,7 @@ export class JournalScene extends Phaser.Scene {
       this.tabs.push({ ring, key: s.key });
     });
     inset(this, 44, 88, 872, 352);
-    this.more = this.add.text(48, 450, "", {
-      ...TEXT.small,
-      wordWrap: { width: 740 },
-    });
+    this.more = hintLine(this, "", { y: 452 });
     const kb = this.input.keyboard;
     kb?.on("keydown-J", () => this.close());
     kb?.on("keydown-LEFT", () => this.step(-1));
@@ -306,11 +303,9 @@ export class JournalScene extends Phaser.Scene {
       y += obj.height + LINE_GAP;
     }
     this.more.setText(
-      footWords(
-        this.lines.length > this.rows.length
-          ? `Drag, Up and Down, or the wheel: scroll (${this.top + 1} of ${this.lines.length})   Left and Right: section   J or Esc: close${hint}`
-          : `Left and Right: section   J or Esc: close${hint}`,
-      ),
+      this.lines.length > this.rows.length
+        ? `Drag, Up and Down, or the wheel: scroll (${this.top + 1} of ${this.lines.length})   Left and Right: section   J or Esc: close${hint}`
+        : `Left and Right: section   J or Esc: close${hint}`,
     );
   }
 

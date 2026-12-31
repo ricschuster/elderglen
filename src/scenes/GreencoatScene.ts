@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import { GREENCOAT_LINES, hearGreencoat } from "../core/camp";
 import type { GameState } from "../core/save";
-import { footWords, frame } from "./panel";
+import { frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -27,12 +27,7 @@ export class GreencoatScene extends Phaser.Scene {
         wordWrap: { width: 760 },
       })
       .setOrigin(0.5, 0);
-    this.add
-      .text(480, 486, footWords("Esc: close"), {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      })
-      .setOrigin(0.5);
+    hintLine(this, "Esc: close", { y: 474, centre: true });
     this.input.keyboard?.on("keydown-ENTER", () => this.close());
   }
 

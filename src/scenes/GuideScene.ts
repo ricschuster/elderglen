@@ -29,7 +29,7 @@ export class GuideScene extends Phaser.Scene {
   private state!: GameState;
   private menu!: Menu;
   private detail: { destroy(): void }[] = [];
-  private hint!: Phaser.GameObjects.Text;
+  private hint!: ReturnType<typeof hintLine>;
   private cats: GuideCategory[] = [];
   /** The category whose entries are open, or undefined for the category list. */
   private open: GuideCategory | undefined;

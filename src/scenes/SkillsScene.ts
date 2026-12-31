@@ -3,9 +3,10 @@ import type { GameState } from "../core/save";
 import { professionById } from "../core/professions";
 import { skillExtras } from "../core/menupages";
 import { MAX_LEVEL, skillRows, skillTitle, totalLevels } from "../core/skills";
-import { closeWindow, footWords, frame } from "./panel";
+import { closeWindow, frame, hintLine } from "./panel";
+import { progressBar } from "./marks";
 import { STATE_KEY } from "./state";
-import { COLOR, inset, INK, TEXT } from "./ui-kit";
+import { inset, INK, TEXT } from "./ui-kit";
 
 const NAMES = {
   farming: "Farming",
@@ -41,17 +42,20 @@ export class SkillsScene extends Phaser.Scene {
         `${NAMES[row.skill]}  level ${row.level}${pro ? `  ${pro.name}` : ""}${top ? `, ${top.name}` : ""}`,
         TEXT.title,
       );
-      const bar = 600;
-      inset(this, 48, y + 34, bar, 20);
-      const share = row.next === undefined ? 1 : Math.min(row.xp / row.next, 1);
-      this.add
-        .rectangle(52, y + 38, (bar - 8) * share, 12, COLOR.good, 1)
-        .setOrigin(0);
-      const detail =
-        row.level >= MAX_LEVEL
-          ? `${row.xp} XP, top level`
-          : `${row.xp} of ${row.next} XP to level ${row.level + 1}`;
-      this.add.text(48 + bar + 16, y + 32, detail, TEXT.small);
+      const full = row.next === undefined || row.level >= MAX_LEVEL;
+      progressBar(
+        this,
+        48,
+        y + 34,
+        600,
+        full ? 1 : row.xp,
+        full ? 1 : row.next!,
+        {
+          label: full
+            ? `${row.xp} XP, top level`
+            : `${row.xp} of ${row.next} XP to level ${row.level + 1}`,
+        },
+      );
     });
     this.add.text(48, 386, skillExtras(g).join("     "), {
       ...TEXT.body,
@@ -62,11 +66,10 @@ export class SkillsScene extends Phaser.Scene {
     this.add.text(
       56,
       418,
-      footWords(
-        "Farming grows when you harvest crops and care for animals. Hoeing, planting and watering give no XP. Better farming means better crops, better foraging better forage. Better mining means more ore, better fishing bigger fish, better combat more health. Tools cost less energy as you improve.   Esc: close",
-      ),
+      "Farming grows when you harvest crops and care for animals. Hoeing, planting and watering give no XP. Better farming means better crops, better foraging better forage. Better mining means more ore, better fishing bigger fish, better combat more health. Tools cost less energy as you improve.",
       { ...TEXT.small, wordWrap: { width: 848 }, lineSpacing: 0 },
     );
+    hintLine(this, "Esc: close", { x: 780, y: 56 });
   }
 
   private close(): void {

@@ -4,7 +4,7 @@ import { festivalToday } from "../core/festivals";
 import { forecastWords } from "../core/roadnews";
 import type { GameState } from "../core/save";
 import { STATE_KEY } from "./state";
-import { footWords, fullPanel } from "./panel";
+import { fullPanel, hintLine } from "./panel";
 import { button, TEXT, INK } from "./ui-kit";
 
 /**
@@ -30,12 +30,7 @@ export class BedScene extends Phaser.Scene {
       .setOrigin(0.5);
     button(this, 230, 310, 220, 60, "Yes", () => this.close(true));
     button(this, 510, 310, 220, 60, "No", () => this.close(false));
-    this.add
-      .text(480, 484, footWords("Enter: yes   Esc: no"), {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      })
-      .setOrigin(0.5);
+    hintLine(this, "Enter: yes   Esc: no", { y: 472, centre: true });
     const kb = this.input.keyboard;
     kb?.on("keydown-ENTER", () => this.close(true));
     kb?.on("keydown-ESC", () => this.close(false));

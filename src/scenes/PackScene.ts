@@ -85,7 +85,7 @@ export class PackScene extends Phaser.Scene {
   private flash: string | undefined;
   private splitBtn!: UiButton;
   private trashBtn!: UiButton;
-  private hint!: Phaser.GameObjects.Text;
+  private hint!: ReturnType<typeof hintLine>;
   private homeBtn!: UiButton;
   private dragIcon!: Phaser.GameObjects.Image;
   /** A mouse press on a stack, not yet a drag until the pointer moves a few pixels. */

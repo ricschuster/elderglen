@@ -38,7 +38,7 @@ export class DebugScene extends Phaser.Scene {
   private state!: GameState;
   private message!: Phaser.GameObjects.Text;
   private money!: Phaser.GameObjects.Text;
-  private hint!: Phaser.GameObjects.Text;
+  private hint!: ReturnType<typeof hintLine>;
   private group: GroupId = "items";
   /** The lists opened over the group's own, the last one shown. */
   private stack: Page[] = [];

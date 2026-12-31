@@ -48,7 +48,7 @@ export class CollectionsScene extends Phaser.Scene {
   private detail: { destroy(): void }[] = [];
   private listY = 0;
   private top!: Phaser.GameObjects.Text;
-  private note!: Phaser.GameObjects.Text;
+  private note!: ReturnType<typeof hintLine>;
   /** The category whose missing list is open, or undefined for the overview. */
   private open: CategoryProgress | undefined;
 

@@ -52,7 +52,7 @@ export class OptionsScene extends Phaser.Scene {
   private settings!: Settings;
   private menu!: Menu;
   private message!: Phaser.GameObjects.Text;
-  private hint!: Phaser.GameObjects.Text;
+  private hint!: ReturnType<typeof hintLine>;
   /** Back to the list from the controls page; "Close" on the list itself. */
   private back!: UiButton;
   private page: "main" | "controls" = "main";

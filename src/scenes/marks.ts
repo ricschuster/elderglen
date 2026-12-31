@@ -1,0 +1,287 @@
+/**
+ * The visual screens' shared pieces (note 167, "Kit API"). Every helper makes plain objects in the
+ * scene's own coordinates and returns them, so a screen that redraws can add them to its own list.
+ */
+import Phaser from "phaser";
+import { barFill, type MarkName } from "../core/marks";
+import { MENU_H, MENU_W } from "../core/view";
+import { itemTip } from "../core/itemtip";
+import { keyboardLast, onInputMode } from "./input-mode";
+import { markImage } from "./keyhelp";
+import { Tooltip } from "./tooltip";
+import { COLOR, icon, INK, inset, TEXT, UNIT } from "./ui-kit";
+import { itemCell } from "./ui-items";
+
+type Obj = Phaser.GameObjects.GameObject;
+type Words = string | (() => string | undefined);
+const LONG_PRESS_MS = 450;
+
+export interface Drawn {
+  objects: Obj[];
+  /** How far right of `x` the piece reaches. */
+  width: number;
+  destroy(): void;
+}
+
+function drawn(objects: Obj[], width: number): Drawn {
+  return { objects, width, destroy: () => objects.forEach((o) => o.destroy()) };
+}
+
+export interface Tip {
+  /** Show or hide the words for the key cursor; nothing shows while a pointer is in use. */
+  focus(on: boolean): void;
+}
+
+export interface TipOptions {
+  /** For a screen that is not a 960 by 540 menu box, as the HUD. */
+  bounds?: () => { w: number; h: number };
+}
+
+/** One tip box a scene, and whose words are in it. */
+const boxes = new WeakMap<Phaser.Scene, { tip: Tooltip; owner?: Obj }>();
+
+function boxOf(scene: Phaser.Scene) {
+  let b = boxes.get(scene);
+  // A screen that redraws by clearing its objects takes the box with it.
+  if (!b || !b.tip.objects[0]!.scene) {
+    b = { tip: new Tooltip(scene) };
+    boxes.set(scene, b);
+  }
+  return b;
+}
+
+/**
+ * Words for any game object: on mouse hover, on a held finger and, through `focus`, on the key
+ * cursor. The object is made interactive if it is not yet (a Container needs its own hit area),
+ * and then takes the presses over it.
+ */
+export function tipOn(
+  object: Obj,
+  words: Words,
+  options: TipOptions = {},
+): Tip {
+  const scene = object.scene;
+  if (!object.input) object.setInteractive();
+  let timer: Phaser.Time.TimerEvent | undefined;
+  let focused = false;
+  const open = (finger: boolean) => {
+    const text = typeof words === "string" ? words : words();
+    if (!text || !object.scene) return;
+    const b = (
+      object as Obj & Phaser.GameObjects.Components.GetBounds
+    ).getBounds();
+    const box = boxOf(scene);
+    box.owner = object;
+    box.tip.words(
+      text,
+      { x: b.x, y: b.y, w: b.width, h: b.height },
+      options.bounds?.() ?? { w: MENU_W, h: MENU_H },
+      finger,
+    );
+  };
+  const close = () => {
+    timer?.remove();
+    timer = undefined;
+    const box = boxes.get(scene);
+    if (box?.owner !== object || !box.tip.objects[0]!.scene) return;
+    box.owner = undefined;
+    box.tip.hide();
+  };
+  object.on("pointerover", (p: Phaser.Input.Pointer) => {
+    if (!p.wasTouch) open(false);
+  });
+  object.on("pointerdown", (p: Phaser.Input.Pointer) => {
+    if (!p.wasTouch) return;
+    timer?.remove();
+    timer = scene.time.delayedCall(LONG_PRESS_MS, () => open(true));
+  });
+  object.on("pointerout", close);
+  object.on("pointerup", close);
+  object.on("pointerupoutside", close);
+  const off = onInputMode(() => {
+    if (focused && !keyboardLast()) close();
+  });
+  object.once(Phaser.GameObjects.Events.DESTROY, () => {
+    off();
+    close();
+  });
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
+  return {
+    focus(on) {
+      focused = on;
+      if (on && keyboardLast()) open(false);
+      else close();
+    },
+  };
+}
+
+/** A picture from the marks sheet, its left top at (x, y), with its words. */
+export function mark(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  name: MarkName,
+  words: Words,
+  size = 32,
+): Drawn & { image: Obj; tip: Tip } {
+  const width = name === "key-wide" ? size * 2 : size;
+  const image = markImage(scene, x + width / 2, y + size / 2, name, size);
+  return { ...drawn([image], width), image, tip: tipOn(image, words) };
+}
+
+/** An invisible box over a piece made of several pictures, to carry its words. */
+function zone(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): Phaser.GameObjects.Zone {
+  return scene.add.zone(x, y, w, h).setOrigin(0);
+}
+
+export interface HeartsOptions {
+  /** Units per art pixel: 3 in rows, 4 on a detail page. */
+  unit?: number;
+  /** Hearts drawn; those past `total` are grey. Defaults to `total`. */
+  slots?: number;
+  /** 0 to 1 of the next heart. */
+  part?: number;
+  words?: Words;
+}
+
+/** Drawn hearts: `filled` of `total`. */
+export function hearts(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  filled: number,
+  total: number,
+  options: HeartsOptions = {},
+): Drawn & { tip?: Tip } {
+  const { unit = 3, slots = total, part = 0, words } = options;
+  const objects: Obj[] = [];
+  const step = 8 * unit;
+  for (let h = 0; h < slots; h++) {
+    const key =
+      h < filled
+        ? "ui-heart-full"
+        : h < total
+          ? "ui-heart-empty"
+          : "ui-heart-grey";
+    const at = x + h * step;
+    objects.push(icon(scene, at, y, key, unit));
+    // The next heart fills from the left, past its outline at once, so a first talk or gift shows.
+    if (h === filled && h < total && part > 0) {
+      const next = icon(scene, at, y, "ui-heart-full", unit);
+      const w = 1 + Math.ceil((next.frame.width - 2) * part);
+      objects.push(next.setCrop(0, 0, w, next.frame.height));
+    }
+  }
+  const width = slots * step - unit;
+  if (words === undefined) return drawn(objects, width);
+  const over = zone(scene, x, y, width, 7 * unit);
+  objects.push(over);
+  return { ...drawn(objects, width), tip: tipOn(over, words) };
+}
+
+export interface BarOptions {
+  /** A number after the bar: `true` is "value / max", or give the words. */
+  label?: boolean | string;
+  /** Height in units. */
+  h?: number;
+}
+
+/** A bar in a sunken well, `w` units wide, filled to `value` of `max`. */
+export function progressBar(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  w: number,
+  value: number,
+  max: number,
+  options: BarOptions = {},
+): Drawn & { set(value: number, max: number): void } {
+  const { label, h = 20 } = options;
+  const inner = w - 2 * UNIT;
+  const well = inset(scene, x, y, w, h);
+  const fill = scene.add
+    .rectangle(x + UNIT, y + UNIT, inner, h - 2 * UNIT, COLOR.good)
+    .setOrigin(0);
+  const number =
+    label === undefined || label === false
+      ? undefined
+      : scene.add.text(x + w + 16, y + h / 2, "", TEXT.small).setOrigin(0, 0.5);
+  const set = (v: number, m: number) => {
+    const n = barFill(v, m, inner);
+    fill.setVisible(n > 0).setSize(n, h - 2 * UNIT);
+    number?.setText(typeof label === "string" ? label : `${v} / ${m}`);
+  };
+  set(value, max);
+  const objects: Obj[] = [well, fill, ...(number ? [number] : [])];
+  const width = w + (number ? 16 + number.width : 0);
+  return { ...drawn(objects, width), set };
+}
+
+export interface PipOptions {
+  /** Each pip's side: 16 or 32. */
+  size?: number;
+  /** Defaults to "2 days left". */
+  words?: Words;
+}
+
+/** A row of day pips: `left` full ones of `total`. */
+export function dayPips(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  left: number,
+  total: number,
+  options: PipOptions = {},
+): Drawn & { tip: Tip } {
+  const { size = 32, words = `${left} ${left === 1 ? "day" : "days"} left` } =
+    options;
+  const objects: Obj[] = [];
+  for (let i = 0; i < total; i++) {
+    const full = i < left;
+    const name = full ? "day-full" : "day-empty";
+    const at = x + i * size + size / 2;
+    const pip = markImage(scene, at, y + size / 2, name, size);
+    if (full && pip instanceof Phaser.GameObjects.Rectangle)
+      pip.setFillStyle(COLOR.gold);
+    objects.push(pip);
+  }
+  const width = total * size;
+  const over = zone(scene, x, y, width, size);
+  objects.push(over);
+  return { ...drawn(objects, width), tip: tipOn(over, words) };
+}
+
+/**
+ * An item's cell with "have/need" under it, faded when short, its name on hover. `size` is the
+ * cell's side (a multiple of 16); the whole piece is 24 units taller.
+ */
+export function itemNeed(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  item: string,
+  have: number,
+  need: number,
+  size = 64,
+): Drawn & { tip: Tip } {
+  const short = have < need;
+  const before = scene.children.length;
+  const cell = itemCell(scene, x, y, { item, dimmed: short }, size / 16);
+  scene.add
+    .text(x + size / 2, y + size, `${have}/${need}`, {
+      ...TEXT.number,
+      color: short ? INK.danger : INK.ink,
+    })
+    .setOrigin(0.5, 0);
+  const objects = scene.children.list.slice(before);
+  return {
+    ...drawn(objects, size),
+    tip: tipOn(cell.hit, () => itemTip(item)?.name),
+  };
+}

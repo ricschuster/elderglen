@@ -6,7 +6,7 @@ import { isOre } from "../core/ore";
 import { isToolId } from "../core/toolitems";
 import { sellMultiplier } from "../core/professions";
 import type { GameState } from "../core/save";
-import { footWords, frame, hintLine } from "./panel";
+import { frame, hintLine } from "./panel";
 import { pendingByPlayer, settlementSplitText } from "../core/settlementsplit";
 import {
   currentSession,
@@ -553,17 +553,10 @@ export class BinScene extends Phaser.Scene {
     key(496, 330, 92, "Ship", () => this.confirm());
     key(592, 330, 92, "Cancel", () => this.closePrompt());
     add(
-      this.add
-        .text(
-          480,
-          364,
-          footWords("Up and down: change   Enter: ship   Esc: cancel"),
-          {
-            ...TEXT.body,
-            color: INK.inkSoft,
-          },
-        )
-        .setOrigin(0.5),
+      hintLine(this, "Up and down: change   Enter: ship   Esc: cancel", {
+        y: 352,
+        centre: true,
+      }),
     );
   }
 }

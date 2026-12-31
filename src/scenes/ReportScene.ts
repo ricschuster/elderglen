@@ -9,7 +9,7 @@ import { engagedWith, marriageReportLines } from "../core/playermarriage";
 import { engagedReportLine } from "../core/courtship";
 import { currentSession, HostSession, playerNameOf } from "../net/session";
 import { STATE_KEY } from "./state";
-import { footWords, fullPanel } from "./panel";
+import { fullPanel, hintLine } from "./panel";
 import { button, TEXT, INK } from "./ui-kit";
 import { itemIcon } from "./ui-items";
 import { Pager } from "./pager";
@@ -114,12 +114,7 @@ export class ReportScene extends Phaser.Scene {
       notice ? NOTICE_TOP : NEWS_TOP,
     );
     button(this, 360, 412, 240, 52, "Start the day", () => this.close());
-    this.add
-      .text(480, 484, footWords("Enter: start the day"), {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      })
-      .setOrigin(0.5);
+    hintLine(this, "Enter: start the day", { y: 472, centre: true });
     this.input.keyboard?.on("keydown-ENTER", () => this.close());
   }
 
