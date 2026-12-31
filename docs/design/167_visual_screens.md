@@ -1,6 +1,6 @@
 # 167 Visual screens
 
-Status: survey, 2026-12-31. Nothing here is built or ruled yet.
+Status: built and reviewed, 2026-12-31 (rulings and packages below); waits on the owner's look.
 
 The owner wants the text-heavy screens made visual (icons, pictures, slots, bars), the way the shops were in
 [note 153](153_one_shop_screen.md). This note lists what can be reused, ranks every screen, and says what stays
@@ -42,53 +42,53 @@ All files are under `src/scenes/`.
 Ordered by payoff: how much text a picture can take over, how often the player sees it, and how much is
 already there. Size is S (rows of one screen), M (new layout) or L (new layout and new content).
 
-| Scene | What is text now | What could carry it instead | Existing art or component to reuse | New art needed | Size | Text weight |
-| --- | --- | --- | --- | --- | --- | --- |
-| Journal | Goal steps, what is carried, what is missing, place and way, `[+]` and `[-]` marks | A goal card: picture of the goal, item slots with have and need, a small map with a pin, a tick box; one short line of words | `itemCell`, `detailPanel`, `valley-map-draw`, goal line pictures | Goal kind marks (fish, mine, visit) | L | high |
-| Coop and Barn | "young chicken, 0/5 hearts, fine, hungry", long lines for feed, incubator, heater | One card an animal: picture, drawn hearts, hay and hand marks; egg slot with night pips | `animalTexture`, hearts, `slot` | Mood face, hungry and petted marks | M | high |
-| Animals (menu tab) | A list of "name (kind)", outline hearts, "not petted" | The same animal cards as a grid | As above | None beyond Coop and Barn | S | high |
-| Furnace | "5 copper ore, 1 coal, 30 min (you have 25)" | Shop-style rows: bar picture, ore and coal pictures with numbers, a clock; a bar that fills while smelting | `itemRow`, `CounterRow.goods` drawing, progress bar | Small clock mark | S | high |
-| Requests | "Gather 4 Wild grape", "640g. 2 days left." | Item picture and number, coin, day pips, the asker's face | `itemRow`, `addPortrait`, `icon` | None | S | high |
-| Orders | Task sentences, "First time also: a mayonnaise machine" | A card: item picture with a count bar, reward pictures, day pips | `itemIcon`, `buildingIcon`, progress bar | None expected | S | high |
-| Catalogue | 22 rows of furniture names, "0g", "(rug)" | A grid of furniture pictures with a detail panel | `CellGrid`, `detailPanel`, furniture icons | None | S | high |
-| Hats (wardrobe) | A list of hat and clothing names with Wear | A grid of hats beside the farmer wearing the picked one | `CellGrid`, hat icons, the mirror's figure | Icons for worn clothes if any are missing | M | high |
-| Achievements | "Pocketful (not yet) Earn 15,000g Hat: Clay Cap" | A grid of badges, each with its hat picture and a bar to the target | `CellGrid`, hat icons, progress bar | A mark for each kind of goal, or none | M | high |
-| Wall list | "Pebbleback 0 of 30", "Hard Hat. In progress" | Creature picture, a bar with the count, the reward's picture | `creatureTexture`, `itemRow`, progress bar | None | S | high |
-| Collections (missing lists) | Bundle names, creature names, friend names, "farming level 10" as dim rows | Bundle marks, creature silhouettes, faces, skill bars | `CellGrid`, `addPortrait`, `creatureTexture`, the hall's bundle marks | None expected | M | high |
-| Equipment | "Slot 1: empty", "Boots: none", "Defense 0, resist 0 percent" | Ring and boot slots as in the Pack tab, pack rings as cells, shield mark with a number | Pack tab's slots, `itemCell`, `Tooltip` | Shield mark | S | medium |
-| Morning report | One sentence a line, two of them with a picture | A picture on every line (crop, mail, building, animal, coin); short words | `itemIcon`, `buildingIcon`, `icon` | Withered crop mark | S | medium |
-| Fishing panel | Cast and reel instructions, "Bait: none (B fits some...)", "Lures: no lure slot on this rod." | Rod, bait and lure slots; key caps or touch buttons; the instructions only until the first catch | `slot`, `itemIcon`, `Tooltip` | Key cap picture | S | medium |
-| Skills (menu tab) | A paragraph on what raises each skill, "Farmhouse upgrade 3 of 3" | A mark on each bar, a tip for its sources and perks, house pictures | Tool and item icons, `Tooltip`, `buildingIcon` | Five skill marks (or reuse tools) | S | medium |
-| Profession | Two cards with a name and one sentence | A large picture on each card: what it pays more for, plus a "+10%" | Item icons, `inset` | Emblems where no item fits | S | medium |
-| Cave choice | Two paragraphs on bats and mushrooms | A picture of each cave, fruit or mushrooms, night pips | Item icons, cave art | Two small cave vignettes | S | medium |
-| Carpenter, building work | Tiny building marks, "380 wood, 118 stone short", "Move the coop" | A larger picture of the picked building in the middle band | `carpenter-pictures`, `buildingIcon`, shop screen | None expected | S | medium |
-| Harvest Showing table (Festival) | "Copper ore, 0 on the table, 25 in pack", Add, Take back | Nine table slots above the backpack grid; click to move; a star score | `BackpackGrid`, `slot` | Table backdrop (optional) | M | medium |
-| Tailor | "Nothing in your pack fits the spool", text choices | Feed and spool slots, a picture of what comes out, the backpack faded | `BackpackGrid`, `slot`, `itemIcon` | Sewing machine picture | M | medium |
-| Special Items (menu tab) | Name and sentence for each keepsake | A grid of keepsake pictures with a detail panel | `CellGrid`, `detailPanel` | One icon a keepsake without one | S | medium |
-| Cake | Dish names (judged from code), an empty line | Dish slots and the table | `itemCell`, `BackpackGrid` | None | S | medium |
-| Cart | Three stop names | Stops picked on the valley map | `valley-map-draw` | None | S | low |
-| Lift | "Floor 5" rows | A shaft with floor plates and each band's rock | `slot`, mine tiles | None | S | low |
-| Mend | "It takes 300 wood. You have 120." | Wood slot with a bar, a bridge picture | `itemCell`, progress bar | None | S | low |
-| Bed | Forecast as words | The weather picture beside the line | `icon` | None | S | low |
-| Pack offer | "24 things instead of 12" in a question box | A picture of the two backpacks | `slot` | Big backpack picture | S | low |
-| Lost and found | Rows of names (judged from code) | `itemRow` with pictures | `itemRow` | None | S | low |
-| Ledger | Sentences on joined ledgers | Two faces and a coin | `addPortrait`, `Purse` | None | S | low |
-| Pond | "3 of 3 fish", "Empty the pond" sentence | Already slots and pictures; the wanted item could be a slot | `itemCell` | None | S | low |
-| Shipping summary | Lines of goods (already rows with pictures) | A grid with counts and a counting total | `itemCell`, `Purse` | None | S | low |
-| Shipping bin | Price line under the grid | Coin and number on the picked slot | `Tooltip` | None | S | low |
-| Chest | A long key help line | Shorter line, the rest in a help card | `helpCard` | None | S | low |
-| Hall | Bundle description | Already visual | `CellGrid` | None | S | low |
-| Crafting and Cooking | One line about the thing | Already visual | `CellGrid`, `detailPanel` | None | S | low |
-| Shop, Smith, Smithy, Keeper, Trainer, Ring, Market, Fair, Counter | "damage 3", "Join first", one line about the thing | Already note 153; stats could be a mark and a number | `CounterScene` | Damage and defense marks | S | low |
-| Collections (shipped, gallery) | Name and "Not shipped yet." | Already visual | `CellGrid` | None | S | low |
-| Social (menu tab) | Birthday, relation word, gift log | Faces and hearts are there; gift log as item cells with a taste face | `itemCell`, `addPortrait` | Taste faces | S | low |
-| Guide | Entry text | Already has pictures; leave the words | `itemIcon` | None | S | low |
-| Map (menu tab) | Place description and goal | Already a picture | `valley-map-draw` | None | S | low |
-| Glass | One forecast line | Already visual | `icon` | None | S | low |
-| Mirror | Hairstyle name | Already visual | (none) | None | S | low |
-| Saves | Farm, date, money, playtime | A season mark and coin in the card | `icon` | None | S | low |
-| Farm HUD: goal line, news feed, tooltip | Short goal, gain lines, item text | Already pictures; long warnings in the feed could be shorter | (none) | None | S | low |
-| Farm HUD: prompt and tracker | A short prompt; forage arrows (judged from code) | A key cap or use mark in the prompt | `itemIcon` | Key cap picture | S | low |
+| Scene | What is text now | What could carry it instead | Existing art or component to reuse | New art needed | Size | Text weight | After |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Journal | Goal steps, what is carried, what is missing, place and way, `[+]` and `[-]` marks | A goal card: picture of the goal, item slots with have and need, a small map with a pin, a tick box; one short line of words | `itemCell`, `detailPanel`, `valley-map-draw`, goal line pictures | Goal kind marks (fish, mine, visit) | L | high | low |
+| Coop and Barn | "young chicken, 0/5 hearts, fine, hungry", long lines for feed, incubator, heater | One card an animal: picture, drawn hearts, hay and hand marks; egg slot with night pips | `animalTexture`, hearts, `slot` | Mood face, hungry and petted marks | M | high | gone (the room) |
+| Animals (menu tab) | A list of "name (kind)", outline hearts, "not petted" | The same animal cards as a grid | As above | None beyond Coop and Barn | S | high | none |
+| Furnace | "5 copper ore, 1 coal, 30 min (you have 25)" | Shop-style rows: bar picture, ore and coal pictures with numbers, a clock; a bar that fills while smelting | `itemRow`, `CounterRow.goods` drawing, progress bar | Small clock mark | S | high | low |
+| Requests | "Gather 4 Wild grape", "640g. 2 days left." | Item picture and number, coin, day pips, the asker's face | `itemRow`, `addPortrait`, `icon` | None | S | high | none |
+| Orders | Task sentences, "First time also: a mayonnaise machine" | A card: item picture with a count bar, reward pictures, day pips | `itemIcon`, `buildingIcon`, progress bar | None expected | S | high | low |
+| Catalogue | 22 rows of furniture names, "0g", "(rug)" | A grid of furniture pictures with a detail panel | `CellGrid`, `detailPanel`, furniture icons | None | S | high | none |
+| Hats (wardrobe) | A list of hat and clothing names with Wear | A grid of hats beside the farmer wearing the picked one | `CellGrid`, hat icons, the mirror's figure | Icons for worn clothes if any are missing | M | high | none |
+| Achievements | "Pocketful (not yet) Earn 15,000g Hat: Clay Cap" | A grid of badges, each with its hat picture and a bar to the target | `CellGrid`, hat icons, progress bar | A mark for each kind of goal, or none | M | high | low |
+| Wall list | "Pebbleback 0 of 30", "Hard Hat. In progress" | Creature picture, a bar with the count, the reward's picture | `creatureTexture`, `itemRow`, progress bar | None | S | high | low |
+| Collections (missing lists) | Bundle names, creature names, friend names, "farming level 10" as dim rows | Bundle marks, creature silhouettes, faces, skill bars | `CellGrid`, `addPortrait`, `creatureTexture`, the hall's bundle marks | None expected | M | high | low |
+| Equipment | "Slot 1: empty", "Boots: none", "Defense 0, resist 0 percent" | Ring and boot slots as in the Pack tab, pack rings as cells, shield mark with a number | Pack tab's slots, `itemCell`, `Tooltip` | Shield mark | S | medium | none |
+| Morning report | One sentence a line, two of them with a picture | A picture on every line (crop, mail, building, animal, coin); short words | `itemIcon`, `buildingIcon`, `icon` | Withered crop mark | S | medium | low |
+| Fishing panel | Cast and reel instructions, "Bait: none (B fits some...)", "Lures: no lure slot on this rod." | Rod, bait and lure slots; key caps or touch buttons; the instructions only until the first catch | `slot`, `itemIcon`, `Tooltip` | Key cap picture | S | medium | low, medium before the first catch |
+| Skills (menu tab) | A paragraph on what raises each skill, "Farmhouse upgrade 3 of 3" | A mark on each bar, a tip for its sources and perks, house pictures | Tool and item icons, `Tooltip`, `buildingIcon` | Five skill marks (or reuse tools) | S | medium | none |
+| Profession | Two cards with a name and one sentence | A large picture on each card: what it pays more for, plus a "+10%" | Item icons, `inset` | Emblems where no item fits | S | medium | low |
+| Cave choice | Two paragraphs on bats and mushrooms | A picture of each cave, fruit or mushrooms, night pips | Item icons, cave art | Two small cave vignettes | S | medium | low |
+| Carpenter, building work | Tiny building marks, "380 wood, 118 stone short", "Move the coop" | A larger picture of the picked building in the middle band | `carpenter-pictures`, `buildingIcon`, shop screen | None expected | S | medium | low |
+| Harvest Showing table (Festival) | "Copper ore, 0 on the table, 25 in pack", Add, Take back | Nine table slots above the backpack grid; click to move; a star score | `BackpackGrid`, `slot` | Table backdrop (optional) | M | medium | low |
+| Tailor | "Nothing in your pack fits the spool", text choices | Feed and spool slots, a picture of what comes out, the backpack faded | `BackpackGrid`, `slot`, `itemIcon` | Sewing machine picture | M | medium | none |
+| Special Items (menu tab) | Name and sentence for each keepsake | A grid of keepsake pictures with a detail panel | `CellGrid`, `detailPanel` | One icon a keepsake without one | S | medium | low |
+| Cake | Dish names (judged from code), an empty line | Dish slots and the table | `itemCell`, `BackpackGrid` | None | S | medium | low |
+| Cart | Three stop names | Stops picked on the valley map | `valley-map-draw` | None | S | low | none |
+| Lift | "Floor 5" rows | A shaft with floor plates and each band's rock | `slot`, mine tiles | None | S | low | none |
+| Mend | "It takes 300 wood. You have 120." | Wood slot with a bar, a bridge picture | `itemCell`, progress bar | None | S | low | none |
+| Bed | Forecast as words | The weather picture beside the line | `icon` | None | S | low | none |
+| Pack offer | "24 things instead of 12" in a question box | A picture of the two backpacks | `slot` | Big backpack picture | S | low | none |
+| Lost and found | Rows of names (judged from code) | `itemRow` with pictures | `itemRow` | None | S | low | none |
+| Ledger | Sentences on joined ledgers | Two faces and a coin | `addPortrait`, `Purse` | None | S | low | low |
+| Pond | "3 of 3 fish", "Empty the pond" sentence | Already slots and pictures; the wanted item could be a slot | `itemCell` | None | S | low | low |
+| Shipping summary | Lines of goods (already rows with pictures) | A grid with counts and a counting total | `itemCell`, `Purse` | None | S | low | none |
+| Shipping bin | Price line under the grid | Coin and number on the picked slot | `Tooltip` | None | S | low | none |
+| Chest | A long key help line | Shorter line, the rest in a help card | `helpCard` | None | S | low | none |
+| Hall | Bundle description | Already visual | `CellGrid` | None | S | low | low |
+| Crafting and Cooking | One line about the thing | Already visual | `CellGrid`, `detailPanel` | None | S | low | low |
+| Shop, Smith, Smithy, Keeper, Trainer, Ring, Market, Fair, Counter | "damage 3", "Join first", one line about the thing | Already note 153; stats could be a mark and a number | `CounterScene` | Damage and defense marks | S | low | low |
+| Collections (shipped, gallery) | Name and "Not shipped yet." | Already visual | `CellGrid` | None | S | low | low |
+| Social (menu tab) | Birthday, relation word, gift log | Faces and hearts are there; gift log as item cells with a taste face | `itemCell`, `addPortrait` | Taste faces | S | low | low |
+| Guide | Entry text | Already has pictures; leave the words | `itemIcon` | None | S | low | medium (entries are text) |
+| Map (menu tab) | Place description and goal | Already a picture | `valley-map-draw` | None | S | low | low |
+| Glass | One forecast line | Already visual | `icon` | None | S | low | low |
+| Mirror | Hairstyle name | Already visual | (none) | None | S | low | none |
+| Saves | Farm, date, money, playtime | A season mark and coin in the card | `icon` | None | S | low | low |
+| Farm HUD: goal line, news feed, tooltip | Short goal, gain lines, item text | Already pictures; long warnings in the feed could be shorter | (none) | None | S | low | low |
+| Farm HUD: prompt and tracker | A short prompt; forage arrows (judged from code) | A key cap or use mark in the prompt | `itemIcon` | Key cap picture | S | low | none |
 
 `Menu` is only the tab frame and is already icons. `Counter` is the shop screen itself.
 
@@ -110,6 +110,20 @@ owner ruling, so no row above counts on it.
 | Item descriptions in tooltips and detail panels | Read only when asked for |
 | `Shrine` | One line under a picture |
 | Witch test, Debug, Gallery art viewer | Not for players, or not part of this survey |
+
+### What stays as words after the build
+
+"After" in the table: *none* is titles, names and button words only; *low* is a line or two.
+
+| Words | Why they stay |
+| --- | --- |
+| The one or two lines on a goal, a building job, a profession and a recipe | A picture says what, not how or for how long |
+| Why a row is refused ("Rabbits need the deluxe coop", "Take a weapon first") | Greyed without a reason was a finding in play (note 148) |
+| The answer line at a screen's foot ("You took the request.") | It is the reply to a press, one line, and gone or replaced by the next |
+| Fishing how-to, until the first catch | Teaches a new player; key caps after that |
+| A keeper's greeting in the shops | Dialogue |
+| Numbers with no mark: immunity in percent on Rings and boots, "Points" at the Showing | No picture says them without words; words on hover |
+| Everything under "Leave as text" | Owner ruling |
 
 ## Not shot
 
@@ -195,7 +209,7 @@ returns `{ objects, width, destroy() }`; add `objects` to your own list if the s
 | `progressBar(scene, x, y, w, value, max, { label, h })` | A bar in a well, 20 high; `label` true or words; `.set(value, max)`: `progressBar(this, 48, 120, 400, 7, 30, { label: true })` |
 | `mark(scene, x, y, name, words, size)` | A picture from the marks sheet with words, size 32 (16, 32, 48, 64): `mark(this, 48, 150, "hungry", "Hungry")` |
 | `tipOn(object, words, { bounds })` | Words for any object on hover and held finger; call `.focus(on)` for the key cursor: `tipOn(cell.hit, "Copper bar").focus(true)` |
-| `dayPips(scene, x, y, left, total, { size, words })` | Day pips, words "2 days left" by default: `dayPips(this, 48, 190, 2, 7)` |
+| `daysNumber(scene, x, mid, left)` (`row-bits.ts`) | A day mark and the number of days left, words on hover: `daysNumber(this, 48, 190, 2)` |
 | `itemNeed(scene, x, y, item, have, need, size)` | Item cell with `have/need` under it (`size` + 24 high), faded when short: `itemNeed(this, 48, 230, "wood", 120, 300)` |
 | `hintLine(scene, "Arrows: move   Esc: close", at)` (`panel.ts`) | Key caps for the keys; `at` is `{ x, y, centre, maxWidth }`; returns a `KeyHelp` with `setText` |
 | `markImage(scene, x, y, name, size)` (`keyhelp.ts`) | The bare picture, centred, no words |
@@ -286,3 +300,10 @@ a missing item). Morning report words are plain, and a test feeds every line cor
 the words and the caps stand inside the frame. Orders days are one mark and a number, furnace counts stand beside the
 cells, pack words on Rings and boots open under the cell, the skill title has words, profession card numbers are tested
 against the rules.
+
+**V13c, the independent review (2026-12-31).** Every screen was shot again (`visual-final-*.png`). In the shops the line of
+words and the key caps share one place at the foot: a said line hides the caps until the next move. Damage and defense are a
+mark on the row and words under the list. Show tokens have a rosette (`mark-token`). Hats are cut to their own box wherever a
+row shows one. Days left are one day mark and a number on the orders, the requests and the journal (`daysNumber` in
+`row-bits.ts`). Greencoat's news and the question about a child use the dialogue box. Each collection has a picture on its
+row; the mend question shows the broken bridge. The heater's picture was judged beside the room's art and kept.
