@@ -1,6 +1,6 @@
 # 166 Windy days
 
-Status: built 2026-12-31, waits on the owner's look. Settled 2026-12-31 (owner: "windy days would be great ... Lets make
+Status: built 2026-12-31. The look is approved for spring and fall; open: no petals in summer, and the wind cannot be heard. Settled 2026-12-31 (owner: "windy days would be great ... Lets make
 those happen").
 
 ## Why

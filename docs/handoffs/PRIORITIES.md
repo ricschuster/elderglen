@@ -9,7 +9,11 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-1. **Design with the owner:** the next build work.
+1. **Three play comments of 2026-12-31, noted and not started** (owner: note them, act next session):
+   - **No petals in summer** on a windy day. Summer has no windy days in play, only through the debug menu's button (note 166).
+   - **The wind cannot be heard** on a windy day (note 166; it is set to 0.5, a storm's to 0.8).
+   - **Footsteps are very faint** as well (note 150, comment 13). Look at both sounds together.
+2. **Design with the owner:** the next build work.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
@@ -21,7 +25,8 @@ In this order. Nothing here blocks the build work above.
 2. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.
    What scripts have already checked is in `PLAYCHECKS.md`.
-3. **Choppable thick woods** (note 165), **windy days** (note 166) and the **tree sway in the wild areas** (end of note 163): all built, wait on the look.
+3. **Choppable thick woods** (note 165): Forest, Mountain, delta. Not looked at yet. Judge: does the ground open up well as you chop in,
+   and is it clear which outer trees stay?
 4. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
 5. **On the tablet:** the control schemes (note 27, SC-188), touch, and the speed of the falling rain and snow (notes 161, 162).
 6. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.

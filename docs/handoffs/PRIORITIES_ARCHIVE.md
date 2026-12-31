@@ -861,3 +861,5 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   little odd, but okay.
 - **Outdoor heart events at night** (note 129): approved 2026-12-31.
 - **Tools facing up** (note 150): watering can, hoe, axe and pickaxe straight on the middle line. Approved 2026-12-31.
+- **Windy days in spring and fall** (note 166): the look approved 2026-12-31. Open: petals in summer and the wind's sound (`PRIORITIES.md`).
+- **Tree sway in the wild areas** (note 163): approved in play, 2026-12-31.
