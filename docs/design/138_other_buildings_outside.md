@@ -601,3 +601,24 @@ picture is drawn; edge exit tags stay.
 Hearthwell too (owner, 2026-12-21): the picture pass records the lots it draws per map
 (`pictureLotAt` in `src/scenes/art-village.ts`), so the twelve building doors and the hall hide
 their tags; edge exits, boards, stalls and the cart keep theirs.
+
+## The fisher's hut meets the lake (owner, 2026-12-31)
+
+Owner, in play: "the fisher's hut looks like it should be on the water, but it's not. Let's fix that and make it actually connect to
+the water so things look right."
+
+**Cause:** the picture has a strip of water painted under its stilts, but the hut stands one to two tiles east of the marsh lake.
+The strip ends in straight cuts on the grass, and its color and movement are not the lake's.
+
+**Design:**
+
+1. **The lake comes to the hut, the hut does not move.** The door, the shop, the path and the heart event marks stay where they are.
+2. The lake's shore moves east to the hut's left side, and a small inlet runs under the front, below the stilts, to just past the
+   right end, where it closes in a rounded, reedy bank. The shore curves like the rest of the lake.
+3. **Real water under the stilts:** the painted strip comes out of the hut's pictures (every season and door state), so the game's own
+   water shows between the posts, with its movement, its seasons, rain and night. The posts stand in it, with a dark line and a
+   small ring where they meet it. The reeds stand in water.
+4. **The steps** lead from the door down to dry ground, over the inlet, so the way in is plain and stays open.
+5. The ground behind the hut stays reachable from the right side. The heart events at the lake (`dock_*` marks) keep dry ground under
+   every mark and path.
+6. The inlet is real lake water for the rules too: it blocks walking, and you can fish in it.
