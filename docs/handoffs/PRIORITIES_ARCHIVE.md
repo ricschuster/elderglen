@@ -843,3 +843,5 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Shopkeepers** (note 153): every named keeper's portrait shows from the first visit, approved.
 - **The winter road and drifts** (note 147, R7): approved; the boot prints painted on the road are taken out.
 - **Footprints that fade** (note 159): built and approved in play, 2026-12-30.
+- **The carpenter's building work** (notes 60 and 160, #1227): building pictures, the house upgrade's words, the silo placed where
+  you like, and placing on the real farm. Approved in play, 2026-12-30.
