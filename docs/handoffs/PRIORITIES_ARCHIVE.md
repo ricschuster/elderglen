@@ -860,3 +860,4 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **The fisher's hut in the lake** (note 138, last section): approved 2026-12-31, kept as is. The owner's one thought: a halfling mound in a lake is a
   little odd, but okay.
 - **Outdoor heart events at night** (note 129): approved 2026-12-31.
+- **Tools facing up** (note 150): watering can, hoe, axe and pickaxe straight on the middle line. Approved 2026-12-31.
