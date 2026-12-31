@@ -14,6 +14,7 @@ import { frame, hintLine, LIST_BOTTOM } from "./panel";
 import { STATE_KEY } from "./state";
 import { CellGrid, detailPanel, DETAIL_W, DETAIL_X } from "./item-grid";
 import { linkRow, type LinkRow } from "./link-row";
+import { Purse } from "./purse";
 import { markImage } from "./keyhelp";
 import { progressBar } from "./marks";
 import { picture } from "./pixel-marks";
@@ -45,10 +46,34 @@ const GOAL: Record<AchievementKind, { mark?: MarkName; item?: string }> = {
   lampsClean: { item: "lantern-box" },
 };
 
+/** The small number that tells apart the goals sharing a picture; none for a goal alone on its picture. */
+const NUMBERED: Partial<Record<AchievementKind, "number" | "all">> = {
+  money: "number",
+  craft: "number",
+  craftAll: "all",
+  shipEach: "number",
+  shipOne: "number",
+  house: "number",
+  requests: "number",
+  fishKinds: "number",
+  fishTotal: "number",
+  fishAll: "all",
+  donate: "number",
+  donateAll: "all",
+};
+
+const short = (n: number): string =>
+  n >= 1_000_000 ? `${n / 1_000_000}M` : n >= 1000 ? `${n / 1000}k` : String(n);
+
+function cellNumber(a: AchievementDef): string {
+  const how = NUMBERED[a.kind];
+  return how === "number" ? short(a.threshold) : how === "all" ? "all" : "";
+}
+
 /**
- * The achievements page and the hatter (notes 38 and 167): a grid of badges, each the hat its
- * goal earns, in colour once earned and a dark shape before, with a coin on the ones the hatter
- * sells now. Secret goals stay hidden. The farm is paused behind it.
+ * The achievements page and the hatter (notes 38 and 167): a grid of badges, each the picture of
+ * its goal, faded until earned, with a tick once the hat is bought and a coin while the hatter
+ * sells it. The hat stands in the panel. Secret goals stay hidden. The farm is paused behind it.
  */
 export class AchievementsScene extends Phaser.Scene {
   private state!: GameState;
@@ -57,7 +82,7 @@ export class AchievementsScene extends Phaser.Scene {
   private shown: AchievementDef[] = [];
   private detail: { destroy(): void }[] = [];
   private message!: Phaser.GameObjects.Text;
-  private money!: Phaser.GameObjects.Text;
+  private purse!: Purse;
 
   constructor() {
     super("achievements");
@@ -68,9 +93,9 @@ export class AchievementsScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { message, money } = frame(this, "Achievements", () => this.close());
+    const { message } = frame(this, "Achievements", () => this.close());
     this.message = message;
-    this.money = money;
+    this.purse = new Purse(this, 712, 32, 196, 48);
     this.detail = [];
     const g = this.state;
     this.shown = ACHIEVEMENTS.filter(
@@ -120,7 +145,7 @@ export class AchievementsScene extends Phaser.Scene {
   }
 
   private refresh(): void {
-    this.money.setText(`Money ${this.state.money}g`);
+    this.purse.set(this.state.money);
     this.grid.draw();
   }
 
@@ -134,50 +159,68 @@ export class AchievementsScene extends Phaser.Scene {
     return !!a.hat && g.achievements.has(a.id) && !this.owned(a);
   }
 
-  /** The badge: the goal's hat, or the item picture of a goal that earns none. */
-  private badge(
-    a: AchievementDef,
+  /** The hat the goal earns, in a square of `box`. */
+  private hat(
+    hat: NonNullable<AchievementDef["hat"]>,
     x: number,
     y: number,
     box: number,
   ): Phaser.GameObjects.Image {
-    if (!a.hat) return itemIcon(this, x, y, GOAL[a.kind].item!, box)!;
     const { body } = playerLook(this.state, this.state.players.localId);
-    const hat = hatPicture(this, a.hat.id, a.hat.color, body);
-    return pictureImage(this, x, y, hat, box);
+    const art = hatPicture(this, hat.id, hat.color, body);
+    return pictureImage(this, x, y, art, box);
   }
 
   private cell(a: AchievementDef): CellLook {
     const g = this.state;
     return {
-      hidden: !g.achievements.has(a.id) && !this.owned(a),
       art: (x, y) => {
-        const image = this.badge(a, x, y, 52);
-        let mark: Phaser.GameObjects.GameObject | undefined;
+        const number = cellNumber(a);
+        // A number stands under the picture, which moves up to make room.
+        const image = this.goalImage(a, x, number ? y - 6 : y, 32);
+        if (!g.achievements.has(a.id) && !this.owned(a)) image.setAlpha(0.5);
+        const extra: Phaser.GameObjects.GameObject[] = [];
+        if (number)
+          extra.push(
+            this.add
+              .text(x, y + 18, number, TEXT.number)
+              .setOrigin(0.5)
+              .setDepth(1),
+          );
         if (this.onSale(a))
-          mark = this.add
-            .image(x + 18, y + 18, picture(this, "mark-coin"))
-            .setScale(2)
-            .setAlpha(g.money < a.hat!.price ? 0.4 : 1);
+          extra.push(
+            this.add
+              .image(x + 22, y - 22, picture(this, "mark-coin"))
+              .setScale(2)
+              .setDepth(1)
+              .setAlpha(g.money < a.hat!.price ? 0.4 : 1),
+          );
         else if (this.owned(a))
-          mark = markImage(this, x + 18, y + 18, "tick", 32);
-        if (mark) image.once("destroy", () => mark.destroy());
+          extra.push(markImage(this, x + 22, y - 22, "tick", 32).setDepth(1));
+        image.once("destroy", () => extra.forEach((o) => o.destroy()));
         return image;
       },
     };
   }
 
-  /** The goal's picture, in the panel's 64 square at (x, y). */
-  private goalArt(a: AchievementDef, x: number, y: number) {
+  /** The goal's picture: a mark, an item, or the coin. */
+  private goalImage(
+    a: AchievementDef,
+    x: number,
+    y: number,
+    size: 32 | 48,
+  ): Phaser.GameObjects.Image {
     const { mark, item } = GOAL[a.kind];
-    if (mark) return [markImage(this, x + 32, y + 32, mark, 48)];
-    if (item) {
-      const icon = itemIcon(this, x + 32, y + 32, item, 48);
-      if (icon) return [icon];
-    }
-    return [
-      this.add.image(x + 32, y + 32, picture(this, "mark-coin")).setScale(4),
-    ];
+    // The sheet holds every one of these marks, so no stand in box comes back.
+    if (mark)
+      return markImage(this, x, y, mark, size) as Phaser.GameObjects.Image;
+    const icon = item ? itemIcon(this, x, y, item, size) : undefined;
+    return (
+      icon ??
+      this.add
+        .image(x, y, picture(this, "mark-coin"))
+        .setScale(size === 48 ? 4 : 2)
+    );
   }
 
   private drawDetail(): void {
@@ -195,7 +238,7 @@ export class AchievementsScene extends Phaser.Scene {
     this.detail = detailPanel(this, TOP, LIST_BOTTOM, {
       title: a.name,
       about: a.goal,
-      art: (ax, ay) => this.goalArt(a, ax, ay),
+      art: (ax, ay) => [this.goalImage(a, ax + 32, ay + 32, 48)],
       ...(a.hat
         ? {
             button: {
@@ -213,11 +256,11 @@ export class AchievementsScene extends Phaser.Scene {
         .text(mid, TOP + 164, `${at} / ${max}`, TEXT.small)
         .setOrigin(0.5),
     );
-    const badge = this.badge(a, mid, TOP + 216, 96);
-    if (!earned && !owned)
-      badge.setTint(COLOR.ink).setTintMode(Phaser.TintModes.FILL).setAlpha(0.3);
-    this.detail.push(badge);
     if (!a.hat) return;
+    const hat = this.hat(a.hat, mid, TOP + 216, 96);
+    if (!earned && !owned)
+      hat.setTint(COLOR.ink).setTintMode(Phaser.TintModes.FILL).setAlpha(0.3);
+    this.detail.push(hat);
     const name = this.add
       .text(mid, TOP + 274, a.hat.name, TEXT.body)
       .setOrigin(0.5);
