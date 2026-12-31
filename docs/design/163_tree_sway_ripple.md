@@ -1,6 +1,6 @@
 # 163 Tree sway: a ripple through the crown
 
-Status: the ripple was turned down by the owner (2026-12-31); replaced by the rustle in the last section, which waits on the look. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
+Status: the ripple was turned down by the owner (2026-12-31); replaced by the rustle in the last section, whose movement is approved. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
 
 ## Why
 
@@ -58,4 +58,6 @@ movement looks better than your current sway."
    was too fast for the owner). Most are 1 px in calm weather;
    gusts, and all in a storm, 2 px (`CROWN`, `crownOffset` in `src/core/ambient.ts`).
 3. **Walking behind a tree no longer moves it.** Chopping still does, and weeds, tall grass and bushes still rustle.
-4. When trees move stays as it was, except that rain and storm rustle them more often, as each rustle is shorter.
+4. **How often** (owner: the movement "looks great now", but a farm full of trees was "a bit busy" on normal days): on a dry day each tree now moves about
+   every 80 seconds, gusts included, so of 40 trees about one is moving at any time. In rain it is every 11 seconds (7 of 40), in
+   a storm every 5 seconds (16 of 40).

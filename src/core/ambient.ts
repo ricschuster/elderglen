@@ -59,9 +59,9 @@ export const WIND = {
  * livelier. Placeholder numbers.
  */
 export const CROWN = {
-  calm: { slotMs: 12000, odds: 0.3, full: 0.4, gust: 0.4 },
+  calm: { slotMs: 24000, odds: 0.2, full: 0.4, gust: 0.12 },
   rain: { slotMs: 6500, odds: 0.55, full: 0.8, gust: 0.55 },
-  storm: { slotMs: 4000, odds: 0.8, full: 1, gust: 0.7 },
+  storm: { slotMs: 4000, odds: 0.8, full: 1, gust: 0.9 },
   /** How long a rustle lasts. */
   leanMs: [1600, 2400] as const,
   amp: 2,
