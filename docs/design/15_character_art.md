@@ -37,6 +37,13 @@ character does not scale.
      `art-source/portraits/<id>.png` and run `npm run art:export`. That is all; if the face sits elsewhere in the
      picture, move its point in `src/content/portraits.json`, which the small boxes crop to. People without a picture
      still show their sprite's head.
+   - **The first six from pencil** (owner, 2026-12-31): Odette, Aurelle, Bramwell, Dilly, Dunmar and Korvi, drawn by
+     S. Schuster (copyright: `LICENSE-CONTENT.md`; the drawings themselves stay out of the repo). Where a drawing differs from
+     its sheet, the drawing wins, so Odette and Bramwell have small round ears. The PNGs are the source.
+   - **Colours:** the export puts portraits on the muted `home` palette, which is for the land. The six keep the shared
+     palette's own colours, as approved: add a new pencil portrait to `TRUE_COLOURS` in `scripts/art/export_portraits.py`.
+   - **The walking figure follows the portrait** (owner, 2026-12-31): hair, skin, clothes, beard and spectacles, through the
+     optional fields of note 121.
    - **Expressions vary per person** (owner, Stardew; SC-228): every person has a neutral
      portrait, and others (happy, sad, surprised, angry and so on) as their lines and
      heart events need. Claude makes the extra expressions by redrawing the eyes, brows and

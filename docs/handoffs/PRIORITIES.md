@@ -14,6 +14,7 @@ session log here; the handoffs hold that.
    - **The wind cannot be heard** on a windy day (note 166; it is set to 0.5, a storm's to 0.8).
    - **Footsteps are very faint** as well (note 150, comment 13). Look at both sounds together.
 2. **Design with the owner:** the next build work.
+3. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
