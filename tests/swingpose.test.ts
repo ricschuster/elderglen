@@ -192,3 +192,37 @@ describe("the watering can facing down or up", () => {
     expect(CANS.up.pour.rose.y).toBeLessThan(0);
   });
 });
+
+describe("facing away, every tool stays on the middle line", () => {
+  it("holds the swung tools and the can straight, in both hands", () => {
+    for (let t = 0; t < 400; t += 5) {
+      for (const p of [
+        swingPose("chop", "up", t, true),
+        swingPose("pour", "up", t),
+      ]) {
+        if (!p) continue;
+        expect([p.hand[0], p.angle, p.two]).toEqual([7, -90, true]);
+        // The elbows mirror each other round the body's middle.
+        expect(p.elbows[0]![0] + p.elbows[1]![0]).toBe(14);
+        expect(p.elbows[0]![1]).toBe(p.elbows[1]![1]);
+      }
+    }
+  });
+
+  it("lands lower than it was raised", () => {
+    const far = (ms: number) => {
+      const p = swingPose("chop", "up", ms)!;
+      return p.hand[1] + p.dip - p.reach!;
+    };
+    expect(far(CHOP_MS.over)).toBeGreaterThan(far(CHOP_MS.up));
+    expect(far(CHOP_MS.up)).toBeGreaterThan(far(0));
+  });
+
+  it("draws the can's spout and rose the same on both sides", () => {
+    for (const v of ["pour", "level"] as const)
+      for (const row of CANS.up[v].rows) {
+        const shape = row.replace(/[^.]/g, "#");
+        expect(shape).toBe([...shape].reverse().join(""));
+      }
+  });
+});

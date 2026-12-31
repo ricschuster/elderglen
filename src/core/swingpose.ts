@@ -129,10 +129,10 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
       ],
     },
     hit: {
-      at: [10, 0, -70],
+      at: [7, -3, -90],
       length: 0.8,
       view: "over",
-      reach: 17,
+      reach: 18,
       dip: 2,
       nod: 1,
       elbows: [
@@ -141,10 +141,10 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
       ],
     },
     rest: {
-      at: [10, 0, -70],
+      at: [7, -3, -90],
       length: 0.8,
       view: "over",
-      reach: 17,
+      reach: 18,
       dip: 1,
       elbows: [
         [0, 3],
@@ -172,7 +172,7 @@ const WALK_MS = 120;
 export const POUR: Record<Side, Record<"pour" | "level", Key>> = {
   right: { pour: [12, 3, 35], level: [12, 4, 0] },
   down: { pour: [7, 3, 90], level: [7, 3, 90] },
-  up: { pour: [7, 1, -90], level: [7, 2, -90] },
+  up: { pour: [7, -2, -90], level: [7, -1, -90] },
 };
 /** Both hands on the can facing down or up, and where the elbows bend. */
 const CAN_HANDS: Record<"down" | "up", Partial<SwingPose>> = {
@@ -184,7 +184,14 @@ const CAN_HANDS: Record<"down" | "up", Partial<SwingPose>> = {
       [13, 5],
     ],
   },
-  up: { two: true, grip: 3 },
+  up: {
+    two: true,
+    grip: 3,
+    elbows: [
+      [0, 4],
+      [14, 4],
+    ],
+  },
 };
 export const POUR_MS = { pour: 240, level: 320 };
 

@@ -187,19 +187,25 @@ export class ToolSwing {
     let sx = SPOUT.x * Math.cos(a) - SPOUT.y * Math.sin(a);
     let sy = SPOUT.x * Math.sin(a) + SPOUT.y * Math.cos(a);
     // Seen from the front or back, the water leaves the rose of that picture.
+    let spray: number | undefined;
     if (p.can) {
-      const { rose } = CANS[s.facing as "down" | "up"][p.can];
-      sx = rose.x - 1;
-      sy = rose.y;
+      const can = CANS[s.facing as "down" | "up"][p.can];
+      sx = can.rose.x - 1;
+      sy = can.rose.y;
+      spray = can.spray;
     }
     this.drops.setDepth(depth).fillStyle(DROP);
-    for (const d of pourDrops(s.ms))
+    pourDrops(s.ms).forEach((d, i) => {
+      // Facing away: two drops to each side.
+      const out = spray === undefined ? 0 : spray + (i >> 1);
+      const dx = spray === undefined ? sx + d.x : i % 2 ? out : -out - 1;
       this.drops.fillRect(
-        x + side * Math.round(sx + d.x),
+        x + side * Math.round(dx),
         y + Math.round(sy + d.y),
         1,
         2,
       );
+    });
   }
 
   /** False for an empty can: it tilts and nothing falls. */
