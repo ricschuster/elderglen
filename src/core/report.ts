@@ -1,3 +1,4 @@
+import { ACHIEVEMENTS } from "./achievements";
 import { animalReportLines } from "./animals";
 import { WAITING_ROOMS_LINE } from "./house";
 import { ordersReportLines } from "./orders";
@@ -113,7 +114,11 @@ export function reportLines(r: SleepReport): string[] {
     lines.push("Your horse spent the night outside and is back in the stable.");
   if (r.furnaceGifted) lines.push("The smith left a furnace by your house.");
   for (const name of r.achievements)
-    lines.push(`Achievement: ${name}. The hatter has a new hat on sale.`);
+    lines.push(
+      ACHIEVEMENTS.some((a) => a.name === name && a.hat)
+        ? `Achievement: ${name}. The hatter has a new hat on sale.`
+        : `Achievement: ${name}.`,
+    );
   if (r.completionGain > 0)
     lines.push(`Collections: ${r.completion} percent complete.`);
   if (r.summitCall) lines.push(SUMMIT_TEXT.callLine);
@@ -237,7 +242,7 @@ const NEWS: [RegExp, Read][] = [
     /^Your (.+) tree cannot grow/,
     (m) =>
       card(
-        "mark:withered",
+        itemPicture(m[1]!),
         `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1)} tree: no room`,
         "trees",
       ),
@@ -332,7 +337,7 @@ const NEWS: [RegExp, Read][] = [
   [/^Your horse spent the night/, () => card("farm:stable", "Horse is back")],
   [/left a furnace/, () => card("item:furnace", "Furnace by house")],
   [
-    /^Achievement: (.+)\. The hatter/,
+    /^Achievement: (.+?)\.(?: The hatter|$)/,
     (m) => card("tab:collections", `Earned: ${m[1]}`, "achievements"),
   ],
   [

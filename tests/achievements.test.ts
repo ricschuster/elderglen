@@ -11,7 +11,7 @@ import {
 import { craft } from "../src/core/crafting";
 import { CROPS } from "../src/core/crops";
 import { hatById } from "../src/core/hats";
-import { reportLines } from "../src/core/report";
+import { newsCard, reportLines } from "../src/core/report";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
 
@@ -106,6 +106,15 @@ describe("achievements", () => {
     expect(reportLines(r)).toContain(
       "Achievement: Pocketful. The hatter has a new hat on sale.",
     );
+  });
+
+  it("names no hat for an achievement without one", () => {
+    const without = ACHIEVEMENTS.find((a) => !a.hat)!;
+    const r = { ...sleep(newGame(), [], () => 0.5) };
+    r.achievements = [without.name];
+    const line = `Achievement: ${without.name}.`;
+    expect(reportLines(r)).toContain(line);
+    expect(newsCard(line).short).toBe(`Earned: ${without.name}`);
   });
 
   it("keeps what was earned and crafted through a save, and rechecks on load", () => {
