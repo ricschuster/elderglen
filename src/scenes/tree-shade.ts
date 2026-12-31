@@ -152,7 +152,7 @@ interface Target {
   /** The sites' standing as the canvas shows it now. */
   shown: boolean[];
   /** By patch, the pixels nothing was drawn over after the floor: only these are repainted. */
-  open?: Uint8Array[];
+  open: Uint8Array[];
 }
 
 /** The painted canvases of the map on each scene that have pools on them. */
@@ -171,7 +171,7 @@ export function addShadeTarget(
   if (target.patches.length === 0) return;
   let list = targets.get(scene);
   if (!list) targets.set(scene, (list = []));
-  list.push({ ...target, shown: target.floor.painted });
+  list.push({ ...target, shown: target.floor.painted, open: [] });
 }
 
 /** Which pixels of a patch still show the floor as painted, so nothing lies over them. */
@@ -199,6 +199,33 @@ function openPixels(t: Target, p: Patch): Uint8Array {
   return out;
 }
 
+const overlap = (a: FloorBox, b: FloorBox) =>
+  a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/**
+ * Sends one repainted box of a map canvas to the GPU. `refresh` would send the whole
+ * canvas, 20 to 30 ms for a wild map: a hitch in the middle of chopping.
+ */
+function upload(
+  scene: Phaser.Scene,
+  texture: Phaser.Textures.CanvasTexture,
+  x: number,
+  y: number,
+  img: ImageData,
+): void {
+  const renderer = scene.sys.renderer as Phaser.Renderer.WebGL.WebGLRenderer;
+  const gl = renderer.gl as WebGLRenderingContext | undefined;
+  const wrapper = texture.source[0]!.glTexture;
+  // The canvas renderer draws from the canvas itself.
+  if (!gl || !wrapper) return;
+  renderer.glTextureUnits.bind(wrapper, 0);
+  renderer.glWrapper.updateTexturing({
+    texturing: { flipY: wrapper.flipY, premultiplyAlpha: wrapper.pma },
+  });
+  const up = wrapper.flipY ? texture.height - y - img.height : y;
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, x, up, gl.RGBA, gl.UNSIGNED_BYTE, img);
+}
+
 /**
  * Lays the pools of the trees that stand now on the map painted on this scene: only the
  * boxes round clumps that changed since it was last shown.
@@ -215,8 +242,12 @@ export function syncTreeShade(
     );
     t.shown = stands;
     if (changed.length === 0) continue;
-    // Before the first write, while every patch still shows the map as painted.
-    t.open ??= t.patches.map((p) => openPixels(t, p));
+    // Read before the first write on them, while they still show the map as painted: a
+    // patch's pixels are written only with it or with a patch that overlaps it.
+    for (const n of changed)
+      t.patches.forEach((p, m) => {
+        if (overlap(p.box, t.patches[n]!.box)) t.open[m] ??= openPixels(t, p);
+      });
     const clumps = poolClumps(floor.sites, stands);
     const ctx = t.texture.getContext();
     for (const n of changed) {
@@ -237,7 +268,7 @@ export function syncTreeShade(
             );
       }
       ctx.putImageData(img, box.x - t.left, box.y - t.top);
+      upload(scene, t.texture, box.x - t.left, box.y - t.top, img);
     }
-    t.texture.refresh();
   }
 }
