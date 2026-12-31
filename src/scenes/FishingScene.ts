@@ -72,6 +72,10 @@ import {
   fontPx,
   type UiButton,
 } from "./ui-kit";
+import { itemCell, type ItemCell } from "./ui-items";
+import { heldForWords, tipOn, type Tip } from "./marks";
+import { hintLine } from "./panel";
+import type { KeyHelp } from "./keyhelp";
 import { mealBonus, toolEnergy } from "../core/meals";
 
 const AT_FEET = `Your backpack is full, so it lies at your feet. ${MAKE_ROOM}`;
@@ -135,6 +139,10 @@ const QUALITY_LABEL: Record<Quality, string> = {
 
 /** The panel stands at one side, so the water, the farmer and the line stay in sight (note 148, players 30 and m3). */
 const SIDE = { w: 400, text: 232 };
+/** The slots' top, then the two lines of words under them. */
+const SLOT_Y = 76;
+const TEXT_Y = 136;
+const INFO_Y = 242;
 /** The bar's track, from the panel's left edge. */
 const TRACK = { x: 296, y: 84, w: 44, h: 340 };
 
@@ -165,7 +173,11 @@ export class FishingScene extends Phaser.Scene {
   private chestPrize: Treasure | undefined;
   /** What the rig did to the cast in flight. */
   private effects!: Effects;
-  private rigText!: Phaser.GameObjects.Text;
+  /** The rod, bait and lure slots, and the key caps at the foot. */
+  private slots: ItemCell[] = [];
+  private slotWords: Tip[] = [];
+  private slotAt = -1;
+  private keys!: KeyHelp;
   private buttons: UiButton[] = [];
   private text!: Phaser.GameObjects.Text;
   private info!: Phaser.GameObjects.Text;
@@ -185,6 +197,7 @@ export class FishingScene extends Phaser.Scene {
   create(): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.rod = rodById(this.cfg.rod)!;
+    this.keyLine = "";
     this.assist = loadDeviceSettings().fishingAssist;
     this.phase = "aim";
     this.held = false;
@@ -197,33 +210,32 @@ export class FishingScene extends Phaser.Scene {
     const x = this.left + 40;
     const back = panel(this, this.left, 0, SIDE.w, MENU_H).setInteractive();
     this.add.text(x, 44, "Fishing", TEXT.title);
-    button(this, this.left + 226, 448, 134, 44, "Stop fishing", () =>
+    button(this, this.left + 226, 436, 134, 44, "Stop fishing", () =>
       this.close(),
     );
     this.input.keyboard?.on("keydown-ESC", () => this.close());
     this.meter = this.add.graphics();
-    this.text = this.add.text(x, 84, "", {
+    this.text = this.add.text(x, TEXT_Y, "", {
       ...TEXT.body,
       color: INK.ink,
       wordWrap: { width: SIDE.text },
     });
-    this.info = this.add.text(x, 190, "", {
+    this.info = this.add.text(x, INFO_Y, "", {
       ...TEXT.body,
       color: INK.inkSoft,
       wordWrap: { width: SIDE.text },
     });
-    this.rigText = this.add.text(x, 270, "", {
-      ...TEXT.body,
-      color: INK.ink,
-      wordWrap: { width: SIDE.text },
-    });
+    this.slots = [];
+    this.slotWords = [];
+    this.slotAt = -1;
+    this.keys = hintLine(this, "", { x: this.left + 22, y: 496 });
     this.buttons = [];
-    this.waiter = button(this, x, 340, 200, 44, "Wait for the fish", () =>
+    this.waiter = button(this, x, 336, 200, 44, "Wait for the fish", () =>
       this.waitForFish(),
     );
-    this.tackleButton(x, 448, "Bait (B)", () => this.cycleBait());
-    this.tackleButton(x, 400, "Lure (L)", () => this.addLure());
-    this.tackleButton(x + 104, 400, "No lure (X)", () => this.dropLure());
+    this.tackleButton(x, 436, "Bait", () => this.cycleBait());
+    this.tackleButton(x, 388, "Lure", () => this.addLure());
+    this.tackleButton(x + 104, 388, "No lure", () => this.dropLure());
     this.bang = this.add
       .text(this.left + TRACK.x + TRACK.w / 2, 240, "!", {
         ...fontPx(10),
@@ -236,7 +248,10 @@ export class FishingScene extends Phaser.Scene {
     this.input.on(
       "pointerdown",
       (_p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
-        if (over.every((o) => o === back)) this.press();
+        // Between casts a slot takes its own press; in a fight a press on one still lifts the bar.
+        const through = (o: Phaser.GameObjects.GameObject) =>
+          o === back || (!this.fitting && this.slots.some((s) => s.hit === o));
+        if (over.every(through)) this.press();
       },
     );
     this.input.on("pointerup", () => this.release());
@@ -246,6 +261,12 @@ export class FishingScene extends Phaser.Scene {
     kb?.on("keydown-B", () => this.cycleBait());
     kb?.on("keydown-L", () => this.addLure());
     kb?.on("keydown-X", () => this.dropLure());
+    kb?.on("keydown-TAB", (e: KeyboardEvent) => {
+      e.preventDefault();
+      this.slotWords[this.slotAt]?.focus(false);
+      this.slotAt = (this.slotAt + 1) % Math.max(1, this.slotWords.length);
+      this.slotWords[this.slotAt]?.focus(true);
+    });
     this.showAim();
     // The finger that opened the panel may still be down on the water: it charges the cast. Held there it did nothing,
     // and the player shut the panel to try again, for ever (note 148, player m8).
@@ -331,14 +352,15 @@ export class FishingScene extends Phaser.Scene {
     this.fight = undefined;
     this.bang.setVisible(false);
     if (this.state.day.over) return this.close();
-    const first = this.state.fishing.total === 0;
     this.text.setText(
-      this.assist > 0
-        ? "Press to cast."
-        : `${this.touch ? "Hold a finger on the water" : "Hold Space"} to charge the cast, let go to throw. The ring shows where it lands. Far out the fish are bigger.`,
+      !this.first
+        ? ""
+        : this.assist > 0
+          ? "Press to cast."
+          : `${this.touch ? "Hold a finger on the water" : "Hold Space"} to charge the cast, let go to throw. The ring shows where it lands. Far out the fish are bigger.`,
     );
     this.info.setText(
-      first
+      this.first
         ? "Your first catch cannot get away. Keep the green bar over the fish while the meter fills."
         : (this.emptyWater() ?? ""),
     );
@@ -350,13 +372,35 @@ export class FishingScene extends Phaser.Scene {
     return loadDeviceSettings().profile === "touch";
   }
 
+  /** Nothing caught yet: the panel still says how it is done. After that the key caps and buttons do. */
+  private get first(): boolean {
+    return this.state.fishing.total === 0;
+  }
+
   private get barWords(): string {
     return `${this.touch ? "Hold a finger down" : "Hold Space"} to raise it, let go to let it sink.`;
   }
 
-  private get castAgain(): string {
-    return this.touch ? "Tap to cast again." : "Cast again with Space.";
+  /** The keys for this moment. A tablet has none to show. */
+  private showKeys(): void {
+    const line = {
+      aim: "Space: cast",
+      wait: "Space: hook",
+      hook: "Space: hook",
+      fight: "Space: lift",
+      result: "Space: again",
+    }[this.phase];
+    const fit =
+      this.fitting && !this.cfg.guest && this.rod.bait
+        ? `   B: bait${this.rod.lures > 0 ? "   L: lure   X: off" : ""}`
+        : "";
+    const words = this.touch ? "" : line + fit;
+    if (words === this.keyLine) return;
+    this.keyLine = words;
+    this.keys.setText(words);
   }
+
+  private keyLine = "";
 
   private tackleButton(
     x: number,
@@ -364,9 +408,7 @@ export class FishingScene extends Phaser.Scene {
     label: string,
     run: () => void,
   ): void {
-    // A tablet has no keys to name.
-    const words = this.touch ? label.replace(/ \(.\)$/, "") : label;
-    this.buttons.push(button(this, x, y, 98, 40, words, run));
+    this.buttons.push(button(this, x, y, 98, 40, label, run));
   }
 
   /** Bait and lures change between casts only. */
@@ -375,27 +417,7 @@ export class FishingScene extends Phaser.Scene {
   }
 
   private showRig(): void {
-    const rig = this.state.tackle.rig(this.rod.id);
-    const lines = [`${this.rod.name}`];
-    if (!this.rod.bait) lines.push("No bait or lure slots on this rod.");
-    else {
-      const b = rig.bait;
-      lines.push(
-        b
-          ? `Bait: ${baitById(b.id)?.name} x${b.count}`
-          : `Bait: none (${this.touch ? "the Bait button fits" : "B fits"} some from your backpack)`,
-      );
-      if (this.rod.lures === 0) lines.push("Lures: no lure slot on this rod.");
-      else {
-        const l = rig.lures.map(
-          (x) => `${lureById(x.id)?.name} (${x.left} casts)`,
-        );
-        lines.push(
-          `Lures ${rig.lures.length}/${this.rod.lures}: ${l.join(", ") || (this.touch ? "none" : "none (L fits one)")}`,
-        );
-      }
-    }
-    this.rigText.setText(lines.join("\n"));
+    this.showSlots();
     this.waiter.setVisible(this.phase === "aim" && this.toWait() !== undefined);
     // The first is for bait, the others for lures: none for what the rod cannot take.
     this.buttons.forEach((b, i) =>
@@ -406,6 +428,75 @@ export class FishingScene extends Phaser.Scene {
           !this.cfg.guest,
       ),
     );
+  }
+
+  /** A slot for the rod, and one each for the bait and lures it takes, with words on each. */
+  private showSlots(): void {
+    for (const c of this.slots) c.destroy();
+    this.slots = [];
+    this.slotWords = [];
+    const rig = this.state.tackle.rig(this.rod.id);
+    const fit = this.fitting && !this.cfg.guest;
+    const add = (
+      item: string | undefined,
+      count: number | undefined,
+      words: string,
+      click?: () => void,
+    ) => {
+      const at = this.slots.length;
+      const cell = itemCell(
+        this,
+        this.left + 40 + at * 56,
+        SLOT_Y,
+        {
+          ...(item ? { item } : {}),
+          ...(count ? { count } : {}),
+        },
+        3,
+      );
+      this.slots.push(cell);
+      this.slotWords.push(tipOn(cell.hit, words));
+      if (!click || !fit) return;
+      let armed = false;
+      cell.hit.on("pointerdown", () => (armed = true));
+      cell.hit.on("pointerup", (p: Phaser.Input.Pointer) => {
+        if (armed && !heldForWords(p)) click();
+        armed = false;
+      });
+    };
+    const press = this.touch ? "Tap" : "Click";
+    const none = !this.rod.bait
+      ? ". No bait or lure slots."
+      : this.rod.lures === 0
+        ? ". No lure slot."
+        : "";
+    add(this.rod.id, undefined, `${this.rod.name}${none}`);
+    if (!this.rod.bait) return;
+    const b = rig.bait;
+    add(
+      b?.id,
+      b?.count,
+      b
+        ? `${baitById(b.id)?.name} x${b.count}`
+        : `No bait. ${press} to fit some from your backpack.`,
+      () => this.cycleBait(),
+    );
+    for (let i = 0; i < this.rod.lures; i++) {
+      const l = rig.lures[i];
+      add(
+        l?.id,
+        l?.left,
+        l
+          ? `${lureById(l.id)?.name}: ${l.left} casts left.${i === rig.lures.length - 1 ? ` ${press} to take off.` : ""}`
+          : `No lure. ${press} to fit one.`,
+        l
+          ? i === rig.lures.length - 1
+            ? () => this.dropLure()
+            : undefined
+          : () => this.addLure(),
+      );
+    }
+    this.slotWords[this.slotAt]?.focus(true);
   }
 
   /** The way to pass the time, while it is of use. */
@@ -546,6 +637,7 @@ export class FishingScene extends Phaser.Scene {
       return;
     }
     this.spot = spot;
+    this.slotAt = -1;
     this.distance = distanceShare(spot, this.rod.range);
     this.pose("out");
     const g = this.state;
@@ -588,7 +680,9 @@ export class FishingScene extends Phaser.Scene {
     const [lo, hi] = WAIT;
     this.timer = (lo + Math.random() * (hi - lo)) * fx.wait;
     this.text.setText(
-      `Waiting for a bite. ${this.touch ? "Tap" : "Press"} when the ! shows.`,
+      this.tutorial
+        ? `Waiting for a bite. ${this.touch ? "Tap" : "Press"} when the ! shows.`
+        : "Waiting for a bite.",
     );
     this.info.setText(gone.length ? `${gone.join(" and ")} used up.` : "");
     this.showRig();
@@ -597,7 +691,7 @@ export class FishingScene extends Phaser.Scene {
 
   private biteArrives(): void {
     if (this.pending.kind === "none") {
-      this.text.setText(this.emptyWater() ?? "Nothing is biting. Cast again.");
+      this.text.setText(this.emptyWater() ?? "Nothing is biting.");
       this.lostRemote();
       return this.rest();
     }
@@ -609,10 +703,12 @@ export class FishingScene extends Phaser.Scene {
     // The Sounding Float names what is on the line.
     this.text.setText(
       this.effects.sounding
-        ? `A bite! It feels like a ${b.kind === "fish" ? b.fish.name : b.kind === "trash" || b.kind === "find" ? "Something heavy" : "Pearl Lobster"}. Press now.`
-        : this.touch
-          ? "A bite! Tap now!"
-          : "A bite! Press now!",
+        ? `A bite! It feels like a ${b.kind === "fish" ? b.fish.name : b.kind === "trash" || b.kind === "find" ? "Something heavy" : "Pearl Lobster"}.`
+        : !this.tutorial
+          ? "A bite!"
+          : this.touch
+            ? "A bite! Tap now!"
+            : "A bite! Press now!",
     );
   }
 
@@ -655,7 +751,7 @@ export class FishingScene extends Phaser.Scene {
             ? "Nothing is on the line."
             : `You pull in ${itemById(b.item)?.name ?? b.item}.`,
     );
-    this.info.setText("Press to go back to the bank.");
+    this.info.setText(this.backWords);
     this.rest();
   }
 
@@ -692,11 +788,19 @@ export class FishingScene extends Phaser.Scene {
       },
       Math.random,
     );
+    const chest = this.chestPrize
+      ? "A chest may show in the bar: fetch it too."
+      : "";
     this.text.setText(
-      this.chestPrize
-        ? `Keep the bar on the fish! ${this.barWords} A chest may show in the bar: fetch it too.`
-        : `Keep the bar on the fish! ${this.barWords}`,
+      this.tutorial
+        ? `Keep the bar on the fish! ${this.barWords} ${chest}`
+        : chest,
     );
+  }
+
+  /** For a guest: a tablet has no key cap to say how the screen is left. */
+  private get backWords(): string {
+    return this.touch ? "Tap to go back to the bank." : "";
   }
 
   /** Trash is hauled in with no bar (note 21). */
@@ -708,9 +812,7 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       `You pull in ${itemById(item)?.name ?? item}. Trash.${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
-    this.info.setText(
-      `The recycler turns trash into useful things. ${this.castAgain}`,
-    );
+    this.info.setText("The recycler turns trash into useful things.");
     this.rest();
   }
 
@@ -721,7 +823,7 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       `You lift ${itemById(item)?.name ?? item} from the water.${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
-    this.info.setText(this.castAgain);
+    this.info.setText("");
     this.rest();
   }
 
@@ -732,7 +834,7 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       `A Pearl Lobster! A rare catch.${r.quality === "normal" ? "" : ` ${QUALITY_LABEL[r.quality]} quality.`}${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
-    this.info.setText(this.castAgain);
+    this.info.setText("");
     this.rest();
   }
 
@@ -747,7 +849,7 @@ export class FishingScene extends Phaser.Scene {
       this.text.setText(
         `You caught ${withArticle(b.fish.name)}!${perfect ? "\nA perfect catch!" : ""}${got ? `\n${treasureText(got)}` : ""}`,
       );
-      this.info.setText("Press to go back to the bank.");
+      this.info.setText(this.backWords);
       return this.rest();
     }
     const g = this.state;
@@ -783,8 +885,8 @@ export class FishingScene extends Phaser.Scene {
     );
     this.info.setText(
       this.state.fishing.total === 1 && r.first
-        ? `The first catch is always an easy one. ${this.castAgain}`
-        : this.castAgain,
+        ? `The first catch is always an easy one. ${this.touch ? "Tap to cast again." : "Cast again with Space."}`
+        : "",
     );
     this.rest();
   }
@@ -813,8 +915,8 @@ export class FishingScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     // A long catch report ran into the line below it (note 148, player m22).
-    this.info.y = Math.max(190, this.text.y + this.text.height + 6);
-    this.rigText.y = Math.max(270, this.info.y + this.info.height + 12);
+    this.info.y = Math.max(INFO_Y, this.text.y + this.text.height + 6);
+    this.showKeys();
     const dt = Math.min(delta / 1000, 0.05);
     this.late = Math.max(0, this.late - dt);
     if (this.phase === "aim" && this.held && this.assist === 0)
@@ -829,7 +931,9 @@ export class FishingScene extends Phaser.Scene {
         audio.sfx("fish.lost");
         this.late = LATE;
         this.text.setText(
-          `It got away. ${this.touch ? "Tap" : "Press"} as soon as the ! shows.`,
+          this.tutorial
+            ? `It got away. ${this.touch ? "Tap" : "Press"} as soon as the ! shows.`
+            : "It got away.",
         );
         this.lostRemote();
         this.rest();
@@ -849,7 +953,7 @@ export class FishingScene extends Phaser.Scene {
         );
       else if (this.fight.state === "lost") {
         audio.sfx("fish.lost");
-        this.text.setText("It got away. Cast again.");
+        this.text.setText("It got away.");
         this.lostRemote();
         this.rest();
       }

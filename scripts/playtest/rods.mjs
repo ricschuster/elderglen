@@ -9,6 +9,7 @@ import {
   finding,
   findings,
   toStage,
+  waitHooks,
 } from "./lib.mjs";
 import { readFileSync } from "node:fs";
 
@@ -22,6 +23,7 @@ const STAGES = [
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
 bot.skipScenes = true;
+await waitHooks(p);
 const fishing = () =>
   p.evaluate(() => {
     const sc = window.__game.scene.getScene("fishing");
