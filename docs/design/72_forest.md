@@ -115,6 +115,8 @@ There are no show trees here. Hearthwell keeps its own, as Stardew's town does. 
 now has 277 mature, 51 young (stage 4) and 17 seedlings (stages 2 and 3): 203 oak, 118
 maple and 24 pine.
 
+- **The thick woods (note 165, built 2026-12-31).** They are no longer solid: all but a band 4 tiles deep along the map's edge
+  are trees to chop, 367 more, so 712 in all and about 12,200 wood waiting. The counts below are of the trees placed by hand.
 - **Start stock.** 277 mature trees give about 19 wood each with the stump (12
   to 16, then 4 to 9, note 36), so about 5,300 wood waiting, plus the young
   ones. Energy is the limit, not trees (note 43).

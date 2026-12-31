@@ -160,6 +160,8 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   (`src/scenes/surf-edge.ts`) draws a stand-in foam line and is the place for A2's surf. Pads float only on still water.
 - **Trees:** groups of more than 3 tree cells, or any at the map's edge, are woods as on the farm; smaller ones are bushes
   and saplings. The mountain's are mostly pine and yew. The hedge maps' walls are still stamped (A6).
+  Since note 165 only the outer 4 tiles of the Forest's, the mountain's and the delta's woods are solid; the trees inside are
+  trees to chop.
 - **Margins** past the edge on maps with woods on their border; the Quarry, the cove and the hedge maps have none.
 - **Winter:** snow covers grass and earth, not sand or stone.
 - **Fixed on the way:** the Forest's lake was hidden under a visible collision layer (`collision-lake-frostday`).
