@@ -2,8 +2,8 @@ import Phaser from "phaser";
 import { ELDERFRUIT_TOTAL } from "../core/elderfruit";
 import { MAX_HOUSE_TIER } from "../core/house";
 import { skillExtras } from "../core/menupages";
-import { POT_ITEM } from "../core/pots";
 import { professionById } from "../core/professions";
+import { BADGES } from "./profession-badge";
 import type { GameState } from "../core/save";
 import {
   MAX_LEVEL,
@@ -12,7 +12,6 @@ import {
   totalLevels,
   type Skill,
 } from "../core/skills";
-import type { MarkName } from "../core/marks";
 import { carpenterPictures } from "./carpenter-pictures";
 import { markImage } from "./keyhelp";
 import { mark, progressBar, tipOn, type Tip } from "./marks";
@@ -32,40 +31,6 @@ const WORDS: Record<Skill, string> = {
   fishing:
     "Fishing\nBetter fishing means bigger fish. Tools cost less energy as you improve.",
   combat: "Combat\nBetter combat means more health.",
-};
-
-/** The picture of each profession: an item, or a mark where no item says it. */
-const BADGES: Record<string, { item: string } | { mark: MarkName }> = {
-  tiller: { item: "parsnip" },
-  rancher: { item: "milk" },
-  agriculturist: { item: "parsnip-seed" },
-  artisan: { item: "grape-jam" },
-  coopmaster: { item: "egg" },
-  shepherd: { item: "wool" },
-  forester: { item: "wood" },
-  gatherer: { item: "wild-garlic" },
-  lumberjack: { item: "hardwood" },
-  tapmaster: { item: "oak-resin" },
-  botanist: { item: "chanterelle" },
-  tracker: { mark: "pin" },
-  prospector: { item: "copper-ore" },
-  rockhound: { item: "geode" },
-  barwright: { item: "copper-bar" },
-  coalseeker: { item: "coal" },
-  geodehunter: { item: "omni-geode" },
-  gemcutter: { item: "gem-mid-a" },
-  steady: { mark: "shield" },
-  nimble: { mark: "clock" },
-  bulwark: { mark: "shield" },
-  heavyhand: { mark: "damage" },
-  quickstep: { mark: "clock" },
-  luckystrike: { mark: "damage" },
-  fisher: { item: "carp" },
-  trapper: { item: POT_ITEM },
-  angler: { item: "catfish" },
-  pirate: { item: "pearl" },
-  mariner: { item: "shell" },
-  luremaster: { item: "plain-bait" },
 };
 
 const ROW_Y = 100;

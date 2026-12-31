@@ -7,7 +7,11 @@ import {
 } from "../core/professions";
 import type { GameState } from "../core/save";
 import { STATE_KEY } from "./state";
-import { fullPanel } from "./panel";
+import { fullPanel, hintLine } from "./panel";
+import { markImage } from "./keyhelp";
+import { picture } from "./pixel-marks";
+import { CARDS } from "./profession-badge";
+import { itemIcon } from "./ui-items";
 import { button, TEXT, INK } from "./ui-kit";
 
 const SKILL_NAMES = {
@@ -51,25 +55,52 @@ export class ProfessionScene extends Phaser.Scene {
       .setOrigin(0.5);
     optionsFor(skill, g.skills).forEach((p, i) => {
       const x = 280 + i * 400;
-      button(this, x - 170, 190, 340, 220, "", () => this.pick(g, skill, p.id));
+      button(this, x - 170, 176, 340, 272, "", () => this.pick(g, skill, p.id));
+      this.drawPictures(x, 240, p.id);
       this.add
-        .text(x, 250, p.name, { ...TEXT.title, color: INK.ink })
-        .setOrigin(0.5);
-      this.add
-        .text(x, 320, p.text, {
-          ...TEXT.body,
-          color: INK.ink,
-          align: "center",
-          wordWrap: { width: 300 },
+        .text(x, 308, CARDS[p.id]?.number ?? "", {
+          ...TEXT.title,
+          color: INK.gold,
         })
         .setOrigin(0.5);
       this.add
-        .text(x, 380, `Key ${i + 1}`, { ...TEXT.body, color: INK.inkSoft })
+        .text(x, 346, p.name, { ...TEXT.title, color: INK.ink })
         .setOrigin(0.5);
+      this.add
+        .text(x, 396, p.text, {
+          ...TEXT.small,
+          align: "center",
+          wordWrap: { width: 310 },
+        })
+        .setOrigin(0.5);
+      hintLine(this, `${i + 1}: ${p.name}`, { x, y: 462, centre: true });
       this.input.keyboard?.on(`keydown-${i === 0 ? "ONE" : "TWO"}`, () =>
         this.pick(g, skill, p.id),
       );
     });
+  }
+
+  /** One or two big pictures of what the profession changes, centred on (x, y). */
+  private drawPictures(x: number, y: number, id: string): void {
+    const card = CARDS[id];
+    if (!card) return;
+    const two = card.pics.length > 1;
+    card.pics.forEach((pic, i) => {
+      const at = two ? x + (i === 0 ? -70 : 70) : x;
+      if ("item" in pic) itemIcon(this, at, y, pic.item, 64);
+      else if (pic.mark === "coin" || pic.mark === "star")
+        this.add
+          .image(at, y, picture(this, `mark-${pic.mark}`))
+          .setScale(pic.mark === "coin" ? 6 : 7);
+      else markImage(this, at, y, pic.mark, 64);
+    });
+    if (card.join)
+      this.add
+        .text(x, y, card.join === "arrow" ? "\u2192" : "+", {
+          ...TEXT.title,
+          color: INK.ink,
+        })
+        .setOrigin(0.5);
   }
 
   private pick(
