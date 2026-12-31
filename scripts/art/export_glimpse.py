@@ -144,6 +144,8 @@ UI art (note 124, package U2), written once on the `home` palette:
                                   each at its cell's top left with its own size in the
                                   name file's `sizes`; `slices` gives each nine slice's
                                   border [left, right, top, bottom]; from art-source/ui/
+  art/ui/marks                    clock, tick, key and the rest of MARKS below (note 167),
+                                  the same way; from art-source/ui/mark-<name>.png
 
 The grass pieces are recoloured turf to lawn (note 120 package 1: `lawn`, split from
 `meadow`, which keeps the meadow tone, the meadow stamps and the path edging) and
@@ -736,6 +738,12 @@ UI = [
     for i in ("weather-sun", "weather-rain", "weather-storm", "weather-snow",
               "weather-wind", "event-festival", "event-birthday")
 ]
+# The small marks and key caps (note 167, package V2), from art-source/ui/mark-<name>.png,
+# in sheet order. The name is the key as it is; key-wide is 32 by 16, the rest 16 by 16.
+MARKS = ("clock day-full day-empty fed hungry petted unpetted mood-good mood-fine mood-low "
+         "shield damage tick pin fish mine visit skill-farming skill-foraging skill-mining "
+         "skill-fishing skill-combat withered sound screen controls game players "
+         "key key-wide key-arrows key-enter key-esc key-space").split()
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]
 # The songbird and the butterflies (step 12.18), drawn on the shared palette.
@@ -1401,6 +1409,21 @@ def ui_art():
           extra={"slices": {k: v for k, v in UI if v}})
 
 
+def marks_art():
+    """art/ui/marks.png (note 167, package V2), once, on the `home-ui` palette: every mark at
+    the top left of a 32 by 16 cell, its own size in `sizes`."""
+    global SEASON
+    SEASON = "spring"
+    pics = [px.read_indexed(os.path.join(SRC, "ui", f"mark-{k}.png")) for k in MARKS]
+    cw, ch, cols = 32, 16, 8
+    sheet = np.zeros((-(-len(pics) // cols) * ch, cols * cw), np.uint8)
+    for i, p in enumerate(pics):
+        x, y = (i % cols) * cw, (i // cols) * ch
+        sheet[y:y + p.shape[0], x:x + p.shape[1]] = p
+    write("ui", "marks", px.to_rgba(sheet, px.variant_palette("home-ui")), (cw, ch), MARKS,
+          sizes={k: [p.shape[1], p.shape[0]] for k, p in zip(MARKS, pics)})
+
+
 # The seed packets (note 123 ruling 3, package C6): the shared packet, a band in the crop's
 # colour and the crop's 7 by 7 produce mini, composited into the crop seeds' cells of
 # art/items/items-seeds.png in place (that sheet is its own source, note 115). The band ramp is
@@ -1560,6 +1583,7 @@ def main():
     roe_icons()
     seed_packets()
     ui_art()
+    marks_art()
 
 
 def export(pal):

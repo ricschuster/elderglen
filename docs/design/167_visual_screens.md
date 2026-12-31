@@ -188,3 +188,9 @@ and the key caps `key` (blank, for a letter), `key-wide` (blank, 32x16), `key-ar
 | V13 | An independent review of every screen against this note, and fixes |
 
 ## Built
+
+**V2, the set of marks (2026-12-31).** 34 pictures in `art/ui/marks.png` with `marks.json`, every name also a texture
+key; 32 by 16 cells, each picture's own size in `sizes`. `day` is two pictures, `day-full` and `day-empty`. The sources are
+`art-source/ui/mark-<name>.png` (edit them with px), written out by `marks_art()` in `scripts/art/export_glimpse.py`.
+Fed is a heaped bowl and hungry an empty one; petted is a hand with a full heart and unpetted a pale hand with a hollow
+one; the three moods differ in mouth and eyes, not only in colour. A letter fits the caps' flat face, pixel rows 2 to 11.
