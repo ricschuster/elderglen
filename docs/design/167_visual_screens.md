@@ -307,3 +307,8 @@ mark on the row and words under the list. Show tokens have a rosette (`mark-toke
 row shows one. Days left are one day mark and a number on the orders, the requests and the journal (`daysNumber` in
 `row-bits.ts`). Greencoat's news and the question about a child use the dialogue box. Each collection has a picture on its
 row; the mend question shows the broken bridge. The heater's picture was judged beside the room's art and kept.
+
+**V13b, touch and guests (2026-12-31).** `visual-screens.mjs` works each new screen with a finger and
+`visual-screens-two.mjs` as a guest. A held finger on a Cake Day dish, a sewing slot or a Showing place no longer
+acts (`onTap` in `marks.ts`). A guest's rings and boots now stay on: wearing goes through the host (intent `equip`),
+on the rings screen and in the Pack tab.
