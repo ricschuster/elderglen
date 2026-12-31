@@ -235,7 +235,12 @@ const NEWS: [RegExp, Read][] = [
   ],
   [
     /^Your (.+) tree cannot grow/,
-    (m) => card("mark:withered", `${m[1]} tree: no room`, "trees"),
+    (m) =>
+      card(
+        "mark:withered",
+        `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1)} tree: no room`,
+        "trees",
+      ),
   ],
   [/Quarry is open/, () => card("tab:map", "Quarry open", "open")],
   [/Lake cove is open/, () => card("tab:map", "Lake cove open", "open")],
