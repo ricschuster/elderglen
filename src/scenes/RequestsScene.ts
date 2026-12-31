@@ -1,17 +1,11 @@
 import Phaser from "phaser";
-import {
-  daysLeft,
-  ready,
-  REQUEST_DAYS,
-  wantText,
-  type Quest,
-} from "../core/quests";
+import { daysLeft, ready, wantText, type Quest } from "../core/quests";
 import type { Intent } from "../core/protocol";
 import type { GameState } from "../core/save";
 import { afterLastSeat } from "../core/yeartwo";
 import { frame, Menu, type Row, hintLine } from "./panel";
-import { dayPips, mark, progressBar, tipOn } from "./marks";
-import { coinNumber } from "./row-bits";
+import { mark, progressBar, tipOn } from "./marks";
+import { coinNumber, daysNumber } from "./row-bits";
 import { itemCell } from "./ui-items";
 import { STATE_KEY } from "./state";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -60,7 +54,7 @@ export class RequestsScene extends Phaser.Scene {
       x: 44,
       y: 82,
       w: 872,
-      title: this.listOnly ? "Your requests" : "Posted today",
+      title: "",
       rowH: ROW_H,
       buttonsOnly: true,
     });
@@ -162,7 +156,6 @@ export class RequestsScene extends Phaser.Scene {
   ): { destroy(): void }[] {
     const g = this.state;
     const left = daysLeft(q, g.day.clock.day);
-    const days = `${left} day${left === 1 ? "" : "s"} left`;
     const words = wantText(q);
     const cell = itemCell(
       this,
@@ -176,9 +169,7 @@ export class RequestsScene extends Phaser.Scene {
     const out: { destroy(): void }[] = [
       cell,
       ...coinNumber(this, x + 200, mid, q.reward.gold),
-      ...dayPips(this, x + 300, mid - 16, left, Math.max(REQUEST_DAYS, left), {
-        words: days,
-      }).objects,
+      ...daysNumber(this, x + 300, mid, left).objects,
     ];
     if (taken) {
       const have =

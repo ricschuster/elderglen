@@ -1,6 +1,6 @@
 /** Small pieces that the picture rows of the request and order boards share (note 167). */
 import type Phaser from "phaser";
-import { tipOn } from "./marks";
+import { mark, tipOn } from "./marks";
 import { picture } from "./pixel-marks";
 import { TEXT } from "./ui-kit";
 
@@ -19,4 +19,19 @@ export function coinNumber(
     .setOrigin(0, 0.5);
   tipOn(coin, `Pays ${gold}g`);
   return [coin, number];
+}
+
+/** The days left, the same way on every board: one day mark and a number, the left edge at `x`. */
+export function daysNumber(
+  scene: Phaser.Scene,
+  x: number,
+  mid: number,
+  left: number,
+) {
+  const words = `${left} ${left === 1 ? "day" : "days"} left`;
+  const day = mark(scene, x, mid - 16, "day-full", words);
+  const number = scene.add
+    .text(x + 38, mid - 1, String(left), TEXT.body)
+    .setOrigin(0, 0.5);
+  return { objects: [...day.objects, number], tip: day.tip };
 }

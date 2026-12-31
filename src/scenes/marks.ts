@@ -303,40 +303,6 @@ export function progressBar(
   return { ...drawn(objects, width), set };
 }
 
-export interface PipOptions {
-  /** Each pip's side: 16 or 32. */
-  size?: number;
-  /** Defaults to "2 days left". */
-  words?: Words;
-}
-
-/** A row of day pips: `left` full ones of `total`. */
-export function dayPips(
-  scene: Phaser.Scene,
-  x: number,
-  y: number,
-  left: number,
-  total: number,
-  options: PipOptions = {},
-): Drawn & { tip: Tip } {
-  const { size = 32, words = `${left} ${left === 1 ? "day" : "days"} left` } =
-    options;
-  const objects: Obj[] = [];
-  for (let i = 0; i < total; i++) {
-    const full = i < left;
-    const name = full ? "day-full" : "day-empty";
-    const at = x + i * size + size / 2;
-    const pip = markImage(scene, at, y + size / 2, name, size);
-    if (full && pip instanceof Phaser.GameObjects.Rectangle)
-      pip.setFillStyle(COLOR.gold);
-    objects.push(pip);
-  }
-  const width = total * size;
-  const over = zone(scene, x, y, width, size);
-  objects.push(over);
-  return { ...drawn(objects, width), tip: tipOn(over, words) };
-}
-
 /**
  * An item's cell with "have/need" under it, faded when short, its name (or `words`) on hover. `size` is the
  * cell's side (a multiple of 16); the whole piece is 24 units taller.

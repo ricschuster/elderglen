@@ -22,10 +22,10 @@ import { MAP_SIZE, VALLEY_AREAS } from "../core/valleymap";
 import { cardPicture } from "./card-picture";
 import type { KeyHelp } from "./keyhelp";
 import { markImage } from "./keyhelp";
-import { dayPips, itemNeed, mark, progressBar, tipOn, type Tip } from "./marks";
+import { itemNeed, mark, progressBar, tipOn, type Tip } from "./marks";
 import { closeWindow, frame, hintLine, Menu, type Row } from "./panel";
 import { picture } from "./pixel-marks";
-import { coinNumber } from "./row-bits";
+import { coinNumber, daysNumber } from "./row-bits";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
 import { button, COLOR, INK, inset, slot, TEXT } from "./ui-kit";
@@ -343,7 +343,7 @@ export class JournalScene extends Phaser.Scene {
       under += 24;
     }
     if (c.days) {
-      const pips = dayPips(this, x, top + 32, c.days.left, c.days.total);
+      const pips = daysNumber(this, x, top + 48, c.days.left);
       this.drawn.push(...pips.objects);
       this.tips.push(pips.tip);
     }

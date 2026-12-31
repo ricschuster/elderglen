@@ -20,11 +20,13 @@ import { BackpackGrid, PACK_COLS, PACK_W } from "./backpack-grid";
 import type { FarmScene } from "./FarmScene";
 import { dispatch, followGuest } from "./guestlive";
 import { fitIcon } from "./icon-fit";
-import { dayPips, mark, type Drawn } from "./marks";
+import { mark, type Drawn } from "./marks";
+import type { KeyHelp } from "./keyhelp";
 import { frame, hintLine, Menu, type Row } from "./panel";
 import { picture } from "./pixel-marks";
 import { addPortrait } from "./portrait";
 import { Purse } from "./purse";
+import { daysNumber } from "./row-bits";
 import { STATE_KEY } from "./state";
 import {
   button,
@@ -73,7 +75,7 @@ export interface CounterRow {
   about?: string;
   /** Damage or defense, on the row and on the line under the goods. */
   stats?: readonly CounterStat[];
-  /** Work under way, as day pips at the row's end. */
+  /** Work under way, as a day mark and a number at the row's end. */
   days?: { left: number; total: number };
   /** The larger picture for the band under a list with `band` (a texture key). */
   big?: string | undefined;
@@ -87,7 +89,8 @@ export interface CounterStat {
   value: number;
 }
 
-const STAT_WORDS = { damage: "Damage", shield: "Defense" } as const;
+const statWords = (s: CounterStat): string =>
+  `${s.mark === "damage" ? "Damage" : "Defense"} ${s.value}`;
 /** One mark and its number, with the gap after them. */
 const STAT_W = 66;
 
@@ -141,6 +144,7 @@ export abstract class CounterScene extends Phaser.Scene {
   private purse!: Purse;
   private note: Phaser.GameObjects.Text | undefined;
   private message!: Phaser.GameObjects.Text;
+  private keys!: KeyHelp;
   /** 0 is the list of goods, 1 the backpack. */
   private column: 0 | 1 = 0;
   /** The keyboard's or finger's slot in the backpack. */
@@ -154,7 +158,6 @@ export abstract class CounterScene extends Phaser.Scene {
   private warned: string | undefined;
   /** The line between the list and the backpack that says what the picked thing is. */
   private about!: Phaser.GameObjects.Text;
-  private aboutStats: Drawn[] = [];
   private bigShown: Phaser.GameObjects.Image | undefined;
   private aboutX = LIST_X;
 
@@ -174,7 +177,6 @@ export abstract class CounterScene extends Phaser.Scene {
     this.tapped = false;
     this.sellButtons = [];
     this.warned = undefined;
-    this.aboutStats = [];
     this.bigShown = undefined;
     this.aboutX = view.band ? LIST_X + BAND.w + 12 : LIST_X;
     followGuest(
@@ -183,10 +185,11 @@ export abstract class CounterScene extends Phaser.Scene {
       (t) => this.say(t),
     );
     const { message } = frame(this, "", () => this.close());
-    this.message = message.setY(468);
+    // On the key caps' line: a full backpack leaves no line of its own, so one hides the other (`tell`).
+    this.message = message.setY(492);
     const five = view.rows().some((r) => r.five);
     const space = [five ? "5" : "", view.buys ? "all" : ""].filter(Boolean);
-    hintLine(
+    this.keys = hintLine(
       this,
       [
         view.buys || five ? "Enter: 1" : "Enter: choose",
@@ -227,6 +230,9 @@ export abstract class CounterScene extends Phaser.Scene {
     this.note = undefined;
     if (view.purseNote) {
       inset(this, SIDE_X, PACK_Y + 66, SIDE_W, 44);
+      this.add
+        .image(SIDE_X + 32, PACK_Y + 88, picture(this, "mark-token"))
+        .setScale(2);
       this.note = this.add
         .text(SIDE_X + SIDE_W / 2, PACK_Y + 88, "", TEXT.body)
         .setOrigin(0.5);
@@ -256,7 +262,7 @@ export abstract class CounterScene extends Phaser.Scene {
     this.refresh();
     this.focus(0);
     const farm = this.scene.get("farm") as FarmScene;
-    if (farm.shopWord) this.message.setText(farm.shopWord);
+    if (farm.shopWord) this.tell(farm.shopWord);
     farm.shopWord = "";
   }
 
@@ -315,6 +321,7 @@ export abstract class CounterScene extends Phaser.Scene {
   }
 
   private step(dx: number, dy: number): void {
+    this.tell("");
     if (this.column === 0) {
       if (dy !== 0) this.buyMenu.move(dy);
       else this.focus(1);
@@ -355,8 +362,14 @@ export abstract class CounterScene extends Phaser.Scene {
     this.sellSlot(i, !one);
   }
 
-  protected say(text: string): void {
+  /** The line at the foot: what was said, or the key caps when there is nothing to say. */
+  private tell(text: string): void {
     this.message.setText(text);
+    this.keys.setVisible(text === "");
+  }
+
+  protected say(text: string): void {
+    this.tell(text);
     this.refresh();
   }
 
@@ -420,11 +433,14 @@ export abstract class CounterScene extends Phaser.Scene {
   /** Say what a thing on sale is. */
   private describeRow(at: number): void {
     const row = this.rows[at];
-    this.showStats(row?.stats);
     this.showBig(row?.big);
     if (!row) return void this.about.setText("");
-    if (row.about !== undefined || !row.item)
-      return void this.about.setText(row.about ?? "");
+    if (row.about !== undefined || !row.item) {
+      // The marks on the row, in words.
+      const stats = (row.stats ?? []).map(statWords).join(", ");
+      const about = row.about ?? "";
+      return void this.about.setText(stats ? `${about}\n${stats}` : about);
+    }
     const id = row.item;
     const def = itemById(id);
     const tip = itemTip(id);
@@ -445,7 +461,6 @@ export abstract class CounterScene extends Phaser.Scene {
     const at = this.hover ?? (this.column === 1 ? this.slotAt : undefined);
     if (at === undefined) return this.describeRow(this.buyMenu.cursor);
     const g = this.state;
-    this.showStats();
     this.showBig();
     const stack = g.inventory.slot(at);
     if (!stack) return void this.about.setText("");
@@ -472,16 +487,13 @@ export abstract class CounterScene extends Phaser.Scene {
     stats: readonly CounterStat[],
     x: number,
     mid: number,
-    focus = false,
   ): Drawn[] {
     return stats.map((stat, i) => {
       const at = x + i * STAT_W;
-      const words = `${STAT_WORDS[stat.mark]} ${stat.value}`;
-      const made = mark(this, at, mid - 16, stat.mark, words);
+      const made = mark(this, at, mid - 16, stat.mark, statWords(stat));
       const value = this.add
         .text(at + 36, mid - 1, String(stat.value), TEXT.number)
         .setOrigin(0, 0.5);
-      if (focus && i === 0) made.tip.focus(true);
       return {
         ...made,
         objects: [...made.objects, value],
@@ -491,16 +503,6 @@ export abstract class CounterScene extends Phaser.Scene {
         },
       };
     });
-  }
-
-  /** The stats of the described thing, with its words moved over beside them. */
-  private showStats(stats: readonly CounterStat[] = []): void {
-    for (const s of this.aboutStats.splice(0)) s.destroy();
-    const used = stats.length * STAT_W;
-    this.about
-      .setX(this.aboutX + used)
-      .setWordWrapWidth(LIST_X + LIST_W - this.aboutX - used);
-    this.aboutStats = this.drawStats(stats, this.aboutX, 303);
   }
 
   /** The picked row's picture in the band, at its own size. */
@@ -533,19 +535,16 @@ export abstract class CounterScene extends Phaser.Scene {
       price.push({ text: `${row.coin}g`, icon: picture(this, "mark-coin") });
     if (row.note) price.push({ text: row.note, icon: "" });
     if (row.tokens !== undefined)
-      price.push({ text: `${row.tokens} tokens`, icon: "" });
+      price.push({ text: `${row.tokens}`, icon: picture(this, "mark-token") });
     const { stats, days } = row;
     return {
       label: row.name,
       ...(stats || days
         ? {
             draw: (x: number, y: number, w: number, h: number, on: boolean) => {
-              const made: ReturnType<typeof mark | typeof dayPips>[] = [];
+              const made: ReturnType<typeof daysNumber>[] = [];
               if (days) {
-                const at = x + w - days.total * 32 - 12;
-                made.push(
-                  dayPips(this, at, y + h / 2 - 16, days.left, days.total),
-                );
+                made.push(daysNumber(this, x + w - 80, y + h / 2, days.left));
               }
               const words: { destroy(): void }[] = [];
               if (stats) {
@@ -553,7 +552,7 @@ export abstract class CounterScene extends Phaser.Scene {
                 const name = this.add.text(0, 0, row.name, TEXT.body);
                 const left = x + 52 + name.width + 14;
                 name.destroy();
-                words.push(...this.drawStats(stats, left, y + h / 2, on));
+                words.push(...this.drawStats(stats, left, y + h / 2));
               }
               made[0]?.tip.focus(on);
               return [
