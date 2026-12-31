@@ -116,6 +116,7 @@ import {
   type Tree,
   YOUNG_STAGE,
 } from "../core/trees";
+import { syncTreeShade } from "./tree-shade";
 import { felledStumpKey, grownTreeKey, youngTreeKey } from "../core/treeart";
 import {
   clutterOffset,
@@ -1337,6 +1338,8 @@ export function drawWorld(
   // Goods left on a mine floor lie in that floor's own ground.
   if (farm.floorState) drawPiles(farm, put, farm.floorState.ground.each());
   if (!farm.outdoorWorld) return;
+  // The shade under the trees follows the trees (note 164).
+  syncTreeShade(farm, farm.state.trees);
   for (const { x, y, id } of farm.state.forage.each()) put(x, y, forageKey(id));
   for (const s of farm.state.spots.each())
     put(s.x, s.y, SPOT_KEY).setDepth(DEPTH.decal);

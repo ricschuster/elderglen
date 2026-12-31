@@ -55,7 +55,7 @@ export interface AwayAnswers {
   earth: GroundShape;
   /** A pond's own cells stand in for the question `owns`, which cannot be sent. */
   ponds: (Omit<PondShape, "owns"> & { own: Uint8Array })[];
-  floor: { steps: Uint8Array; cells: Uint8Array };
+  floor: { steps: Uint8Array; under: Uint8Array; cells: Uint8Array };
   drifts: Uint8Array;
 }
 
@@ -118,7 +118,8 @@ const RUN: { [K in AwayKind]: (job: AwayJobs[K]) => AwayAnswers[K] } = {
     const w = width * ts;
     const h = height * ts;
     const mask = woodPixels(width, height, ts, askBytes(wood, width));
-    const field = woodsFloor(w, h, mask, trees, seed, clumps);
+    const under = new Uint8Array(w * h);
+    const field = woodsFloor(w, h, mask, trees, seed, clumps, under);
     const steps = new Uint8Array(field.length);
     const cells = new Uint8Array(width * height);
     for (let i = 0, y = 0; y < h; y++)
@@ -127,7 +128,7 @@ const RUN: { [K in AwayKind]: (job: AwayJobs[K]) => AwayAnswers[K] } = {
         steps[i] = Math.round(field[i]! * WOODS_FLOOR.steps);
         cells[Math.floor(y / ts) * width + Math.floor(x / ts)] = 1;
       }
-    return { steps, cells };
+    return { steps, under, cells };
   },
   drifts: ({ width, height, ground, snow, season, mapId }) =>
     snowDrifts(

@@ -123,8 +123,19 @@ export function mapCanvas(
   texture.refresh = () => texture;
   texture.setSize(width, height);
   texture.refresh = refresh;
+  textures.set(texture.getCanvas(), texture);
   return texture;
 }
+
+const textures = new WeakMap<
+  HTMLCanvasElement,
+  Phaser.Textures.CanvasTexture
+>();
+
+/** The map texture a canvas belongs to, if it is one of `mapCanvas`. */
+export const textureOf = (
+  canvas: HTMLCanvasElement,
+): Phaser.Textures.CanvasTexture | undefined => textures.get(canvas);
 
 /** What a pass sees of layer `index`, drawn on `ctx`; what it adds is put in `objects`. */
 export function layerEnv(

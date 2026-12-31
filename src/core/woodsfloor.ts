@@ -69,13 +69,14 @@ class NoiseRows {
     w: number,
     private readonly cell: number,
     private readonly seed: number,
+    x0 = 0,
   ) {
     this.top = new Float64Array(w);
     this.bot = new Float64Array(w);
     this.fx = new Float64Array(w);
     this.ix = new Int32Array(w);
     for (let x = 0; x < w; x++) {
-      const gx = x / cell;
+      const gx = (x0 + x) / cell;
       const t = gx - Math.floor(gx);
       this.ix[x] = Math.floor(gx);
       this.fx[x] = t * t * (3 - 2 * t);
@@ -96,11 +97,14 @@ class NoiseRows {
 
   private fill(to: Float64Array, b: number): void {
     const { fx, ix, seed } = this;
-    const span = ix[ix.length - 1]! + 2;
+    const first = ix[0]!;
+    const span = ix[ix.length - 1]! + 2 - first;
     const line = new Float64Array(span);
-    for (let a = 0; a < span; a++) line[a] = lattice(a, b, seed);
-    for (let x = 0; x < to.length; x++)
-      to[x] = line[ix[x]!]! * (1 - fx[x]!) + line[ix[x]! + 1]! * fx[x]!;
+    for (let a = 0; a < span; a++) line[a] = lattice(first + a, b, seed);
+    for (let x = 0; x < to.length; x++) {
+      const a = ix[x]! - first;
+      to[x] = line[a]! * (1 - fx[x]!) + line[a + 1]! * fx[x]!;
+    }
   }
 }
 
@@ -294,12 +298,94 @@ export function clumpPool(
   return into;
 }
 
+const noiseAt = (n: NoiseRows, x: number) =>
+  n.top[x]! * (1 - n.fy) + n.bot[x]! * n.fy;
+
+const dappleOf = (n: NoiseRows, x: number) => 0.72 + 0.4 * noiseAt(n, x);
+
+const lightOf = (n: NoiseRows, x: number) =>
+  Math.min(Math.max(noiseAt(n, x) - 0.35, 0) * 1.5, 1);
+
+/** How dark a clump's pool makes a pixel, from the pool's value there (0 outside it). */
+function clumpDarkness(pool: number, dapple: number, light: number): number {
+  if (pool <= 0) return 0;
+  const cp = Math.min(pool * 2, 1) ** 0.9;
+  return Math.min(
+    Math.max(
+      WOODS_FLOOR.clumpDark * cp * dapple - WOODS_FLOOR.lift * light * cp * 0.5,
+      0,
+    ),
+    WOODS_FLOOR.max,
+  );
+}
+
+/**
+ * The step (0 to `steps`) a darkness lands on. Between two steps a seeded blotch (3 px
+ * lattice) picks the step, so the edge between them wanders and never forms a regular
+ * checker. It never goes down as the darkness goes up, so the step of the darker of two
+ * shades is the higher of their steps (`clumpSteps` relies on this).
+ */
+function stepOf(dark: number, blotch: NoiseRows, x: number): number {
+  if (dark <= 0) return 0;
+  const k = (dark / WOODS_FLOOR.max) * WOODS_FLOOR.steps;
+  const step = Math.floor(k);
+  const up = k - step > 0.5 + 0.8 * (noiseAt(blotch, x) - 0.5);
+  return Math.min(step + (up ? 1 : 0), WOODS_FLOOR.steps);
+}
+
+/** A box of the floor, in its pixels. */
+export interface FloorBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * The steps (0 to `WOODS_FLOOR.steps`) the field clumps' pools alone put on `box`, the same
+ * pixels `woodsFloorWork` gives them: the floor with these clumps is, pixel by pixel, the
+ * higher of this and the floor without. So a pool can be laid or lifted box by box.
+ */
+export function clumpSteps(
+  box: FloorBox,
+  clumps: readonly (readonly FloorTree[])[],
+  seed: number,
+): Uint8Array {
+  const { x: x0, y: y0, w, h } = box;
+  const pool = new Float32Array(w * h);
+  for (const c of clumps)
+    if (c.length > 0)
+      clumpPool(
+        w,
+        h,
+        c.map((t) => ({ ...t, x: t.x - x0, y: t.y - y0 })),
+        pool,
+      );
+  const dappleRows = new NoiseRows(w, WOODS_FLOOR.dappleCell, seed + 1, x0);
+  const lightRows = new NoiseRows(w, WOODS_FLOOR.lightCell, seed + 2, x0);
+  const blotchRows = new NoiseRows(w, 3, seed + 3, x0);
+  const out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (const n of [dappleRows, lightRows, blotchRows]) n.row(y0 + y);
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const dark = clumpDarkness(
+        pool[i]!,
+        dappleOf(dappleRows, x),
+        lightOf(lightRows, x),
+      );
+      out[i] = stepOf(dark, blotchRows, x);
+    }
+  }
+  return out;
+}
+
 /**
  * The floor's strength on a `w` by `h` pixel box, 0 (none) to 1 in `WOODS_FLOOR.steps`
  * steps: deep under the woods (`wood`, 1 on wood pixels), deeper in the tree pools,
  * lighter in the gaps, fading over the fringe. Nothing past `fringeMax` from the woods,
  * except under a field clump (`clumps`, step 6 T3): one shared deep pool each, with the same
- * dapple and blotch.
+ * dapple and blotch. `under`, when given, gets the steps the floor has without the clumps.
  */
 export function* woodsFloorWork(
   w: number,
@@ -308,6 +394,7 @@ export function* woodsFloorWork(
   trees: readonly FloorTree[],
   seed: number,
   clumps: readonly (readonly FloorTree[])[] = [],
+  under?: Uint8Array,
 ): Work<Float32Array> {
   const F = WOODS_FLOOR;
   const dist = yield* woodDistanceWork(wood, w, h, F.fringeMax + 1);
@@ -323,8 +410,6 @@ export function* woodsFloorWork(
   const lightRows = new NoiseRows(w, F.lightCell, seed + 2);
   const blotchRows = new NoiseRows(w, 3, seed + 3);
   const rows = [reachRows, dappleRows, lightRows, blotchRows];
-  const at = (n: NoiseRows, x: number) =>
-    n.top[x]! * (1 - n.fy) + n.bot[x]! * n.fy;
   for (let y = 0; y < h; y++) {
     if ((y & 15) === 0) yield;
     for (const n of rows) n.row(y);
@@ -332,19 +417,15 @@ export function* woodsFloorWork(
       const i = y * w + x;
       const d = dist[i]!;
       const cl = clump[i]!;
-      const cp = cl > 0 ? Math.min(cl * 2, 1) ** 0.9 : 0;
-      if (d >= F.fringeMax && cp <= 0) continue;
-      const dapple = 0.72 + 0.4 * at(dappleRows, x);
-      const lightNoise = Math.min(
-        Math.max(at(lightRows, x) - 0.35, 0) * 1.5,
-        1,
-      );
+      if (d >= F.fringeMax && cl <= 0) continue;
+      const dapple = dappleOf(dappleRows, x);
+      const lightNoise = lightOf(lightRows, x);
       let dark = 0;
       if (d < F.fringeMax) {
         let base = 1;
         if (d > 0) {
           const reach =
-            F.fringeMin + (F.fringeMax - F.fringeMin) * at(reachRows, x);
+            F.fringeMin + (F.fringeMax - F.fringeMin) * noiseAt(reachRows, x);
           base = d >= reach ? 0 : Math.pow(1 - d / reach, 1.4);
         }
         const shade = Math.min(base * dapple, 1);
@@ -361,25 +442,9 @@ export function* woodsFloorWork(
           );
         }
       }
-      if (cp > 0)
-        dark = Math.max(
-          dark,
-          Math.min(
-            Math.max(
-              F.clumpDark * cp * dapple - F.lift * lightNoise * cp * 0.5,
-              0,
-            ),
-            F.max,
-          ),
-        );
-      if (dark <= 0) continue;
-      const k = (dark / F.max) * F.steps;
-      const step = Math.floor(k);
-      const frac = k - step;
-      // Between two steps a seeded blotch (3 px lattice) picks the step, so the edge
-      // between them wanders and never forms a regular checker.
-      const up = frac > 0.5 + 0.8 * (at(blotchRows, x) - 0.5);
-      out[i] = Math.min(step + (up ? 1 : 0), F.steps) / F.steps;
+      if (under) under[i] = stepOf(dark, blotchRows, x);
+      dark = Math.max(dark, clumpDarkness(cl, dapple, lightNoise));
+      out[i] = stepOf(dark, blotchRows, x) / F.steps;
     }
   }
   drop(dist, pools, clump);

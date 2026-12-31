@@ -869,8 +869,8 @@ export function plantTree(
   g.trees.add(x, y, SEED_STAGE);
   const t = g.trees.at(x, y);
   if (t && kind) t.kind = kind as TreeKind;
-  // An area rebuilds its trees when its map is reshaped; this one is the player's.
-  if (t && g.away) t.planted = true;
+  // The player's own: kept when an area's map is reshaped, and it casts no pool of shade.
+  if (t) t.planted = true;
   return { ok: true };
 }
 

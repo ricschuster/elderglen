@@ -72,7 +72,8 @@ import {
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { copyFarmPictures } from "./stage-farm";
-import { StageCanopies, drawStageTrees } from "./stage-trees";
+import { StageCanopies, drawStageTrees, livingTrees } from "./stage-trees";
+import { syncTreeShade } from "./tree-shade";
 import { outsideColour } from "./art-interiors";
 import { drawPiece, drawScenery, lightScenery } from "./art-scenery";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
@@ -632,6 +633,7 @@ export class HeartEventScene extends Phaser.Scene {
       copyFarmPictures(this, id) ??
       drawStageTrees(this, this.state, id, season, this.ts);
     for (const o of trees) this.world(o);
+    syncTreeShade(this, livingTrees(this.state, id));
     this.canopies = new StageCanopies(art, trees);
     for (const layer of art) for (const o of layer.objects) this.world(o);
     if (id === HALL_ART_MAP) this.dressHall();

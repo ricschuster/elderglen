@@ -23,6 +23,10 @@ import { artAnchor } from "./art-anchors";
 const HIDES_ALPHA = 0.45;
 const HALF_WIDTH = 5;
 
+/** The living trees of a map: its own world's, else as its markers place them. */
+export const livingTrees = (state: GameState, mapId: string): Trees =>
+  worldOfMap(state, mapId)?.w.trees ?? new Trees(maps.get(mapId).trees);
+
 /**
  * The standing trees of the farm or a wild map on a scene's stage (note 147 R4), as the player left them:
  * felled, planted and grown, from the map's own world, else as its markers place them. The
@@ -37,8 +41,7 @@ export function drawStageTrees(
 ): Phaser.GameObjects.Image[] {
   if (!(isWildGround(mapId) || isFarmMap(mapId)) || !hasGlimpseArt(season))
     return [];
-  const trees =
-    worldOfMap(state, mapId)?.w.trees ?? new Trees(maps.get(mapId).trees);
+  const trees = livingTrees(state, mapId);
   const out: Phaser.GameObjects.Image[] = [];
   for (const t of trees.each()) {
     const key = standingTreeKey(t, season);
