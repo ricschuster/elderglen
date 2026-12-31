@@ -1308,7 +1308,12 @@ export class HeartEventScene extends Phaser.Scene {
     }
   }
 
+  /**
+   * In the placeholder room the others fade a little behind whoever speaks. On a real map nobody does:
+   * the ground showed through them, so the speaker stood out of the rain and the dark. The talk box names them.
+   */
   private outline(who: string | undefined): void {
+    if (this.turns()) return;
     for (const [id, a] of this.actors)
       a.box.setAlpha(who === undefined || who === id ? 1 : 0.75);
   }
