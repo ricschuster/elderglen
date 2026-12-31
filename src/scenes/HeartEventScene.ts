@@ -35,6 +35,7 @@ import {
   SIDES,
   type Cmd,
   type HeartEvent,
+  replayMinutes,
 } from "../core/heartevents";
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
@@ -634,10 +635,9 @@ export class HeartEventScene extends Phaser.Scene {
     this.canopies = new StageCanopies(art, trees);
     for (const layer of art) for (const o of layer.objects) this.world(o);
     if (id === HALL_ART_MAP) this.dressHall();
-    if (live && json.layers.some((l) => l.name === "objects"))
-      this.darkenStage(id, json, holds, art);
     const map = maps.getWith(id, holds, 0);
     if (isOutdoorMap(map, id)) {
+      this.darkenStage(id, json, holds, art);
       this.rain = new Rainfall((image) => this.world(image));
       this.rain.load(this, map);
       this.snow = new Snowfall((image) => this.world(image));
@@ -662,8 +662,8 @@ export class HeartEventScene extends Phaser.Scene {
   ): void {
     const { day } = this.state.day.clock;
     const { season } = dateOf(day);
-    // Lamplight Evening is drawn at dusk here too, whatever the clock says.
-    const minutes = drawnMinutes(this.state, id, hallRestored(this.state.hall));
+    const minutes = this.stageMinutes(id);
+    if (minutes === undefined) return;
     const depth = nightDepth(season, minutes);
     if (depth <= 0) return;
     const on = lampsLit(season, minutes);
@@ -710,6 +710,16 @@ export class HeartEventScene extends Phaser.Scene {
           season === "winter",
         ),
       );
+  }
+
+  /**
+   * The hour the stage is lit for: the clock's when it plays live. A replay shows the event's own
+   * time of day, whatever the clock says, and an ordinary day when it has none.
+   */
+  private stageMinutes(id: string): number | undefined {
+    if (this.replay) return replayMinutes(this.event);
+    // Lamplight Evening is drawn at dusk here too, whatever the clock says.
+    return drawnMinutes(this.state, id, hallRestored(this.state.hall));
   }
 
   /** Size the stage camera to the window, and keep the map within its bounds. */

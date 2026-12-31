@@ -186,3 +186,10 @@ Fixed the same day: every pool was drawn at the size of the last light in the li
 image was resized per light while the texture reads it only when it renders. A torch beside a lamp
 post shrank the lamp post's pool. The pools are now drawn with `stamp`, which keeps the scale with
 each draw, so each light has the radius its data gives.
+
+### Night in outdoor heart events (2026-12-31)
+
+The owner: outdoor heart events get dark at night. `darkenStage` in `src/scenes/HeartEventScene.ts` now runs for every event on an outdoor map, not
+only for live songs and tales. A live event is lit for the clock's hour. A replay is lit for the middle of the event's own window
+(`replayMinutes`), and shows an ordinary day when it has none. Look script: `scripts/playtest/event-night-look.mjs`. A lamp someone
+holds or sets down in an event casts no light of its own yet.

@@ -371,6 +371,13 @@ export function inWindow(e: HeartEvent, minute: number | undefined): boolean {
   );
 }
 
+/** The hour a replay is lit for: the middle of the event's window, to ten minutes, or none without one. */
+export function replayMinutes(e: HeartEvent): number | undefined {
+  if (!e.window) return undefined;
+  const middle = (parseTime(e.window.from) + parseTime(e.window.until)) / 2;
+  return Math.floor(middle / 10) * 10;
+}
+
 /** Whether one event's heart level and conditions hold today, ignoring place and the day limits. */
 export function conditionsMet(
   g: GameState,
