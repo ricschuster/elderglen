@@ -1,3 +1,4 @@
+import type { MarkName } from "./marks";
 import achievementData from "../content/achievements.json";
 import { CROPS } from "./crops";
 import { hatById } from "./hats";
@@ -41,6 +42,30 @@ export type AchievementKind =
   | "lampsAll"
   /** Any player has lit them on the standard setting without losing a life. */
   | "lampsClean";
+
+/** The picture of each kind of goal on the achievements page: a mark, an item, or the coin when neither. */
+export const GOAL_PICTURE: Record<
+  AchievementKind,
+  { mark?: MarkName; item?: string }
+> = {
+  money: {},
+  craft: { item: "workbench" },
+  craftAll: { item: "workbench" },
+  shipEach: { item: "parsnip" },
+  shipOne: { item: "pumpkin" },
+  skill: { mark: "skill-farming" },
+  house: { mark: "visit" },
+  requests: { mark: "pin" },
+  fishKinds: { mark: "fish" },
+  fishTotal: { mark: "fish" },
+  fishAll: { mark: "fish" },
+  elderfruitAll: { item: "elderfruit" },
+  donate: { item: "geode" },
+  donateAll: { item: "geode" },
+  summit: { mark: "tick" },
+  lampsAll: { item: "lantern-box" },
+  lampsClean: { item: "lantern-box" },
+};
 
 export interface AchievementDef {
   id: string;

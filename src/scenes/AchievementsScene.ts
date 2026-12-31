@@ -2,13 +2,13 @@ import Phaser from "phaser";
 import {
   ACHIEVEMENTS,
   buyHat,
+  GOAL_PICTURE,
   progress,
   type AchievementDef,
   type AchievementKind,
 } from "../core/achievements";
 import { HAT_HOW } from "../core/hats";
 import { playerLook } from "../core/mirror";
-import type { MarkName } from "../core/marks";
 import type { GameState } from "../core/save";
 import { frame, hintLine, LIST_BOTTOM } from "./panel";
 import { STATE_KEY } from "./state";
@@ -24,27 +24,6 @@ import { hatPicture, pictureImage } from "./wear-art";
 
 const TOP = 84;
 const COLS = 8;
-
-/** The picture of each kind of goal: a mark, the coin, or an item. */
-const GOAL: Record<AchievementKind, { mark?: MarkName; item?: string }> = {
-  money: {},
-  craft: { item: "workbench" },
-  craftAll: { item: "workbench" },
-  shipEach: { item: "turnip" },
-  shipOne: { item: "turnip" },
-  skill: { mark: "skill-farming" },
-  house: { mark: "visit" },
-  requests: { mark: "pin" },
-  fishKinds: { mark: "fish" },
-  fishTotal: { mark: "fish" },
-  fishAll: { mark: "fish" },
-  elderfruitAll: { item: "elderfruit" },
-  donate: { item: "geode" },
-  donateAll: { item: "geode" },
-  summit: { mark: "tick" },
-  lampsAll: { item: "lantern-box" },
-  lampsClean: { item: "lantern-box" },
-};
 
 /** The small number that tells apart the goals sharing a picture; none for a goal alone on its picture. */
 const NUMBERED: Partial<Record<AchievementKind, "number" | "all">> = {
@@ -210,7 +189,7 @@ export class AchievementsScene extends Phaser.Scene {
     y: number,
     size: 32 | 48,
   ): Phaser.GameObjects.Image {
-    const { mark, item } = GOAL[a.kind];
+    const { mark, item } = GOAL_PICTURE[a.kind];
     // The sheet holds every one of these marks, so no stand in box comes back.
     if (mark)
       return markImage(this, x, y, mark, size) as Phaser.GameObjects.Image;
