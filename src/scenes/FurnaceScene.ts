@@ -9,14 +9,27 @@ import {
 } from "../core/furnace";
 import { leastStack, recoveryFee } from "../core/combat";
 import { itemById } from "../core/items";
-import { BARS, COAL, coalFor, orePerBatch } from "../core/ore";
+import {
+  barById,
+  BARS,
+  COAL,
+  coalFor,
+  orePerBatch,
+  type BarDef,
+} from "../core/ore";
 import { smeltMinutes } from "../core/professions";
 import { reasonText } from "../core/tools";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
+import { TEXT } from "./ui-kit";
+import { iconKey } from "./art";
+import { itemNeed, mark, progressBar, tipOn } from "./marks";
+
+const ROW_H = 55;
+/** An `itemNeed` of size 32 with its count. */
+const NEED_H = 52;
 
 /** Words for a span of game minutes, such as "2 h 30 min". */
 function span(minutes: number): string {
@@ -48,7 +61,6 @@ export class FurnaceScene extends Phaser.Scene {
   private state!: GameState;
   private menu!: Menu;
   private message!: Phaser.GameObjects.Text;
-  private status!: Phaser.GameObjects.Text;
 
   constructor() {
     super("furnace");
@@ -61,12 +73,14 @@ export class FurnaceScene extends Phaser.Scene {
   create(): void {
     const { message } = frame(this, "Furnace", () => this.close());
     this.message = message;
-    this.status = this.add.text(48, 430, "", {
-      ...TEXT.body,
-      color: INK.ink,
-    });
     hintLine(this, "Arrows: move   Enter: choose   Esc: close");
-    this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Smelt" });
+    this.menu = new Menu(this, {
+      x: 44,
+      y: 82,
+      w: 872,
+      title: "Smelt",
+      rowH: ROW_H,
+    });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.menu.move(-1));
     kb?.on("keydown-DOWN", () => this.menu.move(1));
@@ -90,39 +104,20 @@ export class FurnaceScene extends Phaser.Scene {
     const g = this.state;
     const job = g.furnace.job;
     const done = barsReady(g);
-    const next = nextBarIn(g);
-    this.status.setText(
-      job === undefined
-        ? `The furnace is empty. It holds ${FURNACE_HOLDS} of one bar.`
-        : [
-            done > 0 ? `Ready: ${barWords(job.bar, done)}.` : "",
-            // Said before Take is pressed: a player closed the screen on the refusal and never knew (note 148).
-            done > 0 && g.inventory.room(job.bar) < done
-              ? this.spare()
-                ? "Your backpack is full: the last row makes room."
-                : reasonText("backpack full")
-              : "",
-            next === undefined
-              ? ""
-              : `Smelting ${barWords(job.bar, job.count - done)}: ${
-                  job.count - done > 1
-                    ? `the next in ${span(next)}, all in ${span(minutesLeft(g) ?? 0)}`
-                    : `${span(next)} left`
-                } (it is ${clockText(g.day.clock.minutes)}).`,
-          ]
-            .filter(Boolean)
-            .join(" "),
-    );
+    const full = done > 0 && g.inventory.room(job!.bar) < done;
     // This row always stands here: when it came and went, the rows moved under the finger (note 148, player 24).
     const rows: Row[] = [
       {
-        label:
-          done > 0
-            ? `Take ${barWords(job!.bar, done)}`
-            : job
-              ? "Still smelting"
-              : "Nothing in the furnace",
+        label: done > 0 ? "Ready" : job ? "Smelting" : "Empty",
+        icon: job ? (iconKey(job.bar) ?? "") : "",
+        // Said before Take is pressed: a player closed the screen on the refusal and never knew (note 148).
+        detail: full
+          ? this.spare()
+            ? "Your backpack is full: the last row makes room."
+            : reasonText("backpack full")
+          : undefined,
         dim: done === 0,
+        draw: (x, y, _w, h, on) => this.drawJob(x, y + h / 2, on, full),
         buttons: [
           {
             text: "Take",
@@ -145,14 +140,15 @@ export class FurnaceScene extends Phaser.Scene {
         ],
       },
     ];
-    for (const bar of BARS)
+    for (const bar of BARS) {
+      const otherKind = job !== undefined && job.bar !== bar.id;
       rows.push({
         label: bar.name,
+        icon: iconKey(bar.id) ?? "",
         // Greyed with no word why, while bars of another kind lay in it (note 148, player m9).
-        detail:
-          job !== undefined && job.bar !== bar.id
-            ? "Take the other bars out first: it holds one kind."
-            : `${orePerBatch(bar)} ${oreName(bar.ore)}, ${coalFor(bar)} coal, ${span(smeltMinutes(g.skills, bar.minutes))}   (you have ${g.inventory.count(bar.ore)})`,
+        detail: otherKind ? "Take the other bars out first." : undefined,
+        draw: (x, y, _w, h, on) =>
+          this.drawRecipe(x, y + (h - NEED_H) / 2, bar, on),
         dim:
           g.inventory.count(bar.ore) < orePerBatch(bar) ||
           g.inventory.count(COAL) < coalFor(bar) ||
@@ -179,6 +175,7 @@ export class FurnaceScene extends Phaser.Scene {
           },
         ],
       });
+    }
     // A player threw a thing away for want of a slot (note 148, player m15). Last, so no row moves under the finger.
     const least = this.spare();
     if (done > 0 && g.inventory.room(job!.bar) < done && least) {
@@ -210,6 +207,89 @@ export class FurnaceScene extends Phaser.Scene {
       });
     }
     this.menu.setRows(rows);
+  }
+
+  /** The first row: the bars in the furnace, the one being made filling up. */
+  private drawJob(
+    x: number,
+    mid: number,
+    on: boolean,
+    full: boolean,
+  ): { destroy(): void }[] {
+    const g = this.state;
+    const job = g.furnace.job;
+    // The words about a full backpack stand where the bar would.
+    if (!job || full) return [];
+    const bar = barById(job.bar)!;
+    const done = barsReady(g);
+    const next = nextBarIn(g);
+    const max = smeltMinutes(g.skills, bar.minutes);
+    const fill = progressBar(
+      this,
+      x + 220,
+      mid - 14,
+      260,
+      next === undefined ? max : Math.max(max - next, 0),
+      max,
+      { label: `${done}/${job.count}`, h: 28 },
+    );
+    const words =
+      next === undefined
+        ? `Ready: ${barWords(job.bar, done)}.`
+        : `${done > 0 ? `Ready: ${barWords(job.bar, done)}. ` : ""}Smelting ${barWords(job.bar, job.count - done)}: ${
+            job.count - done > 1
+              ? `the next in ${span(next)}, all in ${span(minutesLeft(g) ?? 0)}`
+              : `${span(next)} left`
+          } (it is ${clockText(g.day.clock.minutes)}).`;
+    const tip = tipOn(fill.objects[0]!, words);
+    if (on) tip.focus(true);
+    const out: { destroy(): void }[] = [...fill.objects];
+    if (next === undefined)
+      out.push(...mark(this, x + 570, mid - 16, "tick", words).objects);
+    else
+      out.push(
+        ...mark(this, x + 570, mid - 16, "clock", words).objects,
+        this.add
+          .text(x + 608, mid - 1, span(next), TEXT.body)
+          .setOrigin(0, 0.5),
+      );
+    return out;
+  }
+
+  /** A bar's row: the ore and the coal it takes, and how long. */
+  private drawRecipe(
+    x: number,
+    y: number,
+    bar: BarDef,
+    on: boolean,
+  ): { destroy(): void }[] {
+    const g = this.state;
+    const time = span(smeltMinutes(g.skills, bar.minutes));
+    const ore = itemNeed(
+      this,
+      x + 250,
+      y,
+      bar.ore,
+      g.inventory.count(bar.ore),
+      orePerBatch(bar),
+      32,
+    );
+    const coal = itemNeed(
+      this,
+      x + 340,
+      y,
+      COAL,
+      g.inventory.count(COAL),
+      coalFor(bar),
+      32,
+    );
+    const need = `${orePerBatch(bar)} ${oreName(bar.ore)}, ${coalFor(bar)} coal, ${time}`;
+    const clock = mark(this, x + 430, y + 12, "clock", need);
+    const words = this.add
+      .text(x + 468, y + NEED_H / 2 - 1, time, TEXT.body)
+      .setOrigin(0, 0.5);
+    if (on) clock.tip.focus(true);
+    return [...ore.objects, ...coal.objects, ...clock.objects, words];
   }
 
   /** What can go into the shipping bin to make room: the stack worth least that sells at all. */

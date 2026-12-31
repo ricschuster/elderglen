@@ -5,6 +5,7 @@ import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
 import { KeyHelp } from "./keyhelp";
+import { heldForWords } from "./marks";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { titleZoom } from "../core/titleview";
 import { dragFirst, isDrag } from "../core/dragscroll";
@@ -129,6 +130,17 @@ export interface Row {
   faded?: boolean;
   /** What it costs (note 153): each part a number and its picture, after `detail`, the coin last. */
   price?: readonly { text: string; icon: string }[];
+  /**
+   * Pictures of its own (note 167): the row's left top, its size and whether the key cursor is on
+   * it. They are drawn over the row, and a press on them is a press on the row.
+   */
+  draw?: (
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    on: boolean,
+  ) => { destroy(): void }[];
   buttons: RowButton[];
 }
 
@@ -297,10 +309,11 @@ export class Menu {
     }
   }
 
-  private onUp(): void {
+  private onUp(p: Phaser.Input.Pointer): void {
     const act = this.armed;
     this.armed = undefined;
-    if (act && !this.drag.moved) act();
+    // A finger held on a picture was reading its words, not choosing the row.
+    if (act && !this.drag.moved && !heldForWords(p)) act();
     this.drag.moved = false;
   }
 
@@ -496,6 +509,7 @@ export class Menu {
         if (row.icon !== undefined && label.width > room)
           label.setScale(room / label.width, 1);
       }
+      if (row.draw) this.objects.push(...row.draw(x, ry, w, this.rowH - 4, on));
       const bh = Math.floor((this.rowH - 6) / 4) * 4;
       row.buttons.forEach((b, n) => {
         const bx = x + w - (row.buttons.length - n) * (bw + 4) - 4;

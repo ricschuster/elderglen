@@ -54,7 +54,11 @@ ok(
 );
 const rows = await w.p.evaluate(() => {
   const sc = window.__game.scene.getScene("walllist");
-  return sc.menu.rows?.map((r) => `${r.label} | ${r.detail}`) ?? [];
+  return (
+    sc.menu.rows?.map(
+      (r) => `${r.label} | ${(r.buttons ?? []).map((b) => b.text)}`,
+    ) ?? []
+  );
 });
 log(rows.join("\n"));
 ok(
@@ -62,8 +66,8 @@ ok(
   `the list shows the switch row and every goal (${rows.length} rows)`,
 );
 ok(
-  rows.some((r) => r.includes(first.name) && /Ready to claim/.test(r)),
-  `${first.name} reads Ready to claim`,
+  rows.some((r) => r.includes(first.name) && /\| Claim/.test(r)),
+  `${first.name} can be claimed`,
 );
 // Claim: move the menu to the ready row and press its button.
 const claimed = await w.p.evaluate((name) => {
@@ -88,12 +92,13 @@ const shop = await w.p.evaluate(() => {
   const sc = window.__game.scene.getScene("walllist");
   sc.menu.rows[0].buttons[0].run();
   return sc.menu.rows.map(
-    (r) => `${r.label} | ${r.detail} | ${(r.buttons ?? []).map((b) => b.text)}`,
+    (r) =>
+      `${r.label} | ${r.price?.[0]?.text} | ${(r.buttons ?? []).map((b) => b.text)}`,
   );
 });
 log(shop.join("\n"));
 ok(
-  shop.length >= 2 && /g$/.test(shop[1].split(" | ")[1] ?? ""),
+  shop.length >= 2 && /^\d+$/.test(shop[1].split(" | ")[1] ?? ""),
   "the shop page lists a reward with a price",
 );
 // A second met goal that is not claimed: the shop sells it, and buying it costs the listed price.

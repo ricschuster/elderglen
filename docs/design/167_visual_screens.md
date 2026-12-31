@@ -226,3 +226,9 @@ Pack hay goes on the bench first, then the silo's; the hopper hands out only wha
 on the bench are taken there. The heater stands on any free floor tile, blocks the way and keeps its place in the save
 (`heaterSpots`); its picture is new. The card is `drawAnimalCard` in `src/scenes/animal-card.ts`, for the Animals tab too.
 Playtest: `scripts/playtest/animal-room.mjs` (mouse and touch).
+
+**V4, furnace, wall list, requests, orders (2026-12-31).** Picture rows through a new `Row.draw` hook of `Menu`
+(`panel.ts`), which also leaves a held finger's release alone. The furnace's first row fills a bar; the wall list shows the
+creature (dark until one is beaten), a count bar and the reward; requests show the thing, the coin, day pips and the
+progress; an order is a card with a count bar, the pay, a first-time machine and its days (a number past a week). Board
+requests and order posters are not villagers, so no face is shown.

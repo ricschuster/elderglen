@@ -64,7 +64,8 @@ type Bounded = Obj &
 
 /** Whether the pointer is on the object's box with nothing that takes presses above it. */
 function pointedAt(object: Bounded, p: Phaser.Input.Pointer): boolean {
-  if (!object.visible) return false;
+  // A press can redraw the screen while the other listeners of that press still run.
+  if (!object.scene || !object.visible) return false;
   for (let c = object.parentContainer; c; c = c.parentContainer)
     if (!c.visible) return false;
   const scene = object.scene;
