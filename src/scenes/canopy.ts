@@ -35,7 +35,7 @@ interface Canopy {
   alone: boolean;
   /** The foot shadow under it, faded with it. */
   shadow?: Phaser.GameObjects.Image;
-  /** Pictures drawn on it that take its alpha when it fades alone (the cottage's tier overlays). */
+  /** Pictures drawn on it that fade with it (the cottage's tier overlays, a fruit tree's fruit). */
   followers?: Phaser.GameObjects.Image[];
 }
 
@@ -197,7 +197,7 @@ export class FadeLayer {
     const all = [...this.bySource.values()].flat();
     for (const c of this.shown)
       if (!all.includes(c) && c.image.active) {
-        c.image.setAlpha(1);
+        setAlphaAll(c, 1);
         c.shadow?.setAlpha(1);
       }
     this.shown = all;
@@ -225,7 +225,7 @@ export class FadeLayer {
     if (rt.width !== w || rt.height !== h) rt.resize(w, h);
     const sorted = [...all].sort((a, b) => a.image.depth - b.image.depth);
     rt.clear();
-    for (const { image } of sorted) {
+    for (const { image, followers } of sorted) {
       const pieces = this.parts(image);
       if (!pieces) {
         rt.stamp(
@@ -239,27 +239,37 @@ export class FadeLayer {
             scaleX: image.flipX ? -1 : 1,
           },
         );
-        continue;
+      } else {
+        // A bent tree: each piece stamped where it draws, its rows' middle on the
+        // picture's centre line, so a flipped tree flips about the same line.
+        const cx = image.x - image.displayWidth * (image.originX - 0.5) - left;
+        const y0 = image.y - image.displayHeight * image.originY - top;
+        for (const p of pieces) {
+          if (p.to <= p.from) continue;
+          const faded = fadedKey(rt.scene, p.key);
+          rt.stamp(
+            faded,
+            rowsFrame(rt.scene, faded, p.from, p.to),
+            cx + p.dx,
+            y0 + p.from,
+            {
+              originX: 0.5,
+              originY: 0,
+              scaleX: image.flipX ? -1 : 1,
+            },
+          );
+        }
       }
-      // A bent tree: each piece stamped where it draws, its rows' middle on the
-      // picture's centre line, so a flipped tree flips about the same line.
-      const cx = image.x - image.displayWidth * (image.originX - 0.5) - left;
-      const y0 = image.y - image.displayHeight * image.originY - top;
-      for (const p of pieces) {
-        if (p.to <= p.from) continue;
-        const faded = fadedKey(rt.scene, p.key);
-        rt.stamp(
-          faded,
-          rowsFrame(rt.scene, faded, p.from, p.to),
-          cx + p.dx,
-          y0 + p.from,
-          {
-            originX: 0.5,
-            originY: 0,
-            scaleX: image.flipX ? -1 : 1,
-          },
-        );
-      }
+      // Hidden followers are already part of a bent tree's pieces.
+      for (const f of followers ?? [])
+        if (f.visible)
+          rt.stamp(
+            fadedKey(rt.scene, f.texture.key),
+            "__BASE",
+            f.x - left,
+            f.y - top,
+            { originX: f.originX, originY: f.originY },
+          );
     }
     rt.render();
     this.front = sorted[sorted.length - 1]!.image.depth;
@@ -268,7 +278,7 @@ export class FadeLayer {
       .setAlpha(CANOPY_FADE_ALPHA)
       .setVisible(true);
     for (const c of all) {
-      c.image.setAlpha(0);
+      setAlphaAll(c, 0);
       c.shadow?.setAlpha(CANOPY_FADE_ALPHA);
     }
   }

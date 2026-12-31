@@ -1221,7 +1221,7 @@ export function drawSoil(
     if (season && key && farm.textures.exists(key)) {
       const tree = put(t.x, t.y, key);
       // The wind sways it as it does the wild trees; the fruit moves with the crown.
-      // Its own key prefix, so no touch or chop shakes it.
+      // Its own key prefix, so no facing step or chop shakes it.
       const sway = fruitSway(t.id, stage);
       const hung: Phaser.GameObjects.Image[] = [];
       if (sway)
@@ -1238,7 +1238,13 @@ export function drawSoil(
       // The big young crown and the grown tree cast the wild trees' ground shadow (owner,
       // 2026-12-12). Young trees never show fruit.
       const base = trunkBase(tree, key);
-      groundShadow(farm, base.x, base.y, "tree", tree.displayWidth);
+      const foot = groundShadow(
+        farm,
+        base.x,
+        base.y,
+        "tree",
+        tree.displayWidth,
+      );
       const fruit = fruitOnKey(t.id, season);
       if (stage === 4 && farm.textures.exists(fruit)) {
         const ts = farm.map.tileSize;
@@ -1255,6 +1261,13 @@ export function drawSoil(
           hung.push(image);
         }
       }
+      // Both hide the farmer behind them, so they fade as the wild trees do, fruit and all.
+      farm.canopies.add(
+        tree,
+        artAnchor(key)?.[1] ?? tree.height - 1,
+        farm.map.tileSize,
+        { shadow: foot, followers: hung },
+      );
       continue;
     }
     standing(farm, put(t.x, t.y, fruitTreeKey(stage)), 10);
