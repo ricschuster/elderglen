@@ -1,7 +1,14 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { morningCues } from "../core/audio";
-import { newsIcon, reportLines, seasonNotice } from "../core/report";
+import {
+  newsRows,
+  reportLines,
+  seasonNotice,
+  type NewsPicture,
+} from "../core/report";
+import type { CardPicture } from "../core/goals";
+import { animalSheet } from "../core/animals";
 import type { SleepReport } from "../core/sleep";
 import { dateOf } from "../core/calendar";
 import type { GameState } from "../core/save";
@@ -11,14 +18,23 @@ import { currentSession, HostSession, playerNameOf } from "../net/session";
 import { STATE_KEY } from "./state";
 import { fullPanel, hintLine } from "./panel";
 import { button, TEXT, INK } from "./ui-kit";
-import { itemIcon } from "./ui-items";
+import { animalCell, animalTexture } from "./art-animal";
+import { cardPicture } from "./card-picture";
+import { carpenterPictures } from "./carpenter-pictures";
+import { fitIcon } from "./icon-fit";
+import { tipOn, type Tip } from "./marks";
 import { Pager } from "./pager";
 
 /** The news stands between these, under the date or the season notice. */
 const NEWS_TOP = 148;
 const NOTICE_TOP = 208;
 const NEWS_BOTTOM = 402;
-const ICON_W = 40;
+/** A card's picture, its line, the space between cards and the widest a line and its words get. */
+const PICTURE = 40;
+const ROW_H = 44;
+const GAP = 32;
+const WIDE = 800;
+const TEXT_W = 700;
 
 /** The morning report, drawn over the paused farm after every night. */
 export class ReportScene extends Phaser.Scene {
@@ -114,70 +130,136 @@ export class ReportScene extends Phaser.Scene {
       notice ? NOTICE_TOP : NEWS_TOP,
     );
     button(this, 360, 412, 240, 52, "Start the day", () => this.close());
-    hintLine(this, "Enter: start the day", { y: 472, centre: true });
+    hintLine(this, "Enter: start the day   Tab: words", {
+      y: 472,
+      centre: true,
+    });
     this.input.keyboard?.on("keydown-ENTER", () => this.close());
   }
 
-  /** One row for each line of news, its picture at the left; pages when there are many. */
+  /**
+   * The news as pictures with a few words, lines of one kind side by side; pages when there is much.
+   * The whole line shows on hover, on a held finger and on the cell Tab is on.
+   */
   private news(lines: string[], top: number): void {
     const room = NEWS_BOTTOM - top;
-    const texts = lines.map((line) =>
-      this.add.text(0, 0, line, {
-        ...TEXT.body,
-        color: INK.ink,
-        wordWrap: { width: 680 },
-      }),
+    type Card = ReturnType<typeof newsRows>[number][number];
+    const flow: { card: Card; w: number; x: number }[][] = [];
+    for (const row of newsRows(lines)) {
+      let line: (typeof flow)[number] = [];
+      let used = 0;
+      for (const card of row) {
+        const probe = this.add.text(0, 0, card.short, TEXT.body);
+        const w = PICTURE + 8 + Math.min(probe.width, TEXT_W);
+        probe.destroy();
+        if (line.length > 0 && used + GAP + w > WIDE) {
+          flow.push(line);
+          line = [];
+          used = 0;
+        }
+        const x = line.length > 0 ? used + GAP : 0;
+        line.push({ card, w, x });
+        used = x + w;
+      }
+      flow.push(line);
+    }
+    const perPage = Math.max(1, Math.floor(room / ROW_H));
+    const wide = Math.max(
+      0,
+      ...flow.map((l) => (l.at(-1)?.x ?? 0) + (l.at(-1)?.w ?? 0)),
     );
-    const tall = (i: number) => Math.max(32, (texts[i]?.height ?? 0) + 6);
-    const pages: number[][] = [[]];
-    let used = 0;
-    texts.forEach((_, i) => {
-      if (used + tall(i) > room && used > 0) {
-        pages.push([]);
-        used = 0;
-      }
-      pages[pages.length - 1]?.push(i);
-      used += tall(i);
-    });
-    const wide = Math.max(0, ...texts.map((t) => t.width));
-    const x = Math.round(480 - (wide + ICON_W) / 2);
-    const pictures: { destroy(): void }[] = [];
+    const left = Math.round(480 - wide / 2);
+    let parts: Phaser.GameObjects.GameObject[] = [];
+    let tips: Tip[] = [];
+    let at = -1;
     const show = (page: number) => {
-      for (const o of pictures.splice(0)) o.destroy();
-      texts.forEach((t) => t.setVisible(false));
-      const rows = pages[page] ?? [];
-      const height = rows.reduce((n, i) => n + tall(i), 0);
+      for (const o of parts) o.destroy();
+      parts = [];
+      tips = [];
+      at = -1;
+      const rows = flow.slice(page * perPage, (page + 1) * perPage);
       // A short report sits in the middle of its room, a long one fills it.
-      let y = pages.length > 1 ? top : top + Math.round((room - height) / 2);
-      for (const i of rows) {
-        const mid = y + tall(i) / 2;
-        texts[i]
-          ?.setPosition(x + ICON_W, Math.round(mid))
-          .setOrigin(0, 0.5)
-          .setVisible(true);
-        const picture = this.picture(x + 14, mid, lines[i] ?? "");
-        if (picture) pictures.push(picture);
-        y += tall(i);
-      }
+      const y0 =
+        flow.length > perPage
+          ? top
+          : top + Math.round((room - rows.length * ROW_H) / 2);
+      rows.forEach((line, i) => {
+        const y = y0 + i * ROW_H;
+        for (const { card, w, x } of line) {
+          parts.push(
+            ...this.picture(left + x, y + (ROW_H - PICTURE) / 2, card.picture),
+          );
+          const words = this.add
+            .text(left + x + PICTURE + 8, y + ROW_H / 2, card.short, {
+              ...TEXT.body,
+              color: INK.ink,
+              wordWrap: { width: TEXT_W },
+            })
+            .setOrigin(0, 0.5);
+          const zone = this.add.zone(left + x, y, w, ROW_H).setOrigin(0);
+          parts.push(words, zone);
+          tips.push(tipOn(zone, card.words));
+        }
+      });
     };
-    new Pager(this, pages.length, 414, show);
+    new Pager(this, Math.ceil(flow.length / perPage) || 1, 414, show);
+    this.input.keyboard?.on("keydown-TAB", (e: KeyboardEvent) => {
+      e.preventDefault();
+      tips[at]?.focus(false);
+      at = (at + 1) % Math.max(1, tips.length);
+      tips[at]?.focus(true);
+    });
   }
 
+  /** A card's picture in a square of `PICTURE` units. */
   private picture(
     x: number,
     y: number,
-    line: string,
-  ): { destroy(): void } | undefined {
-    const icon = newsIcon(line);
-    if (!icon) return undefined;
-    if (icon === "coin" || icon === "heart")
-      return this.add
-        .image(x, y, icon === "coin" ? "ui-coin" : "ui-heart-full")
-        .setScale(2);
-    if ("item" in icon) return itemIcon(this, x, y, icon.item, 28);
-    if ("tab" in icon)
-      return this.add.image(x, y, `ui-tabicon-${icon.tab}`).setScale(2);
-    return this.add.image(x, y, `ui-weather-${icon.weather}`).setScale(2);
+    picture: NewsPicture,
+  ): Phaser.GameObjects.GameObject[] {
+    const cx = x + PICTURE / 2;
+    const cy = y + PICTURE / 2;
+    const at = picture.indexOf(":");
+    const kind = at < 0 ? picture : picture.slice(0, at);
+    const id = picture.slice(at + 1);
+    const image = (key: string) => [this.add.image(cx, cy, key).setScale(2)];
+    if (kind === "heart") return image("ui-heart-full");
+    if (kind === "tab") return image(`ui-tabicon-${id}`);
+    if (kind === "weather") return image(`ui-weather-${id}`);
+    if (kind === "animal") {
+      const animal = this.state.animals.animals.find((a) => a.name === id);
+      if (!animal) return image("ui-tabicon-animals");
+      const scale = Math.floor(PICTURE / animalCell(animalSheet(animal)));
+      return [
+        this.add
+          .image(cx, cy, animalTexture(this, animal), "down-0")
+          .setScale(Math.max(1, scale)),
+      ];
+    }
+    if (kind === "farm") {
+      const farm = carpenterPictures(this, this.state);
+      const key =
+        id === "house"
+          ? farm.house(this.state.houseTier)
+          : id === "coop"
+            ? farm.coop(1)
+            : id === "barn"
+              ? farm.barn(1)
+              : id === "silo"
+                ? farm.silo()
+                : farm.stable();
+      return key
+        ? [fitIcon(this.add.image(cx, cy, key), key, PICTURE)]
+        : image("ui-tabicon-animals");
+    }
+    return cardPicture(
+      this,
+      this.state,
+      picture as CardPicture,
+      x,
+      y,
+      kind === "face" ? PICTURE : 32,
+    );
   }
 
   private close(): void {

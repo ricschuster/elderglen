@@ -2,7 +2,8 @@ import { animalReportLines } from "./animals";
 import { WAITING_ROOMS_LINE } from "./house";
 import { ordersReportLines } from "./orders";
 import type { SleepReport } from "./sleep";
-import { itemLabel } from "./items";
+import { allItems, itemLabel } from "./items";
+import { VILLAGERS } from "./villagers";
 import { divorceReportLines } from "./divorce";
 import { childReportLines } from "./children";
 import { spouseReportLines } from "./spouse";
@@ -134,40 +135,239 @@ export function reportLines(r: SleepReport): string[] {
   return lines;
 }
 
-/** What a news line can be marked with: a picture the game already has. */
-export type NewsIcon =
-  | { weather: "sun" | "rain" | "storm" | "snow" | "wind" }
-  | { tab: "animals" | "collections" | "special" | "map" }
-  | { item: string }
+/**
+ * A news line's picture: what kind and which. `farm` is one of the farm's buildings,
+ * `animal` an animal by its name.
+ */
+export type NewsPicture =
+  | `weather:${"sun" | "rain" | "storm" | "snow" | "wind"}`
+  | `tab:${"animals" | "collections" | "special" | "map"}`
+  | `farm:${"coop" | "barn" | "silo" | "stable" | "house"}`
+  | `${"item" | "face" | "mark" | "animal"}:${string}`
   | "coin"
   | "heart";
 
-const NEWS_ICONS: [RegExp, NewsIcon][] = [
-  [/^A thunderstorm rolls/, { weather: "storm" }],
-  [/^It is raining/, { weather: "rain" }],
-  [/^Snow is falling/, { weather: "snow" }],
-  [/^The sun is out/, { weather: "sun" }],
-  [/^A windy day/, { weather: "wind" }],
-  [/^Achievement:|^Collections:/, { tab: "collections" }],
-  [/^Order filled|\border\b|\brequest\b/i, { tab: "special" }],
-  [/furnace/, { item: "furnace" }],
-  [/kept \d+g|cost you nothing|asked for nothing/, "coin"],
+/** A line of news as a picture and a few words. */
+export interface NewsCard {
+  picture: NewsPicture;
+  /** The words beside the picture. The whole line shows on hover. */
+  short: string;
+  /** Cards of one group stand side by side. */
+  group?: string;
+}
+
+type Read = (m: RegExpExecArray) => NewsCard;
+
+const card = (
+  picture: NewsPicture,
+  short: string,
+  group?: string,
+): NewsCard => ({ picture, short, ...(group ? { group } : {}) });
+
+const itemNamed = (label: string): string | undefined =>
+  allItems().find((i) => i.name.toLowerCase() === label.toLowerCase())?.id;
+
+const itemPicture = (label: string): NewsPicture => {
+  const id = itemNamed(label);
+  return id ? `item:${id}` : "tab:special";
+};
+
+const face = (name: string): NewsPicture => {
+  const id = VILLAGERS.find((v) => v.name === name)?.id;
+  return id ? `face:${id}` : "heart";
+};
+
+const plural = (n: string, one: string, many: string): string =>
+  `${n} ${n === "1" ? one : many}`;
+
+const NEWS: [RegExp, Read][] = [
+  [/^A thunderstorm rolls/, () => card("weather:storm", "Storm")],
+  [/^It is raining\./, () => card("weather:rain", "Rain")],
+  [/^Snow is falling/, () => card("weather:snow", "Snow")],
+  [/^The sun is out/, () => card("weather:sun", "Sunny")],
+  [/^A windy day/, () => card("weather:wind", "Windy")],
+  [/^You slept well/, () => card("mark:mood-good", "Slept well")],
   [
-    /\b(coop|barn|silo|stable|horse|hay|animals?|hatched|grown up)\b/,
-    { tab: "animals" },
+    /^You were knocked out/,
+    () => card("mark:mood-low", "Knocked out", "night"),
   ],
-  [/bridge|ferry|carts are running/i, { tab: "map" }],
-  [/this morning\.$|two ledgers|\b(wed|wedding|married|engaged)\b/i, "heart"],
+  [
+    /no energy left, and passed out/,
+    () => card("mark:mood-low", "Passed out, no energy", "night"),
+  ],
+  [
+    /stayed up too late/,
+    () => card("mark:mood-low", "Passed out, too late", "night"),
+  ],
+  [/kept (\d+)g for their help/, (m) => card("coin", `-${m[1]}g`, "night")],
+  [
+    /cost you nothing|asked for nothing/,
+    () => card("coin", "No charge", "night"),
+  ],
+  [
+    /^Lost for good: (\d+) (.+)\.$/,
+    (m) => card(itemPicture(m[2]!), `${m[1]} lost`, "lost"),
+  ],
+  [/^The trainer keeps them/, () => card("face:maren", "Buy back", "lost")],
+  [/^(\d+) crops? withered/, (m) => card("mark:withered", `${m[1]} withered`)],
+  [
+    /^Order filled: (.+?)\. (\d+)g paid\./,
+    (m) => card("coin", `${m[1]} +${m[2]}g`, "order"),
+  ],
+  [
+    /^The (.+) order ran out of time/,
+    (m) => card("mark:clock", `${m[1]}: too late`, "late"),
+  ],
+  [
+    /^The request "(?:Hand in|Gather) (\d+) (.+)" ran out of time/,
+    (m) => card(itemPicture(m[2]!), `${m[1]}: too late`, "late"),
+  ],
+  [
+    /^Your (.+) tree cannot grow/,
+    (m) => card("mark:withered", `${m[1]} tree: no room`, "trees"),
+  ],
+  [/Quarry is open/, () => card("tab:map", "Quarry open", "open")],
+  [/Lake cove is open/, () => card("tab:map", "Lake cove open", "open")],
+  [/^The carts are running/, () => card("tab:map", "Carts running", "open")],
+  [/^The Guests' Board is done/, () => card("heart", "Guests' Board done")],
+  [
+    /^The two ledgers are two again\. (.+?) has gone/,
+    (m) => card(face(m[1]!), `${m[1]} moved home`),
+  ],
+  [/new rooms are ready/, () => card("farm:house", "Rooms ready", "built")],
+  [/spare room will be bare/, () => card("farm:house", "Spare room", "built")],
+  [
+    /finished your (coop|barn|silo|stable)\./,
+    (m) =>
+      card(
+        `farm:${m[1] as "coop" | "barn" | "silo" | "stable"}`,
+        `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1)} ready`,
+        "built",
+      ),
+  ],
+  [
+    /^(.+) has grown up/,
+    (m) => card(`animal:${m[1]}`, `${m[1]} grew up`, "young"),
+  ],
+  [
+    /^(.+) hatched in the coop/,
+    (m) => card(`animal:${m[1]}`, `${m[1]} hatched`, "young"),
+  ],
+  [/incubator is ready/, () => card("item:egg", "Coop full", "young")],
+  [
+    /^There is something waiting in the (barn|coop)/,
+    (m) => card(`farm:${m[1] as "barn" | "coop"}`, "1 to take", "waiting"),
+  ],
+  [
+    /^There are (\d+) things waiting in the (barn|coop)/,
+    (m) =>
+      card(`farm:${m[2] as "barn" | "coop"}`, `${m[1]} to take`, "waiting"),
+  ],
+  [
+    /went without hay/,
+    (m) => {
+      const n = /^\d+/.exec(m.input)?.[0] ?? "1";
+      return card("mark:hungry", `${n} unfed`, "animals");
+    },
+  ],
+  [/slept outside\. They/, () => card("tab:animals", "Slept out", "animals")],
+  [
+    /^(.+) found no hay for (\d+|one)/,
+    (m) =>
+      card(
+        "mark:hungry",
+        `${m[2] === "one" ? 1 : m[2]} without hay`,
+        "animals",
+      ),
+  ],
+  [
+    /^(.+?) (watered|fed) .*this morning\.$/,
+    (m) => {
+      const w = /watered (\d+)/.exec(m.input)?.[1];
+      const f = /fed (an|\d+)/.exec(m.input)?.[1];
+      const bits = [
+        w ? `${w} watered` : "",
+        f ? `${f === "an" ? 1 : f} fed` : "",
+      ];
+      return card(face(m[1]!), bits.filter(Boolean).join(", "), "spouse");
+    },
+  ],
+  [/finished your fish pond/, () => card("mark:fish", "Pond ready", "pond")],
+  [
+    /fish ponds? ha(?:s|ve) something/,
+    () => card("mark:fish", "Pond: take", "pond"),
+  ],
+  [/asking for something/, () => card("mark:fish", "Pond: a wish", "pond")],
+  [/^Your horse spent the night/, () => card("farm:stable", "Horse is back")],
+  [/left a furnace/, () => card("item:furnace", "A furnace")],
+  [
+    /^Achievement: (.+)\. The hatter/,
+    (m) => card("tab:collections", m[1]!, "achievements"),
+  ],
+  [
+    /^Collections: (\d+) percent/,
+    (m) => card("tab:collections", `${m[1]}%`, "achievements"),
+  ],
+  [/^There is mail/, () => card("mark:letter", "Mail")],
+  [
+    /^Your (.+) is ready at the smithy/,
+    (m) =>
+      card(
+        `item:tool:${m[1] === "watering can" ? "can" : m[1]}`,
+        `${m[1]![0]!.toUpperCase()}${m[1]!.slice(1)} ready`,
+      ),
+  ],
+  [
+    /^You married (.+) this morning/,
+    (m) => card("heart", `Married ${m[1]}`, "wed"),
+  ],
+  [
+    /^Wedding tomorrow with (.+)\./,
+    (m) => card(face(m[1]!), "Wedding tomorrow", "wed"),
+  ],
+  [
+    /^(?:You are engaged|Engaged) to (.+?)\. The wedding is (?:tomorrow|in (\d+) days)/,
+    (m) =>
+      card(face(m[1]!), m[2] ? plural(m[2], "day", "days") : "Tomorrow", "wed"),
+  ],
+  [
+    /^The wedding with (.+) is put off/,
+    (m) => card(face(m[1]!), "Put off a day", "wed"),
+  ],
+  [
+    /filed for divorce|divorce from/,
+    () => card("mark:letter", "Divorce", "wed"),
+  ],
 ];
 
 /**
- * The picture for a line of the morning report, or none. It reads the words, as
- * a guest's report arrives as words only.
+ * The picture and short words for a line of the morning report. It reads the words, as a guest's
+ * report arrives as words only. A line it does not know keeps its words.
  */
-export function newsIcon(line: string): NewsIcon | undefined {
-  const tool = /^Your (.+) is ready at the smithy/.exec(line)?.[1];
-  if (tool) return { item: `tool:${tool === "watering can" ? "can" : tool}` };
-  return NEWS_ICONS.find(([re]) => re.test(line))?.[1];
+export function newsCard(line: string): NewsCard {
+  for (const [re, read] of NEWS) {
+    const m = re.exec(line);
+    if (m) return read(m);
+  }
+  return card("mark:letter-open", line);
+}
+
+/** The cards in rows: those of one group together, where the first of them stood. */
+export function newsRows(
+  lines: readonly string[],
+): (NewsCard & { words: string })[][] {
+  const rows: (NewsCard & { words: string })[][] = [];
+  const groups = new Map<string, (NewsCard & { words: string })[]>();
+  for (const words of lines) {
+    const c = { ...newsCard(words), words };
+    let row = c.group ? groups.get(c.group) : undefined;
+    if (!row) {
+      rows.push((row = []));
+      if (c.group) groups.set(c.group, row);
+    }
+    row.push(c);
+  }
+  return rows;
 }
 
 /** A heading for the season notice, shown on a new season's first day. */
