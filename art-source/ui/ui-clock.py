@@ -181,6 +181,22 @@ ICONS = {
         "..s..sws..s..",
         "......s......",
         "............."]),
+    # A windy day (note 166): two curls of air and a leaf they carry.
+    "ui-weather-wind": ({"o": "azure1", "s": "azure3", "g": "meadow3", "l": "meadow4",
+                         "k": "meadow0"}, [
+        "......oooo...",
+        ".....oo..oo..",
+        ".........oo..",
+        "ooooooooooo..",
+        "sssssssss....",
+        ".............",
+        "oooooooooooo.",
+        "sssssssssssoo",
+        "..kkk....s.oo",
+        ".kllgk..oooo.",
+        "klllggk......",
+        "kllggk.......",
+        "kkkkk........"]),
     # Summer: a sunflower head, eight petals round a dark middle.
     "ui-season-summer": ({"o": "gold0", "h": "gold4", "m": "gold3", "d": "gold2", "k": "bark1",
                           "b": "amber1", "c": "amber0"}, [

@@ -734,7 +734,7 @@ UI = [
     # Note 146 G8 (art-source/ui/ui-clock.py): the clock panel's weather and event icons.
     (f"ui-{i}", None)
     for i in ("weather-sun", "weather-rain", "weather-storm", "weather-snow",
-              "event-festival", "event-birthday")
+              "weather-wind", "event-festival", "event-birthday")
 ]
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]

@@ -1,6 +1,7 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { festivalToday } from "../core/festivals";
+import { forecastWords } from "../core/roadnews";
 import type { GameState } from "../core/save";
 import { STATE_KEY } from "./state";
 import { footWords, fullPanel } from "./panel";
@@ -45,7 +46,7 @@ export class BedScene extends Phaser.Scene {
     const g = this.registry.get(STATE_KEY) as GameState;
     const f = festivalToday(g.day.clock.day + 1);
     const festival = f ? `\nTomorrow is the ${f.name}.` : "";
-    return `The day ends and the night passes.\nForecast for tomorrow: ${g.tomorrow === "stormy" ? "a thunderstorm" : g.tomorrow === "rainy" ? "rain" : g.tomorrow === "snowy" ? "snow" : "clear skies"}.${festival}`;
+    return `The day ends and the night passes.\nForecast for tomorrow: ${forecastWords(g.day.clock.day, g.tomorrow)}.${festival}`;
   }
 
   private close(sleep: boolean): void {

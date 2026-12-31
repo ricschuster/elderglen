@@ -52,6 +52,7 @@
     "ui-weather-rain",
     "ui-weather-storm",
     "ui-weather-snow",
+    "ui-weather-wind",
     "ui-event-festival",
     "ui-event-birthday"
   ],
@@ -107,6 +108,7 @@
     "ui-weather-rain": [13, 13],
     "ui-weather-storm": [13, 13],
     "ui-weather-snow": [13, 13],
+    "ui-weather-wind": [13, 13],
     "ui-event-festival": [13, 13],
     "ui-event-birthday": [13, 13]
   },

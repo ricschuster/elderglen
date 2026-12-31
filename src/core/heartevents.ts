@@ -20,7 +20,7 @@ import {
   villagerById,
   shownNameOf,
 } from "./villagers";
-import type { Weather } from "./weather";
+import { isFairDry, type Weather } from "./weather";
 
 /**
  * Heart events (`docs/design/62_heart_events.md`, #600 slice 1). Pure rules:
@@ -401,7 +401,10 @@ export function conditionsMet(
   const c = e.conditions;
   if (!c) return true;
   if (c.season && dateOf(ctx.day).season !== c.season) return false;
-  if (c.weather && !c.weather.includes(ctx.weather)) return false;
+  // A list that takes a sunny day takes a windy one (note 166).
+  const sky = isFairDry(ctx.weather) ? "sunny" : ctx.weather;
+  if (c.weather && !c.weather.includes(ctx.weather) && !c.weather.includes(sky))
+    return false;
   if (c.after?.some((id) => !g.heartEvents.seen(id))) return false;
   if (c.flags?.some((f) => !g.heartEvents.hasFlag(f))) return false;
   if (c.bundle && !g.hall.complete(c.bundle)) return false;
@@ -777,7 +780,7 @@ export function validateScene(
 }
 
 const SEASONS: Season[] = ["spring", "summer", "fall", "winter"];
-const DRY: Weather[] = ["sunny", "snowy"];
+const DRY: Weather[] = ["sunny", "snowy", "windy"];
 const WET: Weather[] = ["rainy", "stormy"];
 
 /**

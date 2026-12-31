@@ -1,3 +1,4 @@
+import { isFairDry } from "./weather";
 import data from "../content/songs.json";
 import { dateOf, WEEKDAYS } from "./calendar";
 import { eventAtTile } from "./eventrun";
@@ -160,7 +161,7 @@ export function enterPiece(
     if (t.kind !== "enter" || t.map !== mapId || heard(g, p)) return false;
     const weekday = WEEKDAYS[(dateOf(day).dayOfSeason - 1) % WEEKDAYS.length];
     if (t.weekday && weekday !== t.weekday) return false;
-    if (t.dry && g.weather !== "sunny") return false;
+    if (t.dry && !isFairDry(g.weather)) return false;
     if (t.festival && festivalToday(day)?.id !== t.festival) return false;
     if (t.near) {
       const d = Math.max(

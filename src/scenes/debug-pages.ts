@@ -344,6 +344,7 @@ function worldRows(h: DebugHost): Row[] {
         edit(h, "Rainy", () => setWeather(g, "rainy")),
         edit(h, "Storm", () => setWeather(g, "stormy")),
         edit(h, "Snow", () => setWeather(g, "snowy")),
+        edit(h, "Windy", () => setWeather(g, "windy")),
       ],
     },
     {

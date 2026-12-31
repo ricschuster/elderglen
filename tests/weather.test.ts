@@ -97,7 +97,7 @@ describe("forecast", () => {
   it("tomorrow becomes today after sleeping, and a new tomorrow is rolled", () => {
     const g = newGame();
     g.tomorrow = "rainy";
-    const report = sleep(g, [], () => 0.99);
+    const report = sleep(g, [], () => 0.5);
     expect(report.weather).toBe("rainy");
     expect(g.weather).toBe("rainy");
     expect(g.tomorrow).toBe("sunny");

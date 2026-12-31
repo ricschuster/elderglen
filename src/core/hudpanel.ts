@@ -6,7 +6,7 @@ import type { Weather } from "./weather";
 
 /** Pure parts of the clock panel and the energy and health bars (note 102). */
 
-export type WeatherIcon = "sun" | "rain" | "storm" | "snow";
+export type WeatherIcon = "sun" | "rain" | "storm" | "snow" | "wind";
 export type EventIcon = "festival" | "birthday";
 
 /** The picture for today's weather. */
@@ -18,6 +18,8 @@ export function weatherIcon(w: Weather): WeatherIcon {
       return "storm";
     case "snowy":
       return "snow";
+    case "windy":
+      return "wind";
     default:
       return "sun";
   }
@@ -110,6 +112,7 @@ const WEATHER_WORDS: Record<WeatherIcon, string> = {
   rain: "Rain",
   storm: "Storm",
   snow: "Snow",
+  wind: "Windy",
 };
 
 /** The pictures on the clock panel. */

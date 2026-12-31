@@ -8,6 +8,13 @@ import { childReportLines } from "./children";
 import { spouseReportLines } from "./spouse";
 import { SUMMIT_TEXT } from "./summit";
 
+const windyLine = (r: SleepReport): string =>
+  r.season === "spring"
+    ? "A windy day. Petals are in the air."
+    : r.season === "fall"
+      ? "A windy day. Leaves are blowing about."
+      : "A windy day.";
+
 /** The words for the morning after: what happened overnight, one per line. */
 export function reportLines(r: SleepReport): string[] {
   const lines: string[] = [];
@@ -120,14 +127,16 @@ export function reportLines(r: SleepReport): string[] {
         ? "It is raining. The rain watered your crops."
         : r.weather === "snowy"
           ? "Snow is falling."
-          : "The sun is out.",
+          : r.weather === "windy"
+            ? windyLine(r)
+            : "The sun is out.",
   );
   return lines;
 }
 
 /** What a news line can be marked with: a picture the game already has. */
 export type NewsIcon =
-  | { weather: "sun" | "rain" | "storm" | "snow" }
+  | { weather: "sun" | "rain" | "storm" | "snow" | "wind" }
   | { tab: "animals" | "collections" | "special" | "map" }
   | { item: string }
   | "coin"
@@ -138,6 +147,7 @@ const NEWS_ICONS: [RegExp, NewsIcon][] = [
   [/^It is raining/, { weather: "rain" }],
   [/^Snow is falling/, { weather: "snow" }],
   [/^The sun is out/, { weather: "sun" }],
+  [/^A windy day/, { weather: "wind" }],
   [/^Achievement:|^Collections:/, { tab: "collections" }],
   [/^Order filled|\border\b|\brequest\b/i, { tab: "special" }],
   [/furnace/, { item: "furnace" }],
