@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mapFiles, maps } from "../src/content/maps";
+import deltaJson from "../src/content/maps/delta.json";
 import {
   areasEndDay,
   enterArea,
@@ -107,11 +108,16 @@ describe("the River delta map (note 75, steps 1 to 4)", () => {
     expect(delta.isWater(82, 59)).toBe(true);
   });
 
-  it("starts with 20 twigs, 12 rocks and a handful of weeds, and ten trees to chop", () => {
+  it("starts with 20 twigs, 12 rocks and a handful of weeds, and 41 trees placed by hand", () => {
     expect(delta.litter.twigs.length).toBe(20);
     expect(delta.rocks.length).toBe(12);
     expect(delta.litter.weeds.length).toBe(8);
-    expect(delta.trees.filter((t) => !t.cosmetic).length).toBe(10);
+    // The trees of the thick woods (note 165) stand on opened cells.
+    const placed = delta.trees.filter(
+      (t) => !delta.openWoods.has(`${t.x},${t.y}`),
+    );
+    expect(placed.length).toBe(41);
+    expect(delta.trees.length).toBe(97);
   });
 
   it("has every label it needs", () => {
@@ -321,5 +327,65 @@ describe("the fisher's counter (note 75, note 21)", () => {
     expect(fisherStock()).toContain("salted-bait");
     const g = newGame();
     expect(buy(g.inventory, g, "plain-bait", 3)).toBe(true);
+  });
+});
+
+describe("the fisher's hut on the water (note 138, owner 2026-12-31)", () => {
+  const tileOf = (px: number) => Math.floor(px / 16);
+  const stage = deltaJson.layers.find((l) => l.name === "stage")!.objects!;
+  // Every mark and every waypoint of a dock path, but the two stepping stones in the lake.
+  const dockTiles = stage
+    .filter(
+      (o) => o.name?.startsWith("dock_") && !o.name.startsWith("dock_stone"),
+    )
+    .flatMap((o) =>
+      (("polyline" in o && o.polyline) || [{ x: 0, y: 0 }]).map((p) => ({
+        name: o.name,
+        x: tileOf(o.x + p.x),
+        y: tileOf(o.y + p.y),
+      })),
+    );
+  const reached = new Set<string>();
+  const from = delta.entry("from_fisher")!;
+  const queue = [{ x: from.x, y: from.y }];
+  for (const t of queue) {
+    const k = `${t.x},${t.y}`;
+    if (reached.has(k) || delta.isBlocked(t.x, t.y)) continue;
+    reached.add(k);
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ] as const)
+      queue.push({ x: t.x + dx, y: t.y + dy });
+  }
+
+  it("keeps every dock mark and path tile dry", () => {
+    expect(dockTiles.length).toBeGreaterThan(20);
+    expect(dockTiles.filter((t) => delta.isWater(t.x, t.y))).toEqual([]);
+  });
+
+  it("runs an inlet of the marsh lake under the front", () => {
+    for (let x = 39; x <= 49; x++)
+      if (x !== 44) {
+        expect(delta.waterKindAt(x, 40)).toBe("marsh-lake");
+        expect(delta.isBlocked(x, 40)).toBe(true);
+      }
+  });
+
+  it("can be walked to its door", () => {
+    const door = delta.exits.find((e) => e.id === "fisher")!;
+    expect(delta.isWater(door.x, door.y)).toBe(false);
+    expect(reached.has(`${door.x},${door.y}`)).toBe(true);
+  });
+
+  it("stands out in the lake, with water behind it and on both sides", () => {
+    for (let y = 33; y <= 38; y++)
+      for (let x = 39; x <= 50; x++) {
+        expect(delta.waterKindAt(x, y)).toBe("marsh-lake");
+        expect(delta.isBlocked(x, y)).toBe(true);
+      }
+    expect(delta.isPad(40, 34)).toBe(false);
   });
 });

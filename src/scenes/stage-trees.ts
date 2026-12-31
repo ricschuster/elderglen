@@ -17,11 +17,16 @@ import { WOOD_CANOPY_DATA } from "./art-terrain";
 import { DEPTH, tileDepth } from "./depth";
 import { SHADOW_DROP, footShadowKey, trunkBase } from "./footshadow";
 import type { MapLayerArt } from "./mapart";
+import { standAsWoods } from "./wood-stand";
 import { artAnchor } from "./art-anchors";
 
 /** How much of a tree shows while it hides one of the cast, and half a person's width in pixels. */
 const HIDES_ALPHA = 0.45;
 const HALF_WIDTH = 5;
+
+/** The living trees of a map: its own world's, else as its markers place them. */
+export const livingTrees = (state: GameState, mapId: string): Trees =>
+  worldOfMap(state, mapId)?.w.trees ?? new Trees(maps.get(mapId).trees);
 
 /**
  * The standing trees of the farm or a wild map on a scene's stage (note 147 R4), as the player left them:
@@ -37,8 +42,7 @@ export function drawStageTrees(
 ): Phaser.GameObjects.Image[] {
   if (!(isWildGround(mapId) || isFarmMap(mapId)) || !hasGlimpseArt(season))
     return [];
-  const trees =
-    worldOfMap(state, mapId)?.w.trees ?? new Trees(maps.get(mapId).trees);
+  const trees = livingTrees(state, mapId);
   const out: Phaser.GameObjects.Image[] = [];
   for (const t of trees.each()) {
     const key = standingTreeKey(t, season);
@@ -51,6 +55,7 @@ export function drawStageTrees(
       )
       .setOrigin(0.5, 1)
       .setDepth(tileDepth(t.large ? t.y + 1 : t.y, ts));
+    standAsWoods(image, maps.get(mapId), t.x, t.y, t.planted);
     const grown = !t.stump && !youngLookOf(t.stage);
     if (grown || t.stump || t.stage >= 3) {
       const base = trunkBase(image, key);

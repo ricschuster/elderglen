@@ -1,3 +1,4 @@
+import { cellRand } from "../core/edgewoods";
 import type { BridgeState } from "../core/bridge";
 import type Phaser from "phaser";
 import type { Season } from "../core/calendar";
@@ -94,12 +95,6 @@ export interface MapLayerArt {
   setVisible(visible: boolean): void;
 }
 
-const hash = (x: number, y: number, salt: number): number => {
-  let h = (x * 374761393 + y * 668265263 + salt * 2147483647) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
-};
-
 /** Canvas textures made for the last map drawn, removed when the next is drawn. */
 let stale: string[] = [];
 let serial = 0;
@@ -123,8 +118,19 @@ export function mapCanvas(
   texture.refresh = () => texture;
   texture.setSize(width, height);
   texture.refresh = refresh;
+  textures.set(texture.getCanvas(), texture);
   return texture;
 }
+
+const textures = new WeakMap<
+  HTMLCanvasElement,
+  Phaser.Textures.CanvasTexture
+>();
+
+/** The map texture a canvas belongs to, if it is one of `mapCanvas`. */
+export const textureOf = (
+  canvas: HTMLCanvasElement,
+): Phaser.Textures.CanvasTexture | undefined => textures.get(canvas);
 
 /** What a pass sees of layer `index`, drawn on `ctx`; what it adds is put in `objects`. */
 export function layerEnv(
@@ -158,7 +164,7 @@ export function layerEnv(
       }
       return 0;
     },
-    rand: (x, y, salt = 0) => hash(x, y, salt),
+    rand: cellRand,
     add: (object) => {
       objects.push(object);
       return object;

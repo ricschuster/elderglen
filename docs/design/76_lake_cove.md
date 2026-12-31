@@ -137,7 +137,8 @@ legend waits (below).
   `waterKind: cove`. Water x 14 to 44, y 10 to 34 with the four corners cut round;
   a path ring 3 tiles wide round it; a 5 by 5 dock at x 4 to 8, y 6 to 10; six
   lantern posts (tile art, solid, they do not glow yet), the bench at (24..26, 36),
-  45 cosmetic trees (tile art, not choppable) and a cliff border. No building, no
+  45 cosmetic trees (tile art, not choppable) and a cliff border. (Since the reshape the trees are
+  tree markers, and since 2026-12-31 all 7 can be chopped, note 72.) No building, no
   resident, no shop.
 - **Exit and entry:** `to_delta` is a 1 by 3 exit on the dock's east edge (x 8, y 7
   to 9) with the boat art on it, and `from_ferry` is (9, 8), the tile beside it.

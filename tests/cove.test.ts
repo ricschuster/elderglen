@@ -107,7 +107,7 @@ describe("the Lake cove map (note 76)", () => {
       expect(walk.has(`${x},${y}`)).toBe(true);
   });
 
-  it("has a lantern at every turn, a bench, no tree to chop and no building", () => {
+  it("has a lantern at every turn, a bench, no building", () => {
     const at = (art: string) => cove.scenery.filter((m) => m.art === art);
     const lanterns = at("cove-lantern");
     expect(lanterns.length).toBeGreaterThanOrEqual(12);
@@ -115,7 +115,6 @@ describe("the Lake cove map (note 76)", () => {
     // Every lantern and the landing's lamp glow at night (note 147 M5).
     expect(sceneryGlows(cove.scenery)).toHaveLength(lanterns.length + 1);
     for (const x of [24, 25, 26]) expect(cove.isBlocked(x, 35)).toBe(true);
-    expect(cove.trees.filter((t) => !t.cosmetic)).toHaveLength(0);
     expect(cove.services.map((s) => s.kind)).toEqual([COVE_TREASURE]);
   });
 

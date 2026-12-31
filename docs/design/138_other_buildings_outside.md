@@ -1,7 +1,8 @@
 # 138 The other buildings: the outsides
 
 Status: settled 2026-12-18d (owner rulings below). PRIORITIES item 5c step 2 (owner,
-2026-12-17d: outsides first, then interiors by note 133 sets). Note 126 covered the village and
+2026-12-17d: outsides first, then interiors by note 133 sets). The lake round the fisher's hut (last section) is built and waits
+on the owner's look. Note 126 covered the village and
 note 137 the farm buildings.
 
 ## Scope
@@ -601,3 +602,73 @@ picture is drawn; edge exit tags stay.
 Hearthwell too (owner, 2026-12-21): the picture pass records the lots it draws per map
 (`pictureLotAt` in `src/scenes/art-village.ts`), so the twelve building doors and the hall hide
 their tags; edge exits, boards, stalls and the cart keep theirs.
+
+## The fisher's hut meets the lake (owner, 2026-12-31)
+
+Owner, in play: "the fisher's hut looks like it should be on the water, but it's not. Let's fix that and make it actually connect to
+the water so things look right."
+
+**Cause:** the picture has a strip of water painted under its stilts, but the hut stands one to two tiles east of the marsh lake.
+The strip ends in straight cuts on the grass, and its color and movement are not the lake's.
+
+**Design:**
+
+1. **The lake comes to the hut, the hut does not move.** The door, the shop, the path and the heart event marks stay where they are.
+2. The lake's shore moves east to the hut's left side, and a small inlet runs under the front, below the stilts, to just past the
+   right end, where it closes in a rounded, reedy bank. The shore curves like the rest of the lake.
+3. **Real water under the stilts:** the painted strip comes out of the hut's pictures (every season and door state), so the game's own
+   water shows between the posts, with its movement, its seasons, rain and night. The posts stand in it, with a dark line and a
+   small ring where they meet it. The reeds stand in water.
+4. **The steps** lead from the door down to dry ground, over the inlet, so the way in is plain and stays open.
+5. The ground behind the hut stays reachable from the right side. The heart events at the lake (`dock_*` marks) keep dry ground under
+   every mark and path.
+6. The inlet is real lake water for the rules too: it blocks walking, and you can fish in it.
+
+### Built (2026-12-31)
+
+- **Map** (`scripts/maps/reshape-delta-4.mjs`): the lake takes (39, 34) and (39, 36) to (39, 40), rows 39 and 40 run east under
+  the hut to (48, 39) and (49, 40), and row 41 is wet at x 40 to 42 and 46 to 48. Reeds stand at (39, 34), (49, 40) and
+  (48, 41). A rock, a twig and a grass tuft moved off the new water.
+- **Pictures:** the painted water is gone from `fisher-hut.png` and its winter version (the door and prop pictures had
+  none). The posts reach lower, with a dark waterline and a small ring; the reeds have the same; the steps have two
+  stringer posts.
+- **Judgement calls (Claude's):**
+  - Row 41 is wet on both sides of the steps, so water lies in front of the posts. (39, 41) stays dry, as a heart event
+    path crosses it.
+  - The door's tile (44, 40) is drawn as water but is not water for the rules: a door is never water (`src/core/map.ts`).
+  - The hut's placeholder wall tiles on row 40 went, so that row can be fished. Row 39 is water only to look at, behind
+    the walls.
+  - A building that stands over water casts no ground shadow.
+- **Old saves:** `layoutRev` stays 2, because a rebuild would stand felled trees up again. On every load,
+  `src/core/relayout.ts` moves the player's chests, placed things, planted trees, goods, horse and resume spot off water to
+  the nearest open tile; wild litter on water goes.
+
+### The lake goes round the hut (owner, 2026-12-31; built and approved the same day, kept as is)
+
+Owner, in play: the hut fits the water now, but "nobody would actually build a hut there": it stands over the tiniest bit of water with solid ground beside it.
+"We should extend the lake or water also north (behind the hut)."
+
+**Design:**
+
+1. **The hut is out in the lake, not over a ditch.** The strip of grass behind it (row 33, and what shows of rows 34 to 38) becomes lake, joined to the
+   open water in the north and west. The lake also comes round the right side, one to two tiles wide, and meets the inlet at the front.
+2. **The burrow sits on its own small islet:** the turf mound rises straight from the water with a low earth and stone foot and a few
+   reeds, and the timber front stands on its posts before it. No lawn shows round it.
+3. **The only way in is the front:** the steps and their dry ground stay as they are, as do the door, the path and every heart event mark.
+4. **A reason to live there:** a small boat lies tied at the mooring post by the hut's left side, where the fisher steps in.
+5. **It is a real shore:** curved like the rest of the lake, right in all four seasons (winter ice as on the rest of the lake), at night and in rain. The new water
+   can be fished where a player can reach it. The spot behind the hut can no longer be walked to, so its marker goes.
+6. Trees, forage, the casks, the lamp and old saves: nothing stands in the new water, and what a player left there moves to dry
+   ground as it does now.
+
+### Built (2026-12-31, the islet)
+
+- **Map** (`scripts/maps/reshape-delta-5.mjs`): the lake takes rows 33 to 38 from x 39 to 50 (row 33 to 51), and the north
+  shore and x 49 and 50 of row 39 join it to the inlet. The `behind-fisher` marker is gone; nothing else read it. Four reeds
+  of the old north shore went, four new clumps stand by the islet and the east shore, and the foxglove moved to (52, 32).
+- **Pictures:** `fisher-hut.png` is 176 wide now (`objects/fisher-hut-islet.py`): the turf mound comes down to the water at
+  both ends behind the timber front, with a low earth and stone foot, a dark waterline and reeds. The door overlays and
+  props are unchanged. The fisher's boat (`scenery/rowboat-moored.py`, from the beached rowboat) lies left of the mooring
+  post with a rope to it, with snow in winter.
+- **Old saves:** `layoutRev` stays 2; `src/core/relayout.ts` lifts things off the new water as before.
+- **Open:** in Rushie's lake heart events the story's own boat shows as well as the moored one.

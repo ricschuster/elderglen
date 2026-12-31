@@ -51,7 +51,6 @@ const target = trees
     (t) =>
       t.stage === 5 &&
       !t.stump &&
-      !t.cosmetic &&
       t.x >= 38 &&
       t.x <= 62 &&
       t.y >= 84 &&

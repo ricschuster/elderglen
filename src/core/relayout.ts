@@ -56,6 +56,114 @@ export function relayoutSave(
     movePeople(g, farm, now.map, holds, homeWorld(g), now.reach);
   }
   relayoutVillage(g, holds, mapOf);
+  for (const id of Object.keys(g.areas))
+    ashore(g, id, g.areas[id]!, mapOf(id, holds), holds);
+}
+
+/**
+ * The woods that can be felled since note 165: a save made before has them as a wall, so their
+ * trees come in once, on the areas not in `had`. No `layoutRev`, since a rebuild would stand
+ * felled trees up again. Nothing lands on a tree, the player's things, the player or the horse.
+ */
+export function openOldWoods(
+  g: GameState,
+  had: ReadonlySet<string>,
+  mapOf: MapOf = fromRegistry,
+): void {
+  const holds = holdsOf(g);
+  const horse = g.animals.horse.parked;
+  for (const [id, w] of Object.entries(g.areas)) {
+    const map = mapOf(id, holds);
+    if (had.has(id) || map.openWoods.size === 0) continue;
+    for (const s of map.trees) {
+      const { x, y } = s;
+      if (!map.openWoods.has(tileKey(x, y))) continue;
+      const taken =
+        w.trees.at(x, y) ||
+        w.rocks.at(x, y) ||
+        w.twigs.at(x, y) ||
+        w.weeds.at(x, y) ||
+        g.chests.get(id, x, y) ||
+        g.placed.get(id, x, y) ||
+        w.ground.each().some((p) => p.x === x && p.y === y) ||
+        (g.at?.map === id && g.at.x === x && g.at.y === y) ||
+        (horse?.map === id && horse.x === x && horse.y === y);
+      if (taken || !w.trees.add(x, y, s.stage)) continue;
+      if (s.kind) w.trees.at(x, y)!.kind = s.kind;
+    }
+  }
+}
+
+/**
+ * Water a map has gained without a new `layoutRev` (note 138, the fisher's inlet), since a rebuild
+ * would stand felled trees up again. What the player owns there comes to the nearest open tile and
+ * the litter goes. Looked over on every load; what stands on land is not moved.
+ */
+function ashore(
+  g: GameState,
+  id: string,
+  w: World,
+  map: FarmMap,
+  holds: ReadonlySet<string>,
+): void {
+  const wet = (t: Spot) => map.isWater(t.x, t.y);
+  for (const r of w.rocks.save()) if (wet(r)) w.rocks.remove(r.x, r.y);
+  for (const p of [...w.weeds.save()]) if (wet(p)) w.weeds.remove(p.x, p.y);
+  for (const p of [...w.twigs.save()]) if (wet(p)) w.twigs.remove(p.x, p.y);
+
+  const taken = new Set<string>();
+  const land = (from: Spot): Spot => {
+    const at =
+      nearest(map, from, (t) => {
+        const k = tileKey(t.x, t.y);
+        return (
+          !taken.has(k) &&
+          map.canPlantTree(t.x, t.y) &&
+          !w.trees.at(t.x, t.y) &&
+          !w.rocks.at(t.x, t.y) &&
+          !w.twigs.at(t.x, t.y) &&
+          !g.chests.get(id, t.x, t.y) &&
+          !g.placed.get(id, t.x, t.y)
+        );
+      }) ?? from;
+    taken.add(tileKey(at.x, at.y));
+    return { x: at.x, y: at.y };
+  };
+
+  for (const t of [...w.trees.each()].filter(wet)) {
+    w.trees.remove(t.x, t.y);
+    const at = land(t);
+    if (w.trees.add(at.x, at.y, t.stage))
+      Object.assign(w.trees.at(at.x, at.y)!, t, at);
+  }
+  for (const c of [...g.chests.each(id)].filter(wet)) {
+    g.chests.remove(id, c.x, c.y);
+    const at = land(c);
+    const added = g.chests.add(id, at.x, at.y, c.id);
+    if (added) Object.assign(added, c, at);
+  }
+  for (const p of [...g.placed.each(id)].filter(wet)) {
+    g.placed.remove(id, p.x, p.y);
+    g.placed.add(id, { ...p, ...land(p) });
+  }
+  const piles = w.ground.save();
+  if (piles.some(wet)) {
+    w.ground.load(piles.filter((p) => !wet(p)));
+    for (const p of piles.filter(wet)) {
+      const at = land(p);
+      w.ground.drop(at.x, at.y, p.id, p.count);
+    }
+  }
+  const horse = g.animals.horse.parked;
+  if ((g.at?.map === id && wet(g.at)) || (horse?.map === id && wet(horse)))
+    movePeople(
+      g,
+      id,
+      map,
+      holds,
+      w,
+      reachFrom(map, holds, () => false),
+    );
 }
 
 /**

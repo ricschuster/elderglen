@@ -54,7 +54,8 @@ import { SummitCall, type SummitSave } from "./summit";
 import { Shrine, type ShrineSave } from "./shrine";
 import { ShippingBin, type BinLine, type BinSave } from "./shipping";
 import { maps } from "../content/maps";
-import { relayoutSave } from "./relayout";
+import type { FarmMap } from "./map";
+import { openOldWoods, relayoutSave } from "./relayout";
 import { DEFAULT_FARM_TYPE, farmMapOf, farmTypeById } from "./farmtypes";
 import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
 import { ForageField, type ForageSave } from "./forage";
@@ -684,6 +685,8 @@ interface SaveData {
 interface AreaSave {
   /** The map's layout revision when saved (`relayout.ts`). Absent means 1. */
   layoutRev?: number;
+  /** The area's trees include those of its felled woods (note 165). */
+  woods?: 1;
   trees?: Tree[];
   ground?: Pile[];
   weeds?: Weed[];
@@ -899,6 +902,7 @@ export function serialize(
           ...(maps.get(id).layoutRev > 1
             ? { layoutRev: maps.get(id).layoutRev }
             : {}),
+          ...(maps.get(id).openWoods.size > 0 ? { woods: 1 } : {}),
           forage: w.forage.save(),
           ...(ARTIFACT_AREAS.includes(id) ? { spots: w.spots.save() } : {}),
           ...(w.creatures
@@ -1223,6 +1227,7 @@ export function deserialize(text: string): GameState | undefined {
       const w = g.areas[id];
       if (!w || !isObject(a)) continue;
       if (Array.isArray(a.trees)) w.trees.load(validTrees(a.trees));
+      dropStaleShowTrees(w.trees, maps.get(id));
       if (Array.isArray(a.ground)) w.ground.load(validPiles(a.ground));
       if (Array.isArray(a.weeds)) w.weeds.load(validWeeds(a.weeds));
       if (Array.isArray(a.twigs)) w.twigs.load(validTwigs(a.twigs));
@@ -1584,6 +1589,7 @@ export function deserialize(text: string): GameState | undefined {
       ? { [farmTypeById(g.farmType).map]: raw.farmLayoutRev }
       : {}),
   });
+  openOldWoods(g, savedWoods(raw.areas));
   loadGoals(g, raw.goals);
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
@@ -1597,12 +1603,34 @@ export function deserialize(text: string): GameState | undefined {
   return g;
 }
 
+/**
+ * A save keeps each tree's `cosmetic` flag. Where the map's spot is no longer for
+ * show (note 72, 2026-12-31), the saved tree can be chopped from now on.
+ */
+function dropStaleShowTrees(trees: Trees, map: FarmMap): void {
+  const show = new Set(
+    map.trees.filter((s) => s.cosmetic).map((s) => `${s.x},${s.y}`),
+  );
+  for (const t of trees.each())
+    if (t.cosmetic && !show.has(`${t.x},${t.y}`)) delete t.cosmetic;
+}
+
 /** The layout revision each saved area was made with, where it has one. */
 function savedRevs(areas: unknown): Record<string, number> {
   if (!isObject(areas)) return {};
   return Object.fromEntries(
     Object.entries(areas).flatMap(([id, a]) =>
       isObject(a) && isCount(a.layoutRev) ? [[id, a.layoutRev]] : [],
+    ),
+  );
+}
+
+/** The saved areas that had the trees of their woods already (note 165). */
+function savedWoods(areas: unknown): Set<string> {
+  if (!isObject(areas)) return new Set();
+  return new Set(
+    Object.entries(areas).flatMap(([id, a]) =>
+      isObject(a) && a.woods === 1 ? [id] : [],
     ),
   );
 }

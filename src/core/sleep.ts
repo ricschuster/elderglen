@@ -123,6 +123,8 @@ export interface SleepReport {
   newSeason?: Season;
   /** Weather for the new day. */
   weather: Weather;
+  /** The new day's season, for the words of a windy day (note 166). */
+  season?: Season;
   /** Crops that died overnight because their season ended. */
   withered: number;
   /** True when the carpenter finished the house upgrade this morning. */
@@ -425,6 +427,7 @@ export function sleep(
     moneyLost,
     ...(defeated ? { defeat: { lost, posted: lost.length > 0 } } : {}),
     weather: g.weather,
+    season,
     newSeason: season !== before ? season : undefined,
     withered: cropsBefore - g.farm.cropCount,
     houseFinished,

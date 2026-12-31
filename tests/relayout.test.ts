@@ -352,3 +352,23 @@ describe("a save from before Hearthwell was dressed (note 147 W2)", () => {
     expect(deserialize(text)!.at).toMatchObject({ x: 75, y: 66 });
   });
 });
+
+describe("water a map has gained without a new revision", () => {
+  it("lifts what the player owns ashore and leaves felled trees felled", () => {
+    const g = emptied();
+    const w = g.areas[ID]!;
+    const map = mapOfRows(["E.~~", "....", "...."]);
+    g.chests.add(ID, 2, 0, "chest");
+    w.ground.drop(3, 0, "wood", 4);
+    w.trees.add(1, 1, 1);
+    g.at = { map: ID, x: 2, y: 0 };
+    relayoutSave(g, { [ID]: 2 }, only(map));
+    const chest = [...g.chests.each(ID)][0]!;
+    expect(map.isWater(chest.x, chest.y)).toBe(false);
+    const pile = w.ground.each()[0]!;
+    expect(map.isWater(pile.x, pile.y)).toBe(false);
+    expect(pile.count).toBe(4);
+    expect(map.isWater(g.at.x, g.at.y)).toBe(false);
+    expect(w.trees.count).toBe(1);
+  });
+});

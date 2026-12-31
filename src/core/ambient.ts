@@ -47,53 +47,56 @@ export const WIND = {
   band: 80,
   slant: 0.35,
   calmMs: 7000,
+  /** The calm between gusts on a windy day (note 166). */
+  windyCalmMs: 2500,
   flutterMs: 650,
   amp: { tree: 1, grass: 1 } as Readonly<Record<SwayKind, number>>,
 } as const;
 
 /**
- * A tree's crown (note 146 G9): it leans 1 px and comes back, slowly, each tree in its
- * own time, the top first and the middle `lagMs` later and back `lagMs` sooner. Each
- * `slotMs` a tree leans once with `odds`; `mid` is the share of leans the middle joins.
- * A passing gust leans `gust` of the trees it reaches, its way. Rain and storm are livelier.
- * Placeholder numbers.
+ * A tree's crown (note 146 G9, note 163): now and then it rustles, the whole crown bending
+ * at once as it does when chopped (`WOBBLES.tree`), but about three times slower. Each `slotMs` a tree
+ * rustles once with `odds`; `full` is the share that swing `amp` px, the rest swing 1 px. A
+ * passing gust rustles `gust` of the trees it reaches, first its way. Rain and storm are
+ * livelier. Placeholder numbers.
  */
 export const CROWN = {
-  calm: { slotMs: 12000, odds: 0.3, mid: 0.4, gust: 0.4 },
-  rain: { slotMs: 8500, odds: 0.55, mid: 0.8, gust: 0.55 },
-  storm: { slotMs: 6500, odds: 0.8, mid: 1, gust: 0.7 },
-  leanMs: [3000, 4800] as const,
-  lagMs: 600,
+  calm: { slotMs: 24000, odds: 0.2, full: 0.4, gust: 0.12 },
+  rain: { slotMs: 6500, odds: 0.55, full: 0.8, gust: 0.55 },
+  storm: { slotMs: 4000, odds: 0.8, full: 1, gust: 0.9 },
+  /** As a storm; its gusts also come more often (`WIND.windyCalmMs`). */
+  windy: { slotMs: 4000, odds: 0.8, full: 1, gust: 0.9 },
+  /** How long a rustle lasts. */
+  leanMs: [1600, 2400] as const,
+  amp: 2,
+  /** Swings a second. */
+  hz: 1.2,
   /** A tree's own delay after a gust reaches it, up to this. */
   gustLagMs: 700,
-  /** An own lean keeps this far from a gust's lean, so the two never meet. */
+  /** An own rustle keeps this far from a gust's, so the two never meet. */
   gapMs: 400,
-  /** Where the top band ends and the still rows begin, as shares of the bending rows. */
-  topShare: 0.4,
-  stillFrom: 0.7,
 } as const;
 
-/** The lean of a crown's top band and middle band in whole pixels: -1, 0 or 1. */
+/** One rustle of one tree: when it starts, its time, its first way, and whether it swings the full `amp`. */
 export interface CrownLean {
-  top: number;
-  mid: number;
-}
-
-const STILL: CrownLean = { top: 0, mid: 0 };
-
-/** One lean of one tree: when it starts, how long, its way, and whether the middle joins. */
-interface Lean {
   start: number;
   ms: number;
   dir: 1 | -1;
-  mid: boolean;
+  full: boolean;
 }
 
-function leanAt(l: Lean, t: number): CrownLean | undefined {
-  const u = t - l.start;
-  if (u < 0 || u >= l.ms) return undefined;
-  const mid = l.mid && u >= CROWN.lagMs && u < l.ms - CROWN.lagMs;
-  return { top: l.dir, mid: mid ? l.dir : 0 };
+const within = (l: CrownLean, t: number): boolean =>
+  t >= l.start && t < l.start + l.ms;
+
+/** The crown's offset in whole pixels `u` ms into a rustle: a swing that dies away. */
+export function crownOffset(lean: CrownLean, u: number): number {
+  if (!(u >= 0) || u >= lean.ms) return 0;
+  const amp = lean.full ? CROWN.amp : 1;
+  const fade = (1 - u / lean.ms) ** 1.5;
+  const px = Math.round(
+    lean.dir * amp * fade * Math.sin((TAU * CROWN.hz * u) / 1000),
+  );
+  return px === 0 ? 0 : px; // no -0
 }
 
 /**
@@ -111,11 +114,16 @@ export interface Gust {
   dir: 1 | -1;
 }
 
+/** The way the wind blows on a day, 1 east or -1 west: trees, grass and what drifts agree on it (note 166). */
+export const windDir = (day: number): 1 | -1 =>
+  hash01(WIND_DIR_SEED, day) < 0.5 ? 1 : -1;
+const WIND_DIR_SEED = seedOf("wind");
+
 /** The wind over one map: seeded gusts, each a band crossing the map, calm between. */
 export class WindField {
-  /** Time from one gust's slot to the next's (ms). */
-  readonly cycle: number;
   readonly travel: number;
+  /** The one way it blows on a windy day; undefined any other day. */
+  private blow?: 1 | -1;
 
   constructor(
     readonly seed: number,
@@ -125,7 +133,17 @@ export class WindField {
   ) {
     this.travel =
       ((width + WIND.slant * height + 2 * WIND.band) / WIND.speed) * 1000;
-    this.cycle = this.travel + 2 * WIND.calmMs;
+  }
+
+  /** Today's weather: a windy day has more gusts, all one way (note 166). */
+  setDay(weather: string, day: number): void {
+    this.blow = weather === "windy" ? windDir(day) : undefined;
+  }
+
+  /** Time from one gust's slot to the next's (ms). */
+  get cycle(): number {
+    const calm = this.blow ? WIND.windyCalmMs : WIND.calmMs;
+    return this.travel + 2 * calm;
   }
 
   /**
@@ -137,7 +155,7 @@ export class WindField {
     return {
       start: n * this.cycle + hash01(this.seed, n, 1) * slack * 0.5,
       travel: this.travel,
-      dir: hash01(this.seed, n, 2) < 0.5 ? 1 : -1,
+      dir: this.blow ?? (hash01(this.seed, n, 2) < 0.5 ? 1 : -1),
     };
   }
 
@@ -164,7 +182,7 @@ export class WindField {
   }
 
   /** The lean gust `n` gives the tree with its foot at (x, y). */
-  private gustLean(n: number, x: number, y: number): Lean {
+  private gustLean(n: number, x: number, y: number): CrownLean {
     const g = this.gust(n);
     const along = (g.dir === 1 ? x : this.width - x) + WIND.slant * y;
     const reach = g.start + ((along + WIND.band) / WIND.speed) * 1000;
@@ -173,45 +191,51 @@ export class WindField {
       start: reach + hash01(this.seed, x, y, 71 + (n % 97)) * CROWN.gustLagMs,
       ms: lo + (hi - lo) * 0.25 * hash01(this.seed, x, y, 72),
       dir: g.dir,
-      mid: true,
+      full: true,
     };
   }
 
   /**
-   * The lean of the crown of the tree with its foot at (x, y) at `t`, in the day's
-   * weather: a gust's lean, else the tree's own now and then, else still.
+   * The lean the crown of the tree with its foot at (x, y) is in at `t`, in the day's
+   * weather: a gust's lean, else the tree's own now and then, else none.
    */
-  crown(t: number, x: number, y: number, weather: string = "sunny"): CrownLean {
+  crown(
+    t: number,
+    x: number,
+    y: number,
+    weather: string = "sunny",
+  ): CrownLean | undefined {
     const air =
       weather === "stormy"
         ? CROWN.storm
         : weather === "rainy"
           ? CROWN.rain
-          : CROWN.calm;
+          : weather === "windy"
+            ? CROWN.windy
+            : CROWN.calm;
     const k = Math.floor(t / this.cycle);
     for (const n of [k, k - 1]) {
       if (hash01(this.seed, x, y, 173 + (n % 97)) >= air.gust) continue;
-      const lean = leanAt(this.gustLean(n, x, y), t);
-      if (lean) return lean;
+      const lean = this.gustLean(n, x, y);
+      if (within(lean, t)) return lean;
     }
     const phase = hash01(this.seed, x, y, 73) * air.slotMs;
     const slot = Math.floor((t + phase) / air.slotMs);
     const h = (i: number) => hash01(this.seed ^ Math.imul(x, 8191), y, slot, i);
-    if (h(74) >= air.odds) return STILL;
+    if (h(74) >= air.odds) return undefined;
     const [lo, hi] = CROWN.leanMs;
     const ms = lo + (hi - lo) * h(75);
-    const own: Lean = {
+    const own: CrownLean = {
       start:
         slot * air.slotMs -
         phase +
         CROWN.gapMs +
         h(76) * (air.slotMs - ms - 2 * CROWN.gapMs),
       ms,
-      dir: h(77) < 0.5 ? 1 : -1,
-      mid: h(78) < air.mid,
+      dir: this.blow ?? (h(77) < 0.5 ? 1 : -1),
+      full: h(78) < air.full,
     };
-    const lean = leanAt(own, t);
-    if (!lean) return STILL;
+    if (!within(own, t)) return undefined;
     const near = [k - 1, k, k + 1].some((n) => {
       const g = this.gustLean(n, x, y);
       return (
@@ -219,7 +243,7 @@ export class WindField {
         g.start < own.start + own.ms + CROWN.gapMs
       );
     });
-    return near ? STILL : lean;
+    return near ? undefined : own;
   }
 
   /**

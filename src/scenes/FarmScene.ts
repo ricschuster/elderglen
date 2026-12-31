@@ -125,10 +125,9 @@ import {
   lampsLit,
   WINDOW_RAIN,
   nightTint,
-  rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
-import { isRaining } from "../core/weather";
+import { isRaining, isFairDry } from "../core/weather";
 import {
   festivalOfMap,
   festivalDayToday,
@@ -205,9 +204,13 @@ import {
   cottageOpenTiles,
 } from "../core/cottage";
 import { CanopyFade, FadeLayer } from "./canopy";
-import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
+import { TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
+import { Rainfall } from "./rainfall";
+import { makeRainCast, showRainCast, type RainCast } from "./rain-cast";
+import { Snowfall } from "./snowfall";
+import { Drift } from "./drift";
 import { WoodLight } from "./woodlight";
 import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
@@ -220,6 +223,7 @@ import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
   FADE_ALONE_DATA,
   FADE_FOLLOW_DATA,
+  LONE_TREE_DATA,
   WOOD_CANOPY_DATA,
   WOOD_SHADOW_DATA,
   woodMarginOf,
@@ -275,7 +279,12 @@ import {
   cabinOfHome,
   ownWakeStand,
 } from "../core/homes";
-import { farmMapOf, isFarmMap, resolveMapId } from "../core/farmtypes";
+import {
+  farmMapOf,
+  isFarmMap,
+  resolveMapId,
+  isWildGround,
+} from "../core/farmtypes";
 import { noteFarmCall } from "../core/guides";
 import { pondCovering, pondStep } from "../core/pond";
 import {
@@ -821,6 +830,11 @@ export class FarmScene extends Phaser.Scene {
   /** The sawmill's turning water wheel in the village river (note 126, WH1, look only). */
   millWheel = new MillWheel((image) => this.uiCamera.ignore(image));
   fireflies = new Fireflies((image) => this.uiCamera.ignore(image));
+  /** Falling rain and its splashes (note 161, look only). */
+  rainfall = new Rainfall((image) => this.uiCamera.ignore(image));
+  /** Falling snow (note 162, look only). */
+  snowfall = new Snowfall((image) => this.uiCamera.ignore(image));
+  drift = new Drift((image) => this.uiCamera.ignore(image));
   /** The Secret Woods' dim green light and sun shafts (note 147 M6, look only). */
   woodLight = new WoodLight((o) => this.uiCamera.ignore(o));
   ground!: Phaser.GameObjects.Graphics;
@@ -840,8 +854,7 @@ export class FarmScene extends Phaser.Scene {
   /** Dusk over the farm: fades in toward nightfall, which moves by season. */
   protected night!: Phaser.GameObjects.RenderTexture;
   /** The rain cast layers (note 129 ruling 9): a multiply and an additive full-view rectangle. */
-  private rainMul?: Phaser.GameObjects.Rectangle;
-  private rainAdd?: Phaser.GameObjects.Rectangle;
+  private rainCast: RainCast = [];
   map!: FarmMap;
   /** The building tier the map was loaded at: the house rooms built so far. */
   protected tier = 0;
@@ -1718,6 +1731,13 @@ export class FarmScene extends Phaser.Scene {
     for (const drawn of painted)
       for (const o of drawn.objects) {
         const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
+        // A wild area's lone bushes and saplings move as the farm's young trees (note 163).
+        if (
+          o.data?.get(LONE_TREE_DATA) === true &&
+          o instanceof Phaser.GameObjects.Image &&
+          isWildGround(this.mapId)
+        )
+          this.touch.register(`lone:${o.x},${o.y}`, o, "bush", { crown: true });
         if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image) {
           const alone = o.data?.get(FADE_ALONE_DATA) === true;
           this.woodCanopies.add(o, anchorY, ts, {
@@ -1743,6 +1763,9 @@ export class FarmScene extends Phaser.Scene {
       dateOf(this.state.day.clock.day).season,
       isRaining(this.state.weather),
     );
+    this.rainfall.load(this, this.map);
+    this.snowfall.load(this);
+    this.drift.load(this);
     this.woodLight.load(this, this.mapId, this.map.tileSize);
     this.millWheel.load(
       this,
@@ -1775,26 +1798,8 @@ export class FarmScene extends Phaser.Scene {
     this.events.once("shutdown", () =>
       this.game.renderer.off(restored, redraw),
     );
-    {
-      const { mul, add } = rainLayers();
-      const hex = (c: number[]) => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
-      const layer = (c: number[], mode: number, depth: number) => {
-        const r = this.add
-          .rectangle(0, 0, 16, 16, hex(c))
-          .setOrigin(0)
-          .setBlendMode(mode)
-          .setVisible(false)
-          .setDepth(depth);
-        world.push(r);
-        return r;
-      };
-      this.rainMul = layer(
-        mul.map((m) => Math.round(255 * m)),
-        Phaser.BlendModes.MULTIPLY,
-        DEPTH.night - 2,
-      );
-      this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
-    }
+    this.rainCast = makeRainCast(this);
+    world.push(...this.rainCast);
     this.halos = [];
     this.lampsWereOn = undefined;
     this.headOffsets.clear();
@@ -3535,8 +3540,8 @@ export class FarmScene extends Phaser.Scene {
 
   /**
    * The touch motion this frame (note 119 step 11.7a): the weed or tall grass under the
-   * feet, the bush walked into (the faced tile while moving towards it) and the trees
-   * stood under start their wobble on entry; then the live wobbles move, with the wind's
+   * feet, the bush walked into (the faced tile while moving towards it) start their wobble
+   * on entry (walking behind a tree does not move it, note 163); then the live wobbles move, with the wind's
    * sway added (step 11.7b), and the ambient water, butterflies and birds.
    */
   protected touchUpdate(v: Vec): void {
@@ -3550,13 +3555,12 @@ export class FarmScene extends Phaser.Scene {
       for (const key of [`t:${k}`, `b:${k}`])
         if (this.touch.kindOf(key) === "bush") keys.push(key);
     }
-    for (const image of this.fadeLayer.covering()) {
-      const key = image.getData(TOUCH_KEY_DATA) as string | undefined;
-      if (key) keys.push(key);
-    }
     const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
     const now = this.time.now;
     this.touch.touch(keys, now, dir);
+    this.ambient
+      .windField()
+      ?.setDay(this.state.weather, this.state.day.clock.day);
     this.fadeLayer.refresh(
       this.touch.update(now, this.cameras.main.worldView, this.state.weather),
     );
@@ -6471,14 +6475,36 @@ export class FarmScene extends Phaser.Scene {
       : this.floor !== undefined
         ? 1
         : darknessIndoors(season, minutes);
-    this.drawRainCast(raining);
+    showRainCast(this.rainCast, this.cameras.main.worldView, raining);
+    this.rainfall.update(
+      this.time.now,
+      this.cameras.main.worldView,
+      this.state.weather,
+      outdoors,
+    );
+    this.snowfall.update(
+      this.time.now,
+      this.cameras.main.worldView,
+      this.state.weather,
+      outdoors,
+    );
+    const wind = this.ambient.windField();
+    this.drift.update(
+      this.time.now,
+      this.cameras.main.worldView,
+      this.state.weather,
+      season,
+      this.state.day.clock.day,
+      outdoors,
+      wind && ((t, x, y) => wind.strength(t, x, y)),
+    );
     this.woodLight.update(
       this.time.now,
       this.cameras.main.worldView,
       season,
       minutes,
       raining,
-      this.state.weather === "sunny",
+      isFairDry(this.state.weather),
     );
     const shaft = windowLight(season, minutes);
     const patch = raining ? shaft * WINDOW_RAIN : shaft;
@@ -6556,25 +6582,6 @@ export class FarmScene extends Phaser.Scene {
       }
     }
     this.drawHalos(depth, ts);
-  }
-
-  /** The rainy day cast over the outdoor view (note 129 ruling 9): a multiply and an additive layer under the night. */
-  private drawRainCast(on: boolean): void {
-    const mul = this.rainMul;
-    const add = this.rainAdd;
-    if (!mul || !add) return;
-    if (!on) {
-      mul.setVisible(false);
-      add.setVisible(false);
-      return;
-    }
-    const view = this.cameras.main.worldView;
-    const w = Math.ceil(view.width) + 2;
-    const h = Math.ceil(view.height) + 2;
-    for (const r of [mul, add])
-      r.setPosition(Math.floor(view.x) - 1, Math.floor(view.y) - 1)
-        .setSize(w, h)
-        .setVisible(true);
   }
 
   /** True when placed lamps burn: dusk or later outdoors, and always indoors (they light themselves, note 131 ruling 3; the indoor dark map fades their pools in). */

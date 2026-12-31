@@ -1,4 +1,5 @@
 import newsData from "../content/road-news.json";
+import { dateOf, type Season } from "./calendar";
 import { festivalToday } from "./festivals";
 import { daysToTrader, traderHere } from "./trader";
 import { seeded } from "./rng";
@@ -39,13 +40,27 @@ const FORECAST: Record<Weather, string> = {
   rainy: "rain",
   stormy: "a thunderstorm",
   snowy: "snow",
+  windy: "a windy day",
 };
+
+/** A windy day in spring and in fall has a line of its own (note 166). */
+const WINDY_FORECAST: Partial<Record<Season, string>> = {
+  spring: "wind, with petals in the air",
+  fall: "wind, with leaves blowing",
+};
+
+/** What tomorrow's weather is called; `day` is today. */
+export function forecastWords(day: number, tomorrow: Weather): string {
+  const own =
+    tomorrow === "windy" ? WINDY_FORECAST[dateOf(day + 1).season] : undefined;
+  return own ?? FORECAST[tomorrow];
+}
 
 /** Tomorrow's weather, read from the same roll the night uses, and tomorrow's festival if any. */
 export function forecastLine(day: number, tomorrow: Weather): string {
   const f = festivalToday(day + 1);
   const heads = f ? ` Tomorrow is the ${f.name}.` : "";
-  return `Forecast for tomorrow: ${FORECAST[tomorrow]}.${heads}`;
+  return `Forecast for tomorrow: ${forecastWords(day, tomorrow)}.${heads}`;
 }
 
 /** All the board says on a day. */

@@ -304,7 +304,7 @@ BUILDINGS = [
     # Note 138 O6 P1: the seven outlying buildings (O2 to O5), each anchored at the door's foot
     # (the door column's centre x, the bottom row); the base picture is the summer one, the
     # winter sibling comes by source(). Door overlays and props are a later package.
-    ("fisher-hut-spring", "objects/fisher-hut.png", (72, 143)),
+    ("fisher-hut-spring", "objects/fisher-hut.png", (88, 143)),
     ("farmstead-spring", "objects/farmstead.png", (72, 159)),
     ("beach-elf-house-spring", "objects/beach-elf-house.png", (56, 127)),
     ("forge-hut-spring", "objects/forge-hut.png", (56, 149)),
@@ -538,7 +538,7 @@ SCENERY = {
         "carved-stone-leaf", "carved-stone-slab", "pool-root", "pool-stones", "moss-patch-a",
         "moss-patch-b", "leaf-litter-a",
         "pier-shore", "pier-plank", "pier-middle", "pier-end", "driftwood-log", "driftwood-root",
-        "rowboat-beached", "net-rack", "crab-pots", "fish-casks", "net-floats", "dock-lantern",
+        "rowboat-beached", "rowboat-moored", "net-rack", "crab-pots", "fish-casks", "net-floats", "dock-lantern",
         "dock-lantern-lit", "marram-a", "marram-c", "seaweed-line-a", "sea-rock-large",
         "sea-stack-small", "reedbed-a", "reedbed-c", "bulrush-bed", "mud-bank-a", "mud-bank-b",
         "eel-traps",
@@ -734,7 +734,7 @@ UI = [
     # Note 146 G8 (art-source/ui/ui-clock.py): the clock panel's weather and event icons.
     (f"ui-{i}", None)
     for i in ("weather-sun", "weather-rain", "weather-storm", "weather-snow",
-              "event-festival", "event-birthday")
+              "weather-wind", "event-festival", "event-birthday")
 ]
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]

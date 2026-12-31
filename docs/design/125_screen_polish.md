@@ -627,6 +627,8 @@ unchanged). New pixels sample the old interior, so the grain matches the old pad
 
 ### Step 6 T3 built (tree clumps)
 
+Since note 164 (2026-12-31) a clump's pool follows the trees: it shrinks and goes as they are felled.
+
 The farm's 228 free standing trees (the `tree` markers; the edge woods' wood cells keep
 theirs) now stand in clumps, and each clump has one shared shade pool.
 

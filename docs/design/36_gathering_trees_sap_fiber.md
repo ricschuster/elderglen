@@ -187,6 +187,13 @@ Owner decisions, 2026-11-12. Built, with tests in `tests/forest.test.ts`:
   only shake it."), a tapper is refused (`mayTap`), the hand still shakes a seed, and a cosmetic
   spot never regrows. The tree stays in the map's tree list and blocks like any tree.
 
+Owner's ruling, 2026-12-31: every tree in the Forest, on the Mountain, the delta and the cove can be chopped
+(Stardew). Too many show trees had crept in with the finished art, and they looked the same as the real ones.
+The property is gone from those four maps, and a saved tree loses its flag on load where the
+map's spot no longer has it (`core/save.ts`). The rule stays in the code. Today the Quarry's
+eleven trees use it. Hearthwell's trees are scenery pieces that no axe reaches (note 147).
+A felled tree's spot does not regrow under a chest or a placed item.
+
 Village trees: built 2026-11-13, 24 cosmetic oaks in `hearthwell.json` (note 77, "Village trees built"). `farm.json` and
 `mountain.json` were not touched. The Tiled property is not yet read in a map test (only the tree
 rules are), and nothing was verified by play. Per-type yields are the common tree's (12 wood

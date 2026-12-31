@@ -12,6 +12,7 @@
  * side mirrored by the drawer (`flip`).
  */
 import type { BodyDir } from "./body";
+import type { CanView, ToolView } from "./swingart";
 import { swingArc } from "./swingfx";
 import type { WeaponFamily } from "./combat";
 
@@ -40,6 +41,18 @@ export interface SwingPose {
   flip: boolean;
   /** The tool is behind the body (facing away). */
   behind: boolean;
+  /**
+   * Facing down or up, the hoe, axe and pickaxe are seen along the swing (`swingart.ts`): which
+   * view, and how far the head's far end is from the lower hand. From the side, neither is set.
+   */
+  view?: ToolView;
+  reach?: number;
+  /**
+   * Facing down or up, the watering can has its own picture too (`swingart.ts`), with a hand `grip`
+   * pixels to each side of the hand's spot.
+   */
+  can?: CanView;
+  grip?: number;
 }
 
 type Key = readonly [x: number, y: number, angle: number];
@@ -60,6 +73,8 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
   down: {
     up: {
       at: [7, -11, -90],
+      view: "raised",
+      reach: 14,
       elbows: [
         [-1, -5],
         [15, -5],
@@ -68,35 +83,56 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
     over: {
       at: [7, -7, -90],
       length: 0.6,
+      view: "over",
+      reach: 9,
       dip: 1,
       elbows: [
         [-1, -2],
         [15, -2],
       ],
     },
-    hit: { at: [7, 8, 90], dip: 2, nod: 1, planted: true },
-    rest: { at: [7, 8, 90], dip: 1, planted: true },
+    hit: {
+      at: [7, 8, 90],
+      view: "struck",
+      reach: 14,
+      dip: 2,
+      nod: 1,
+      planted: true,
+    },
+    rest: {
+      at: [7, 8, 90],
+      view: "struck",
+      reach: 14,
+      dip: 1,
+      planted: true,
+    },
   },
   up: {
     up: {
       at: [7, -11, -90],
       behind: false,
+      view: "raised",
+      reach: 14,
       elbows: [
         [-1, -5],
         [15, -5],
       ],
     },
     over: {
-      at: [7, -8, -90],
+      at: [7, -10, -90],
       length: 0.7,
+      view: "over",
+      reach: 12,
       elbows: [
-        [0, -3],
-        [14, -3],
+        [0, -4],
+        [14, -4],
       ],
     },
     hit: {
-      at: [8, 0, -70],
+      at: [7, -3, -90],
       length: 0.8,
+      view: "over",
+      reach: 18,
       dip: 2,
       nod: 1,
       elbows: [
@@ -105,8 +141,10 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
       ],
     },
     rest: {
-      at: [8, 0, -70],
+      at: [7, -3, -90],
       length: 0.8,
+      view: "over",
+      reach: 18,
       dip: 1,
       elbows: [
         [0, 3],
@@ -133,8 +171,27 @@ const WALK_MS = 120;
 /** The watering can: tilted while it pours, then level. */
 export const POUR: Record<Side, Record<"pour" | "level", Key>> = {
   right: { pour: [12, 3, 35], level: [12, 4, 0] },
-  down: { pour: [4, 4, 35], level: [4, 4, 0] },
-  up: { pour: [13, 2, 20], level: [13, 3, 0] },
+  down: { pour: [7, 3, 90], level: [7, 3, 90] },
+  up: { pour: [7, -2, -90], level: [7, -1, -90] },
+};
+/** Both hands on the can facing down or up, and where the elbows bend. */
+const CAN_HANDS: Record<"down" | "up", Partial<SwingPose>> = {
+  down: {
+    two: true,
+    grip: 4,
+    elbows: [
+      [1, 5],
+      [13, 5],
+    ],
+  },
+  up: {
+    two: true,
+    grip: 3,
+    elbows: [
+      [0, 4],
+      [14, 4],
+    ],
+  },
 };
 export const POUR_MS = { pour: 240, level: 320 };
 
@@ -213,10 +270,13 @@ export function swingPose(
     return show(ms < CHOP_MS.lift ? "over" : "up");
   }
   if (kind === "pour") {
-    const k = POUR[side];
+    const show = (can: CanView, dip = false): SwingPose => {
+      const p = pose(POUR[side][can], facing, dip);
+      return side === "right" ? p : { ...p, ...CAN_HANDS[side], can };
+    };
     if (ms < (moving ? WALK_MS : POUR_MS.pour))
-      return pose(k.pour, facing, ms < WALK_MS);
-    return !moving && ms < POUR_MS.level ? pose(k.level, facing) : undefined;
+      return show("pour", ms < WALK_MS);
+    return !moving && ms < POUR_MS.level ? show("level") : undefined;
   }
   if (kind === "sling")
     return ms < SLING_MS ? pose(SLING[side], facing) : undefined;

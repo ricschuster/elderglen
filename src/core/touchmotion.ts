@@ -190,35 +190,52 @@ export function bendBands(top: number, bottom: number, offset: number): Band[] {
   return bands;
 }
 
+/** The side of one square of `SpotGrid`, in map pixels. */
+export const SPOT_CELL = 128;
+
 /**
- * A tree's crown leaning in the wind (note 146 G9): rows `top` to `bottom - 1` in runs,
- * the upper `topShare` moving `topDx`, the rows down to `stillFrom` moving `midDx`, and
- * the rows next to the trunk still. Equal neighbours join.
+ * Keys by where they stand, in squares of the map, so a frame visits only the ones near
+ * the screen and not every tree of a forest (note 163).
  */
-export function crownBands(
-  top: number,
-  bottom: number,
-  topDx: number,
-  midDx: number,
-  topShare: number,
-  stillFrom: number,
-): Band[] {
-  const span = bottom - top;
-  const runs = [
-    { from: top, to: top + Math.round(span * topShare), dx: topDx },
-    {
-      from: top + Math.round(span * topShare),
-      to: top + Math.round(span * stillFrom),
-      dx: midDx,
-    },
-    { from: top + Math.round(span * stillFrom), to: bottom, dx: 0 },
-  ];
-  const bands: Band[] = [];
-  for (const r of runs) {
-    if (r.to <= r.from) continue;
-    const last = bands[bands.length - 1];
-    if (last && last.dx === r.dx) last.to = r.to;
-    else bands.push(r);
+export class SpotGrid {
+  private cells = new Map<number, Set<string>>();
+  private at = new Map<string, number>();
+
+  private cell(cx: number, cy: number): number {
+    return cy * 4096 + cx;
   }
-  return bands;
+
+  set(key: string, x: number, y: number): void {
+    const id = this.cell(Math.floor(x / SPOT_CELL), Math.floor(y / SPOT_CELL));
+    if (this.at.get(key) === id) return;
+    this.delete(key);
+    let cell = this.cells.get(id);
+    if (!cell) this.cells.set(id, (cell = new Set()));
+    cell.add(key);
+    this.at.set(key, id);
+  }
+
+  delete(key: string): void {
+    const id = this.at.get(key);
+    if (id === undefined) return;
+    this.cells.get(id)!.delete(key);
+    this.at.delete(key);
+  }
+
+  /** Call `visit` for every key in a square that touches the rectangle. */
+  visit(
+    left: number,
+    top: number,
+    right: number,
+    bottom: number,
+    visit: (key: string) => void,
+  ): void {
+    const x1 = Math.floor(right / SPOT_CELL);
+    const y1 = Math.floor(bottom / SPOT_CELL);
+    for (let cy = Math.floor(top / SPOT_CELL); cy <= y1; cy++)
+      for (let cx = Math.floor(left / SPOT_CELL); cx <= x1; cx++) {
+        const cell = this.cells.get(this.cell(cx, cy));
+        if (cell) for (const key of cell) visit(key);
+      }
+  }
 }

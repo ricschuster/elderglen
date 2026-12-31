@@ -11,6 +11,7 @@ import {
   inWindow,
   nextEvent,
   presenceOverlaps,
+  replayMinutes,
   playable,
   validateEvents,
   validateScene,
@@ -557,5 +558,19 @@ describe("a replay changes nothing", () => {
     expect(finishRun(g, e, 9, true)).toEqual([]);
     expect(JSON.stringify(g.heartEvents.save())).toBe(before);
     expect(g.inventory.count("potato")).toBe(2);
+  });
+});
+
+describe("the hour a replay is lit for", () => {
+  const at = (from: string, until: string) =>
+    replayMinutes({ window: { from, until } } as HeartEvent);
+
+  it("is the middle of the event's window, on a ten minute step", () => {
+    expect(at("19:00", "21:00")).toBe(20 * 60);
+    expect(at("18:00", "19:30")).toBe(18 * 60 + 40);
+  });
+
+  it("is none for an event with no window: an ordinary day", () => {
+    expect(replayMinutes({} as HeartEvent)).toBeUndefined();
   });
 });

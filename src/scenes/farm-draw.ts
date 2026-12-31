@@ -116,6 +116,8 @@ import {
   type Tree,
   YOUNG_STAGE,
 } from "../core/trees";
+import { syncTreeShade } from "./tree-shade";
+import { standAsWoods } from "./wood-stand";
 import { felledStumpKey, grownTreeKey, youngTreeKey } from "../core/treeart";
 import {
   clutterOffset,
@@ -1119,11 +1121,14 @@ function youngLookKey(farm: FarmScene, t: Tree): string | undefined {
 }
 
 /**
- * The touch motion (note 119 step 11.7a), on a farm map with the glimpse art on (spring);
- * undefined elsewhere, and nothing rustles.
+ * The touch motion (note 119 step 11.7a), on a farm map or a wild area (note 163) with the
+ * glimpse art on; undefined elsewhere, and nothing rustles.
  */
 function touchOf(farm: FarmScene): TouchMotion | undefined {
-  return isFarmMap(farm.mapId) && glimpseShadows(farm) ? farm.touch : undefined;
+  return (isFarmMap(farm.mapId) || isWildGround(farm.mapId)) &&
+    glimpseShadows(farm)
+    ? farm.touch
+    : undefined;
 }
 
 /** A tree's or stump's soft ground shadow under the trunk base (x, y), as the wild trees have. */
@@ -1221,7 +1226,7 @@ export function drawSoil(
     if (season && key && farm.textures.exists(key)) {
       const tree = put(t.x, t.y, key);
       // The wind sways it as it does the wild trees; the fruit moves with the crown.
-      // Its own key prefix, so no touch or chop shakes it.
+      // Its own key prefix, so no facing step or chop shakes it.
       const sway = fruitSway(t.id, stage);
       const hung: Phaser.GameObjects.Image[] = [];
       if (sway)
@@ -1238,7 +1243,13 @@ export function drawSoil(
       // The big young crown and the grown tree cast the wild trees' ground shadow (owner,
       // 2026-12-12). Young trees never show fruit.
       const base = trunkBase(tree, key);
-      groundShadow(farm, base.x, base.y, "tree", tree.displayWidth);
+      const foot = groundShadow(
+        farm,
+        base.x,
+        base.y,
+        "tree",
+        tree.displayWidth,
+      );
       const fruit = fruitOnKey(t.id, season);
       if (stage === 4 && farm.textures.exists(fruit)) {
         const ts = farm.map.tileSize;
@@ -1255,6 +1266,13 @@ export function drawSoil(
           hung.push(image);
         }
       }
+      // Both hide the farmer behind them, so they fade as the wild trees do, fruit and all.
+      farm.canopies.add(
+        tree,
+        artAnchor(key)?.[1] ?? tree.height - 1,
+        farm.map.tileSize,
+        { shadow: foot, followers: hung },
+      );
       continue;
     }
     standing(farm, put(t.x, t.y, fruitTreeKey(stage)), 10);
@@ -1324,6 +1342,8 @@ export function drawWorld(
   // Goods left on a mine floor lie in that floor's own ground.
   if (farm.floorState) drawPiles(farm, put, farm.floorState.ground.each());
   if (!farm.outdoorWorld) return;
+  // The shade under the trees follows the trees (note 164).
+  syncTreeShade(farm, farm.state.trees);
   for (const { x, y, id } of farm.state.forage.each()) put(x, y, forageKey(id));
   for (const s of farm.state.spots.each())
     put(s.x, s.y, SPOT_KEY).setDepth(DEPTH.decal);
@@ -1389,11 +1409,14 @@ export function drawWorld(
     crownWidth?: number,
   ) => groundShadow(farm, x, y, size, crownWidth);
   const wood = woodLooks(farm);
+  // A tree of the opened woods stands as the woods drew it (note 165): nudged and mirrored.
+  const putTree = (x: number, y: number, key: string, planted?: boolean) =>
+    standAsWoods(put(x, y, key), farm.map, x, y, planted);
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
     const young = big ? undefined : youngLookKey(farm, t);
     if (big) {
-      const image = put(t.x, t.y, big);
+      const image = putTree(t.x, t.y, big, t.planted);
       const base = trunkBase(image, big);
       touch?.register(`t:${tileKey(t.x, t.y)}`, image, "tree");
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
@@ -1409,14 +1432,14 @@ export function drawWorld(
         put(t.x, t.y + 1, key).x += ts / 2;
         objectShadow(farm, key, (t.x + 1) * ts, (t.y + 2) * ts);
       } else {
-        put(t.x, t.y, key);
+        putTree(t.x, t.y, key, t.planted);
         objectShadow(farm, key, (t.x + 0.5) * ts, (t.y + 1) * ts);
       }
     } else if (young) {
       // A drawn young tree (step 12.9): a seed or sprout within its tile, a sapling and
       // a bush rising toward the grown tree. From the sprout on it rustles like a bush;
       // a bush, taller than the figures, fades over the player like a grown tree.
-      const image = put(t.x, t.y, young);
+      const image = putTree(t.x, t.y, young, t.planted);
       if (t.stage > SEED_STAGE)
         touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush", {
           crown: true,

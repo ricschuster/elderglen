@@ -323,7 +323,12 @@ export function areasEndDay(g: GameState, random: () => number): void {
   for (const [id, w] of Object.entries(g.areas)) {
     const map = maps.get(id);
     const free = (x: number, y: number) =>
-      map.canPlantTree(x, y) && !map.isPad(x, y) && emptyAt(w, x, y);
+      map.canPlantTree(x, y) &&
+      !map.isPad(x, y) &&
+      emptyAt(w, x, y) &&
+      // What the player stood on a felled tree's spot keeps it clear.
+      !g.chests.get(id, x, y) &&
+      !g.placed.covering(id, x, y);
     // Seeds do not spread on their own here: the groves renew by `regrowGroves`.
     w.trees.endDay(season, random, () => false);
     regrowGroves(w.trees, map.trees, random, free);

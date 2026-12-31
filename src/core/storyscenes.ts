@@ -1,3 +1,4 @@
+import { isFairDry } from "./weather";
 import arrivalData from "../content/story-scenes/arrival.json";
 import endingData from "../content/story-scenes/ending.json";
 import guideData from "../content/story-scenes/guides.json";
@@ -144,7 +145,7 @@ export function dueEndingScene(
     if (!scenePlayed(g, LAST_SEAT_SCENE) || scenePlayed(g, BRIDGE_SCENE))
       return undefined;
     if (day <= (g.story.lastSeatDay ?? 0)) return undefined;
-    if (g.weather !== "sunny" || festivalToday(day)) return undefined;
+    if (!isFairDry(g.weather) || festivalToday(day)) return undefined;
     return storySceneById(BRIDGE_SCENE);
   }
   if (!isFarmMap(mapId) || !scenePlayed(g, BRIDGE_SCENE)) return undefined;

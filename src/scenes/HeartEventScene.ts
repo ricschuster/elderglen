@@ -18,6 +18,11 @@ import { bridgeState } from "../core/bridge";
 import { paintHall } from "./hall-draw";
 import { propKind, propTexture } from "./story-props";
 import Phaser from "phaser";
+import { Rainfall } from "./rainfall";
+import { Snowfall } from "./snowfall";
+import { Drift } from "./drift";
+import { makeRainCast, showRainCast, type RainCast } from "./rain-cast";
+import { isOutdoorMap } from "../core/blocking";
 import { audio } from "../audio/engine";
 import { isSfx } from "../core/audio";
 import { finishWedding, isWeddingId, weddingEvent } from "../core/courtship";
@@ -31,6 +36,7 @@ import {
   SIDES,
   type Cmd,
   type HeartEvent,
+  replayMinutes,
 } from "../core/heartevents";
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
@@ -67,7 +73,8 @@ import {
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { copyFarmPictures } from "./stage-farm";
-import { StageCanopies, drawStageTrees } from "./stage-trees";
+import { StageCanopies, drawStageTrees, livingTrees } from "./stage-trees";
+import { syncTreeShade } from "./tree-shade";
 import { outsideColour } from "./art-interiors";
 import { drawPiece, drawScenery, lightScenery } from "./art-scenery";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
@@ -175,6 +182,13 @@ export class HeartEventScene extends Phaser.Scene {
   private story: StoryScene | undefined;
   private props = new Map<string, Prop>();
   private canopies: StageCanopies | undefined;
+  /** Falling rain over an outdoor stage (note 161). */
+  private rain?: Rainfall;
+  /** Falling snow over an outdoor stage (note 162). */
+  private snow?: Snowfall;
+  private drift?: Drift;
+  /** The grey of a rainy day over an outdoor stage, as on the farm (note 161). */
+  private rainCast: RainCast = [];
 
   constructor() {
     super("heart-event");
@@ -203,6 +217,10 @@ export class HeartEventScene extends Phaser.Scene {
     this.cam = undefined;
     this.releaseArt = undefined;
     this.canopies = undefined;
+    this.rain = undefined;
+    this.snow = undefined;
+    this.drift = undefined;
+    this.rainCast = [];
     this.extra = [];
     this.awaitTap = undefined;
     this.over = false;
@@ -522,6 +540,21 @@ export class HeartEventScene extends Phaser.Scene {
         .filter((a) => a.box.visible)
         .map((a) => ({ x: a.box.x, y: a.baseY })),
     );
+    if (this.cam) {
+      const view = this.cam.worldView;
+      this.rain?.update(this.time.now, view, this.state.weather, true);
+      this.snow?.update(this.time.now, view, this.state.weather, true);
+      const { day } = this.state.day.clock;
+      this.drift?.update(
+        this.time.now,
+        view,
+        this.state.weather,
+        dateOf(day).season,
+        day,
+        true,
+      );
+      showRainCast(this.rainCast, view, isRaining(this.state.weather));
+    }
   }
 
   private speakerName(who: string): string {
@@ -612,11 +645,21 @@ export class HeartEventScene extends Phaser.Scene {
       copyFarmPictures(this, id) ??
       drawStageTrees(this, this.state, id, season, this.ts);
     for (const o of trees) this.world(o);
+    syncTreeShade(this, livingTrees(this.state, id));
     this.canopies = new StageCanopies(art, trees);
     for (const layer of art) for (const o of layer.objects) this.world(o);
     if (id === HALL_ART_MAP) this.dressHall();
-    if (live && json.layers.some((l) => l.name === "objects"))
+    const map = maps.getWith(id, holds, 0);
+    if (isOutdoorMap(map, id)) {
       this.darkenStage(id, json, holds, art);
+      this.rain = new Rainfall((image) => this.world(image));
+      this.rain.load(this, map);
+      this.snow = new Snowfall((image) => this.world(image));
+      this.snow.load(this);
+      this.drift = new Drift((image) => this.world(image));
+      this.drift.load(this);
+      this.rainCast = makeRainCast(this).map((r) => this.world(r));
+    }
     this.layoutStage();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layoutStage, this);
     const first =
@@ -635,8 +678,8 @@ export class HeartEventScene extends Phaser.Scene {
   ): void {
     const { day } = this.state.day.clock;
     const { season } = dateOf(day);
-    // Lamplight Evening is drawn at dusk here too, whatever the clock says.
-    const minutes = drawnMinutes(this.state, id, hallRestored(this.state.hall));
+    const minutes = this.stageMinutes(id);
+    if (minutes === undefined) return;
     const depth = nightDepth(season, minutes);
     if (depth <= 0) return;
     const on = lampsLit(season, minutes);
@@ -683,6 +726,18 @@ export class HeartEventScene extends Phaser.Scene {
           season === "winter",
         ),
       );
+  }
+
+  /**
+   * The hour the stage is lit for: the clock's when it plays live. A replay shows the event's own
+   * time of day, whatever the clock says, and an ordinary day when it has none.
+   */
+  private stageMinutes(id: string): number | undefined {
+    // From the debug menu the clock counts, so any hour can be tried.
+    if (this.replay && this.returnTo !== "debug")
+      return replayMinutes(this.event);
+    // Lamplight Evening is drawn at dusk here too, whatever the clock says.
+    return drawnMinutes(this.state, id, hallRestored(this.state.hall));
   }
 
   /** Size the stage camera to the window, and keep the map within its bounds. */
@@ -1271,7 +1326,12 @@ export class HeartEventScene extends Phaser.Scene {
     }
   }
 
+  /**
+   * In the placeholder room the others fade a little behind whoever speaks. On a real map nobody does:
+   * the ground showed through them, so the speaker stood out of the rain and the dark. The talk box names them.
+   */
   private outline(who: string | undefined): void {
+    if (this.turns()) return;
     for (const [id, a] of this.actors)
       a.box.setAlpha(who === undefined || who === id ? 1 : 0.75);
   }

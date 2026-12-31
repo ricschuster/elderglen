@@ -9,7 +9,11 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-1. **Design with the owner:** the next build work.
+1. **Three play comments of 2026-12-31, noted and not started** (owner: note them, act next session):
+   - **No petals in summer** on a windy day. Summer has no windy days in play, only through the debug menu's button (note 166).
+   - **The wind cannot be heard** on a windy day (note 166; it is set to 0.5, a storm's to 0.8).
+   - **Footsteps are very faint** as well (note 150, comment 13). Look at both sounds together.
+2. **Design with the owner:** the next build work.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
@@ -21,17 +25,15 @@ In this order. Nothing here blocks the build work above.
 2. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.
    What scripts have already checked is in `PLAYCHECKS.md`.
-3. **The wild areas' art** (note 147, list in `archive/2026-12-26.md`) and the **tree sway** (#1183, redone 2026-12-25).
-4. **The story film**, The Twelfth Lamp (note 151, #1215): the look and the sound.
-5. **Rooms not yet seen in game:** Brimmer houses, healer, library, Outpost, steward (note 136) and the other
-   interiors (note 142, list in note 143). Also the farm herd (note 140), young fruit trees, and nights in rain and in the mines (note 129).
-6. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
-7. **On the tablet:** the control schemes (note 27, SC-188) and touch.
-8. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.
+3. **Choppable thick woods** (note 165): Forest, Mountain, delta. Not looked at yet. Judge: does the ground open up well as you chop in,
+   and is it clear which outer trees stay?
+4. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
+5. **On the tablet:** the control schemes (note 27, SC-188), touch, and the speed of the falling rain and snow (notes 161, 162).
+6. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.
 
 ## Milestone order (ADR 0020)
 
-M3, M3b and M3c are built and wait on the owner's play (list above, item 3). Then M4 multiplayer (paused until
+M3, M3b and M3c are built and wait on the owner's play (list above, item 2). Then M4 multiplayer (paused until
 then: #973, #1161, #1193), M3d polish (started early), M5 and M6. Table: `docs/design/03_milestones.md`.
 
 ## Later

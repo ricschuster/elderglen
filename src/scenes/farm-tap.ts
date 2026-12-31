@@ -965,7 +965,11 @@ export function initTapInput(farm: FarmScene): void {
         farm.map.isBlocked(tap.x, tap.y) &&
         !isWater(tap.x, tap.y)
       )
-        farm.message = reasonText("not for wood");
+        farm.message = reasonText(
+          farm.map.isThickWoods(tap.x, tap.y)
+            ? "woods too thick"
+            : "not for wood",
+        );
       if (plan) return void startRoute(farm, plan, near!, !bank);
     }
     if (!plan) {

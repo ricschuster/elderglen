@@ -119,7 +119,8 @@ mountain), and its id does not change.
 ## Trees, stone and clutter
 
 - **Pines:** about 80 choppable pines on the slopes, hand placed, regrowing as in
-  note 36, plus a cosmetic cliff and border. Choppable count is placeholder.
+  note 36, plus a cosmetic cliff and border. Choppable count is placeholder. Since
+  2026-12-31 every tree marker on the Mountain can be chopped, the two oaks too (note 72).
 - **Rocks:** about 60 breakable rocks at the start, thicker near the forge and the
   east road, to supply stone before the mines (note 22). Return rules as note 65.
 - **Twigs and weeds:** 30 and 30.

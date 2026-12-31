@@ -26,13 +26,15 @@ import { dateOf } from "../src/core/calendar";
 import { sweep } from "./helpers/sweep";
 
 const forest = maps.get("forest");
-/** The groves; the other trees on the map are for show (note 147 M1). */
-const groveTrees = forest.trees.filter((t) => !t.cosmetic);
 const onJetty = (x: number, y: number) =>
   forest.scenery.some(
     (s) =>
       s.art.startsWith("jetty-") && s.y === y && (s.x === x || s.x + 1 === x),
   );
+/** The trees placed by hand; the ones of the thick woods (note 165) stand on opened cells. */
+const placed = forest.trees.filter(
+  (t) => !forest.openWoods.has(`${t.x},${t.y}`),
+);
 const never = () => 0.99;
 const always = () => 0;
 
@@ -105,9 +107,7 @@ describe("the Forest map (note 72, part 1)", () => {
       }
   });
 
-  it("frames the clearings with trees for show, and keeps its scenery fixed", () => {
-    const show = forest.trees.length - groveTrees.length;
-    expect(show).toBeGreaterThan(100);
+  it("keeps its scenery fixed", () => {
     const arts = new Set(forest.scenery.map((s) => s.art));
     for (const art of [
       "giant-oak",
@@ -150,15 +150,16 @@ describe("the Forest map (note 72, part 1)", () => {
     );
   });
 
-  it("has six groves of oak and maple, about 150 choppable trees", () => {
-    const stage = (n: number) => groveTrees.filter((t) => t.stage === n);
-    expect(groveTrees.length).toBe(152);
-    expect(stage(5).length).toBe(110);
-    expect(stage(4).length).toBe(25);
+  it("has six groves of oak and maple, and 345 trees placed by hand", () => {
+    const stage = (n: number) => placed.filter((t) => t.stage === n);
+    expect(placed.length).toBe(345);
+    expect(forest.trees.length - placed.length).toBe(367);
+    expect(stage(5).length).toBe(277);
+    expect(stage(4).length).toBe(51);
     expect(stage(2).length + stage(3).length).toBe(17);
-    expect(groveTrees.filter((t) => t.kind === "oak").length).toBe(82);
-    expect(groveTrees.filter((t) => t.kind === "maple").length).toBe(70);
-    expect(groveTrees.every((t) => !t.large)).toBe(true);
+    expect(placed.filter((t) => t.kind === "oak").length).toBe(203);
+    expect(placed.filter((t) => t.kind === "maple").length).toBe(118);
+    expect(placed.every((t) => !t.large)).toBe(true);
     const groves = [
       [8, 40, 30, 54, "oak"],
       [6, 58, 28, 76, "oak"],
@@ -168,7 +169,7 @@ describe("the Forest map (note 72, part 1)", () => {
       [88, 92, 112, 112, "maple"],
     ] as const;
     for (const [x0, y0, x1, y1, kind] of groves) {
-      const here = groveTrees.filter(
+      const here = placed.filter(
         (t) => t.x >= x0 && t.x <= x1 && t.y >= y0 && t.y <= y1,
       );
       expect(here.length).toBeGreaterThanOrEqual(18);
@@ -178,7 +179,7 @@ describe("the Forest map (note 72, part 1)", () => {
 
   it("can be walked to every tree, and the lanes between them stay open", () => {
     const walkable = forest.reachable(forest.entry("from_farm")!);
-    for (const t of groveTrees) {
+    for (const t of placed) {
       const beside = [
         [1, 0],
         [-1, 0],
@@ -296,7 +297,7 @@ describe("area worlds", () => {
     // The farm's soil, sprinklers and machines are out of reach here.
     expect(g.farm.cropCount).toBe(0);
     expect(g.sprinklers.count).toBe(0);
-    const t = groveTrees.find((s) => s.stage === 5)!;
+    const t = forest.trees.find((s) => s.stage === 5)!;
     g.toolTiers.axe = 4;
     for (let i = 0; i < swingsToFell(4); i++)
       useHeld(g, forest, { kind: "tool", tool: "axe" }, t.x, t.y);
@@ -334,7 +335,7 @@ describe("area worlds", () => {
     g.trees.add(5, 5, MATURE_STAGE);
     const farmCount = g.trees.count;
     enterArea(g, "forest");
-    const t = groveTrees.find((s) => s.stage === 5)!;
+    const t = forest.trees.find((s) => s.stage === 5)!;
     g.trees.remove(t.x, t.y);
     g.weeds.add(60, 60);
     const loaded = deserialize(serialize(g))!;
@@ -428,7 +429,7 @@ describe("the night and the Forest", () => {
     const g = newGame();
     enterArea(g, "forest");
     g.toolTiers.axe = 4;
-    const t = groveTrees.find((s) => s.stage === 5)!;
+    const t = forest.trees.find((s) => s.stage === 5)!;
     for (let i = 0; i < swingsToFell(4); i++)
       chop(g, t.x, t.y, Math.random, forest);
     sweep(g);
@@ -491,7 +492,7 @@ describe("regrow rules (SC-09, note 36)", () => {
   });
 });
 
-describe("cosmetic trees", () => {
+describe("cosmetic trees (Hearthwell's)", () => {
   const spots = [{ x: 1, y: 1, stage: 5, cosmetic: true }];
 
   it("are marked by the map object property and carried to the tree", () => {

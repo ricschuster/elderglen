@@ -86,6 +86,7 @@ section 1, S1 to S6 are section 2. The tablet was not checked.
 - **G6 rooms:** a gated room gets a drawn closed door. It opens when the friendship rule lets the player in.
 - **G9 sway:** #1183. The trunk stands still, the crown moves by whole pixels, little and slowly, each tree in its own time;
   if that cannot look natural, trees stand still and only loose leaves move.
+  How a crown leans is now a ripple running down it (note 163).
 - **G10 backpack:** a pack on show on its own spot in the general store. Using it offers the next size and its price; once
   both are bought it is gone. The row leaves the shop list.
 - **G11, G12 houses:** a building blocks only its ground footprint, so there is a walkable strip behind it, hidden by the roof.

@@ -95,6 +95,11 @@ Lightning Rod pages where marked, otherwise ours and unchecked):
   rain and no storms, as in Stardew. Winter snow replaces it: 30 percent of
   days (ours, the saved pages give no chance). Snow is only a look and a
   forecast, since no crop grows outdoors.
+- Windy days (note 166, ours): 12.5 percent of days in spring and 20 percent in fall (`WINDY_CHANCE`), none in summer
+  or winter, never day 1 or a festival day. Gusts have 2.5 to 7.5 s of calm between them (`WIND.windyCalmMs`), a tree
+  sways about every 5 s (`CROWN.windy`, as in a storm). Petals and leaves (`DRIFT`): 3.4 per 100 by 100 px, at most 240,
+  42 to 70 px a second downwind, 2.6 to 4.6 s a flight, 30 percent land and lie 1.4 s, a gust pushes up to 14 px. The
+  wind sound is at 0.5 (storm 0.8, winter 1).
 - Storms: a rain day in spring, summer or fall is a thunderstorm 25 percent of
   the time (ours). A storm waters the plots like rain and the forecast names
   it. Storms never happen in winter, and a festival day is always sunny, so a
@@ -1214,3 +1219,21 @@ are 3, 6, 10, 6 and 3, so the average is unchanged. Change per step: rare fish w
 chance 8%, each creature drop chance 8%. A chance that a very good day would push past 1 is left
 alone. The market lantern's rare fish lift multiplies on top. A food or drink luck effect adds one
 step for that player only, even on a very good day ("Cooking").
+
+## Falling rain (note 161, built 2026-12-31, placeholders)
+
+`RAIN` in `src/core/rainfall.ts`.
+
+- Rain: 11 drops per 100 by 100 px of the landing region, 230 px a second, slant 0.25, streak 10 px high.
+- Storm: 18 drops, 320 px a second, slant 0.5, streak 12 px.
+- Fall height 90 px, speed spread 12%, splash 180 ms in 3 frames at 70% of landings, rest 40 ms.
+- Landing margin past the view 16 px, at most 900 drops.
+
+## Falling snow (note 162, built 2026-12-31, placeholders)
+
+`SNOW` in `src/core/snowfall.ts`.
+
+- 21 flakes per 100 by 100 px of the landing region, at most 1,260.
+- Sizes 1, 2 and 3 px: 20%, 45% and 35% of them, 14, 19 and 25 px a second, sway up to 2, 3 and 4 px to each side.
+- Fall height 70 px, speed spread 20%, one sway 2200 to 4200 ms.
+- Comes into sight over 400 ms, fades out where it lands over 700 ms, rest 40 ms. Landing margin past the view 16 px.

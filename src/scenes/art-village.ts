@@ -250,7 +250,11 @@ export function paintVillage(env: MapArtEnv): Set<string> {
     env.add(image);
     // An outlying building's door is well off its middle; the shadow lies under the lot.
     const middle = column === undefined ? x : (lot.x + lot.w / 2) * ts;
-    env.add(footShadow(env.scene, middle, y - 1, lot.w * ts * 0.8));
+    // A building over water (the fisher's hut) casts none: it would lie on the lake as a grey box.
+    const under = env.json.layers.find((l) => l.name === "ground")?.data;
+    const overWater = under?.[doorY * env.json.width + doorX] === TILE.water;
+    if (!overWater)
+      env.add(footShadow(env.scene, middle, y - 1, lot.w * ts * 0.8));
     // The windows lit from inside (note 147 W2), shown while the village lamps burn.
     const litKey = key.replace(/-([a-z]+)$/, "-lit-$1");
     if (have(litKey)) {
