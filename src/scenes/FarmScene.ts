@@ -223,6 +223,7 @@ import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
   FADE_ALONE_DATA,
   FADE_FOLLOW_DATA,
+  LONE_TREE_DATA,
   WOOD_CANOPY_DATA,
   WOOD_SHADOW_DATA,
   woodMarginOf,
@@ -278,7 +279,12 @@ import {
   cabinOfHome,
   ownWakeStand,
 } from "../core/homes";
-import { farmMapOf, isFarmMap, resolveMapId } from "../core/farmtypes";
+import {
+  farmMapOf,
+  isFarmMap,
+  resolveMapId,
+  isWildGround,
+} from "../core/farmtypes";
 import { noteFarmCall } from "../core/guides";
 import { pondCovering, pondStep } from "../core/pond";
 import {
@@ -1725,6 +1731,13 @@ export class FarmScene extends Phaser.Scene {
     for (const drawn of painted)
       for (const o of drawn.objects) {
         const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
+        // A wild area's lone bushes and saplings move as the farm's young trees (note 163).
+        if (
+          o.data?.get(LONE_TREE_DATA) === true &&
+          o instanceof Phaser.GameObjects.Image &&
+          isWildGround(this.mapId)
+        )
+          this.touch.register(`lone:${o.x},${o.y}`, o, "bush", { crown: true });
         if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image) {
           const alone = o.data?.get(FADE_ALONE_DATA) === true;
           this.woodCanopies.add(o, anchorY, ts, {

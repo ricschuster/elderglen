@@ -2912,8 +2912,11 @@ function addLoneTree(env: MapArtEnv, x: number, y: number): void {
       .image(at.x, at.y, footShadowKey(scene, "stump", undefined, at))
       .setDepth(DEPTH.decal),
   );
-  env.add(image);
+  env.add(image.setData(LONE_TREE_DATA, true));
 }
+
+/** The game object data key a lone tree of a wild map carries, so it rustles (note 163). */
+export const LONE_TREE_DATA = "loneTree";
 
 /** Three in four lone trees are bushes, the rest saplings. */
 function loneTreeKey(env: MapArtEnv, x: number, y: number): string {

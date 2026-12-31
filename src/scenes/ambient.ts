@@ -29,7 +29,7 @@ import { DEPTH, sortDepth } from "./depth";
  * butterflies over the meadows and birds that fly off when the player comes near. The
  * ground painter (`art-terrain.ts`) makes the pad and glint sprites and leaves what it
  * knows here (`setAmbientSources`); `Ambient` animates them and adds the butterflies and
- * birds. Only on a farm map with the glimpse art on (all four seasons; no butterflies in fall or winter) (the ground painter sets
+ * birds. Only on an outdoor map with the glimpse art on (all four seasons; no butterflies in fall or winter) (the ground painter sets
  * no sources elsewhere). The wind's sway goes through `TouchMotion` (`touch.ts`).
  */
 

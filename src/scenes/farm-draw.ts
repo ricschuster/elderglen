@@ -1121,11 +1121,14 @@ function youngLookKey(farm: FarmScene, t: Tree): string | undefined {
 }
 
 /**
- * The touch motion (note 119 step 11.7a), on a farm map with the glimpse art on (spring);
- * undefined elsewhere, and nothing rustles.
+ * The touch motion (note 119 step 11.7a), on a farm map or a wild area (note 163) with the
+ * glimpse art on; undefined elsewhere, and nothing rustles.
  */
 function touchOf(farm: FarmScene): TouchMotion | undefined {
-  return isFarmMap(farm.mapId) && glimpseShadows(farm) ? farm.touch : undefined;
+  return (isFarmMap(farm.mapId) || isWildGround(farm.mapId)) &&
+    glimpseShadows(farm)
+    ? farm.touch
+    : undefined;
 }
 
 /** A tree's or stump's soft ground shadow under the trunk base (x, y), as the wild trees have. */

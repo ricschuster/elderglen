@@ -38,8 +38,7 @@ not checked).
 
 ## The wild areas sway too (owner, 2026-12-31)
 
-Settled, not built yet. Until now only farm maps have it (`touchOf` in `src/scenes/farm-draw.ts`). Build it after note 165, which adds
-about 300 trees to the Forest, so that the speed is measured with all of them.
+Built 2026-12-31, waits on the owner's look. Built after note 165, so the speed is measured with all its trees.
 
 1. The trees of the Forest, Mountain, delta, cove and Quarry rustle with the same movement, gusts and rates as the farm's.
 2. The solid outer woods sway as the farm's edge woods do, so the band does not stand out by being still.
@@ -61,3 +60,19 @@ movement looks better than your current sway."
 4. **How often** (owner: the movement "looks great now", but a farm full of trees was "a bit busy" on normal days): on a dry day each tree now moves about
    every 80 seconds, gusts included, so of 40 trees about one is moving at any time. In rain it is every 11 seconds (7 of 40), in
    a storm every 5 seconds (16 of 40).
+
+### Built
+
+- `touchOf` in `src/scenes/farm-draw.ts` now covers the wild areas (the Secret Woods too), so their trees, weeds and
+  young trees sway, rustle and shake as on the farm. The solid outer woods already swayed there: it was the inner
+  trees that stood still.
+- The lone bushes and saplings of the Forest, Mountain and the rest (look only, not choppable) move as the farm's young
+  trees.
+- The wind visits only the sprites near the screen (`SpotGrid` in `src/core/touchmotion.ts`), not all 700 trees.
+- The movement, gusts and rates are untouched. Share of trees moving, the farm and every wild area alike: about 2% on a
+  dry day, 17.5% in rain, 39% in a storm.
+- Forest, thickest part, storm, headless desktop, four runs each way in turn: the sway's own time a frame 0.23 to 0.29 ms
+  before (only the outer woods), 0.39 to 0.52 ms after; 95th percentile 0.4 to 0.5 ms before, 0.6 to 0.7 ms after. Whole
+  frames (software drawing, in steps of 17 ms): median 50 to 67 ms and 95th percentile 67 ms both ways, so no change
+  that can be told. Not measured on the tablets.
+

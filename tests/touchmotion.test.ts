@@ -5,6 +5,8 @@ import {
   MAX_OFFSET,
   splitRow,
   TouchTracker,
+  SPOT_CELL,
+  SpotGrid,
   WOBBLES,
   Wobbles,
   wobbleOffset,
@@ -238,5 +240,42 @@ describe("the crown's rustle (note 163)", () => {
   it("swings one pixel when it is a small one, and the other way for the other wind", () => {
     expect(Math.max(...at({ ...lean, full: false }))).toBe(1);
     expect(at({ ...lean, dir: -1 }).find((d) => d !== 0)).toBeLessThan(0);
+  });
+});
+
+describe("SpotGrid", () => {
+  const near = (g: SpotGrid): string[] => {
+    const out: string[] = [];
+    g.visit(0, 0, 100, 100, (k) => out.push(k));
+    return out.sort();
+  };
+
+  it("visits only the squares the rectangle touches", () => {
+    const g = new SpotGrid();
+    g.set("here", 10, 10);
+    g.set("edge", SPOT_CELL - 1, 90);
+    g.set("far", SPOT_CELL * 3, 10);
+    g.set("below", 10, SPOT_CELL * 2);
+    expect(near(g)).toEqual(["edge", "here"]);
+  });
+
+  it("moves a key set again and forgets a deleted one", () => {
+    const g = new SpotGrid();
+    g.set("a", 10, 10);
+    g.set("a", SPOT_CELL * 4, 10);
+    expect(near(g)).toEqual([]);
+    g.set("a", 20, 20);
+    expect(near(g)).toEqual(["a"]);
+    g.delete("a");
+    g.delete("a");
+    expect(near(g)).toEqual([]);
+  });
+
+  it("takes spots left of and above the map", () => {
+    const g = new SpotGrid();
+    g.set("out", -20, -20);
+    const out: string[] = [];
+    g.visit(-48, -48, 0, 0, (k) => out.push(k));
+    expect(out).toEqual(["out"]);
   });
 });

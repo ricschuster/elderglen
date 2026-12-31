@@ -5,6 +5,7 @@ import {
   bendBands,
   combinedOffset,
   splitRow,
+  SpotGrid,
   swayKindOf,
   type TouchKind,
   TouchTracker,
@@ -187,6 +188,8 @@ interface Entry {
  */
 export class TouchMotion {
   private entries = new Map<string, Entry>();
+  /** The entries by where they stand: the wind visits only those near the screen. */
+  private spots = new SpotGrid();
   private wobbles = new Wobbles();
   private tracker = new TouchTracker();
   /** Copies out of use, hidden, for the next sprite that splits. */
@@ -216,6 +219,7 @@ export class TouchMotion {
     const old = this.entries.get(key);
     if (old && old.image !== image) this.rest(old);
     this.entries.set(key, { image, kind, opts, bands: [], layout: [] });
+    this.spots.set(key, image.x, image.y);
   }
 
   /** Forget the sprites that were destroyed or are `gone` (a redraw or a new map). */
@@ -224,6 +228,7 @@ export class TouchMotion {
       if (!e.image.active || gone?.has(e.image)) {
         this.rest(e);
         this.entries.delete(key);
+        this.spots.delete(key);
       }
   }
 
@@ -280,9 +285,10 @@ export class TouchMotion {
     const rustling = new Set<string>();
     if (wind) {
       const gust = wind.live(t);
-      for (const [key, e] of this.entries) {
+      const lean = (key: string): void => {
+        const e = this.entries.get(key)!;
         const tree = e.kind === "tree" || e.opts.crown === true;
-        if (!tree && !gust) continue;
+        if (!tree && !gust) return;
         const { x, y } = e.image;
         if (
           view &&
@@ -291,7 +297,7 @@ export class TouchMotion {
             y < view.y - 16 ||
             y > view.y + view.height + 112)
         )
-          continue;
+          return;
         const wobble = want.get(key);
         if (tree) {
           // A shake is the whole move; a bare winter crown stands still.
@@ -299,19 +305,27 @@ export class TouchMotion {
             wobble !== undefined ||
             crownStill(e.bend?.rest ?? e.image.texture.key)
           )
-            continue;
-          const lean = wind.crown(t, x, y, weather);
-          if (!lean) continue;
-          const dx = crownOffset(lean, t - lean.start);
+            return;
+          const rustle = wind.crown(t, x, y, weather);
+          if (!rustle) return;
           // Split all through the rustle, also as it swings through the middle.
-          want.set(key, dx);
+          want.set(key, crownOffset(rustle, t - rustle.start));
           rustling.add(key);
         } else {
-          const lean = wind.sway(t, x, y, swayKindOf(e.kind));
-          if (lean !== 0 || wobble !== undefined)
-            want.set(key, combinedOffset(wobble ?? 0, lean));
+          const push = wind.sway(t, x, y, swayKindOf(e.kind));
+          if (push !== 0 || wobble !== undefined)
+            want.set(key, combinedOffset(wobble ?? 0, push));
         }
-      }
+      };
+      if (view)
+        this.spots.visit(
+          view.x - 48,
+          view.y - 16,
+          view.x + view.width + 48,
+          view.y + view.height + 112,
+          lean,
+        );
+      else for (const key of this.entries.keys()) lean(key);
     }
     for (const key of ended) if (!want.has(key)) this.restKey(key, changed);
     for (const [key, dx] of want) {
