@@ -261,3 +261,8 @@ rod has) with words on each; a click on the bait slot changes the bait, on a lur
 words show only before the first catch; then key caps at the foot. Report: `newsCard` in `src/core/report.ts` reads
 each line (so a guest's words work too) into a picture and a few words; lines of one kind share a row, the whole line
 is on hover and Tab. The farm prompt draws the Action key as a key cap.
+
+**V10, tailor and Showing table (2026-12-31).** Sewing: feed, spool and result slots over the backpack, with the
+sewing table from the Hatter's art; a click places an item, a click on a slot takes it back. Dye: worn pieces, a
+preview, three colour bars, six pot slots (filled by themselves, or picked from the pack). Showing: nine table places
+over the backpack, kinds and value as marks with words. `slot-cursor.ts` is the key cursor both share.

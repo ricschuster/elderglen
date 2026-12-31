@@ -14,13 +14,24 @@ import type { GameState } from "../core/save";
 import { homeDoor, type HomeDoor } from "../core/homes";
 import { LOCAL_PLAYER } from "../core/players";
 import {
+  GROUP_POINTS,
+  MAX_GROUP_POINTS,
+  SHOW_GROUPS,
   TABLE_SIZE,
   groupOf,
   judge,
   judgeProblem,
   judgedThisYear,
   scoreTable,
+  valuePoints,
+  type ShowGroup,
 } from "../core/showing";
+import { QUALITY_TINT } from "../core/quality";
+import { BackpackGrid, PACK_COLS } from "./backpack-grid";
+import { itemCell, itemIcon } from "./ui-items";
+import { tipOn } from "./marks";
+import { picture } from "./pixel-marks";
+import { SlotCursor, type Target } from "./slot-cursor";
 import { clockText } from "../core/clock";
 import { frame, fullPanel, Menu, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
@@ -49,6 +60,30 @@ export interface FestivalData {
   ref?: ScreenRef;
 }
 
+const TABLE_Y = 148;
+const PACK_Y = 266;
+/** A good that stands for each kind the judge counts. */
+const GROUP_ITEM: Record<ShowGroup, string> = {
+  artisan: "cheese",
+  dish: "fried-egg",
+  forage: "wild-garlic",
+  fruit: "apple",
+  vegetable: "parsnip",
+  mineral: "copper-bar",
+  fish: "carp",
+  animal: "egg",
+};
+const GROUP_WORDS: Record<ShowGroup, string> = {
+  artisan: "Artisan goods",
+  dish: "Cooking",
+  forage: "Forage",
+  fruit: "Fruit",
+  vegetable: "Vegetables",
+  mineral: "Minerals",
+  fish: "Fish",
+  animal: "Animal goods",
+};
+
 export class FestivalScene extends Phaser.Scene {
   private state!: GameState;
   private inside = false;
@@ -64,6 +99,7 @@ export class FestivalScene extends Phaser.Scene {
   init(data?: FestivalData): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.inside = false;
+    this.cursor = undefined;
     this.mode = data?.mode ?? "ask";
     this.only = data?.panel;
     this.ref = data?.ref;
@@ -173,7 +209,9 @@ export class FestivalScene extends Phaser.Scene {
     kb?.on("keydown-DOWN", () => this.arrow(0, 1));
     kb?.on("keydown-LEFT", () => this.arrow(-1, 0));
     kb?.on("keydown-RIGHT", () => this.arrow(1, 0));
-    kb?.on("keydown-SPACE", () => this.menu?.press(0));
+    const act = () => (this.cursor ? this.cursor.press() : this.menu?.press(0));
+    kb?.on("keydown-SPACE", act);
+    kb?.on("keydown-ENTER", () => this.cursor?.press());
 
     const tabs: { text: string; show: () => void }[] = [];
     const want = (p: FestivalData["panel"]) =>
@@ -184,7 +222,8 @@ export class FestivalScene extends Phaser.Scene {
       tabs.push({ text: "Look around", show: () => this.sightsPanel(f) });
     if (f.counter.length > 0 && want("counter"))
       tabs.push({ text: "Counter", show: () => this.openCounter() });
-    tabs.forEach((t, i) =>
+    // One tab alone needs no button: the Showing table stands where it would be.
+    (tabs.length > 1 ? tabs : []).forEach((t, i) =>
       this.button(
         140 + i * 190,
         150,
@@ -211,6 +250,7 @@ export class FestivalScene extends Phaser.Scene {
 
   private panel: { destroy(): void }[] = [];
   private menu?: Menu;
+  private cursor?: SlotCursor;
   private onArrow?: (dx: number, dy: number) => void;
 
   private arrow(dx: number, dy: number): void {
@@ -222,6 +262,8 @@ export class FestivalScene extends Phaser.Scene {
   private switchTo(show: () => void): void {
     this.menu?.destroy();
     this.menu = undefined;
+    this.cursor?.destroy();
+    this.cursor = undefined;
     this.onArrow = undefined;
     this.panel.forEach((o) => o.destroy());
     this.panel = [];
@@ -247,105 +289,164 @@ export class FestivalScene extends Phaser.Scene {
           if (why !== undefined) this.say(why);
         });
     };
-    const summary = this.add.text(48, 196, "", {
+    const inv = this.state.inventory;
+    const name = (id: string) => itemById(id)?.name ?? id;
+    const on = (id: string) => table.filter((t) => t === id).length;
+    let drawn: Phaser.GameObjects.GameObject[] = [];
+
+    const describe = (id: string): string => {
+      const group = groupOf(id);
+      return group
+        ? `${name(id)}: ${group}, value ${valuePoints(id)}`
+        : `${name(id)} cannot be shown.`;
+    };
+    const put = (i: number) => {
+      const id = inv.slot(i)?.id;
+      if (!id) return;
+      this.say(describe(id));
+      if (!groupOf(id)) return;
+      if (table.length >= TABLE_SIZE)
+        return this.say("The table holds nine goods.");
+      if (on(id) >= inv.count(id)) return;
+      table.push(id);
+      send();
+      redraw();
+    };
+    const take = (at: number) => {
+      if (table[at] === undefined) return;
+      table.splice(at, 1);
+      send();
+      redraw();
+    };
+
+    const grid = new BackpackGrid(this, this.state, {
+      x: 48,
+      y: PACK_Y,
+      look: (id) => ({ dim: !groupOf(id) || on(id) >= inv.count(id) }),
+      onClick: (i) => put(i),
+      onHover: (i) => {
+        const id = i === undefined ? undefined : inv.slot(i)?.id;
+        if (id) this.say(describe(id));
+      },
+    });
+    const cursor = new SlotCursor(this);
+    this.cursor = cursor;
+
+    const judgeTable = () => {
+      if (net)
+        return festivalAsk(net, { kind: "showing-judge" }, (why) => {
+          if (why !== undefined) return this.say(why);
+          this.hostSaid();
+          this.time.delayedCall(400, () => redraw());
+        });
+      const why = judgeProblem(this.state, table);
+      if (why !== undefined) return this.say(why);
+      const r = judge(this.state, table)!;
+      this.say(
+        `${r.score.total} points: place ${r.place.place}. You win ${r.place.tokens} show tokens.${r.place.place === 1 ? ` The judge pins a rosette hat on you. ${HAT_HOW}` : ""}`,
+      );
+      redraw();
+    };
+    // Each player collects the prize from the judge themselves (note 111 decision 6).
+    const collect = () =>
+      festivalAsk(net!, { kind: "showing-collect" }, (why) => {
+        if (why !== undefined) return this.say(why);
+        this.hostSaid();
+      });
+    const actions: Target[] = [];
+    const action = (y: number, text: string, run: () => void) => {
+      this.panel.push(...this.button(800, y, text, false, run, 200, 50));
+      actions.push({ x: 700, y: y - 25, w: 200, h: 50, run });
+    };
+    action(180, "Judge", judgeTable);
+    if (net) action(250, "Collect prize", collect);
+
+    const redraw = () => {
+      for (const o of drawn) o.destroy();
+      const from = this.children.length;
+      // The table, its nine places in a row.
+      this.add.rectangle(42, TABLE_Y - 6, 606, 76, 0x8a5a34).setOrigin(0);
+      const places: Target[] = [];
+      for (let i = 0; i < TABLE_SIZE; i++) {
+        const x = 48 + i * 66;
+        const id = table[i];
+        const cell = itemCell(this, x, TABLE_Y, id ? { item: id } : {});
+        const words = id ? describe(id) : "An empty place on the table.";
+        cell.hit.on("pointerdown", () => take(i));
+        tipOn(cell.hit, words);
+        places.push({
+          x,
+          y: TABLE_Y,
+          w: 64,
+          h: 64,
+          run: () => take(i),
+          seen: () => this.say(words),
+        });
+      }
+      this.scoreLine(table, net ? shared()?.result : undefined);
+      drawn = this.children.list.slice(from);
+      grid.draw(undefined);
+      const pack: Target[][] = [];
+      for (let i = 0; i < grid.size; i++)
+        (pack[Math.floor(i / PACK_COLS)] ??= []).push({
+          ...grid.at(i),
+          w: 48,
+          h: 48,
+          run: () => put(i),
+          seen: () => {
+            const id = inv.slot(i)?.id;
+            if (id) this.say(describe(id));
+          },
+        });
+      cursor.set([actions, places, ...pack]);
+    };
+    redraw();
+    cursor.move(0, 1);
+    this.onArrow = (dx, dy) => cursor.move(dx, dy);
+  }
+
+  /** The judge's marks under the table: how many kinds, what they are worth, and the points. */
+  private scoreLine(
+    table: string[],
+    placed: { place: number; points: number } | undefined,
+  ): void {
+    const y = 232;
+    const note = placed
+      ? `The judge scored the farm's table: place ${placed.place}, ${placed.points} points.`
+      : !currentSession() && judgedThisYear(this.state)
+        ? "The judge has scored your table this year."
+        : "";
+    if (note) {
+      this.add.text(48, y - 6, note, { ...TEXT.body, color: INK.gold });
+      return;
+    }
+    const score = scoreTable(table);
+    const groups = new Set(table.map(groupOf));
+    SHOW_GROUPS.forEach((group, i) => {
+      const x = 48 + i * 34;
+      const has = groups.has(group);
+      const icon = itemIcon(this, x + 16, y + 12, GROUP_ITEM[group], 32);
+      icon?.setAlpha(has ? 1 : 0.25);
+      if (icon) {
+        icon.setInteractive();
+        tipOn(
+          icon,
+          `${GROUP_WORDS[group]}: ${has ? "on the table" : "not shown"}. Each kind adds ${GROUP_POINTS}, up to ${MAX_GROUP_POINTS}.`,
+        );
+      }
+    });
+    const star = this.add
+      .image(344, y + 12, picture(this, "mark-star"))
+      .setScale(3)
+      .setTint(QUALITY_TINT.gold)
+      .setInteractive();
+    tipOn(star, "Price and quality of the goods add these points.");
+    this.add.text(360, y, `${score.value}`, TEXT.number);
+    this.add.text(408, y, `${table.length}/${TABLE_SIZE}`, TEXT.number);
+    this.add.text(480, y, `Points: ${score.total}`, {
       ...TEXT.body,
       color: INK.gold,
     });
-    this.panel.push(summary);
-    const menu = new Menu(this, {
-      x: 48,
-      y: 220,
-      w: 640,
-      title: "Your goods",
-      visible: 3,
-    });
-    this.menu = menu;
-    menu.setFocus(true);
-    const rows = () => {
-      const counts = new Map<string, number>();
-      const inv = this.state.inventory;
-      for (let i = 0; i < inv.size; i++) {
-        const slot = inv.slot(i);
-        if (slot && groupOf(slot.id))
-          counts.set(slot.id, (counts.get(slot.id) ?? 0) + slot.count);
-      }
-      const on = (id: string) => table.filter((t) => t === id).length;
-      const placed = net ? shared()?.result : undefined;
-      summary.setText(
-        net && placed
-          ? `The judge scored the farm's table: place ${placed.place}, ${placed.points} points.`
-          : !net && judgedThisYear(this.state)
-            ? "The judge has scored your table this year."
-            : `Table ${table.length}/${TABLE_SIZE}   Points so far: ${scoreTable(table).total}`,
-      );
-      return [...counts].map(([id, have]) => ({
-        label: itemById(id)?.name ?? id,
-        detail: `${on(id)} on the table, ${have} in pack`,
-        buttons: [
-          {
-            text: "Add",
-            enabled: table.length < TABLE_SIZE && on(id) < have,
-            run: () => {
-              table.push(id);
-              send();
-              menu.setRows(rows());
-            },
-          },
-          {
-            text: "Take back",
-            enabled: on(id) > 0,
-            run: () => {
-              table.splice(table.indexOf(id), 1);
-              send();
-              menu.setRows(rows());
-            },
-          },
-        ],
-      }));
-    };
-    menu.setRows(rows());
-    this.panel.push(
-      ...this.button(
-        800,
-        300,
-        "Judge",
-        false,
-        () => {
-          if (net)
-            return festivalAsk(net, { kind: "showing-judge" }, (why) => {
-              if (why !== undefined) return this.say(why);
-              this.hostSaid();
-              this.time.delayedCall(400, () => menu.setRows(rows()));
-            });
-          const why = judgeProblem(this.state, table);
-          if (why !== undefined) return this.message.setText(why);
-          const r = judge(this.state, table)!;
-          this.message.setText(
-            `${r.score.total} points: place ${r.place.place}. You win ${r.place.tokens} show tokens.${r.place.place === 1 ? ` The judge pins a rosette hat on you. ${HAT_HOW}` : ""}`,
-          );
-          menu.setRows(rows());
-        },
-        200,
-        50,
-      ),
-    );
-    // Each player collects the prize from the judge themselves (note 111 decision 6).
-    if (net)
-      this.panel.push(
-        ...this.button(
-          800,
-          370,
-          "Collect prize",
-          false,
-          () =>
-            festivalAsk(net, { kind: "showing-collect" }, (why) => {
-              if (why !== undefined) return this.say(why);
-              this.hostSaid();
-            }),
-          200,
-          50,
-        ),
-      );
   }
 
   private sightsPanel(f: Festival): void {
