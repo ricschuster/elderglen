@@ -186,7 +186,7 @@ export abstract class CounterScene extends Phaser.Scene {
     );
     const { message } = frame(this, "", () => this.close());
     // On the key caps' line: a full backpack leaves no line of its own, so one hides the other (`tell`).
-    this.message = message.setY(492);
+    this.message = message.setY(488);
     const five = view.rows().some((r) => r.five);
     const space = [five ? "5" : "", view.buys ? "all" : ""].filter(Boolean);
     this.keys = hintLine(

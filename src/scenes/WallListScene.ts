@@ -49,10 +49,10 @@ export class WallListScene extends Phaser.Scene {
   create(): void {
     const { message } = frame(this, "The wall list", () => this.close());
     this.message = message;
-    this.purse = new Purse(this, 712, 32, 196, 48);
+    this.purse = new Purse(this, 712, 34, 196, 48);
     this.menu = new Menu(this, {
       x: 44,
-      y: 82,
+      y: 90,
       w: 872,
       title: "Slayer goals",
       buttonsOnly: true,

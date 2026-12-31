@@ -74,7 +74,7 @@ export class AchievementsScene extends Phaser.Scene {
   create(): void {
     const { message } = frame(this, "Achievements", () => this.close());
     this.message = message;
-    this.purse = new Purse(this, 712, 32, 196, 48);
+    this.purse = new Purse(this, 712, 34, 196, 48);
     this.detail = [];
     const g = this.state;
     this.shown = ACHIEVEMENTS.filter(
