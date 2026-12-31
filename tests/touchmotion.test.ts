@@ -216,7 +216,7 @@ describe("the crown's lean (note 146 G9)", () => {
 });
 
 describe("the crown's rustle (note 163)", () => {
-  const lean = { start: 0, ms: 800, dir: 1 as const, full: true };
+  const lean = { start: 0, ms: 2000, dir: 1 as const, full: true };
   const at = (l: Parameters<typeof crownOffset>[0]) =>
     Array.from({ length: l.ms + 100 }, (_, u) => crownOffset(l, u));
 

@@ -54,7 +54,8 @@ movement looks better than your current sway."
 
 1. **The wind uses the movement the owner likes:** the whole crown bends at once over a still trunk, swings back past the
    middle and dies away, as when a tree is chopped. No rows run down the tree any more.
-2. **A little slower than a chop:** 3 swings a second for 0.65 to 0.95 s (a chop: 4 for 0.5 s). Most are 1 px in calm weather;
+2. **About three times slower than a chop:** 1.2 swings a second for 1.6 to 2.4 s (a chop: 4 for 0.5 s; the first try, 3 a second,
+   was too fast for the owner). Most are 1 px in calm weather;
    gusts, and all in a storm, 2 px (`CROWN`, `crownOffset` in `src/core/ambient.ts`).
 3. **Walking behind a tree no longer moves it.** Chopping still does, and weeds, tall grass and bushes still rustle.
 4. When trees move stays as it was, except that rain and storm rustle them more often, as each rustle is shorter.

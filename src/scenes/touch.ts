@@ -85,6 +85,12 @@ export interface Part {
   dx: number;
 }
 
+/**
+ * A crown's pieces sort this much in front of their own trunk picture. At the same depth the order is that
+ * of the display list, where a piece used again can come first: the trunk's bare branches then drew over it.
+ */
+const OVER_TRUNK = 0.001;
+
 /** The game object data key a touchable sprite carries: its touch key (note 119 step 11.7a). */
 export const TOUCH_KEY_DATA = "touchKey";
 
@@ -463,7 +469,7 @@ export class TouchMotion {
     copy
       .setOrigin(image.originX, image.originY)
       .setFlipX(image.flipX)
-      .setDepth(image.depth);
+      .setDepth(image.depth + OVER_TRUNK);
     if (image.isTinted) copy.setTint(image.tintTopLeft);
     return copy;
   }

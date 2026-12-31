@@ -53,7 +53,7 @@ export const WIND = {
 
 /**
  * A tree's crown (note 146 G9, note 163): now and then it rustles, the whole crown bending
- * at once as it does when chopped (`WOBBLES.tree`), a little slower. Each `slotMs` a tree
+ * at once as it does when chopped (`WOBBLES.tree`), but about three times slower. Each `slotMs` a tree
  * rustles once with `odds`; `full` is the share that swing `amp` px, the rest swing 1 px. A
  * passing gust rustles `gust` of the trees it reaches, first its way. Rain and storm are
  * livelier. Placeholder numbers.
@@ -63,10 +63,10 @@ export const CROWN = {
   rain: { slotMs: 6500, odds: 0.55, full: 0.8, gust: 0.55 },
   storm: { slotMs: 4000, odds: 0.8, full: 1, gust: 0.7 },
   /** How long a rustle lasts. */
-  leanMs: [650, 950] as const,
+  leanMs: [1600, 2400] as const,
   amp: 2,
   /** Swings a second. */
-  hz: 3,
+  hz: 1.2,
   /** A tree's own delay after a gust reaches it, up to this. */
   gustLagMs: 700,
   /** An own rustle keeps this far from a gust's, so the two never meet. */
