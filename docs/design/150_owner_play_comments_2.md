@@ -72,9 +72,13 @@ away, the lighter nights. Not tried yet: holding a key to work a row, the mine's
     odd. Needs its own orientation."
   - Ruling: left and right stay as they are. Facing down or up the three tools are seen along the swing, centered on the
     handle: the hoe's blade shows its broad face, the axe blade is edge on (a narrow tall wedge), the pickaxe shows one point,
-    short and thick. Facing up the head lands beside and above the farmer, so it can be seen. Each tier keeps its icon's metal.
+    short and thick. Each tier keeps its icon's metal.
   - Owner (2026-12-31): "do the watering can too". Facing down the can is seen from the front, its spout and rose towards the
-    viewer. Facing up it is held ahead, the body hiding its middle: the handle shows on one side, the spout and rose on the other.
+    viewer. Facing up it was first held with the handle showing on one side and the spout on the other.
+  - Owner (2026-12-31): "Up looks weird with the sideways thing. Lets make all the tools up look the same style as down
+    please. Just straight." Facing up, every tool is now on the body's middle line in both hands: the hoe, axe and pickaxe go
+    up over the head and come down in front, their heads showing straight above the hair; the can is hidden by the body, its
+    spout and rose standing above the head, the drops falling past both sides.
 - **13:** steps follow the ground under the feet (grass, earth, sand, stone, wood, bridge boards, tilled soil, snow, water).
 - **14:** the bar shakes and flashes from 20 down, with a sound; the words come at 20, 10 and 0; at 0 a box says that more
   work ends in passing out. The morning after says why.
