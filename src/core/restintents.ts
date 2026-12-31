@@ -15,7 +15,7 @@ import { clearOwner, mayChange, pondKey, setOwner } from "./buildrule";
 import type { TailorKind } from "./clothes";
 import { buyBoots, buyWeapon, FORGED } from "./combat";
 import { buyDecor, decorProblem } from "./decor";
-import { BOOTS } from "./equipment";
+import { BOOTS, RING_SLOTS } from "./equipment";
 import { farmMapOf, farmTypeById } from "./farmtypes";
 import { combineRings, unforgeRing } from "./forge";
 import {
@@ -46,6 +46,7 @@ import {
   type Placeable,
 } from "./placement";
 import { orderPond, pondOrderProblem, pondProblem } from "./pond";
+import { takeOff, wearFromPack, wearInSlot } from "./packmenu";
 import type { Intent } from "./protocol";
 import { seeded } from "./rng";
 import type { GameState } from "./save";
@@ -204,6 +205,36 @@ export function applyRestIntent(
       return asPlayer(g, by, () => {
         meet(g, id, held as string | undefined);
         return undefined;
+      });
+    }
+    case "equip": {
+      // Rings and boots on the sender's own body: an id puts it on (in `slot` when given), a slot alone takes off.
+      const { id, slot } = intent;
+      const spot =
+        slot === "boots" ||
+        (typeof slot === "number" &&
+          Number.isInteger(slot) &&
+          slot >= 0 &&
+          slot < RING_SLOTS)
+          ? slot
+          : undefined;
+      if (
+        (slot !== undefined && spot === undefined) ||
+        (id !== undefined && !isId(id)) ||
+        (id === undefined && spot === undefined)
+      )
+        return "bad equip";
+      return asPlayer(g, by, () => {
+        const { equipment: eq, inventory: inv } = g;
+        if (id === undefined)
+          return takeOff(eq, inv, spot!) ? undefined : "The pack is full.";
+        if (inv.count(id as string) < 1) return "You do not have that.";
+        const r =
+          spot === undefined
+            ? wearFromPack(eq, inv, id as string)
+            : wearInSlot(eq, inv, id as string, spot);
+        if (r === "none") return "That cannot be worn.";
+        return r === "full" ? "The pack is full." : undefined;
       });
     }
     case "wardrobe-wear": {
