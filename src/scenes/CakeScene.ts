@@ -8,7 +8,7 @@ import { STATE_KEY } from "./state";
 import { currentSession } from "../net/session";
 import { festivalAsk } from "./farm-festival-net";
 import { BackpackGrid, PACK_W } from "./backpack-grid";
-import { tipOn } from "./marks";
+import { onTap, tipOn } from "./marks";
 import { button, TEXT, INK } from "./ui-kit";
 import { itemCell } from "./ui-items";
 
@@ -108,10 +108,7 @@ export class CakeScene extends Phaser.Scene {
           selected: id === this.picked,
         },
       );
-      cell.hit.on("pointerdown", () =>
-        // After this event: the redraw destroys the cell that sent it.
-        this.time.delayedCall(0, () => this.pick(id)),
-      );
+      onTap(cell.hit, () => this.pick(id));
       tipOn(cell.hit, this.words(id));
       this.parts.push(cell);
     });

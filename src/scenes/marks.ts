@@ -60,6 +60,20 @@ export function heldForWords(pointer: Phaser.Input.Pointer): boolean {
   return heldPress === pointer.downTime;
 }
 
+/**
+ * Run on the release of a press that began on `object` and was not held to read its words. The run
+ * waits a frame, so a redraw does not destroy the object inside its own event.
+ */
+export function onTap(object: Obj, run: () => void): void {
+  let armed = false;
+  object.on("pointerdown", () => (armed = true));
+  object.on("pointerout", () => (armed = false));
+  object.on("pointerup", (p: Phaser.Input.Pointer) => {
+    if (armed && !heldForWords(p)) object.scene.time.delayedCall(0, run);
+    armed = false;
+  });
+}
+
 type Bounded = Obj &
   Phaser.GameObjects.Components.GetBounds &
   Phaser.GameObjects.Components.Visible;

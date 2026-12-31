@@ -22,7 +22,7 @@ import {
 } from "../core/tailoring";
 import { BackpackGrid, PACK_COLS, PACK_W } from "./backpack-grid";
 import { frame, hintLine } from "./panel";
-import { mark, tipOn } from "./marks";
+import { mark, onTap, tipOn } from "./marks";
 import { SlotCursor, type Target } from "./slot-cursor";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
@@ -217,7 +217,7 @@ export class TailorScene extends Phaser.Scene {
     run: () => void,
   ): { cell: ItemCell; target: Target } {
     const cell = itemCell(this, x, y, look, size / 16);
-    cell.hit.on("pointerdown", run);
+    onTap(cell.hit, run);
     tipOn(cell.hit, words);
     return {
       cell,

@@ -29,7 +29,7 @@ import {
 import { QUALITY_TINT } from "../core/quality";
 import { BackpackGrid, PACK_COLS } from "./backpack-grid";
 import { itemCell, itemIcon } from "./ui-items";
-import { tipOn } from "./marks";
+import { onTap, tipOn } from "./marks";
 import { picture } from "./pixel-marks";
 import { SlotCursor, type Target } from "./slot-cursor";
 import { clockText } from "../core/clock";
@@ -372,7 +372,7 @@ export class FestivalScene extends Phaser.Scene {
         const id = table[i];
         const cell = itemCell(this, x, TABLE_Y, id ? { item: id } : {});
         const words = id ? describe(id) : "An empty place on the table.";
-        cell.hit.on("pointerdown", () => take(i));
+        onTap(cell.hit, () => take(i));
         tipOn(cell.hit, words);
         places.push({
           x,
