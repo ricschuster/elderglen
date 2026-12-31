@@ -29,6 +29,7 @@ import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { Tooltip } from "./tooltip";
+import { pointerLine } from "./marks";
 import { button, slot, TEXT, INK, type UiSlot } from "./ui-kit";
 
 /** A slot at 3 units per art pixel is 48 units, touch sized; the slots touch, their frames make the gaps. */
@@ -116,6 +117,12 @@ export class GalleryScene extends Phaser.Scene {
       this.readOnly
         ? "Hover a piece to read it.   Wheel or swipe: scroll.   Esc: close"
         : "Tap a pack item to donate one.   Tap a shelf piece, then a slot, to move it.   Esc: close",
+    );
+    pointerLine(
+      this,
+      this.readOnly
+        ? "Tap and hold a piece to read it."
+        : "Tap to donate. To move a piece, tap it, then a slot.",
     );
     this.input.on("pointerup", () => this.up());
     this.input.on("pointerupoutside", () => this.up());

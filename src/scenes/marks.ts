@@ -351,3 +351,23 @@ export function itemNeed(
     tip: tipOn(cell.hit, words),
   };
 }
+
+/**
+ * Words about tapping and dragging, at the middle of the foot, only while a pointer is in use (the key
+ * caps stand there otherwise).
+ */
+export function pointerLine(
+  scene: Phaser.Scene,
+  words: string,
+  /** False while the screen's own words stand at the foot; call the returned function when it changes. */
+  wanted: () => boolean = () => true,
+): () => void {
+  const line = scene.add
+    .text(MENU_W / 2, 486, words, { ...TEXT.body, color: INK.inkSoft })
+    .setOrigin(0.5);
+  const update = () => line.setVisible(wanted() && !keyboardLast());
+  update();
+  const off = onInputMode(update);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
+  return update;
+}

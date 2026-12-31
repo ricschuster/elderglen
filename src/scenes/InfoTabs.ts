@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import {
   giftLogRows,
+  type GiftLogRow,
   birthdayText,
   CHILD_MAX_HEARTS,
   childRows,
@@ -25,7 +26,8 @@ import { escTaken, takeEsc } from "./escape";
 import { keyboardLast, onInputMode } from "./input-mode";
 import { CellGrid, detailPanel } from "./item-grid";
 import { frame } from "./panel";
-import { hearts as heartRow, tipOn } from "./marks";
+import { hearts as heartRow, mark, tipOn, type Tip } from "./marks";
+import { itemCell } from "./ui-items";
 import { addPortrait } from "./portrait";
 import { iconKey, paintOther } from "./art";
 import { goodKey } from "./art-goods";
@@ -75,6 +77,9 @@ export class SocialScene extends Phaser.Scene {
   private top = 0;
   private items: Phaser.GameObjects.GameObject[] = [];
   private detail: { destroy(): void }[] = [];
+  /** The open person's gift cells, for left and right. */
+  private giftTips: Tip[] = [];
+  private giftAt = -1;
   /** The open person's event lines, for the number keys. */
   private detailEvents: ReplayLine[] = [];
   private bar!: Phaser.GameObjects.Rectangle;
@@ -201,6 +206,15 @@ export class SocialScene extends Phaser.Scene {
       this.scrollTo(this.top + (dy > 0 ? ROW_H : -ROW_H)),
     );
     const kb = this.input.keyboard;
+    const gift = (by: number) => () => {
+      const n = this.giftTips.length;
+      if (this.detail.length === 0 || n === 0) return;
+      this.giftTips[this.giftAt]?.focus(false);
+      this.giftAt = (this.giftAt + by + n) % n;
+      this.giftTips[this.giftAt]?.focus(true);
+    };
+    kb?.on("keydown-LEFT", gift(-1));
+    kb?.on("keydown-RIGHT", gift(1));
     kb?.on("keydown-UP", () => this.scrollTo(this.top - ROW_H));
     kb?.on("keydown-DOWN", () => this.scrollTo(this.top + ROW_H));
     kb?.on("keydown-ESC", () => {
@@ -416,14 +430,15 @@ export class SocialScene extends Phaser.Scene {
     ))
       add(o);
     add(this.add.text(LIST_X + 160, LIST_TOP + 36, r.name, TITLE));
-    add(
+    const word = add(
       this.add.text(
         LIST_X + 160,
         LIST_TOP + 76,
-        `${relationWord(r.relationship, r.hearts)}   Birthday: ${birthdayText(r.id)}`,
+        relationWord(r.relationship, r.hearts),
         BODY,
       ),
     );
+    this.drawBirthday(r.id, word.x + word.width + 28, LIST_TOP + 72, add);
     this.drawHearts(
       r.hearts,
       r.maxHearts,
@@ -452,26 +467,80 @@ export class SocialScene extends Phaser.Scene {
           TEXT.small,
         ),
       );
-    const entries = giftLogRows(g, r.id);
-    add(
-      this.add.text(
-        LIST_X + 16,
-        LIST_TOP + 184,
-        entries.length === 0
-          ? "No gift tastes learned yet."
-          : "Gift log\n" +
-              entries
-                .map((e) => `${e.item}: ${TASTE_WORD[e.taste]}`)
-                .join("\n"),
-        { ...BODY, wordWrap: { width: 440 } },
-      ),
-    );
+    this.giftTips = [];
+    this.giftAt = -1;
+    this.drawGiftLog(giftLogRows(g, r.id), add);
     this.drawEvents(r, add);
     this.detail.push(
       button(this, LIST_X + LIST_W - 136, LIST_TOP + 8, 120, 40, "< Back", () =>
         this.closeDetail(),
       ),
     );
+  }
+
+  /** The birthday as its season's picture and the day. */
+  private drawBirthday(
+    id: string,
+    x: number,
+    y: number,
+    add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
+  ): void {
+    const date = birthdayText(id);
+    const [season = "", day = ""] = date.split(" ");
+    const pic = add(
+      this.add
+        .image(x, y + 13, `ui-season-${season.toLowerCase()}`)
+        .setOrigin(0, 0.5)
+        .setScale(3),
+    );
+    add(this.add.text(x + pic.displayWidth + 8, y + 4, day, BODY));
+    const over = add(
+      this.add.rectangle(x, y, pic.displayWidth + 36, 28, 0, 0).setOrigin(0),
+    );
+    tipOn(over, `Birthday: ${date}`);
+  }
+
+  /** The gifts whose taste is known, as cells with a face; the words on hover. */
+  private drawGiftLog(
+    entries: GiftLogRow[],
+    add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
+  ): void {
+    const top = LIST_TOP + 184;
+    add(
+      this.add.text(
+        LIST_X + 16,
+        top,
+        entries.length === 0 ? "No gift tastes learned yet." : "Gift log",
+        BODY,
+      ),
+    );
+    // Smaller cells once the big ones no longer fit beside the events.
+    const unit = entries.length > 24 ? 2 : 3;
+    const pitch = 16 * unit + 8;
+    const cols = Math.floor(464 / pitch);
+    const room = cols * Math.floor((LIST_TOP + LIST_H - top - 32) / pitch);
+    entries.slice(0, room).forEach((e, i) => {
+      const x = LIST_X + 16 + (i % cols) * pitch;
+      const y = top + 28 + Math.floor(i / cols) * pitch;
+      const short = iconKey(e.id) ? {} : { short: e.item.slice(0, 4) };
+      const cell = itemCell(this, x, y, { item: e.id, ...short }, unit);
+      this.detail.push(cell);
+      const face = x + 16 * unit - 6;
+      const low = e.taste === "dislike" || e.taste === "hate";
+      const drawn =
+        e.taste === "love"
+          ? heartRow(this, face - 10, y + 16 * unit - 16, 1, 1, { unit: 2 })
+          : mark(
+              this,
+              face - 10,
+              y + 16 * unit - 18,
+              low ? "mood-low" : e.taste === "like" ? "mood-good" : "mood-fine",
+              "",
+              24,
+            );
+      for (const o of drawn.objects) add(o);
+      this.giftTips.push(tipOn(cell.hit, `${e.item}: ${TASTE_WORD[e.taste]}`));
+    });
   }
 
   /**

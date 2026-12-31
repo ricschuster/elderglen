@@ -22,6 +22,7 @@ import { MAX_SLOTS } from "../core/inventory";
 import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
+import { pointerLine } from "./marks";
 import { hallMark } from "./hall-mark";
 import { hallLine, hallWants, spareGoods } from "../core/hallwants";
 import { toolOfId } from "../core/toolitems";
@@ -86,6 +87,7 @@ export class PackScene extends Phaser.Scene {
   private splitBtn!: UiButton;
   private trashBtn!: UiButton;
   private hint!: ReturnType<typeof hintLine>;
+  private pointerHelp = (): void => undefined;
   private homeBtn!: UiButton;
   private dragIcon!: Phaser.GameObjects.Image;
   /** A mouse press on a stack, not yet a drag until the pointer moves a few pixels. */
@@ -180,6 +182,11 @@ export class PackScene extends Phaser.Scene {
     this.input.on("pointermove", (p: Phaser.Input.Pointer) => this.move(p));
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => this.up(p));
     this.hint = hintLine(this, HINT);
+    this.pointerHelp = pointerLine(
+      this,
+      "Tap or drag to move. Tap a worn thing to take it off.",
+      () => this.free() > 0,
+    );
 
     this.lockedSlots();
 
@@ -517,6 +524,7 @@ export class PackScene extends Phaser.Scene {
     // Room for a few stacks at one go: with the first one sent the button was gone (note 148, player n8).
     this.homeBtn.setVisible(free <= HOME_FREE);
     this.hint.setText(footWords(full ? HINT_FULL : HINT));
+    this.pointerHelp();
     this.cells.forEach((c, i) => {
       const stack = inv.slot(i);
       const picked = i === this.selected;

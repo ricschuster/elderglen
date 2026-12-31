@@ -160,6 +160,8 @@ export const unmetCount = (g: GameState): number =>
   VILLAGERS.filter((v) => !g.friendship.met(v.id)).length;
 
 export interface GiftLogRow {
+  id: string;
+  /** The item's name. */
   item: string;
   taste: Taste;
 }
@@ -167,7 +169,7 @@ export interface GiftLogRow {
 /** The gift tastes learned for one person, by item name. */
 export function giftLogRows(g: GameState, id: string): GiftLogRow[] {
   return Object.entries(g.friendship.giftLog(id))
-    .map(([item, taste]) => ({ item: itemById(item)?.name ?? item, taste }))
+    .map(([id, taste]) => ({ id, item: itemById(id)?.name ?? id, taste }))
     .sort((a, b) => a.item.localeCompare(b.item));
 }
 
