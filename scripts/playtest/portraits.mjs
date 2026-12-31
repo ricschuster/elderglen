@@ -43,10 +43,20 @@ const KEEPERS = {
 };
 IDS.push(...Object.keys(KEEPERS));
 const NAMES = { aldreth: "Lane" };
+// The people of the first list have a line too, so TALK can name them.
+const LINES = {
+  ...KEEPERS,
+  odette: "Fresh seed came in this morning.",
+  bramwell: "Mind the sparks.",
+  dunmar: "Good timber takes its time.",
+};
 const others = Object.keys(KEEPERS);
 const turn = (Math.floor(Date.now() / 864e5) * 10) % others.length;
 const talkers =
   process.env.TALK?.split(",") ?? [...others, ...others].slice(turn, turn + 10);
+// A talk with no line stops the game loop, and every screen after it stays blank.
+const unknown = talkers.filter((id) => !LINES[id]);
+if (unknown.length) throw new Error(`TALK: no line for ${unknown}`);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portraits-"));
 let bad = 0;
 const check = (ok, what) => {
@@ -105,7 +115,7 @@ try {
     ...talkers.map((id) => [
       id,
       NAMES[id] ?? id[0].toUpperCase() + id.slice(1),
-      KEEPERS[id],
+      LINES[id],
     ]),
   ]) {
     await ev(
@@ -154,10 +164,11 @@ try {
     ),
   );
   await shot("ask");
-  check(errs.length === 0, `no page errors ${errs}`);
 } catch (e) {
   check(false, e.stack);
 } finally {
+  // A page error is often the cause of the failure above, so it is reported either way.
+  check(errs.length === 0, `no page errors ${errs}`);
   await b.close();
 }
 execFileSync("python3", [
