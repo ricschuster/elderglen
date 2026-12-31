@@ -18,6 +18,8 @@ import { button, portraitWell, TEXT } from "./ui-kit";
 export const ANIMAL_CARD = { w: 372, h: 144 } as const;
 
 const WELL = 144;
+/** The picture's well of the smaller card, for a page of them (the Animals tab). */
+export const ANIMAL_CARD_SMALL = 112;
 
 /** The mood's face. */
 export const moodMark = (a: Animal): MarkName =>
@@ -35,9 +37,21 @@ export function kindWords(a: Animal): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+/** The card's words in one piece, for the key cursor. */
+export function animalWords(a: Animal): string {
+  return [
+    `${a.name}, ${kindWords(a).toLowerCase()}`,
+    `${heartsOf(a)} of ${MAX_FRIENDSHIP / FRIENDSHIP_PER_HEART} hearts`,
+    `Mood: ${moodWord(a)}`,
+    a.fed ? "Has eaten today" : "Hungry",
+    a.petted ? "Petted today" : "Not petted today",
+  ].join("\n");
+}
+
 /**
  * The inside of an animal's card (note 167): its picture, its name, its hearts, and marks for its mood, whether it has
  * eaten and whether it was petted today, each with its words on hover. With `onName` there is a Name button under them.
+ * `well` is the picture's side: `ANIMAL_CARD_SMALL` for the smaller card, which has no room for the button.
  * Returns everything drawn, for a screen that redraws.
  */
 export function drawAnimalCard(
@@ -46,15 +60,16 @@ export function drawAnimalCard(
   y: number,
   a: Animal,
   onName?: () => void,
+  well = WELL,
 ): Phaser.GameObjects.GameObject[] {
   const before = scene.children.length;
-  const { inner } = portraitWell(scene, x, y, WELL);
+  const { inner } = portraitWell(scene, x, y, well);
   // Whole multiples only, so the pixels stay square.
   const cell = animalCell(animalSheet(a));
   scene.add
-    .image(x + WELL / 2, y + WELL / 2, animalTexture(scene, a), "down-0")
+    .image(x + well / 2, y + well / 2, animalTexture(scene, a), "down-0")
     .setScale(Math.max(1, Math.floor(inner / cell)));
-  const at = x + WELL + 20;
+  const at = x + well + 20;
   scene.add.text(at, y - 6, a.name, TEXT.title);
   const total = MAX_FRIENDSHIP / FRIENDSHIP_PER_HEART;
   const full = heartsOf(a);
@@ -79,6 +94,6 @@ export function drawAnimalCard(
     a.petted ? "petted" : "unpetted",
     a.petted ? "Petted today" : "Not petted today",
   );
-  if (onName) button(scene, at, y + WELL - 32, 120, 36, "Name", onName);
+  if (onName) button(scene, at, y + well - 32, 120, 36, "Name", onName);
   return scene.children.list.slice(before);
 }

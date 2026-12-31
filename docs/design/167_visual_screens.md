@@ -232,3 +232,8 @@ Playtest: `scripts/playtest/animal-room.mjs` (mouse and touch).
 creature (dark until one is beaten), a count bar and the reward; requests show the thing, the coin, day pips and the
 progress; an order is a card with a count bar, the pay, a first-time machine and its days (a number past a week). Board
 requests and order posters are not villagers, so no face is shown.
+
+**V7, menu tabs and equipment (2026-12-31).** Animals: the small card (`ANIMAL_CARD_SMALL`), six a page, arrows show
+a card's words. Skills: a mark, level and bar a skill, what it gives on the mark, a picture for each profession, and the
+house, mine floor and elderfruit as picture and number. Rings and boots: slots and pack cells with the shield.
+Special Items: a grid with a panel; the Furniture Catalog has a new icon (`icon-good-catalogue`).

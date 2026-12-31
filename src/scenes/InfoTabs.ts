@@ -1,6 +1,5 @@
 import Phaser from "phaser";
 import {
-  animalRows,
   giftLogRows,
   birthdayText,
   CHILD_MAX_HEARTS,
@@ -19,21 +18,24 @@ import type { Taste } from "../core/friendship";
 import type { GameState } from "../core/save";
 import { currentSession, HostSession, sendWorldIntent } from "../net/session";
 import { buildRuleLabel, buildRuleOf, nextBuildRule } from "../core/buildrule";
+import type { Animal } from "../core/animals";
+import { hasHorse } from "../core/horse";
+import { ANIMAL_CARD_SMALL, animalWords, drawAnimalCard } from "./animal-card";
 import { escTaken, takeEsc } from "./escape";
+import { keyboardLast, onInputMode } from "./input-mode";
+import { CellGrid, detailPanel } from "./item-grid";
 import { frame } from "./panel";
-import { hearts as heartRow } from "./marks";
+import { hearts as heartRow, tipOn } from "./marks";
 import { addPortrait } from "./portrait";
-import { paintOther } from "./art";
+import { iconKey, paintOther } from "./art";
+import { goodKey } from "./art-goods";
 import { tintForSlot } from "./remoteplayers";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
-import { button, COLOR, icon, INK, inset, TEXT } from "./ui-kit";
+import { button, COLOR, icon, INK, inset, portraitWell, TEXT } from "./ui-kit";
 
 const TITLE = { ...TEXT.title, color: INK.gold };
 const BODY = { ...TEXT.body, lineSpacing: 8 };
-
-const hearts = (n: number, max: number): string =>
-  "♥".repeat(n) + "♡".repeat(Math.max(0, max - n));
 
 const TASTE_WORD: Record<Taste, string> = {
   love: "loves it",
@@ -524,33 +526,130 @@ export class SocialScene extends Phaser.Scene {
   }
 }
 
-/** The Animals tab (note 49): the horse and every farm animal, with hearts and petting. */
+const PER_PAGE = 6;
+const CARD_X = [60, 500];
+const CARD_Y = 104;
+const CARD_STEP = 130;
+
+/**
+ * The Animals tab (note 49, 167): a card for the horse and every farm animal, six a page. Arrows
+ * move a cursor that shows the card's words, and turn the page past its end.
+ */
 export class AnimalsScene extends Phaser.Scene {
+  private cursor = 0;
+  private drawn: { destroy(): void }[] = [];
+  private tip!: Tooltip;
+
   constructor() {
     super("animals");
+  }
+
+  init(): void {
+    this.cursor = 0;
+    this.drawn = [];
   }
 
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Animals", () => undefined);
     this.add.text(48, 62, "Animals", TITLE);
-    inset(this, 44, 106, 872, 352);
-    animalRows(g).forEach((r, i) => {
-      const y = 118 + (i % 10) * 32;
-      const x = 60 + Math.floor(i / 10) * 440;
-      this.add.text(x, y, `${r.name} (${r.kind})`, TEXT.body);
-      if (r.hearts === undefined) return;
-      this.add.text(
-        x + 240,
-        y,
-        `${hearts(r.hearts, r.maxHearts ?? 5)}  ${r.petted ? "petted" : "not petted"}`,
-        { ...TEXT.body, color: r.petted ? INK.good : INK.gold },
+    this.tip = new Tooltip(this);
+    const horse = hasHorse(g)
+      ? { name: g.animals.horse.name || "Not named yet" }
+      : undefined;
+    const cards: (Animal | { name: string })[] = [
+      ...(horse ? [horse] : []),
+      ...g.animals.animals,
+    ];
+    const kb = this.input.keyboard;
+    const move = (step: number) => {
+      const shown = this.drawn.length > 0 && keyboardLast();
+      // The first press only shows where the cursor stands.
+      const next = shown ? this.cursor + step : this.cursor;
+      if (next < 0 || next >= cards.length) return;
+      this.cursor = next;
+      this.draw(cards, true);
+    };
+    kb?.on("keydown-LEFT", () => move(-1));
+    kb?.on("keydown-RIGHT", () => move(1));
+    kb?.on("keydown-UP", () => move(-2));
+    kb?.on("keydown-DOWN", () => move(2));
+    const unhook = onInputMode(() => {
+      if (!keyboardLast()) this.draw(cards, false);
+    });
+    this.events.once("shutdown", unhook);
+    this.draw(cards, false);
+  }
+
+  private draw(
+    cards: (Animal | { name: string })[],
+    withCursor: boolean,
+  ): void {
+    for (const o of this.drawn.splice(0)) o.destroy();
+    this.tip.hide();
+    const page = Math.floor(this.cursor / PER_PAGE);
+    const pages = Math.ceil(cards.length / PER_PAGE);
+    const turn = (step: number) => {
+      this.cursor = (page + step) * PER_PAGE;
+      // The button that sent this is destroyed by the redraw.
+      this.time.delayedCall(0, () => this.draw(cards, false));
+    };
+    if (pages > 1)
+      this.drawn.push(
+        button(this, 640, 56, 96, 36, "Back", () => turn(-1), {
+          disabled: page === 0,
+        }),
+        this.add
+          .text(780, 74, `${page + 1} of ${pages}`, TEXT.body)
+          .setOrigin(0.5),
+        button(this, 820, 56, 96, 36, "More", () => turn(1), {
+          disabled: page === pages - 1,
+        }),
+      );
+    cards.slice(page * PER_PAGE, (page + 1) * PER_PAGE).forEach((card, i) => {
+      const x = CARD_X[i % 2]!;
+      const y = CARD_Y + Math.floor(i / 2) * CARD_STEP;
+      const animal = "species" in card ? card : undefined;
+      if (animal)
+        this.drawn.push(
+          ...drawAnimalCard(this, x, y, animal, undefined, ANIMAL_CARD_SMALL),
+        );
+      else this.drawHorse(x, y, card.name);
+      if (!withCursor || page * PER_PAGE + i !== this.cursor) return;
+      this.drawn.push(
+        this.add
+          .rectangle(x - 8, y - 8, 412, ANIMAL_CARD_SMALL + 16)
+          .setOrigin(0)
+          .setStrokeStyle(4, COLOR.gold),
+      );
+      this.tip.words(
+        animal ? animalWords(animal) : `${card.name}, your horse`,
+        { x, y, w: 400, h: ANIMAL_CARD_SMALL },
+        { w: 960, h: 540 },
       );
     });
+    // The box of words stands over the cards just made.
+    for (const o of this.tip.objects) this.children.bringToTop(o);
+  }
+
+  private drawHorse(x: number, y: number, name: string): void {
+    const size = ANIMAL_CARD_SMALL;
+    const { well, inner } = portraitWell(this, x, y, size);
+    const picture = this.add.image(x + size / 2, y + size / 2, "steed");
+    // Whole multiples only, so the pixels stay square.
+    picture.setScale(
+      Math.max(1, Math.floor(inner / Math.max(picture.width, picture.height))),
+    );
+    tipOn(picture, "Your horse");
+    this.drawn.push(
+      well,
+      picture,
+      this.add.text(x + size + 20, y - 6, name, TEXT.title),
+    );
   }
 }
 
-/** The Special Items tab (note 49): keepsakes and keys held, and what each does. */
+/** The Special Items tab (note 49, 167): keepsakes and keys held, as a grid with a panel. */
 export class SpecialScene extends Phaser.Scene {
   constructor() {
     super("special");
@@ -560,14 +659,44 @@ export class SpecialScene extends Phaser.Scene {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Special Items", () => undefined);
     this.add.text(48, 62, "Special Items", TITLE);
-    inset(this, 44, 106, 872, 390);
-    specialItems(g).forEach((s, i) => {
-      const y = 118 + i * 70;
-      this.add.text(60, y, s.name, { ...TEXT.body, color: INK.gold });
-      this.add.text(60, y + 28, s.text, {
-        ...TEXT.body,
-        wordWrap: { width: 840 },
-      });
+    const items = specialItems(g);
+    let parts: { destroy(): void }[] = [];
+    // The catalogue is no item, so it has no item icon: its picture is named here.
+    const own = (id: string, x: number, y: number, scale: number) =>
+      this.add.image(x, y, goodKey(id)).setScale(scale);
+    const grid = new CellGrid(this, {
+      y: 106,
+      cols: 8,
+      bottom: 496,
+      cells: () =>
+        items.map((s) =>
+          iconKey(s.id)
+            ? { item: s.id }
+            : { art: (x: number, y: number) => own(s.id, x, y, 3) },
+        ),
+      onShow: () => {
+        for (const o of parts) o.destroy();
+        const s = items[grid.shown];
+        parts = s
+          ? detailPanel(this, 106, 496, {
+              ...(iconKey(s.id)
+                ? { item: s.id }
+                : {
+                    art: (x: number, y: number) => [
+                      own(s.id, x + 32, y + 32, 4),
+                    ],
+                  }),
+              title: s.name,
+              about: s.text,
+            })
+          : [];
+      },
     });
+    const kb = this.input.keyboard;
+    kb?.on("keydown-LEFT", () => grid.move(-1, 0));
+    kb?.on("keydown-RIGHT", () => grid.move(1, 0));
+    kb?.on("keydown-UP", () => grid.move(0, -1));
+    kb?.on("keydown-DOWN", () => grid.move(0, 1));
+    grid.draw();
   }
 }
