@@ -1223,3 +1223,12 @@ step for that player only, even on a very good day ("Cooking").
 - Storm: 18 drops, 320 px a second, slant 0.5, streak 12 px.
 - Fall height 90 px, speed spread 12%, splash 180 ms in 3 frames at 70% of landings, rest 40 ms.
 - Landing margin past the view 16 px, at most 900 drops.
+
+## Falling snow (note 162, built 2026-12-31, placeholders)
+
+`SNOW` in `src/core/snowfall.ts`.
+
+- 15 flakes per 100 by 100 px of the landing region, at most 900.
+- Sizes 1, 2 and 3 px: 20%, 45% and 35% of them, 14, 19 and 25 px a second, sway up to 2, 3 and 4 px to each side.
+- Fall height 70 px, speed spread 20%, one sway 2200 to 4200 ms.
+- Comes into sight over 400 ms, fades out where it lands over 700 ms, rest 40 ms. Landing margin past the view 16 px.

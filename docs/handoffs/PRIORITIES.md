@@ -22,7 +22,7 @@ In this order. Nothing here blocks the build work above.
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.
    What scripts have already checked is in `PLAYCHECKS.md`.
 3. **The wild areas' art** (note 147, list in `archive/2026-12-26.md`) and the **tree sway** (#1183, redone 2026-12-25).
-4. **Falling rain** (note 161): streaks and splashes on rainy days.
+4. **Falling rain and snow** (notes 161 and 162): streaks and splashes in rain, drifting flakes in snow.
 5. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
 6. **On the tablet:** the control schemes (note 27, SC-188) and touch.
 7. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.

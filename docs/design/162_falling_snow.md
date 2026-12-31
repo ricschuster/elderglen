@@ -1,6 +1,6 @@
 # 162 Falling snow
 
-Status: settled 2026-12-31 (owner: "yes, drifting flakes"). Built after falling rain (note 161), on the same code.
+Status: built 2026-12-31, waiting on the owner's look. Settled 2026-12-31 (owner: "yes, drifting flakes"). Built after falling rain (note 161), on the same code.
 
 ## Why
 
@@ -21,3 +21,15 @@ Snowy days have the gap that rainy days had: the weather is snow, but none falls
 Stardew also shows falling snow on snowy days (from memory, not checked). The drawing is ours.
 
 ## Built
+
+Built 2026-12-31.
+
+- `src/core/snowfall.ts` holds the maths and the numbers (`SNOW`, listed in `07_tuning_numbers.md`). The landing region,
+  the pool count and the wrap are shared with the rain (`src/core/rainfall.ts`).
+- `src/scenes/snowfall.ts` draws one sprite per flake, textures made in code: white with a cool blue shade under and
+  beside it, which is what makes it show on pale ground. A flake sways as it falls, comes into sight at the top and fades
+  where it lands, on every surface.
+- Same depth as the rain streaks: under the night layer. The farm scene and outdoor heart events update it.
+- `node scripts/playtest/snow-look.mjs <dir>` takes the pictures and checks the sprite counts.
+
+Left: the cost on the tablets is not measured (about 470 flakes in a 1280 by 720 window at 100% zoom).

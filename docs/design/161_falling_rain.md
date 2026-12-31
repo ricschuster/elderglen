@@ -24,7 +24,7 @@ colour is fine, but nothing falls, so a player can be confused about what the ti
 
 Stardew also shows falling streaks and small ground splashes (from memory, not checked against a screenshot). The drawing is ours.
 
-Not included: falling snow on snowy days. That is a question for the owner.
+Falling snow on snowy days is note 162 (`162_falling_snow.md`).
 
 ## Built
 
