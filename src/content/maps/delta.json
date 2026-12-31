@@ -23,7 +23,7 @@
   "width": 100,
   "height": 70,
   "nextlayerid": 17,
-  "nextobjectid": 635,
+  "nextobjectid": 636,
   "properties": [
     {
       "name": "placeholder",
@@ -11716,6 +11716,26 @@
               "name": "art",
               "type": "string",
               "value": "reeds-c"
+            }
+          ]
+        },
+        {
+          "id": 635,
+          "name": "reeds-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 776,
+          "y": 664,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "reeds-b"
             }
           ]
         }

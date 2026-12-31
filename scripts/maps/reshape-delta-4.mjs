@@ -49,5 +49,6 @@ move("scenery", [47, 41], [48, 43]);
 // Reeds in the water at the two ends of the inlet.
 map.scenery("reeds-a", 49, 40, { flip: true });
 map.scenery("reeds-c", 39, 34);
+map.scenery("reeds-b", 48, 41);
 
 await map.save({ sameRev: true });
