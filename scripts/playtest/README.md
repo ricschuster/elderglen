@@ -428,6 +428,10 @@ dangerous mode lever (stage `mines-120`): a flip is pending until the day ends, 
 stalls and corners, and the smithy's question and three screens. Put `STILL=1` before any script to keep an edit
 elsewhere from reloading its page.
 
+`node scripts/playtest/visual-screens.mjs` works the picture screens (note 167) with a finger: each one opens, does
+its main action by tap, and shows words under a held finger without acting. `ONLY=furnace,hats` runs some cases.
+`visual-screens-two.mjs` does the same actions as a guest in a hosted game (two pages in one browser).
+
 Guest screens (note 108, group 1) have no browser run: a browser cannot host. Their headless playtest is a
 Vitest file over real sockets, `npx vitest run tests/screens-socket.test.ts --maxWorkers=4` (about 2 seconds): a
 host and two guests; a guest opens the shop (refused too far away, then accepted at the counter) and buys, ships
