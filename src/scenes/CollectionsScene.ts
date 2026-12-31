@@ -6,6 +6,8 @@ import { BRIDGE_SCENE, scenePlayed } from "../core/storyscenes";
 import type { CategoryProgress } from "../core/completion";
 import type { GameState } from "../core/save";
 import { CARD_KINDS, type CollectionCard } from "./collection-cards";
+import { iconKey } from "./art";
+import { hallMarkKey } from "./hall-mark";
 import { CellGrid, detailPanel, DETAIL_W, DETAIL_X, GRID_X } from "./item-grid";
 import { hearts, progressBar, tipOn } from "./marks";
 import {
@@ -28,6 +30,19 @@ const CELL = 64;
 /** The guide's line about an item says what it does. */
 const ABOUT: Record<string, string> = guideText.items;
 /** What is left to do with an item not yet collected, by category. */
+/** A picture for each category's row. */
+const CATEGORY_PIC: Record<string, (s: Phaser.Scene) => string> = {
+  shipped: () => iconKey("parsnip") ?? "",
+  bundles: (s) => hallMarkKey(s),
+  gallery: () => iconKey("gem-mid-a") ?? "",
+  slayer: () => "damage",
+  friends: () => "ui-heart-full",
+  skills: () => "skill-farming",
+  elderfruit: () => iconKey("elderfruit") ?? "",
+  cooking: () => iconKey("fried-egg") ?? "",
+  crafting: () => iconKey("chest") ?? "",
+  fish: () => "fish",
+};
 const NOT_YET: Record<string, string> = {
   shipped: "Not shipped yet.",
   crafting: "Not made yet.",
@@ -135,6 +150,7 @@ export class CollectionsScene extends Phaser.Scene {
         const shut = c.locked && !CARD_KINDS[c.id];
         return {
           label: c.name,
+          ...(CATEGORY_PIC[c.id] ? { icon: CATEGORY_PIC[c.id]!(this) } : {}),
           dim: shut,
           faded: c.locked,
           draw: (x, y, _w, h) => this.rowBar(c, x + 300, y + h / 2),
