@@ -1,11 +1,13 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { festivalToday } from "../core/festivals";
+import { weatherIcon } from "../core/hudpanel";
 import { forecastWords } from "../core/roadnews";
 import type { GameState } from "../core/save";
+import { tipOn } from "./marks";
 import { STATE_KEY } from "./state";
 import { fullPanel, hintLine } from "./panel";
-import { button, TEXT, INK } from "./ui-kit";
+import { button, icon, TEXT, INK } from "./ui-kit";
 
 /**
  * Asked when the player uses the bed: go to sleep now, or not. The farm is
@@ -21,13 +23,7 @@ export class BedScene extends Phaser.Scene {
     this.add
       .text(480, 200, "Go to sleep?", { ...TEXT.title, color: INK.gold })
       .setOrigin(0.5);
-    this.add
-      .text(480, 250, this.forecast(), {
-        ...TEXT.body,
-        color: INK.ink,
-        align: "center",
-      })
-      .setOrigin(0.5);
+    this.tomorrow();
     button(this, 230, 310, 220, 60, "Yes", () => this.close(true));
     button(this, 510, 310, 220, 60, "No", () => this.close(false));
     hintLine(this, "Enter: yes   Esc: no", { y: 472, centre: true });
@@ -36,12 +32,24 @@ export class BedScene extends Phaser.Scene {
     kb?.on("keydown-ESC", () => this.close(false));
   }
 
-  /** Tomorrow's weather, as the weather glass gives it. */
-  private forecast(): string {
+  /** Tomorrow's weather as its picture, the forecast's words on it, and a festival's name. */
+  private tomorrow(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
-    const f = festivalToday(g.day.clock.day + 1);
-    const festival = f ? `\nTomorrow is the ${f.name}.` : "";
-    return `The day ends and the night passes.\nForecast for tomorrow: ${forecastWords(g.day.clock.day, g.tomorrow)}.${festival}`;
+    const day = g.day.clock.day;
+    this.add
+      .text(468, 254, "Tomorrow", { ...TEXT.body, color: INK.ink })
+      .setOrigin(1, 0.5);
+    const sky = icon(this, 492, 230, `ui-weather-${weatherIcon(g.tomorrow)}`);
+    sky.setDisplaySize(48, 48);
+    tipOn(sky, `Forecast: ${forecastWords(day, g.tomorrow)}`);
+    const f = festivalToday(day + 1);
+    if (f)
+      this.add
+        .text(480, 292, `Tomorrow is the ${f.name}.`, {
+          ...TEXT.small,
+          color: INK.ink,
+        })
+        .setOrigin(0.5);
   }
 
   private close(sleep: boolean): void {
