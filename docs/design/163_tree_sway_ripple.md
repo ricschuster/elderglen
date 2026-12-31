@@ -35,3 +35,13 @@ not checked).
 - Sway is only on farm maps (as before): the trees of the Forest map stand still.
 - Look and cost: `node scripts/playtest/sway-look.mjs` (`PERF=1` for the cost). Home farm in a storm, headless desktop: the
   sway's own time a frame 0.38 ms before, 0.44 ms after; frame time unchanged. Not measured on the tablets.
+
+## The wild areas sway too (owner, 2026-12-31)
+
+Settled, not built yet. Until now only farm maps have it (`touchOf` in `src/scenes/farm-draw.ts`). Build it after note 165, which adds
+about 300 trees to the Forest, so that the speed is measured with all of them.
+
+1. The trees of the Forest, Mountain, delta, cove and Quarry lean with the same ripple, gusts and rates as the farm's.
+2. The solid outer woods sway as the farm's edge woods do, so the band does not stand out by being still.
+3. They shake when chopped or brushed past, as on the farm, and so do the bushes and weeds that already do so there.
+4. Only trees on screen cost anything. Measure the Forest's thickest part in a storm, before and after.
