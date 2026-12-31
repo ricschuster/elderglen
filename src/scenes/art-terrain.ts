@@ -3132,7 +3132,7 @@ function standingTreeOf(o: TiledObject): TreeArt | undefined {
  * Every spot a pool of shade may lie under a free standing tree (note 125 step 6 T3, note
  * 164): the `markers` layer's `tree` objects and the scenery's trees. `painted` says which
  * the map is painted with: a wild map marks seedlings and saplings too, which cast none
- * until they are full grown. A tree drawn with no art yet (a kind without a sheet) is left
+ * until they are full grown (the farm's young trees do cast theirs). A tree drawn with no art yet (a kind without a sheet) is left
  * out. A tree added to the game later casts a pool only if it is listed here.
  */
 function fieldClumps(
@@ -3153,12 +3153,15 @@ function fieldClumps(
     const x = Math.floor(o.x / env.ts);
     const y = Math.floor(o.y / env.ts);
     const at = { x, y, kind: art, flip: false, dx: 0, dy: 0 };
+    const placedAt = typeof stage === "number" ? stage : MATURE_STAGE;
+    const from = wild ? MATURE_STAGE : Math.min(placedAt, MATURE_STAGE);
     sites.push({
       x,
       y,
       tree: floorTreeOf(env, at, ox, oy),
       fixed: standing !== undefined,
-      painted: !(wild && typeof stage === "number" && stage < MATURE_STAGE),
+      from,
+      painted: placedAt >= from,
     });
   }
   return sites;

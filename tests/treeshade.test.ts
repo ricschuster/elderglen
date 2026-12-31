@@ -82,6 +82,8 @@ describe("tree shade follows the trees (note 164)", () => {
       true,
     ]);
     expect(standingSites([site(1, 1, true)], trees)).toEqual([true]);
+    // A tree the farm's map places young is painted with a pool, and keeps it.
+    expect(standingSites([{ ...site(12, 7), from: 3 }], trees)).toEqual([true]);
   });
 
   it("shrinks a clump to the trees still standing", () => {

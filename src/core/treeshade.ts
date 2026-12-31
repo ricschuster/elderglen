@@ -17,16 +17,17 @@ export interface PoolSite {
   tree: FloorTree;
   /** A tree of the scenery: it stands always and is in no list of trees. */
   fixed: boolean;
+  /**
+   * The stage its tree casts a pool from, full grown when absent. A farm map places some
+   * trees young, and those are painted with a pool.
+   */
+  from?: number;
 }
 
-/** Whether a living tree casts a pool: full grown, standing and not the player's own. */
-export function poolStands(t: Tree | undefined): boolean {
+/** Whether a living tree casts a pool: grown enough, standing and not the player's own. */
+export function poolStands(t: Tree | undefined, from = MATURE_STAGE): boolean {
   return (
-    t !== undefined &&
-    !t.stump &&
-    !t.large &&
-    !t.planted &&
-    t.stage >= MATURE_STAGE
+    t !== undefined && !t.stump && !t.large && !t.planted && t.stage >= from
   );
 }
 
@@ -35,7 +36,7 @@ export function standingSites(
   sites: readonly PoolSite[],
   trees: { at(x: number, y: number): Tree | undefined },
 ): boolean[] {
-  return sites.map((s) => s.fixed || poolStands(trees.at(s.x, s.y)));
+  return sites.map((s) => s.fixed || poolStands(trees.at(s.x, s.y), s.from));
 }
 
 /** The clumps of the sites that stand: each shares one pool. */
