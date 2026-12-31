@@ -69,7 +69,7 @@ export class SkillsScene extends Phaser.Scene {
       "Farming grows when you harvest crops and care for animals. Hoeing, planting and watering give no XP. Better farming means better crops, better foraging better forage. Better mining means more ore, better fishing bigger fish, better combat more health. Tools cost less energy as you improve.",
       { ...TEXT.small, wordWrap: { width: 848 }, lineSpacing: 0 },
     );
-    hintLine(this, "Esc: close", { x: 780, y: 56 });
+    hintLine(this, "Esc: close", { x: 780, y: 64 });
   }
 
   private close(): void {
