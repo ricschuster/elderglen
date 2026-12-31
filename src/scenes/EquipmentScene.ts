@@ -6,6 +6,7 @@ import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
 import { packBoots } from "../core/tailoring";
 import { keyboardLast, onInputMode } from "./input-mode";
+import { dispatch, followGuest } from "./guestlive";
 import { heldForWords, mark, tipOn, type Tip } from "./marks";
 import { wornShape } from "./pack-worn";
 import { frame, hintLine } from "./panel";
@@ -86,6 +87,11 @@ export class EquipmentScene extends Phaser.Scene {
     kb?.on("keydown-ENTER", () => this.spots[this.cursor]?.run());
     const unhook = onInputMode(() => this.showCursor());
     this.events.once("shutdown", unhook);
+    followGuest(
+      this,
+      () => this.refresh(),
+      (text) => this.note.setText(text),
+    );
     this.refresh();
   }
 
@@ -130,14 +136,19 @@ export class EquipmentScene extends Phaser.Scene {
     this.spots.push({ x, y, run, tip });
   }
 
+  /** Put a thing on or take a slot off, through the host in a shared game, so a guest's stays on. */
+  private equip(what: { id?: string; slot?: number | "boots" }): void {
+    const why = dispatch(this.state, { kind: "equip", ...what });
+    // A guest's screen redraws when the host's answer reaches their copy.
+    if (why === "sent") return;
+    this.note.setText(why ?? "");
+    this.refresh();
+  }
+
   private refresh(): void {
     const { equipment: eq, inventory: inv } = this.state;
     for (const o of this.drawn.splice(0)) o.destroy();
     this.spots = [];
-    const full = (done: boolean) => {
-      this.note.setText(done ? "" : "The pack is full.");
-      this.refresh();
-    };
     const boots = eq.wornBoots();
     [...eq.worn(), boots].forEach((id, i) => {
       // A gap sets the boots apart from the rings.
@@ -163,7 +174,7 @@ export class EquipmentScene extends Phaser.Scene {
             : "Ring: nothing",
         () => {
           if (!id) return;
-          full(isBoots ? eq.removeBoots(inv) : eq.remove(inv, i));
+          this.equip({ slot: isBoots ? "boots" : i });
         },
       );
     });
@@ -174,21 +185,9 @@ export class EquipmentScene extends Phaser.Scene {
       ...RINGS,
       ...packRings(inv).combos.map((c) => ringById(c)!),
     ].filter((r) => inv.count(r.id) > 0);
-    const packed = [
-      ...packBoots(this.state).map((id) => ({
-        id,
-        count: inv.count(id),
-        wear: () => eq.wearBoots(inv, id),
-      })),
-      ...rings.map(({ id }) => ({
-        id,
-        count: inv.count(id),
-        wear: () => {
-          const free = eq.worn().findIndex((r) => r === undefined);
-          return eq.wear(inv, free >= 0 ? free : 0, id);
-        },
-      })),
-    ];
+    const packed = [...packBoots(this.state), ...rings.map((r) => r.id)].map(
+      (id) => ({ id, count: inv.count(id) }),
+    );
     packed.forEach((p, i) => {
       const x = PACK_X + (i % COLS) * CELL;
       const y = PACK_Y + Math.floor(i / COLS) * CELL;
@@ -200,7 +199,7 @@ export class EquipmentScene extends Phaser.Scene {
         x,
         y,
         `${about(p.id)}\nPress to wear.`,
-        () => full(p.wear()),
+        () => this.equip({ id: p.id }),
         true,
       );
     });
