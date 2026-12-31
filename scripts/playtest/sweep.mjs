@@ -241,8 +241,8 @@ const scenes = (w) => w.bot.snap().then((s) => s.scenes);
 async function dismiss(w) {
   for (let i = 0; i < 4; i++) {
     const open = await w.p.evaluate(() =>
-      ["greencoat", "cave-choice", "orders", "profession"].filter((k) =>
-        window.__game.scene.isActive(k),
+      ["greencoat", "dialogue", "cave-choice", "orders", "profession"].filter(
+        (k) => window.__game.scene.isActive(k),
       ),
     );
     if (!open.length) return;

@@ -4,7 +4,7 @@ import type { GameState } from "../core/save";
 import type { SleepReport } from "../core/sleep";
 import { shownNameOf } from "../core/villagers";
 import { nightSave } from "./storage";
-import { frame, Menu } from "./panel";
+import { ask } from "./ask";
 import { STATE_KEY } from "./state";
 
 /**
@@ -15,7 +15,6 @@ import { STATE_KEY } from "./state";
  */
 export class ChildAskScene extends Phaser.Scene {
   private state!: GameState;
-  private menu!: Menu;
   private report!: SleepReport;
   private shipping = false;
 
@@ -32,38 +31,16 @@ export class ChildAskScene extends Phaser.Scene {
   create(): void {
     const id = this.state.marriage.spouse ?? "";
     const name = shownNameOf(id) ?? id;
-    const { message } = frame(this, "Before the day begins", () =>
-      this.answer(false, name),
-    );
-    message
-      .setPosition(48, 260)
-      .setWordWrapWidth(860)
-      .setText(askText(id, name));
-    this.menu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 912,
-      title: name,
-      buttonsOnly: true,
-    });
-    this.menu.setRows([
+    ask(this, { name, portrait: id }, askText(id, name), [
       {
-        label: "Yes",
-        detail: "A child will join you in a few days",
-        buttons: [{ text: "Yes", run: () => this.answer(true, name) }],
+        text: "Yes. A child will join you in a few days.",
+        run: () => this.answer(true, name),
       },
       {
-        label: "Not now",
-        detail: "Nothing is lost. You can be asked again another time",
-        buttons: [{ text: "Not now", run: () => this.answer(false, name) }],
+        text: "Not now. You can be asked again another time.",
+        run: () => this.answer(false, name),
       },
     ]);
-    this.menu.setFocus(true);
-    const kb = this.input.keyboard;
-    kb?.on("keydown-UP", () => this.menu.move(-1));
-    kb?.on("keydown-DOWN", () => this.menu.move(1));
-    kb?.on("keydown-ENTER", () => this.menu.press(0));
-    kb?.on("keydown-ESC", () => this.answer(false, name));
   }
 
   private answer(yes: boolean, name: string): void {

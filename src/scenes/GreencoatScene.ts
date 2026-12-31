@@ -1,9 +1,8 @@
 import Phaser from "phaser";
 import { GREENCOAT_LINES, hearGreencoat } from "../core/camp";
 import type { GameState } from "../core/save";
-import { frame, hintLine } from "./panel";
+import type { DialogueData } from "./DialogueScene";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * Old Greencoat at the farm door on the morning the mines open (note 22). He
@@ -18,21 +17,11 @@ export class GreencoatScene extends Phaser.Scene {
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     hearGreencoat(g);
-    frame(this, "Old Greencoat", () => this.close());
-    this.add
-      .text(480, 150, GREENCOAT_LINES.join("\n\n"), {
-        ...TEXT.body,
-        color: INK.ink,
-        align: "center",
-        wordWrap: { width: 760 },
-      })
-      .setOrigin(0.5, 0);
-    hintLine(this, "Esc: close", { y: 474, centre: true });
-    this.input.keyboard?.on("keydown-ENTER", () => this.close());
-  }
-
-  private close(): void {
-    this.scene.stop();
-    this.scene.resume("farm");
+    // Spoken like everyone else: the dialogue box, which wakes the farm when it closes.
+    const said: DialogueData = {
+      name: "Old Greencoat",
+      text: GREENCOAT_LINES.join(" "),
+    };
+    this.scene.start("dialogue", said);
   }
 }
