@@ -848,3 +848,4 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Rooms and scenes seen in game** (notes 129, 136, 140, 142): Brimmer houses, healer, library, Outpost, steward, the other
   interiors, the farm herd, young fruit trees, and night light in rain and in the mines. All approved, 2026-12-31. The rain's
   colour is fine, but rain must be seen falling: note 161.
+- **Fruit trees fade** with their fruit and shadow when you walk behind them. Approved in play, 2026-12-31.
