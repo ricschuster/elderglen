@@ -120,8 +120,9 @@ export class EquipmentScene extends Phaser.Scene {
     y: number,
     words: string,
     run: () => void,
+    below = false,
   ): void {
-    const tip = tipOn(hit, words);
+    const tip = tipOn(hit, words, { below });
     hit.on("pointerup", (p: Phaser.Input.Pointer) => {
       // The redraw destroys the cell that sent this, so it waits a frame.
       if (!heldForWords(p)) this.time.delayedCall(0, run);
@@ -193,8 +194,14 @@ export class EquipmentScene extends Phaser.Scene {
       const y = PACK_Y + Math.floor(i / COLS) * CELL;
       const cell = itemCell(this, x, y, { item: p.id, count: p.count });
       this.drawn.push(cell);
-      this.spot(cell.hit, x, y, `${about(p.id)}\nPress to wear.`, () =>
-        full(p.wear()),
+      // Under the cell: above it stand the worn slots the pick is compared with.
+      this.spot(
+        cell.hit,
+        x,
+        y,
+        `${about(p.id)}\nPress to wear.`,
+        () => full(p.wear()),
+        true,
       );
     });
     if (packed.length === 0)

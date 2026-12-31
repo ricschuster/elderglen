@@ -35,6 +35,8 @@ export interface Tip {
 export interface TipOptions {
   /** For a screen that is not a 960 by 540 menu box, as the HUD. */
   bounds?: () => { w: number; h: number };
+  /** Words under the object when there is room, as what stands above it must stay in sight. */
+  below?: boolean;
 }
 
 /** One tip box a scene, and whose words are in it. */
@@ -105,6 +107,7 @@ export function tipOn(
       { x: b.x, y: b.y, w: b.width, h: b.height },
       options.bounds?.() ?? { w: MENU_W, h: MENU_H },
       !!finger,
+      options.below,
     );
   };
   const close = () => {

@@ -97,13 +97,14 @@ export class Tooltip {
     anchor: { x: number; y: number; w: number; h: number },
     bounds: { w: number; h: number },
     finger = false,
+    below = false,
   ): void {
     this.hide();
     this.body.setText(text);
     const up = (n: number) => Math.ceil(n / 4) * 4;
     const w = up(this.body.width + 2 * PAD);
     const h = up(this.body.height + 2 * PAD_Y - 4);
-    this.place(w, h, anchor, bounds, finger);
+    this.place(w, h, anchor, bounds, finger, below);
     this.bg.setPosition(this.at.x, this.at.y).setVisible(true);
     this.body
       .setPosition(this.at.x + PAD, this.at.y + PAD_Y - 2)
@@ -118,6 +119,7 @@ export class Tooltip {
     anchor: { x: number; y: number; w: number; h: number },
     bounds: { w: number; h: number },
     finger: boolean,
+    below = false,
   ): void {
     resizeBox(this.bg, w, h);
     // A menu page is shifted down under the tabs, which are drawn over it.
@@ -129,6 +131,7 @@ export class Tooltip {
       { w, h },
       { x: 0, y: top, w: bounds.w, h: bottom - top },
       finger,
+      below,
     );
   }
 
