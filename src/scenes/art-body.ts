@@ -12,7 +12,15 @@ import {
   WALK_FRAME_MS,
   WALK_FRAMES,
 } from "../core/body";
-import { type BodyColours, villagerLooks } from "../core/villager-look";
+import {
+  type BodyColours,
+  type BodyExtras,
+  FACE_ITEMS,
+  type FaceItem,
+  type FacialHair,
+  outfitLayers,
+  villagerLooks,
+} from "../core/villager-look";
 import { PLAYER_LOOK, villagerKey } from "./art-people";
 import { hairSheets, registerSheets, sheetTextureKey } from "./art-sheets";
 
@@ -52,6 +60,13 @@ export function playerHair(): string {
   return activeHair;
 }
 
+export {
+  FACE_ITEMS,
+  type FaceItem,
+  FACIAL_HAIR,
+  type FacialHair,
+} from "../core/villager-look";
+
 const drawn = new WeakMap<
   Phaser.Textures.TextureManager,
   Map<string, string>
@@ -72,49 +87,18 @@ export const DEFAULT_HAIR_STYLE = "short";
 export const DEFAULT_EYES = "#3a5a8a";
 
 /**
- * The face items of note 121 (package A1): drawn under the hair front layer (on the skin)
- * or over it (worn on top of the hair). Fixed colours, sheets `people-<body>-acc-<id>`, not
- * loaded at boot: the picker package loads the chosen one and passes it to `bodyLayers`.
- */
-export const FACE_ITEMS = {
-  freckles: "under",
-  blush: "under",
-  scar: "under",
-  "glasses-round": "over",
-  "glasses-square": "over",
-  monocle: "over",
-  earring: "over",
-  flower: "over",
-  eyepatch: "over",
-} as const;
-export type FaceItem = keyof typeof FACE_ITEMS;
-
-/**
- * The facial hair of note 121 (package A2): its own slot beside the face item, drawn in the
- * hair colour (sheets `people-<body>-acc-<id>` on the hair ramp, not loaded at boot). Over the
- * shirt and the under-hair face items, under the hair front layer.
- */
-export const FACIAL_HAIR = [
-  "stubble",
-  "moustache",
-  "beard-short",
-  "beard-long",
-  "beard-braided",
-  "sideburns",
-] as const;
-export type FacialHair = (typeof FACIAL_HAIR)[number];
-
-/**
- * Layers back to front for a hairstyle (and a face item, and facial hair). The hat is a
- * separate sprite.
+ * Layers back to front for a hairstyle and what is worn on top of the base layers. The hat
+ * is a separate sprite.
  */
 export function bodyLayers(
   hairStyle: string,
-  faceItem?: FaceItem,
-  facialHair?: FacialHair,
+  faceItem?: FaceItem | readonly FaceItem[],
+  facialHair?: FacialHair | readonly FacialHair[],
+  outfit?: string,
 ): string[] {
-  const item = faceItem ? `acc-${faceItem}` : undefined;
-  const at = faceItem ? FACE_ITEMS[faceItem] : undefined;
+  const items = faceItem ? [faceItem].flat() : [];
+  const worn = (at: "under" | "over") =>
+    items.filter((i) => FACE_ITEMS[i] === at).map((i) => `acc-${i}`);
   return [
     `hair-${hairStyle}-back`,
     "body",
@@ -122,15 +106,21 @@ export function bodyLayers(
     "boots",
     "trousers",
     "shirt",
-    ...(item && at === "under" ? [item] : []),
-    ...(facialHair ? [`acc-${facialHair}`] : []),
+    ...(outfit ? outfitLayers(outfit) : []),
+    ...worn("under"),
+    ...(facialHair ? [facialHair].flat().map((i) => `acc-${i}`) : []),
     `hair-${hairStyle}-front`,
-    ...(item && at === "over" ? [item] : []),
+    ...worn("over"),
   ];
 }
 
-function layerColour(layer: string, look: BodyColours): string {
-  if (layer.startsWith("hair-")) return look.hair;
+function layerColour(
+  layer: string,
+  look: BodyColours,
+  extras?: BodyExtras,
+): string {
+  if (layer.startsWith("hair-") || layer.startsWith("acc-")) return look.hair;
+  if (layer.startsWith("outfit-")) return extras?.outfit?.colour ?? look.shirt;
   if (layer === "eyes") return look.eyes ?? DEFAULT_EYES;
   if (layer === "body") return look.skin;
   if (layer === "boots") return look.boots;
@@ -152,6 +142,7 @@ export function paintBody(
   hairStyle: string = DEFAULT_HAIR_STYLE,
   singleKey?: string,
   hatted = false,
+  extras?: BodyExtras,
 ): void {
   const textures = scene.textures;
   const asked = `${bodyId}/${hairStyle}/${hatted}`;
@@ -161,7 +152,7 @@ export function paintBody(
     // Short hair for the moment the sheets take, then the same picture again in the style asked for.
     void loadHair(scene, bodyId, hairStyle).then((ok) => {
       if (ok && wanted.get(key) === asked)
-        paintBody(scene, key, bodyId, look, style, singleKey, hatted);
+        paintBody(scene, key, bodyId, look, style, singleKey, hatted, extras);
     });
     hairStyle = DEFAULT_HAIR_STYLE;
   }
@@ -176,6 +167,7 @@ export function paintBody(
     look.boots,
     look.eyes,
     hatted,
+    extras,
   ]);
   let cache = drawn.get(textures);
   if (!cache) drawn.set(textures, (cache = new Map()));
@@ -201,7 +193,12 @@ export function paintBody(
   scratch.width = BODY_W;
   scratch.height = BODY_H;
   const sc = scratch.getContext("2d", { willReadFrequently: true })!;
-  const layers = bodyLayers(hairStyle);
+  const layers = bodyLayers(
+    hairStyle,
+    extras?.faceItems,
+    extras?.facialHair,
+    extras?.outfit?.name,
+  );
 
   DIRS.forEach((dir, row) => {
     for (let frame = 0; frame < WALK_FRAMES; frame++) {
@@ -229,18 +226,24 @@ export function paintBody(
         sc.drawImage(img, 0, 0);
         const m = LAYER_META[layer];
         const under = layer.startsWith("hair-") ? hat : undefined;
-        if (m || under) {
+        const tint = extras?.tints?.[layer.slice(4) as FaceItem];
+        if (m || under || tint) {
           const data = sc.getImageData(0, 0, BODY_W, BODY_H);
           if (under) hairUnderHat(data.data, under, BODY_W);
           if (m)
             recolourPixels(
               data.data,
               m.tones,
-              lookTones(layerColour(layer, look), m.ramp),
+              lookTones(layerColour(layer, look, extras), m.ramp),
             );
+          if (tint) tintPixels(data.data, tint);
           sc.putImageData(data, 0, 0);
         }
+        // A garment's cut sheet erases what it covers.
+        const cuts = layer.endsWith("-cut");
+        if (cuts) ctx.globalCompositeOperation = "destination-out";
         ctx.drawImage(scratch, 0, 0);
+        if (cuts) ctx.globalCompositeOperation = "source-over";
       }
       ctx.restore();
     }
@@ -263,6 +266,13 @@ export function paintBody(
     );
     single.refresh();
   }
+}
+
+/** Every opaque pixel of a face item in one colour. */
+function tintPixels(data: Uint8ClampedArray, colour: string): void {
+  const n = parseInt(colour.slice(1), 16);
+  for (let i = 0; i < data.length; i += 4)
+    if (data[i + 3]) data.set([n >> 16, (n >> 8) & 255, n & 255], i);
 }
 
 /** The body and style each texture was last asked for, so a late load never paints over a newer choice. */
@@ -346,7 +356,16 @@ export function bareBody(
 /** Composite every villager into `villager-<id>` on their own body, hair and colours. */
 export function paintVillagers(scene: Phaser.Scene): void {
   for (const l of villagerLooks())
-    paintBody(scene, villagerKey(l.id), l.body, l.colours, l.hairStyle);
+    paintBody(
+      scene,
+      villagerKey(l.id),
+      l.body,
+      l.colours,
+      l.hairStyle,
+      undefined,
+      false,
+      l.extras,
+    );
 }
 
 /** Each recolourable layer's ramp and tones, read from its name file. */
@@ -362,6 +381,7 @@ const jsons = {
       "/art/people/*/people-*.json",
       "!/art/people/*/*-hair-*",
       "!/art/people/*/*-acc-*",
+      "!/art/people/*/*-outfit-*",
     ],
     { import: "default", eager: true },
   ),
@@ -378,7 +398,7 @@ for (const [path, file] of Object.entries(jsons)) {
     LAYER_META[layer] = { ramp: file.ramp, tones: file.tones };
 }
 
-/** Note a lazily loaded layer's ramp and tones (hairstyle sheets), by layer name. */
+/** Note a lazily loaded layer's ramp and tones (hair, accessory and garment sheets), by layer name. */
 export function noteLayerMeta(
   layer: string,
   file: { ramp?: string; tones?: string[] },

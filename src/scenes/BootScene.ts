@@ -1,10 +1,11 @@
 import Phaser from "phaser";
-import { villagerHairPairs } from "../core/villager-look";
+import { villagerExtraLayers, villagerHairPairs } from "../core/villager-look";
 import { DEBUG_TOOLS } from "../core/debugtools";
 import { noteLayerMeta } from "./art-body";
 import {
   artSheets,
   hairSheets,
+  layerSheets,
   artSources,
   glimpseArtOff,
   registerSheets,
@@ -40,9 +41,13 @@ export class BootScene extends Phaser.Scene {
   create(): void {
     registerSheets(this, this.sheets);
     makeFurnitureIcons(this);
-    // The hairstyles the villagers wear load on demand, then the game goes on.
-    void hairSheets(villagerHairPairs())
-      .then((extra) => {
+    // The hair, accessories and garments the villagers wear load on demand, then the game goes on.
+    void Promise.all([
+      hairSheets(villagerHairPairs()),
+      layerSheets(villagerExtraLayers()),
+    ])
+      .then((sheets) => {
+        const extra = sheets.flat();
         if (extra.length === 0) return this.finish();
         for (const s of extra) {
           this.load.image(sheetTextureKey(s), s.url);

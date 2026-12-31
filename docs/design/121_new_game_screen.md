@@ -446,6 +446,10 @@ The first lineup (`bodies-lineup.png`, package 2d) showed the shared head strain
 - **Draft looks:** `src/content/villager-looks.json` holds each villager's body, skin tone
   index, hairstyle, and hair, eye, shirt, trouser and boot colours. People and gender follow
   note 20. Claude drafted them; the owner edits that file.
+- **Figures follow the portraits (2026-12-31):** a look may add `outfitColour` (draws the
+  `outfit` garment, `art-source/people/outfit-seed.py`), `faceItems`, `facialHair` and `tints`;
+  without them a villager looks as before. Used by odette, aurelle, bramwell, dilly, dunmar and
+  korvi, after their approved portraits.
 
 ## Part lists (kept, ruling 14)
 

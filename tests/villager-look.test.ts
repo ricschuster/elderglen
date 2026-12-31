@@ -3,10 +3,12 @@ import { BODY_IDS, type BodyId, CHILD_BODY_IDS } from "../src/core/body";
 import { skinTonesFor } from "../src/core/look";
 import {
   villagerBody,
+  villagerExtraLayers,
   villagerHairPairs,
   villagerLook,
   villagerLooks,
 } from "../src/core/villager-look";
+import { layerSheets } from "../src/scenes/art-sheets";
 import villagers from "../src/content/villagers.json";
 import raw from "../src/content/villager-looks.json";
 
@@ -29,7 +31,7 @@ describe("villager looks", () => {
   });
   it("resolves the skin hex from the index", () => {
     expect(villagerLook("odette")!.colours.skin).toBe(
-      skinTonesFor("halfling-f")[1],
+      skinTonesFor("halfling-f")[0],
     );
   });
   it("draws children on their people's child body (ruling 19)", () => {
@@ -49,6 +51,27 @@ describe("villager looks", () => {
     expect(villagerBody({ body: "halfling-m", child: true })).toBe(
       "halfling-child-m",
     );
+  });
+  it("resolves the optional accessories and outfit colour", () => {
+    expect(villagerLook("dunmar")!.extras).toEqual({
+      faceItems: ["glasses-round"],
+      facialHair: ["beard-long", "moustache"],
+      outfit: { name: "vest", colour: expect.stringMatching(/^#/) },
+      tints: { "glasses-round": expect.stringMatching(/^#/) },
+    });
+    const looks = raw.looks as Record<string, object>;
+    const plain = villagerLooks().filter(
+      (l) =>
+        !["outfitColour", "faceItems", "facialHair"].some(
+          (k) => k in looks[l.id]!,
+        ),
+    );
+    expect(plain.length).toBe(villagerLooks().length - 6);
+    for (const l of plain) expect(l.extras, l.id).toBeUndefined();
+  });
+  it("has a sheet for every accessory and garment worn", async () => {
+    const layers = villagerExtraLayers();
+    expect(await layerSheets(layers)).toHaveLength(layers.length);
   });
   it("lists the body and style pairs once each", () => {
     const pairs = villagerHairPairs().map((p) => `${p.body}/${p.style}`);

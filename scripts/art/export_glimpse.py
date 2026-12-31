@@ -1030,18 +1030,24 @@ HAIR_STYLES = ["crop", "messy", "side-part", "quiff", "bowl", "curls-short", "cu
 HAIR_LAYERS = [f"hair-{h}-{side}" for h in HAIR_STYLES for side in ("back", "front")]
 PEOPLE_RAMP.update({k: "hair" for k in HAIR_LAYERS})
 PEOPLE_RAMP.update({f"acc-{k}": "hair" for k in ["stubble", "moustache", "beard-short",
-                                                  "beard-long", "beard-braided", "sideburns"]})
+                                                  "beard-long", "beard-braided", "sideburns",
+                                                  "sideburns-thin"]})
 # The face items of note 121 (package A1, art-source/people/acc-seed.py and acc-derive.py):
 # people-<body>-acc-<id>, fixed colours (no ramp), not loaded at boot. The game draws
 # freckles, blush and scar under the hair front layer and the rest over it (FACE_ITEMS in
 # src/scenes/art-body.ts).
 FACE_ITEMS = ["freckles", "blush", "glasses-round", "glasses-square", "monocle", "earring",
-              "flower", "scar", "eyepatch"]
+              "flower", "scar", "eyepatch", "earring-stud", "freckles-few"]
 # The facial hair of note 121 (package A2, art-source/people/beard-seed.py and beard-derive.py):
 # the same acc-<id> sheets, but on the hair ramp (recoloured to the hair colour like a
 # hairstyle: the name file carries "ramp" and "tones"). A slot apart from the face items.
-FACIAL_HAIR = ["stubble", "moustache", "beard-short", "beard-long", "beard-braided", "sideburns"]
+FACIAL_HAIR = ["stubble", "moustache", "beard-short", "beard-long", "beard-braided", "sideburns",
+               "sideburns-thin"]
 ACC_LAYERS = [f"acc-{a}" for a in FACE_ITEMS + FACIAL_HAIR]
+# The villagers' garments (note 121, art-source/people/outfit-seed.py): people-<body>-outfit-<name>
+# for the bodies that wear them, on the cloth ramp, not loaded at boot.
+OUTFITS = {"halfling-f": ["apron", "overalls", "overalls-cut"], "halfling-m": ["apron"], "dwarf-f": ["apron"],
+           "dwarf-m": ["vest"], "elf-f": ["dress"]}
 PEOPLE_DIRS = ["down", "right", "up"]
 # Head offset against the human, in rows (note 121; negative is up). The one hat drawing
 # (16 by 32 cells, fitted to the human head) is padded 4 rows on top, then moved by it.
@@ -1074,7 +1080,8 @@ def people():
     global SEASON
     SEASON = "spring"  # no season in these names
     for body in PEOPLE_BODIES:
-        for layer in PEOPLE_LAYERS + ["hat"] + HAIR_LAYERS + ACC_LAYERS:
+        outfits = [f"outfit-{o}" for o in OUTFITS.get(body, [])]
+        for layer in PEOPLE_LAYERS + ["hat"] + HAIR_LAYERS + ACC_LAYERS + outfits:
             if layer == "hat":
                 idx = people_hat(body)
             else:
@@ -1084,7 +1091,7 @@ def people():
                     raise SystemExit(f"{path} is {idx.shape[1]} by {idx.shape[0]}, not 64 by 108")
             names = [f"people-{body}-{layer}-{d}-{f}" for d in PEOPLE_DIRS for f in range(4)]
             extra = None
-            ramp = PEOPLE_RAMP.get(layer)
+            ramp = "cloth" if layer in outfits else PEOPLE_RAMP.get(layer)
             if ramp:
                 tones = ["#%02x%02x%02x" % px.PAL[px.INDEX_OF[(ramp, k)]] for k in range(6)]
                 extra = {"ramp": px.LETTER[ramp], "tones": tones}
