@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import { TIDE_BRIDGE_WOOD } from "../core/tidebridge";
+import { itemNeed } from "./marks";
 import { fullPanel, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { button, INK, TEXT } from "./ui-kit";
@@ -24,18 +25,18 @@ export class MendScene extends Phaser.Scene {
         color: INK.gold,
       })
       .setOrigin(0.5);
-    this.add
-      .text(
-        480,
-        250,
-        `It takes ${TIDE_BRIDGE_WOOD} wood. You have ${g.inventory.count("wood")}.`,
-        { ...TEXT.body, color: INK.ink },
-      )
-      .setOrigin(0.5);
+    itemNeed(
+      this,
+      448,
+      230,
+      "wood",
+      g.inventory.count("wood"),
+      TIDE_BRIDGE_WOOD,
+    );
     const yes = () => enough && this.close(true);
     const no = () => this.close(false);
-    button(this, 230, 310, 220, 60, "Yes", yes).setDisabled(!enough);
-    button(this, 510, 310, 220, 60, "No", no);
+    button(this, 230, 340, 220, 60, "Yes", yes).setDisabled(!enough);
+    button(this, 510, 340, 220, 60, "No", no);
     hintLine(this, enough ? "Enter: yes   Esc: no" : "Esc: no", {
       y: 472,
       centre: true,
