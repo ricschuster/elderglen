@@ -1,6 +1,6 @@
 # 162 Falling snow
 
-Status: built 2026-12-31, waiting on the owner's look. Settled 2026-12-31 (owner: "yes, drifting flakes"). Built after falling rain (note 161), on the same code.
+Status: built and approved by the owner 2026-12-31 ("snow looks great now!"). Settled 2026-12-31 (owner: "yes, drifting flakes"). Built after falling rain (note 161), on the same code.
 
 ## Why
 

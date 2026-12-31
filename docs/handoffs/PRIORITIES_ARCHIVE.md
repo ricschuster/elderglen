@@ -853,3 +853,4 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   is not measured yet.
 - **The wild areas' art** (note 147): Forest, Mountain, delta, quarry and cove approved in play, 2026-12-31. The fisher's hut in the delta still has
   to meet the water.
+- **Falling snow** (note 162): approved 2026-12-31 ("snow looks great now!"), after 40 percent more flakes at the owner's wish. Speed on the tablets not measured yet.
