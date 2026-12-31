@@ -845,3 +845,6 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Footprints that fade** (note 159): built and approved in play, 2026-12-30.
 - **The carpenter's building work** (notes 60 and 160, #1227): building pictures, the house upgrade's words, the silo placed where
   you like, and placing on the real farm. Approved in play, 2026-12-30.
+- **Rooms and scenes seen in game** (notes 129, 136, 140, 142): Brimmer houses, healer, library, Outpost, steward, the other
+  interiors, the farm herd, young fruit trees, and night light in rain and in the mines. All approved, 2026-12-31. The rain's
+  colour is fine, but rain must be seen falling: note 161.
