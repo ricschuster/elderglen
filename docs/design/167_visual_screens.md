@@ -132,3 +132,59 @@ the tracker's arrows, or Lost and found with things in it. Those rows are judged
    crafting has. What Stardew does: its catalogue is shop rows, its achievements a grid of icons (from memory,
    not checked).
 5. **New art.** Whether the small marks (mood, hungry, shield, damage, clock, key cap) are drawn as one set.
+
+## Owner rulings (2026-12-31)
+
+1. **Journal:** goal cards. A list with a picture each at the left; at the right the picked goal with item slots (have and
+   need), the reward, a small map with a pin and one line of words.
+2. **Hats, catalogue, achievements:** picture grids with a detail panel. Hats also show the farmer wearing the pick.
+3. **Key help:** small drawn key caps with a mark or one word, shown only while the keyboard is in use; gone for mouse and touch.
+4. **Meaning:** a picture and a number only. The words show on hover, on a held finger and on the cell the keys are on.
+5. **Coop and barn (Stardew):** no list screen. The player works with the animals and the things in the room.
+6. **The new marks** are drawn as one set without a stop for the owner, who looks at everything at the end.
+7. **Scope:** the high and medium rows, and the low ones where it is cheap.
+8. **Also pictures:** options (one beside each group), saves (farmer, season, coin on each card) and guide (more pictures,
+   shorter words). Dialogue, letters, lore, yes and no questions and item descriptions stay words.
+
+## Coop and barn: the room (settled by Claude under ruling 5)
+
+| Thing in the room | A click or the use key does |
+| --- | --- |
+| An animal, not yet petted today | Pets it: the heart puff and its sound, as on the farm |
+| An animal, petted already | Opens its small card: picture, name, drawn hearts, mood face, fed mark, and a Name button. Nothing else |
+| An animal with something to collect by tool | The tool works as today |
+| The feeding bench | Holding hay, or with hay in the pack: lays one hay in each empty place, as many as there are. The hay is seen on the bench, one a fed animal |
+| The hopper (with a silo) | Takes hay out of the silo into the hand; holding hay, puts it in |
+| The incubator (big coop) | Holding a fitting egg: puts it in. The egg is seen in it, and hovering tells the nights left |
+| The heater | Placed and picked up as a thing in the room, like other placed goods |
+
+- A hungry animal, and one not petted, shows no mark over its head; the card and the Animals tab say it.
+- **No rule changes:** what feeding, petting, warmth and hatching do, and their numbers, stay. Guests can do what they can today.
+- Whatever the old bench screen did must have a place in the room before that screen is removed.
+
+## The set of marks
+
+One sheet of 16x16 pictures in the look of the kit: `clock`, `day` (a day pip, full and empty), `fed`, `hungry`, `petted`,
+`unpetted`, `mood-good`, `mood-fine`, `mood-low`, `shield`, `damage`, `tick`, `pin`, `fish`, `mine`, `visit`, `skill-farming`,
+`skill-foraging`, `skill-mining`, `skill-fishing`, `skill-combat`, `withered`, `sound`, `screen`, `controls`, `game`, `players`,
+and the key caps `key` (blank, for a letter), `key-wide` (blank, 32x16), `key-arrows`, `key-enter`, `key-esc`, `key-space`.
+
+## Work packages
+
+| Package | What |
+| --- | --- |
+| V1 | Kit: drawn hearts, progress bar, a mark with its words on hover, day pips, key caps in place of `hintLine` |
+| V2 | The set of marks |
+| V3 | Coop and barn: the room |
+| V4 | Furnace, wall list, requests, orders |
+| V5 | Catalogue, hats, achievements |
+| V6 | Journal |
+| V7 | Menu tabs: animals, skills, equipment, special items |
+| V8 | Collections (missing lists), profession, cave choice, cake |
+| V9 | Fishing panel, morning report, the prompt on the farm |
+| V10 | Tailor, Harvest Showing table |
+| V11 | Low rows: lift, bed, mend, cart, lost and found, chest, ledger, pack offer, shipping summary, carpenter picture, damage and defense in the shops |
+| V12 | Options, saves, guide |
+| V13 | An independent review of every screen against this note, and fixes |
+
+## Built
