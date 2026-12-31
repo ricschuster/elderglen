@@ -42,6 +42,7 @@ import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
 import { creatureTileTest } from "./farm-creatures";
 import { fightState } from "./farm-combat";
 import { petAtTile } from "./farm-pet";
+import { roomThing, roomThingUnder } from "./farm-room";
 import {
   animalAction,
   animalBesidePlayer,
@@ -83,7 +84,8 @@ export function tapObject(farm: FarmScene, x: number, y: number): boolean {
     farm.map.isBlocked(x, y) &&
     !farm.map.serviceAt(x, y) &&
     !loreAt(farm.mapId, x, y) &&
-    !mirrorAt(farm, { x, y })
+    !mirrorAt(farm, { x, y }) &&
+    !roomThing(farm, { x, y })
   )
     return false;
   return true;
@@ -178,6 +180,9 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
     meantId = person.id;
     return { x: person.x, y: person.y };
   }
+  // The bench, the hopper and the incubator stand up the wall over their tile (note 167).
+  const thing = roomThingUnder(farm, tile);
+  if (thing) return thing;
   // A long counter is a counter to its very end: beside its two middle tiles a tap led round behind it (player 29).
   // Not beside a door: the board by the store took every tap on the door (note 148).
   const byDoor = [-1, 0, 1].some((dx) => farm.map.exitAt(tile.x + dx, tile.y));
@@ -1076,6 +1081,7 @@ export function tapHand(farm: FarmScene, tile: Vec): boolean {
   // A tap on the mirror looks in it; the axe or pickaxe still takes it down (note 158).
   if (mirrorAt(farm, tile) && !isLiftTool(heldAt(farm.state, farm.selected)))
     return true;
+  if (roomThing(farm, tile)) return true;
   if (presentAt(farm.villagers, tile.x, tile.y)) return true;
   if (petAtTile(farm, tile)) return true;
   if (animalIdAtTile(farm, tile) !== undefined) return true;

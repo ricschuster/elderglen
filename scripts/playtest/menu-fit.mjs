@@ -27,7 +27,6 @@ const SCREENS = [
   ["catalogue"],
   ["collections"],
   ["cooking"],
-  ["coop-bench"],
   ["crafting"],
   ["debug", { group: "items" }],
   ["debug", { group: "tools" }],
@@ -76,7 +75,6 @@ const SCREENS = [
   ["tailor", { mode: "dye" }],
   ["trainer"],
   ["walllist"],
-  ["barn-bench"],
   ["greencoat"],
   ["cave-choice"],
   // A third value is the state that the screen needs.

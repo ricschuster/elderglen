@@ -6,7 +6,6 @@
 import { setFace } from "./mirror";
 import { readGlassRecipe } from "./glass";
 import {
-  type Building,
   SPECIES,
   animalProblem,
   coatValid,
@@ -14,18 +13,6 @@ import {
   buyAnimal,
   buyHay,
   buyHeater,
-  collect as collectAnimal,
-  depositHay,
-  feedAll,
-  HATCHES,
-  incubatorProblem,
-  pet,
-  pickUpHeater,
-  placeHeater,
-  heaterProblem,
-  hasHeater,
-  putEgg,
-  rename,
   type Species,
 } from "./animals";
 import { campChestMove } from "./camp";
@@ -62,8 +49,6 @@ const isIndex = (v: unknown): v is number =>
 const isSide = (v: unknown): v is "chest" | "pack" =>
   v === "chest" || v === "pack";
 
-const BENCHES = ["coop-bench", "barn-bench"];
-
 /** The intent kinds that need a screen open, and which screens serve them. */
 export const SCREEN_INTENTS: Record<string, string[]> = {
   buy: ["shop"],
@@ -81,13 +66,6 @@ export const SCREEN_INTENTS: Record<string, string[]> = {
   smelt: ["furnace"],
   "furnace-take": ["furnace"],
   "keeper-buy": ["keeper"],
-  "bench-feed": BENCHES,
-  "bench-fill": BENCHES,
-  "bench-heater": BENCHES,
-  "bench-egg": BENCHES,
-  "animal-pet": BENCHES,
-  "animal-take": BENCHES,
-  "animal-name": BENCHES,
   "pond-empty": ["pond"],
   "bundle-give": ["hall"],
   "bundle-hat": ["hall"],
@@ -131,9 +109,6 @@ export function targetsScreen(intent: Intent, open: ScreenRef): boolean {
       const r = parseRef({ ...(intent.bench as object), kind: "crafting" });
       return !!r && r.map === open.map && r.x === open.x && r.y === open.y;
     }
-    case "coop-bench":
-    case "barn-bench":
-      return intent.building === (open.kind === "coop-bench" ? "coop" : "barn");
     case "pond": {
       const p = intent.pond as { x?: unknown; y?: unknown } | undefined;
       return !!p && p.x === open.x && p.y === open.y;
@@ -222,14 +197,6 @@ export function applyScreenIntent(
     }
     case "keeper-buy":
       return applyKeeperBuy(g, by, intent);
-    case "bench-feed":
-    case "bench-fill":
-    case "bench-heater":
-    case "bench-egg":
-    case "animal-pet":
-    case "animal-take":
-    case "animal-name":
-      return applyBenchIntent(g, by, intent);
     case "pond-empty": {
       const p = intent.pond as { x?: unknown; y?: unknown } | undefined;
       if (!p || !isIndex(p.x) || !isIndex(p.y)) return "bad pond-empty";
@@ -384,9 +351,6 @@ function applyChestIntent(
   }
 }
 
-const isBuilding = (v: unknown): v is "coop" | "barn" =>
-  v === "coop" || v === "barn";
-
 /**
  * The keeper's counter (note 108 group 3): a young animal, hay, a heater or a farm decoration. The sender's
  * purse pays and the goods go to the sender's pack, except the animal, which goes to the shared coop or barn.
@@ -445,72 +409,4 @@ function applyKeeperBuy(
     default:
       return "bad keeper-buy";
   }
-}
-
-/**
- * A bench row in the coop or barn (note 108 group 3, rule 6): feed from the silo and then the sender's pack,
- * pet (once a day, by anyone), collect (the product goes to the sender), name, and the
- * heater and incubator. Anyone may do any of them.
- */
-function applyBenchIntent(
-  g: GameState,
-  by: PlayerId,
-  intent: Intent,
-): string | undefined {
-  const building: Building | undefined = isBuilding(intent.building)
-    ? intent.building
-    : undefined;
-  if (!building) return `bad ${intent.kind}`;
-  const animalId = intent.animal;
-  const an = isIndex(animalId)
-    ? g.animals.animals.find((a) => a.id === animalId)
-    : undefined;
-  if (intent.kind.startsWith("animal-")) {
-    if (!an) return "No such animal.";
-    if (SPECIES[an.species].building !== building)
-      return "Not in this building.";
-  }
-  return asPlayer(g, by, () => {
-    switch (intent.kind) {
-      case "bench-feed": {
-        const { fed, short } = feedAll(g, building);
-        if (fed > 0) return undefined;
-        return short > 0
-          ? "Out of hay. The keeper sells hay."
-          : "Everyone has eaten.";
-      }
-      case "bench-fill":
-        return depositHay(g) > 0
-          ? undefined
-          : "No hay to tip in, or the silo is full.";
-      case "bench-heater":
-        if (hasHeater(g.animals, building))
-          return pickUpHeater(g, building) ? undefined : "Your pack is full.";
-        return placeHeater(g, building)
-          ? undefined
-          : (heaterProblem(g, building) ?? "No heater.");
-      case "bench-egg": {
-        const egg = Object.keys(HATCHES).find(
-          (e) => incubatorProblem(g, e) === undefined,
-        );
-        return egg && putEgg(g, egg)
-          ? undefined
-          : (incubatorProblem(g, "egg") ?? "You have no egg to put in.");
-      }
-      case "animal-pet":
-        // An animal that is out is petted where it stands (note 140 A4d), not from the bench.
-        if (an!.outside) return "It is outside.";
-        return pet(g, an!.id) ? undefined : "Already petted today.";
-      case "animal-take": {
-        const r = collectAnimal(g, an!.id);
-        return "problem" in r ? r.problem : undefined;
-      }
-      default: {
-        // animal-name
-        const name = intent.name;
-        if (typeof name !== "string" || name.length > 60) return "bad name";
-        return rename(g, an!.id, name) ? undefined : "bad name";
-      }
-    }
-  });
 }

@@ -19,7 +19,7 @@ import { marketHolds, stallOf } from "./nightmarket";
 export interface ScreenRef {
   /**
    * "shop", "market", "bin", "chest", "camp-chest", "crafting" (a workbench), "cooking", "furnace", "keeper",
-   * "coop-bench", "barn-bench", "pond" (x and y are then the pond's top left tile), "hall" (a hall room's scroll,
+   * "pond" (x and y are then the pond's top left tile), "hall" (a hall room's scroll,
    * with `room`), "orders" or "requests", "carpenter", "tailor" (`stock` is "sew" or "dye"), "smith", "smithy",
    * "gallery", "shrine", "walllist" (Maren's slayer list), "lostfound" (the village hall's box for a demolished cabin's things), "showing" (the Harvest Showing table, one lock for the farm) or "mailbox" (a cabin's own, note 110).
    */
@@ -63,8 +63,6 @@ const SERVICES: Record<string, string[]> = {
   cooking: ["cooking"],
   furnace: ["furnace"],
   keeper: ["keeper"],
-  "coop-bench": ["coop-bench"],
-  "barn-bench": ["barn-bench"],
   hall: ["hall"],
   orders: ["orders"],
   requests: ["requests"],
@@ -163,8 +161,6 @@ export function refProblem(g: GameState, ref: ScreenRef): string | undefined {
     case "cooking":
     case "furnace":
     case "keeper":
-    case "coop-bench":
-    case "barn-bench":
     case "hall":
     case "orders":
     case "requests":

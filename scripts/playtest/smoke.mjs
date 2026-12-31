@@ -88,6 +88,24 @@ async function pickRow(scene, text, tries = 25) {
   );
 }
 
+/** Press Action on a thing of the coop or barn (note 167), standing under it, with `item` in hand if given. */
+async function pressRoom([x, y], item, text) {
+  await farm(
+    (g, f, s, a) => {
+      f.pos = { x: (a.x + 0.5) * 16, y: (a.y + 2) * 16 - 2 };
+      f.facing = "up";
+      f.mouseAim = false;
+      const pack = s.inventory;
+      for (let i = 0; a.item && i < pack.size; i++)
+        if (pack.slot(i)?.id === a.item) f.select(i);
+      f.action();
+    },
+    { x, y, item },
+  );
+  const said = await farm((g, f) => f.message);
+  if (!text.test(said)) throw new Error(`the room said "${said}"`);
+}
+
 /** The smithy asks first (note 153): 1 is the shop, 2 the tool upgrades, 3 the geodes. */
 async function smithy(answer) {
   await overlay("smithy");
@@ -450,17 +468,8 @@ await step("coop", async () => {
     s.inventory.add("egg", 1);
   });
   await goMap("coop", "door");
-  await overlay("coop-bench");
-  await pickRow("coop-bench", /Fed \d/);
-  // The incubator row comes next: put the egg in.
-  await p.keyboard.press("ArrowDown");
-  await pickRow("coop-bench", /in the incubator/, 1);
-  await p.keyboard.press("ArrowDown");
-  await p.keyboard.press("Enter");
-  await sleepMs(100);
-  await p.keyboard.press("Digit3");
-  await sleepMs(100);
-  await close();
+  await pressRoom([4, 2], "hay", /Everyone has eaten/);
+  await pressRoom([12, 2], "egg", /in the incubator/);
   await goMap("farm", "from_coop");
 });
 
@@ -488,14 +497,7 @@ await step("barn", async () => {
   await buyYoung("cow", /is in the barn/);
   await close();
   await goMap("barn", "door");
-  await overlay("barn-bench");
-  await pickRow("barn-bench", /Fed \d/);
-  await p.keyboard.press("ArrowDown");
-  await p.keyboard.press("Enter");
-  await sleepMs(100);
-  await p.keyboard.press("Digit3");
-  await sleepMs(100);
-  await close();
+  await pressRoom([4, 2], undefined, /Everyone has eaten/);
   await shot("barn-inside");
   await goMap("farm", "from_barn");
   await shot("barn-outside");

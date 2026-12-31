@@ -8,7 +8,7 @@ import {
   marketStock,
   stallOf,
 } from "../src/core/nightmarket";
-import { ELDERFRUIT, MAKE_ROOM } from "../src/core/items";
+import { ELDERFRUIT } from "../src/core/items";
 import { GameRoomWorld } from "../src/core/roomworld";
 import { Room } from "../src/core/room";
 import { ensureTools, isToolId } from "../src/core/toolitems";
@@ -794,74 +794,86 @@ describe("animals and ponds (note 108, group 3)", () => {
     );
   });
 
-  it("feeds from the silo, then the feeder's pack; the hopper takes the feeder's hay", () => {
+  it("feeds from the feeder's pack, then the silo; the hopper gives and takes hay (note 167)", () => {
     const t = mk();
     farm(t);
     for (let i = 0; i < 3; i++) t.g.animals.animals.push(mkAnimal(i + 1));
-    t.g.animals.hay = 1;
-    t.g.players.get(t.ann).inventory.add("hay", 5);
-    const ref = serviceRef("coop", "coop-bench");
-    const feed = { kind: "bench-feed", building: "coop" };
-    expect(t.send(t.ann, feed)).toBe("open the screen first");
-    expect(openAt(t, t.ann, ref)).toBeUndefined();
-    // The wrong building for this bench.
-    expect(t.send(t.ann, { ...feed, building: "barn" })).toBe(
-      "not the screen you opened",
-    );
-    expect(t.send(t.ann, feed)).toBeUndefined();
+    t.g.animals.hay = 4;
+    const bag = t.g.players.get(t.ann).inventory;
+    bag.add("hay", 1);
+    const bench = { kind: "animal-room", map: "coop", x: 4, y: 2 };
+    const hopper = { ...bench, x: 7 };
+    expect(t.send(t.ann, bench)).toBe("Too far away.");
+    t.stand(t.ann, "coop", 5, 3);
+    expect(t.send(t.ann, { ...bench, map: "barn" })).toBe("Too far away.");
+    // Two are taken for the three hungry ones, one hay being carried.
+    t.stand(t.ann, "coop", 7, 3);
+    expect(t.send(t.ann, hopper)).toBeUndefined();
+    expect(bag.count("hay")).toBe(3);
+    expect(t.g.animals.hay).toBe(2);
+    expect(t.send(t.ann, hopper)).toMatch(/holds 2 of/);
+    t.stand(t.ann, "coop", 5, 3);
+    expect(t.send(t.ann, bench)).toBeUndefined();
     expect(t.g.animals.animals.every((a) => a.fed)).toBe(true);
-    expect(t.g.animals.hay).toBe(0);
-    expect(t.g.players.get(t.ann).inventory.count("hay")).toBe(3);
-    expect(t.send(t.ann, feed)).toBe("Everyone has eaten.");
-    expect(
-      t.send(t.ann, { kind: "bench-fill", building: "coop" }),
-    ).toBeUndefined();
-    expect(t.g.animals.hay).toBe(3);
-    expect(t.g.players.get(t.ann).inventory.count("hay")).toBe(0);
-    expect(t.send(t.ann, { kind: "bench-fill", building: "coop" })).toBe(
-      "No hay to tip in, or the silo is full.",
+    expect(t.g.animals.hay).toBe(2);
+    expect(bag.count("hay")).toBe(0);
+    expect(t.send(t.ann, bench)).toBe("Everyone has eaten.");
+    t.stand(t.ann, "coop", 7, 3);
+    expect(t.send(t.ann, { ...hopper, item: "hay" })).toBe(
+      "You do not have that.",
     );
+    bag.add("hay", 5);
+    expect(t.send(t.ann, { ...hopper, item: "hay" })).toBeUndefined();
+    expect(t.g.animals.hay).toBe(7);
   });
 
-  it("lets anyone pet once a day, and the product goes to whoever collects", () => {
+  it("gives what lies on the bench to whoever takes it, and names from the card", () => {
     const t = mk();
     farm(t);
     const an = mkAnimal(1);
     an.product = "normal";
+    an.fed = true;
     t.g.animals.animals.push(an);
-    const ref = serviceRef("coop", "coop-bench");
-    expect(openAt(t, t.ann, ref)).toBeUndefined();
-    expect(openAt(t, t.bo, ref)).toBeUndefined();
-    const at = { building: "coop", animal: 1 };
-    expect(t.send(t.ann, { kind: "animal-pet", ...at })).toBeUndefined();
-    expect(t.send(t.bo, { kind: "animal-pet", ...at })).toBe(
-      "Already petted today.",
-    );
-    expect(t.send(t.bo, { kind: "animal-take", ...at })).toBeUndefined();
+    t.stand(t.ann, "coop", 3, 3);
+    t.stand(t.bo, "coop", 4, 3);
+    const bench = { kind: "animal-room", map: "coop", x: 3, y: 2 };
+    expect(t.send(t.bo, bench)).toBeUndefined();
     expect(t.g.players.get(t.bo).inventory.count("egg")).toBe(1);
     expect(t.g.players.get(t.ann).inventory.count("egg")).toBe(0);
-    expect(t.send(t.ann, { kind: "animal-take", ...at })).toBe(
-      "Nothing to take there.",
-    );
+    expect(t.send(t.ann, bench)).toBe("Everyone has eaten.");
     // A full pack keeps the product.
     an.product = "normal";
     const full = t.g.players.get(t.ann).inventory;
     while (full.add("stone"));
-    expect(t.send(t.ann, { kind: "animal-take", ...at })).toBe(
-      `Your pack is full. ${MAKE_ROOM}`,
-    );
+    expect(t.send(t.ann, bench)).toMatch(/pack is full/);
     expect(an.product).toBe("normal");
-    // No such animal, one from the other building, and the name.
-    expect(
-      t.send(t.ann, { kind: "animal-pet", building: "coop", animal: 99 }),
-    ).toBe("No such animal.");
-    expect(
-      t.send(t.ann, { kind: "animal-pet", building: "barn", animal: 1 }),
-    ).toBe("not the screen you opened");
-    expect(
-      t.send(t.bo, { kind: "animal-name", ...at, name: "Dot" }),
-    ).toBeUndefined();
+    const name = { kind: "animal-name", id: 1, name: "Dot" };
+    expect(t.send(t.bo, { ...name, id: 99 })).toBe("No such animal.");
+    expect(t.send(t.bo, { ...name, name: 4 })).toBe("bad animal-name");
+    expect(t.send(t.bo, name)).toBeUndefined();
     expect(an.name).toBe("Dot");
+  });
+
+  it("puts a guest's heater and egg in the room", () => {
+    const t = mk();
+    farm(t);
+    t.g.animals.tier = 2;
+    const bag = t.g.players.get(t.bo).inventory;
+    bag.add("coop-heater", 1);
+    bag.add("egg", 1);
+    const at = { kind: "animal-room", map: "coop" };
+    t.stand(t.bo, "coop", 12, 4);
+    expect(
+      t.send(t.bo, { ...at, x: 11, y: 5, item: "coop-heater" }),
+    ).toBeUndefined();
+    expect(t.g.animals.heaters.coop).toBe(true);
+    expect(t.g.animals.heaterSpots.coop).toEqual({ x: 11, y: 5 });
+    t.stand(t.bo, "coop", 12, 3);
+    expect(t.send(t.bo, { ...at, x: 12, y: 2, item: "egg" })).toBeUndefined();
+    expect(t.g.animals.incubator?.egg).toBe("egg");
+    t.stand(t.bo, "coop", 12, 4);
+    expect(t.send(t.bo, { ...at, x: 11, y: 5 })).toBeUndefined();
+    expect(bag.count("coop-heater")).toBe(1);
   });
 
   it("has no per-animal let out or bring in, and works the gate as the sender with reach", () => {
@@ -869,7 +881,6 @@ describe("animals and ponds (note 108, group 3)", () => {
     farm(t);
     t.g.animals.animals.push(mkAnimal(1));
     t.g.weather = "sunny";
-    expect(openAt(t, t.ann, serviceRef("coop", "coop-bench"))).toBeUndefined();
     const at = { building: "coop", animal: 1 };
     expect(t.send(t.ann, { kind: "animal-out", ...at })).not.toBeUndefined();
     expect(t.g.animals.animals[0]!.outside).toBe(false);
@@ -887,16 +898,12 @@ describe("animals and ponds (note 108, group 3)", () => {
     );
   });
 
-  it("refuses the bench pet for an animal that is out, and takes a stroke where it stands (A4d)", () => {
+  it("takes a stroke where the animal stands (A4d)", () => {
     const t = mk();
     farm(t);
     const an = mkAnimal(1);
     t.g.animals.animals.push(an);
-    openAt(t, t.ann, serviceRef("coop", "coop-bench"));
     an.outside = true;
-    const at = { building: "coop", animal: 1 };
-    expect(t.send(t.ann, { kind: "animal-pet", ...at })).toBe("It is outside.");
-    expect(an.petted).toBeFalsy();
     // Out: stroked on the farm, not in the coop.
     t.stand(t.bo, "coop", 3, 3);
     expect(t.send(t.bo, { kind: "animal-stroke", id: 1, map: "coop" })).toBe(
@@ -1027,13 +1034,6 @@ describe("animals and ponds (note 108, group 3)", () => {
       }),
     ).toBeUndefined();
     expect(g.animals.animals[0]!.name).toBe("Solo");
-    expect(
-      applyScreenIntent(g, LOCAL_PLAYER, {
-        kind: "animal-pet",
-        building: "coop",
-        animal: 1,
-      }),
-    ).toBeUndefined();
   });
 });
 

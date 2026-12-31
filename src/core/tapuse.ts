@@ -4,7 +4,8 @@ import { chestById } from "./chests";
 import { cropById } from "./crops";
 import { fertilizerById } from "./fertilizer";
 import { canStand } from "./furniture";
-import { cropOfSeed, GRASS_STARTER } from "./items";
+import { heaterSpotProblem } from "./animal-room";
+import { COOP_HEATER, cropOfSeed, GRASS_STARTER } from "./items";
 import type { FarmMap } from "./map";
 import { storeOf } from "./mapstore";
 import { mayPlaceOn, placeTag, placeableById } from "./placeables";
@@ -68,6 +69,9 @@ export function tapUse(
     const open = chestById(held.id) ? isOpenGround : isClear;
     return open(g, map, x, y) ? "use" : "other";
   }
+  // A heater goes on the floor of the coop or barn (note 167).
+  if (held.kind === "item" && held.id === COOP_HEATER)
+    return mapId && !heaterSpotProblem(g, map, mapId, x, y) ? "use" : "other";
   if (!isSoilWork(held)) return "other";
   return fits(g, map, held, x, y) ? "use" : "walk";
 }

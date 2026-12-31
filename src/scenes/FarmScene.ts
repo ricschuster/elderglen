@@ -486,6 +486,7 @@ import {
 import {
   animalAction,
   animalFaced,
+  animalIdAtTile,
   animalTiles,
   syncAnimals,
   type AnimalHerd,
@@ -639,6 +640,8 @@ import {
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
 import { mirrorAt } from "./farm-tap";
+import { roomBuilding } from "../core/animal-room";
+import { heaterFloor, roomAction, roomThing } from "./farm-room";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
 import { tickKey } from "./tick-key";
@@ -3248,6 +3251,8 @@ export class FarmScene extends Phaser.Scene {
     const at = tapMeant(this, p, tileAtPointer(this, p));
     const exit = this.map.exitAt(at.x, at.y);
     return this.map.serviceAt(at.x, at.y) ||
+      roomThing(this, at) ||
+      (roomBuilding(this.mapId) && animalIdAtTile(this, at) !== undefined) ||
       presentAt(this.villagers, at.x, at.y) ||
       this.bedFaced(at) ||
       (exit && !this.isWalkThrough(exit) && !unbuiltDoor(this.state, exit))
@@ -3259,6 +3264,8 @@ export class FarmScene extends Phaser.Scene {
   private isFixture(at: Vec): boolean {
     return (
       !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y)) ||
+      roomThing(this, at) ||
+      (roomBuilding(this.mapId) && animalIdAtTile(this, at) !== undefined) ||
       this.bedFaced(at)
     );
   }
@@ -4346,11 +4353,7 @@ export class FarmScene extends Phaser.Scene {
       } else if (service.kind === "cooking") {
         ref = { kind: "cooking", ...base };
         scene = "cooking";
-      } else if (
-        service.kind === "keeper" ||
-        service.kind === "coop-bench" ||
-        service.kind === "barn-bench"
-      ) {
+      } else if (service.kind === "keeper") {
         if (shut) return closed(shut);
         ref = { kind: service.kind, ...base };
         scene = service.kind;
@@ -4783,6 +4786,18 @@ export class FarmScene extends Phaser.Scene {
       walkNear(this, click);
       return this.render();
     }
+    // A heater goes down on the floor of the coop or barn (note 167).
+    const spot = this.aimTile();
+    if (heaterFloor(this, spot)) {
+      if (click && !this.inReach(click) && goUse(this, click)) {
+        this.mouseHeld = false;
+        return;
+      }
+      if (animalFaced(this, spot)) this.message = "An animal stands there.";
+      else roomAction(this, spot);
+      this.mouseHeld = false;
+      return this.render();
+    }
     if (isGuest()) return charm ? travelBy(this, charm) : this.guestUse();
     if (this.state.animals.mounted) {
       this.message = `${this.getOffHint()} to get off ${horseName(this.state)} first.`;
@@ -5053,6 +5068,10 @@ export class FarmScene extends Phaser.Scene {
       // A guest's Action opens only the screens a guest may use: the bed, the shop, the bin, the ledger.
       const at = this.aimTile();
       const kind = this.map.serviceAt(at.x, at.y)?.kind;
+      if (roomThing(this, at) || heaterFloor(this, at)) {
+        roomAction(this, at);
+        return;
+      }
       if (this.guestSharedScreen(at)) return;
       // The box won from Korvi is played, not lifted, like the one in the inn (note 157).
       if (
@@ -5272,7 +5291,7 @@ export class FarmScene extends Phaser.Scene {
     const animal = animalFaced(this, front);
     if (animal)
       return choice(
-        `Pet ${animal.name}`,
+        animal.petted ? `Look at ${animal.name}` : `Pet ${animal.name}`,
         () => {
           animalAction(this, front);
         },
@@ -5393,6 +5412,9 @@ export class FarmScene extends Phaser.Scene {
   private applyAction(intent: ActionIntent, front: Vec): void {
     switch (intent.kind) {
       case "none":
+        return;
+      case "animal-room":
+        roomAction(this, front);
         return;
       case "message":
         if (intent.cue) audio.sfx(intent.cue);

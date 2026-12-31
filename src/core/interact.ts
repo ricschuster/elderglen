@@ -1,3 +1,4 @@
+import { roomPress } from "./animal-room";
 import { LANTERN_BOX } from "./lanternbox";
 import { itemWords } from "./itemwords";
 import { roomWords } from "./hallwants";
@@ -16,7 +17,6 @@ import {
   siloBlocks,
   siloCapacity,
   toggleGate,
-  waitingGoods,
 } from "./animals";
 import { sfxForUse } from "./audio";
 import { isBomb, placeBomb, type LitBomb } from "./bombs";
@@ -377,6 +377,8 @@ export type ActionIntent =
   | { kind: "pier-keeper" }
   | { kind: "pier-float" }
   | { kind: "shrine" }
+  /** A thing in the coop or barn (note 167): the scene sends the press, so every copy of a shared game does it. */
+  | { kind: "animal-room" }
   | { kind: "mend-bridge" }
   /** Step into the fairy ring on the farm (note 113): the scene travels. */
   | { kind: "fairy-ring" }
@@ -594,12 +596,6 @@ function serviceWords(
   if (kind === "cave-dehydrator")
     return caveDehydratorDone(g) ? "Take dried goods" : "Use the dehydrator";
   if (ctx.mapId === CAVE_MAP && g.cave.fruitAt(x, y)) return "Pick fruit";
-  if (kind === "coop-bench" || kind === "barn-bench") {
-    const home = kind === "coop-bench" ? "coop" : "barn";
-    return waitingGoods(g, home).length > 0
-      ? "See what they left"
-      : "Look at the feeding bench";
-  }
   return SERVICE_WORDS[kind] ?? (furnStandStock(kind) ? "Shop" : "Look");
 }
 
@@ -684,6 +680,16 @@ function actionTarget(
     return target("Look", () =>
       open("dialogue", { name: DOORSTOP.name, text: DOORSTOP.text }),
     );
+  // The bench, the hopper, the incubator and the heater of the coop and barn (note 167).
+  const room = roomPress(
+    g,
+    map,
+    mapId,
+    x,
+    y,
+    held.kind === "item" ? held.id : undefined,
+  );
+  if (room) return target(room.words, () => ({ kind: "animal-room" }));
   const service = map.serviceAt(x, y);
   // A signpost says where the ways lead. The farm's one carries the festival notice too; a
   // signpost that is the way home from a festival keeps that job.

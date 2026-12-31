@@ -494,6 +494,8 @@ export interface AnimalsState {
   incubator: Incubator | undefined;
   /** Where a heater is placed. Optional comfort: it only removes the winter mood loss. */
   heaters: { coop: boolean; barn: boolean };
+  /** The floor tile each heater stands on (note 167). Absent, as in older saves, means `HEATER_HOME`. */
+  heaterSpots: Partial<Record<"coop" | "barn", { x: number; y: number }>>;
   /** The animal gate of each building, true when open. A new building starts shut (note 140 ruling 4). */
   gates: { coop: boolean; barn: boolean };
   animals: Animal[];
@@ -527,6 +529,7 @@ export function newAnimals(): AnimalsState {
     build: undefined,
     incubator: undefined,
     heaters: { coop: false, barn: false },
+    heaterSpots: {},
     gates: { coop: false, barn: false },
     animals: [],
     hay: 0,
@@ -540,6 +543,11 @@ export function newAnimals(): AnimalsState {
   };
 }
 
+/** A copy of a record of tiles. */
+const copySpots = <K extends string>(
+  spots: Partial<Record<K, { x: number; y: number }>>,
+): Partial<Record<K, { x: number; y: number }>> => structuredClone(spots);
+
 const clamp = (n: number, lo: number, hi: number) =>
   Math.min(Math.max(n, lo), hi);
 
@@ -552,14 +560,13 @@ export function saveAnimals(a: AnimalsState): AnimalsState {
     build: a.build ? { ...a.build } : undefined,
     incubator: a.incubator ? { ...a.incubator } : undefined,
     heaters: { ...a.heaters },
+    heaterSpots: copySpots(a.heaterSpots),
     gates: { ...a.gates },
     animals: a.animals.map((x) => ({ ...x })),
     hay: a.hay,
     silo: a.silo,
     siloDays: a.siloDays,
-    sites: Object.fromEntries(
-      Object.entries(a.sites).map(([k, v]) => [k, { ...v }]),
-    ),
+    sites: copySpots(a.sites),
     stableBuilt: a.stableBuilt,
     horse: saveHorse(a.horse),
     mounted: false,
@@ -605,6 +612,15 @@ export function loadAnimals(raw: unknown): AnimalsState {
     coop: out.coopBuilt && hs?.coop === true,
     barn: out.barnBuilt && hs?.barn === true,
   };
+  const at = r.heaterSpots as Record<string, unknown> | undefined;
+  for (const b of ["coop", "barn"] as const) {
+    const v = at?.[b] as Record<string, unknown> | undefined;
+    if (out.heaters[b] && v && isNum(v.x) && isNum(v.y))
+      out.heaterSpots[b] = {
+        x: clamp(Math.floor(v.x), 0, MAX_SITE),
+        y: clamp(Math.floor(v.y), 0, MAX_SITE),
+      };
+  }
   const inc = r.incubator as Record<string, unknown> | undefined;
   if (
     inc &&
@@ -744,10 +760,30 @@ export function heaterProblem(g: GameState, b: Building): string | undefined {
   return undefined;
 }
 
-/** Place a heater from the pack in the coop or barn. Returns false if it cannot. */
-export function placeHeater(g: GameState, b: Building): boolean {
+/** Where a heater from before note 167 stands: a corner of the smallest room. */
+export const HEATER_HOME = {
+  coop: { x: 9, y: 6 },
+  barn: { x: 15, y: 11 },
+} as const;
+
+/** The tile a building's heater stands on. */
+export const heaterSpot = (
+  a: AnimalsState,
+  b: "coop" | "barn",
+): { x: number; y: number } => a.heaterSpots[b] ?? HEATER_HOME[b];
+
+/** Place a heater from the pack in the coop or barn, on a floor tile (`animal-room.ts` judges it). False if it cannot. */
+export function placeHeater(
+  g: GameState,
+  b: Building,
+  at?: { x: number; y: number },
+): boolean {
   if (heaterProblem(g, b) !== undefined) return false;
   g.inventory.remove(COOP_HEATER, 1);
+  if (b !== "stable") {
+    if (at) g.animals.heaterSpots[b] = { x: at.x, y: at.y };
+    else delete g.animals.heaterSpots[b];
+  }
   if (b === "coop") g.animals.heaters.coop = true;
   else g.animals.heaters.barn = true;
   return true;
@@ -1398,6 +1434,39 @@ export function feedAll(
   return { fed, short };
 }
 
+/** Take up to `n` hay out of the silo into the pack. Returns how many bales came out. */
+export function takeHay(g: GameState, n: number): number {
+  const out = Math.min(n, g.animals.hay, g.inventory.room(HAY));
+  if (out <= 0 || !g.inventory.add(HAY, out)) return 0;
+  g.animals.hay -= out;
+  return out;
+}
+
+/**
+ * The farmer puts hay on the bench: one for every hungry animal that is in, first what is carried (it may have just
+ * come out of the hopper), then from the silo.
+ */
+export function layHay(
+  g: GameState,
+  b: Building,
+): { fed: number; short: number } {
+  let fed = 0;
+  let short = 0;
+  for (const a of animalsIn(g, b)) {
+    if (a.fed || a.outside) continue;
+    if (!g.inventory.remove(HAY, 1)) {
+      if (g.animals.hay <= 0) {
+        short += 1;
+        continue;
+      }
+      g.animals.hay -= 1;
+    }
+    a.fed = true;
+    fed += 1;
+  }
+  return { fed, short };
+}
+
 /** Pet an animal: friendship and mood, once a day. Returns false if already petted. */
 export function pet(g: GameState, id: number): boolean {
   const a = g.animals.animals.find((x) => x.id === id);
@@ -1460,11 +1529,20 @@ function bringIn(g: GameState, id: number): boolean {
 
 /** The goods lying at a building's feeding bench, whether their animals are in or out. */
 export const waitingGoods = (g: GameState, building: Building): string[] =>
+  waitingList(g, building).map((w) => w.item);
+
+/** The same goods with the animal each is from, in the order they lie on the bench. */
+export const waitingList = (
+  g: GameState,
+  building: Building,
+): { id: number; item: string }[] =>
   g.animals.animals
     .filter((a) => SPECIES[a.species].building === building)
     .flatMap((a) => [
-      ...(a.product ? [a.item ?? SPECIES[a.species].item] : []),
-      ...(a.bonus ? [MOONWOOL] : []),
+      ...(a.product
+        ? [{ id: a.id, item: a.item ?? SPECIES[a.species].item }]
+        : []),
+      ...(a.bonus ? [{ id: a.id, item: MOONWOOL }] : []),
     ]);
 
 /**
@@ -1527,10 +1605,10 @@ function packEgg(g: GameState, egg: string): string | undefined {
   return undefined;
 }
 
-/** Put an egg from the pack into the incubator. Returns false if it cannot. */
-export function putEgg(g: GameState, egg: string): boolean {
+/** Put an egg from the pack into the incubator, the `held` one (an id with its quality) if it is given. False if it cannot. */
+export function putEgg(g: GameState, egg: string, held?: string): boolean {
   if (incubatorProblem(g, egg) !== undefined) return false;
-  const id = packEgg(g, egg)!;
+  const id = held && g.inventory.count(held) > 0 ? held : packEgg(g, egg)!;
   g.inventory.remove(id, 1);
   g.animals.incubator = { egg, daysLeft: incubateDays(g) };
   return true;

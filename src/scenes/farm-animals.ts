@@ -48,7 +48,10 @@ import { heartAt, petNight } from "./farm-pet";
 import { audio } from "../audio/engine";
 import { animalCue } from "../core/audio";
 import { tapPick } from "../core/tapuse";
-import { GuestSession } from "../net/session";
+import { heaterBlocks } from "../core/animal-room";
+import { GuestSession, HostSession } from "../net/session";
+import { heaterFloor, roomThing } from "./farm-room";
+import { dispatch } from "./guestlive";
 import {
   askRunner,
   becomeFollower,
@@ -196,7 +199,9 @@ function solid(farm: FarmScene, h: AnimalHerd, x: number, y: number): boolean {
   if (v === undefined) {
     const m = farm.map;
     v = h.indoor
-      ? m.isBlocked(x, y) || !!m.serviceAt(x, y)
+      ? m.isBlocked(x, y) ||
+        !!m.serviceAt(x, y) ||
+        heaterBlocks(farm.state, farm.mapId, x, y)
       : x < 0 ||
         y < 0 ||
         x >= m.width ||
@@ -967,13 +972,21 @@ function strokeTarget(farm: FarmScene, front: Tile): number | undefined {
   const me = farm.hereTile();
   const plain =
     !farm.map.serviceAt(front.x, front.y) &&
-    !tapPick(farm.state, farm.map, front.x, front.y);
+    !tapPick(farm.state, farm.map, front.x, front.y) &&
+    !roomThing(farm, front) &&
+    !heaterFloor(farm, front);
   let best: { id: number; d: number; far: number } | undefined;
   for (const t of animalTiles(farm)) {
     const d = Math.max(Math.abs(t.x - front.x), Math.abs(t.y - front.y));
     const far = Math.max(Math.abs(t.x - me.x), Math.abs(t.y - me.y));
     if (far > 1 && d > 0) continue;
     if (d > 1 || (d === 1 && !plain)) continue;
+    // One that has had its fuss only opens its card (note 167): that asks for a press on the animal itself.
+    if (
+      d === 1 &&
+      farm.state.animals.animals.find((a) => a.id === t.id)?.petted
+    )
+      continue;
     if (!best || d < best.d || (d === best.d && far < best.far))
       best = { id: t.id, d, far };
   }
@@ -1051,22 +1064,20 @@ export function settleAnimal(
 }
 
 /** The heart, the sounds and the line for a pet that was taken (not the speech box: it pauses the farm). */
-function strokeDone(farm: FarmScene, id: number, first: boolean): void {
+function strokeDone(farm: FarmScene, id: number): void {
   const an = farm.state.animals.animals.find((x) => x.id === id);
   const a = farm.animalHerd?.actors.get(id);
   if (!an) return;
-  if (first) {
-    if (a) heartAt(farm, a.x, a.y - Math.min(a.sprite.height, 30));
-    audio.sfx("animal.pet");
-    farm.time.delayedCall(180, () => audio.sfx(animalCue(an.species)));
-    farm.message = `You pet ${an.name}. It looks pleased.`;
-  } else farm.message = `${an.name} has had enough fuss for today.`;
+  if (a) heartAt(farm, a.x, a.y - Math.min(a.sprite.height, 30));
+  audio.sfx("animal.pet");
+  farm.time.delayedCall(180, () => audio.sfx(animalCue(an.species)));
+  farm.message = `You pet ${an.name}. It looks pleased.`;
   settleAnimal(farm, id);
   farm.render();
 }
 
 /**
- * Action facing an animal (A4d): pet it where it stands, once a day each. A guest asks the host, which
+ * Action facing an animal (A4d): pet it where it stands, once a day each; petted already, its card opens (note 167). A guest asks the host, which
  * cannot tell where the animal stands (wandering is drawing only until A4e) and so checks only the map.
  * True when an animal took the press.
  */
@@ -1080,17 +1091,24 @@ export function animalAction(farm: FarmScene, front: Tile): boolean {
   const id = strokeTarget(farm, front);
   const an = farm.state.animals.animals.find((x) => x.id === id);
   if (id === undefined || !an) return false;
-  const first = !an.petted;
+  if (an.petted) {
+    settleAnimal(farm, id);
+    farm.open("animal-card", { id });
+    return true;
+  }
   if (farm.net instanceof GuestSession) {
     farm.net.ask({ kind: "animal-stroke", id, map: farm.mapId }, (why) => {
       if (why) {
         farm.message = why;
         farm.render();
-      } else strokeDone(farm, id, first);
+      } else strokeDone(farm, id);
     });
     return true;
   }
-  pet(farm.state, id);
-  strokeDone(farm, id, first);
+  // A host's stroke goes through the room, so the guests' copies have it too.
+  if (farm.net instanceof HostSession)
+    dispatch(farm.state, { kind: "animal-stroke", id, map: farm.mapId });
+  if (!an.petted) pet(farm.state, id);
+  strokeDone(farm, id);
   return true;
 }

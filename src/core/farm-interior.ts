@@ -218,6 +218,14 @@ export function farmFixtures(
   return [...against, ...partition];
 }
 
+/** The heater on its floor tile (note 167). */
+export const heaterPiece = (at: { x: number; y: number }): FarmPiece => ({
+  key: `${FARM_PREFIX}heater`,
+  x: at.x * TS,
+  foot: (at.y + 1) * TS,
+  flip: false,
+});
+
 /** The flat straw of a tier: texture key and top left cell. */
 export function farmStraw(
   plan: FarmPlan,

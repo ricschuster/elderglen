@@ -1,3 +1,4 @@
+import { heaterBlocks } from "./animal-room";
 import { barnBlocks, coopBlocks, siloBlocks, stableBlocks } from "./animals";
 import { HALL_ART_MAP, hallRegionStates, hallTileBlocked } from "./hall-art";
 import { isNoteStone } from "./ending";
@@ -134,6 +135,7 @@ export function tileBlockedNoHorse(
     pondBlocks(state, mapId, x, y) ||
     furnitureBlocks(state, mapId, x, y) ||
     hallBlocks(state, mapId, x, y) ||
+    heaterBlocks(state, mapId, x, y) ||
     !!state.casks.at(x, y, mapId) ||
     !!state.chests.at(mapId, x, y) ||
     !!state.placed.covering(lightMapKey(mapId), x, y) ||

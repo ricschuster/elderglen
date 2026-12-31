@@ -591,9 +591,10 @@ export class GameRoomWorld implements RoomWorld {
     return undefined;
   }
 
-  /** Furniture and decor go only in the home the sender stands in, within reach of the tile (note 110). */
+  /** Furniture and decor (and a thing in the coop or barn) go only in the home the sender stands in, within reach of the tile (note 110). */
   private homeGate(by: PlayerId, intent: Intent): string | undefined {
-    if (!HOME_PLACE_KINDS.has(intent.kind)) return undefined;
+    if (!HOME_PLACE_KINDS.has(intent.kind) && intent.kind !== "animal-room")
+      return undefined;
     const { x, y, map } = intent;
     if (typeof x !== "number" || typeof y !== "number") return undefined;
     const at = this.o.where?.(by);
