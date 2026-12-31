@@ -293,11 +293,14 @@ export function incubateDays(g: GameState): number {
     : INCUBATE_DAYS;
 }
 
+/** How many days sooner a Shepherd's sheep give wool. */
+export const SHEPHERD_DAYS_SOONER = 1;
+
 /** Fed nights between products: the Shepherd's sheep give wool a day sooner. */
 function productDays(g: GameState, a: Animal): number {
   const base = SPECIES[a.species].days;
   return a.species === "sheep" && g.skills.has("shepherd")
-    ? Math.max(1, base - 1)
+    ? Math.max(1, base - SHEPHERD_DAYS_SOONER)
     : base;
 }
 /** The eggs it takes, and the young animal each hatches. */
