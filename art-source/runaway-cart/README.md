@@ -2,14 +2,15 @@
 
 The goat and its mine cart for the second lantern box. Drawn on the shared palette, not wired
 into the game yet. The PNGs in `play/` are the source: `seed.py` made the drafts (frozen) and
-`hand.py` is the hand pass over them. Both refuse to overwrite a picture without `--force`.
+`hand.py` is the hand pass over them. Both refuse to overwrite a picture without `--force`. Never force
+them: a later review changed the PNGs themselves (tumble, look, hay, fast and fall).
 
 Review pictures: `python3 art-source/runaway-cart/review.py` writes `cart-goat-sheet.png` and
 `cart-goat-moves.gif` to `art-source/build/review/`.
 
 ## The anchor
 
-Every picture except the wheel is a 64 x 56 frame with one shared anchor, **(32, 52)**: the cart's
+Every picture except the wheels is a 64 x 56 frame with one shared anchor, **(32, 52)**: the cart's
 bottom centre on the rail (the first row below the picture). Draw them all at the same spot and
 swap them freely. Tilt and squash about the anchor, with goat, cart and wheels together.
 
@@ -21,6 +22,7 @@ Draw order: `cart-back`, goat, `cart-front`, the two wheels.
 | --- | --- | --- |
 | `cart-back`, `cart-front` | 64 x 56 | still; the tub is 32 wide, its rim 19 above the rail |
 | `wheel-0` to `-3` | 11 x 11 | loop while rolling, one step per 2 pixels of road; backwards is 3 to 0 |
+| `wheel-fast-0`, `-1` | 11 x 11 | blurred spokes, loop, about 50 ms each, from 3 pixels of road a frame (at 60 frames a second, so 180 pixels a second) |
 | `cart-crash` | 64 x 56 | still, upside down with a wheel off; replaces cart and wheels |
 | `goat-ride-0`, `-1` | 64 x 56 | loop, about 240 ms each |
 | `goat-crouch` | 64 x 56 | optional, one short beat at the take-off; the jump must not wait for it |
@@ -34,11 +36,13 @@ Draw order: `cart-back`, goat, `cart-front`, the two wheels.
 | `goat-look-0`, `-1` | 64 x 56 | 0 held, 1 (a blink) for about 160 ms |
 | `goat-hay-0` to `-2` | 64 x 56 | 0 head down in the hay, 1 a mouthful, 2 chewing; about 300 ms each |
 
-The wheel's anchor is its centre pixel, (5, 5). In the cart's frame the wheels' centres are at
+The wheel's anchor is its centre pixel, (5, 5), for `wheel-fast-` too. To stop the two sets flickering
+at the limit, go back to `wheel-0` to `-3` only below about 2.7 pixels a frame. In the cart's frame the wheels' centres are at
 (24, 46) and (40, 46), so their top left corners are at (19, 41) and (35, 41).
 
-Without the cart (tumble, look, hay) the anchor is the ground under the goat. The hay itself is
-not in `goat-hay-0`: draw it in front of the lowered head.
+Without the cart (tumble, look, hay) the anchor is the ground under the goat. The mouthful and the dark
+hollow in the heap behind the head are part of all three `goat-hay-` pictures, so use them only between
+`hay-wagon-back` and `hay-wagon-front`, at the place given below.
 
 ## The track and the things on it (`things/`)
 
@@ -136,7 +140,7 @@ The signal post and the wagon stand on the line: their last row is the one just 
 | `straw-0` to `-2` | 49 x 32 | (24, 31) | once, 90 ms each, from the wagon's (74, 22) |
 
 In the wagon the goat's anchor, (32, 52) in its own frame, goes on the wagon's pixel (44, 43). The front
-heap then hides the muzzle of `goat-hay-0`.
+heap then hides the lower end of the mouthful in `goat-hay-0`; the head stays clear of it.
 
 ## The scenery (`scenery/`)
 
