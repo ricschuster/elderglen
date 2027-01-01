@@ -105,3 +105,18 @@ can use is shared first, then the inn, prize, achievements, wiki and guide). Eac
 | Safe | All checks pass, The Lamplighter still passes its own, and a playtest script covers the new box |
 
 What only the owner can confirm: how it feels under the thumb, and whether it is fun. That is asked for at the end of each stage.
+
+## First fresh player (2027-01-01, prototype with three rides)
+
+An AI player that had read nothing. It pressed the button through a script, so it says nothing about feel. It got to ride 2.
+
+| Found | What we do |
+| --- | --- |
+| "Go on" after a finished ride started that ride again | Bug, to fix: the run moves on as soon as a ride is finished |
+| "Lives 0" while still playing looks dead; 4 lives lost after starting with 3 | To fix: three lives are three tries, and none left is the end |
+| What carrots and pies give was only clear from How to play | To fix: say it on the picture at the first catch |
+| It never used speed on purpose, and fell often at ride 2's first wide gap | To fix: an easy wide gap with a road underneath teaches it first; a fall just short says so |
+| The life lost is written over the hint | To fix in the finished screen |
+| Gap marks and carrots are close in colour | To check with the finished art |
+| Long and much alike in ride 1, same backdrop in ride 2 | Scenery of its own for each ride; more variety in the rides |
+| Losing all lives means ride 1 again | Stays: the owner's ruling (Stardew) |
