@@ -1,6 +1,6 @@
 # 170 Art for hats, shirts and trousers
 
-Status: settled by the owner 2027-01-01, shirts, trousers, skirts and four hats drawn and in the game; the other hats wait for the owner's choice of size. Goes with note 169, which makes each piece a backpack item.
+Status: settled by the owner 2027-01-01, shirts, trousers, skirts and four hats drawn and in the game; the other hats are being drawn at size B. Goes with note 169, which makes each piece a backpack item.
 
 ## Rulings
 
@@ -53,5 +53,5 @@ Wiring, anchors and the work estimate: `art-source/README.md`, `art-source/peopl
 - **In the game:** a piece with its own picture is drawn with it, worn and as an icon, on the farmer, other players, the mirror, the Pack,
   the dresser and tool swings (`src/core/wearpic.ts`, `src/scenes/art-hats.ts`). A hat without one keeps the shared shape. A dye shows
   the same colour everywhere. A new piece needs only its picture: `python3 scripts/art/export_glimpse.py wear`.
-- **Open:** the owner's choice of hat size (`hat-sizes.png`: A to D, for each hat or one for all), then 54 more hats and the ribbon shape.
+- **Hat size, settled by the owner 2027-01-01: B, "a little smaller", for all hats** (`hat-sizes.png`). The first four are in the game at B.
 - **Left:** a tool swing in the Rose Vest shows rose sleeves; villagers' parade hats and the summit story's hats are still the shared shape.
