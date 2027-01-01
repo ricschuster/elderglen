@@ -570,8 +570,14 @@ export class SocialScene extends Phaser.Scene {
       }
       add(this.add.text(x, y + 4, `${heartsText}: ${l.place}`, TEXT.body));
       this.detail.push(
-        button(this, x + 330, y, 108, 32, `Replay (${i + 1})`, () =>
-          this.replay(l.id),
+        button(
+          this,
+          LIST_X + LIST_W - 124,
+          y,
+          108,
+          32,
+          `Replay (${i + 1})`,
+          () => this.replay(l.id),
         ),
       );
     });
