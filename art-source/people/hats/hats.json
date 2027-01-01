@@ -3,10 +3,13 @@
   "views": ["down", "right", "up"],
   "anchor": [4, 10],
   "brim": {
+    "brass-bow": 0,
     "elderfruit-circlet": 0,
+    "harvest-crown": 0,
     "lantern-hood": 12,
     "linen-bonnet": 12,
     "mine-mouth-hood": 12,
+    "parade-ribbon": 0,
     "seed-wreath": 0,
     "summit-crown": 0,
     "sun-bonnet": 12,
