@@ -6,6 +6,7 @@ import {
   cartAngle,
   crash,
   finishRide,
+  lineY,
   newCart,
   newRun,
   slopeUnder,
@@ -289,6 +290,20 @@ describe("the rides", () => {
           marks[i]! - marks[i - 1]!,
           `${name} at ${marks[i - 1]}`,
         ).toBeLessThanOrEqual(3 * tuning.cruise + 1);
+    }
+  });
+
+  it("hangs no carrot in the rails", () => {
+    for (const { name, road: lines } of rides) {
+      const ride = buildRide(lines, tuning);
+      const sunk = ride.carrots.flatMap((c) =>
+        ride.track
+          .filter((p) => c.x >= p.x0 && c.x <= p.x1)
+          .map((p) => c.y - lineY(p, c.x))
+          .filter((above) => above > -0.9 && above < 0.25)
+          .map((above) => `${c.x.toFixed(1)}: ${above.toFixed(2)}`),
+      );
+      expect(sunk, name).toEqual([]);
     }
   });
 

@@ -28,7 +28,7 @@
     "lives": 3,
     "easyLives": 5,
     "easyPace": 0.85,
-    "carrotsForLife": 50,
+    "carrotsForLife": 100,
     "piesForLife": 2
   },
   "rides": [

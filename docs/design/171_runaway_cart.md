@@ -40,7 +40,7 @@ Six rides of about 60 to 75 seconds, so a clean run takes 6 to 8 minutes. Each h
 | 6 | The Last Mile | Out of the mountain at sunset, with some of everything |
 | Hidden | The Root Cellar | Takes the place of ride 3 when both pies of rides 1 and 2 were caught. Easy and full of carrots |
 
-- **Carrots.** Fifty give one more life.
+- **Carrots.** A hundred give one more life. With fifty, a clean run of three rides ended with seven lives (2027-01-01).
 - **Signal posts.** Two on each ride. A crash goes back to the last one passed.
 - **Lives.** 3 to start, and filled up to at least 3 after each ride. The easier setting has 5, a slower cart and wider
   landings, and wins the same prize.

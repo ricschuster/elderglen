@@ -141,7 +141,8 @@ function fly(
  *   not move on, so the words after it are the harder way underneath
  * - `^f8@2.5`, `^d8:2@3` a shelf hung that far above, laid like bell track but
  *   always there. `=f8@2` hangs bell track the same way
- * - `c5@0.6` a line of 5 carrots, 0.6 above the height here
+ * - `c5@0.6` a line of 5 carrots, 0.6 above the height here. The line follows the
+ *   track it starts over, up and down hill
  * - `a7` carrots along a held jump taken here at speed 7, `t7` along a tap.
  *   `a7@-1` takes off 1 tile back
  * - `P4` a pie 4 up, `P4@2` the same 2 tiles on
@@ -159,6 +160,7 @@ export function buildRide(lines: string[], t: Tuning): Ride {
     arcs: [],
     buckets: [],
   };
+  const rows: { from: number; count: number }[] = [];
   let x = 0;
   let y = 0;
   const add = (list: Item[], ix: number, iy: number) =>
@@ -188,10 +190,11 @@ export function buildRide(lines: string[], t: Tuning): Ride {
       }
     } else if (kind === "g") x += n;
     else if (kind === "s") y += n;
-    else if (kind === "c")
+    else if (kind === "c") {
+      rows.push({ from: ride.carrots.length, count: n });
       for (let i = 0; i < n; i++)
         add(ride.carrots, x + i * CARROT_SPACING, y + Number(at ?? 0.6));
-    else if (kind === "a" || kind === "t") {
+    } else if (kind === "a" || kind === "t") {
       const x0 = x + Number(at ?? 0);
       ride.arcs.push({ x: x0, speed: n, held: kind === "a" });
       const arc = { vy: jumpSpeed(t), holdLeft: t.holdTime };
@@ -216,8 +219,33 @@ export function buildRide(lines: string[], t: Tuning): Ride {
   for (const line of lines) line.trim().split(/\s+/).forEach(word);
   ride.finish = x;
   word(`f${RUN_OUT}`);
+  for (const row of rows)
+    follow(ride.track, ride.carrots.slice(row.from, row.from + row.count));
   index(ride);
   return ride;
+}
+
+/** Keeps a line of carrots as high over the track as its first one is. */
+function follow(track: Piece[], row: Item[]): void {
+  let rail: number | undefined;
+  let above = 0;
+  for (const c of row) {
+    const here = track
+      .filter((p) => c.x >= p.x0 && c.x <= p.x1)
+      .map((p) => lineY(p, c.x));
+    if (rail === undefined) {
+      const under = here.filter((h) => h < c.y);
+      if (!under.length) return;
+      rail = Math.max(...under);
+      above = c.y - rail;
+    } else {
+      const last = rail;
+      const near = here.filter((h) => Math.abs(h - last) < 1.5);
+      near.sort((a, b) => Math.abs(a - last) - Math.abs(b - last));
+      rail = near[0] ?? last; // over a gap the line goes on level
+    }
+    c.y = rail + above;
+  }
 }
 
 function index(ride: Ride): void {
