@@ -97,6 +97,17 @@ try {
   await airborne(touch, "touch hops");
   await touch.context().close();
 
+  // Closing the page in the air counts as the fall.
+  p = await open();
+  await press(p, "Start");
+  await press(p, "Go");
+  await p.keyboard.down("Space");
+  await until(p, "!s.grounded", 3000);
+  await p.reload();
+  await p.waitForFunction(() => window.cartState);
+  await press(p, /Go on/);
+  check("leaving in the air costs a life", (await state(p)).lives === 2);
+
   // A crash after a post goes back to it.
   p = await open();
   await press(p, "Start");
@@ -124,8 +135,16 @@ try {
   check("save: goes on at the post", resumed.post === 0 && resumed.lives === 2);
   await press(p, "Go");
   await drive(p, { clock: 8 });
-  await until(p, "s.page === 'over'");
-  check("lives gone: over card", true);
+  await until(
+    p,
+    "((window.least = Math.min(window.least ?? 9, s.lives)), s.page === 'over')",
+  );
+  const end = await state(p);
+  check("lives gone: over card on the third crash", end.crashes === 2);
+  check(
+    "lives: the count never shows 0",
+    (await p.evaluate(() => window.least)) === 1,
+  );
   await p.waitForTimeout(700);
   await press(p, /Start over/);
   const again = await state(p);
@@ -173,7 +192,7 @@ try {
     }
     // The evening comes on along the last ride.
     if (ride === 5) await machine((await state(p)).finish * 0.6, "lastmile");
-    await drive(p, { clock: 10 });
+    await drive(p, { clock: 25 });
     await until(p, "s.page !== 'game'", 90000);
     const s = await state(p);
     check(
@@ -183,7 +202,11 @@ try {
     );
     await p.waitForTimeout(700);
     if (ride < 5) {
-      await press(p, "Next ride");
+      if (ride === 0) {
+        // A finished ride stays finished, even from the title.
+        await press(p, "Back to the title");
+        await press(p, "Go on: The Long Drop");
+      } else await press(p, "Next ride");
       check(`ride ${ride + 2} begins`, (await state(p)).ride === ride + 1);
     }
   }
@@ -213,7 +236,7 @@ try {
   await until(p, "s.x >= 128");
   await p.waitForTimeout(300);
   await shot(p, "cellar");
-  await drive(p, { clock: 10 });
+  await drive(p, { clock: 25 });
   await until(p, "s.page !== 'game'", 60000);
   check("cellar: finished", (await state(p)).page === "tally");
 

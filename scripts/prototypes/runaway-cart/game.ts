@@ -4,46 +4,34 @@
 import { FONT_URL } from "virtual:cart-font";
 import content from "../../../src/content/runaway-cart.json";
 import {
-  STEP,
-  buildRide,
-  crash,
-  finishRide,
-  lastRide,
-  newCart,
-  newRun,
-  readRun,
-  rideNow,
-  stepCart,
-  take,
   CELLAR_PLACE,
-  timeScale,
+  buildRide,
   cartAngle,
-  type Cart,
-  type CartEvent,
-  type Ride,
-  type RideData,
-  type Run,
+  rideNow,
   type Tuning,
 } from "../../../src/core/runawaycart";
+import {
+  CART_RIDES,
+  CartGame,
+  newCartSave,
+  type CartGameEvent,
+} from "../../../src/core/cartgame";
+import {
+  keepCartGame,
+  loadCartBox,
+  saveCartBox,
+  type CartBox,
+} from "../../../src/core/cartbox";
 import { solve, type Jump } from "../../../tests/runawayCartBot";
 import { H, TILE, W, draw, follow, newShow, type Show } from "./art";
 
 const { rules } = content;
-const rides = content.rides as RideData[];
-const cellar = content.cellar as RideData;
 /** Every ride there is, as Debug lists them: the six of a run, then the hidden one. */
-const every = [...rides, cellar];
+const every = CART_RIDES;
+const rides = every.slice(0, rules.rides);
+const cellar = every[rules.rides]!;
 const HIDDEN = rides.length;
 const tuning: Tuning = { ...content.tuning };
-const HINTS = [
-  "Tap to hop. Hold to jump higher.",
-  "The faster you go, the further you jump.",
-  "Ride the wheel. Jump off where you want to go.",
-  "Hop into a bell to move the track.",
-  "This track sinks. Keep moving.",
-  "Everything at once. You know how.",
-  "Nobody is looking. Eat!",
-];
 const HOW_TO = [
   "The goat ate the brake rope. The cart does not stop.",
   "One button: tap to hop, hold to jump higher.",
@@ -55,7 +43,6 @@ const HOW_TO = [
 ];
 const SAVE = "runawaycart.";
 const CARD_GUARD = 600;
-const CRASH_WAIT = 1.1;
 
 type Page =
   | "title"
@@ -68,161 +55,134 @@ type Page =
   | "won"
   | "debug";
 
-interface Story {
-  /** The ride of each life lost. */
-  lost: number[];
-  pies: number;
-  time: number;
-  reached: number;
-}
-
-interface Saved {
-  run: Run;
-  story: Story;
-  post: number;
-}
-
 // ---------------------------------------------------------------- Saved
 
 // Storage can be refused for a page opened from disk.
-function load(key: string): string | null {
+function loadBox(): CartBox {
   try {
-    return localStorage.getItem(SAVE + key);
+    return loadCartBox(
+      JSON.parse(localStorage.getItem(SAVE + "box") ?? "null"),
+    );
   } catch {
-    return null;
+    return loadCartBox(null);
   }
 }
-function store(key: string, value: string): void {
+function storeBox(): void {
   try {
-    localStorage.setItem(SAVE + key, value);
+    localStorage.setItem(
+      SAVE + "box",
+      JSON.stringify(saveCartBox(box) ?? null),
+    );
   } catch {
     // Nothing is kept then.
   }
 }
 
-function loadSaved(): Saved | null {
-  try {
-    const s = JSON.parse(load("run") ?? "null") as Saved | null;
-    const run = readRun(s?.run, rules);
-    return run && s?.story ? { ...s, run } : null;
-  } catch {
-    return null;
-  }
-}
-
 // ---------------------------------------------------------------- State
 
-let saved = loadSaved();
-let easy = load("easy") === "1";
+const box = loadBox();
+const savedRun = () => (box.easy ? box.easier : box.standard);
 let page: Page = "title";
 let since = 0;
 let debug = false;
 let cannotLose = false;
-let run: Run = newRun(rules, easy);
-let story: Story = { lost: [], pies: 0, time: 0, reached: 1 };
-let ride: Ride = buildRide(rides[0]!.road, tuning);
-let cart: Cart = newCart(ride, tuning);
-let show: Show = newShow(cart);
-let post = -1;
-/** What this ride has given, for the tally. */
-let tally = { carrots: 0, pies: 0, lost: 0 };
-let finished = 0;
-let life = { delta: 0, age: 9 };
+let game = new CartGame(newCartSave(box.easy), tuning);
+let show: Show = newShow(game.cart);
 let pressed = false;
 const held = new Set<string>();
-let spare = 0;
 // For the browser check: a rider that presses by itself, a faster clock and a stop.
-let auto: Jump[] | null = null;
 let autoOn = false;
-let autoNext = 0;
-let release = 0;
-let steps = 0;
+let auto: Jump[] | null = null;
 let clock = 1;
 let stopAt = Infinity;
 let crashes = 0;
 
 function keep(): void {
   if (debug) return;
-  saved = readRun(run, rules) ? { run, story, post } : null;
-  store("run", JSON.stringify(saved));
+  keepCartGame(box, game);
+  storeBox();
 }
 
 // ---------------------------------------------------------------- Playing
 
-/** Stands the cart at the start or a post, ready to roll. */
-function place(at: number): void {
-  post = at;
-  cart = newCart(ride, tuning, at);
-  show = newShow(cart);
+/** A fresh picture for a cart that stands at the start or a post. */
+function reset(): void {
+  show = newShow(game.cart);
   held.clear();
   pressed = false;
-  spare = 0;
-  if (autoOn) plan();
+  game.stopAt = stopAt;
+  game.cannotLose = debug && cannotLose;
+  plan();
 }
 
+/** The rider for the browser check. */
 function plan(): void {
-  const world = { ride, tuning, easy: run.easy, post };
+  game.pilot = null;
+  auto = null;
+  if (!autoOn) return;
+  const { ride, post } = game;
+  const world = { ride, tuning, easy: game.run.easy, post };
   auto = solve({ ...world, bells: "ring" }).jumps ?? solve(world).jumps ?? null;
-  autoNext = 0;
-  release = 0;
-  steps = 0;
+  if (!auto) return;
+  const jumps = auto;
+  let next = 0;
+  let release = 0;
+  let steps = 0;
+  game.pilot = (cart) => {
+    const j = jumps[next];
+    const down = !!j && cart.x >= j.x - 1e-9;
+    if (down) {
+      release = steps + j!.hold;
+      next++;
+    }
+    return { held: steps++ < release, pressed: down };
+  };
 }
 
-/** The ride the run is on now. */
-const current = () => rideNow(run, rules, rides, cellar);
-const hint = () => HINTS[every.indexOf(current())] ?? "";
-
-function loadRide(from = -1): void {
-  ride = buildRide(current().road, tuning);
-  tally = { carrots: 0, pies: 0, lost: 0 };
-  finished = 0;
-  life = { delta: 0, age: 9 };
-  place(Math.min(from, ride.posts.length - 1));
+function setGame(next: CartGame): void {
+  game = next;
+  reset();
 }
 
 function startRun(): void {
   debug = false;
-  run = newRun(rules, easy);
-  story = { lost: [], pies: 0, time: 0, reached: 1 };
-  loadRide();
+  setGame(new CartGame(newCartSave(box.easy), tuning));
+  box.seen = true;
   keep();
   go("intro");
 }
 
 function continueRun(): void {
+  const saved = savedRun();
   if (!saved) return startRun();
   debug = false;
-  ({ run, story } = saved);
-  run.easy = easy;
-  loadRide(saved.post);
+  setGame(new CartGame(saved, tuning));
   go("intro");
 }
 
 /** A debug ride: any ride from any post, nothing saved. */
 function jumpTo(at: number, from = -1): void {
   debug = true;
-  run = newRun(rules, easy);
   const which = (at + every.length) % every.length;
-  run.ride = which === HIDDEN ? CELLAR_PLACE : which;
+  const save = newCartSave(box.easy);
+  save.ride = which === HIDDEN ? CELLAR_PLACE : which;
   // The hidden ride comes with the pies that open it.
-  if (which === HIDDEN) run.taken = ["0:p:0", "0:p:1", "1:p:0", "1:p:1"];
-  story = { lost: [], pies: 0, time: 0, reached: run.ride + 1 };
-  loadRide(from);
+  if (which === HIDDEN) save.taken = ["0:p:0", "0:p:1", "1:p:0", "1:p:1"];
+  save.post = from;
+  setGame(new CartGame(save, tuning));
   go("intro");
 }
 
+const rideListed = () => every.findIndex((r) => r.name === game.rideName);
 /** Goes to the ride `by` places on in the Debug list. */
-const hopRide = (by: number) => jumpTo(every.indexOf(current()) + by);
+const hopRide = (by: number) => jumpTo(rideListed() + by);
 
 function nextRide(): void {
-  finishRide(run, rules);
-  story.reached = Math.max(story.reached, run.ride + 1);
-  loadRide();
+  game.next();
+  reset();
   keep();
   go("intro");
 }
-
-const gainLife = () => (life = { delta: 1, age: 0 });
 
 function spray(
   n: number,
@@ -247,6 +207,7 @@ function spray(
 }
 
 function wreck(): void {
+  const { cart } = game;
   crashes += 1;
   const y = Math.max(cart.y, show.bottom + 1);
   show.wreck = {
@@ -261,72 +222,32 @@ function wreck(): void {
     goatVy: 11,
   };
   show.shake = 0.6;
-  if (debug && cannotLose) return;
-  crash(run);
-  story.lost.push(every.indexOf(current()));
-  tally.lost += 1;
-  life = { delta: -1, age: 0 };
-  keep();
 }
 
-function happened(e: CartEvent): void {
+function happened(e: CartGameEvent): void {
+  const { cart } = game;
   if (e.type === "land") {
     show.squash = e.how === "hard" ? 1 : 0.5;
     if (e.how === "hard") {
       show.shake = 0.5;
       spray(10, cart.x, cart.y, "#b9a58c", -2, 3, 3);
     } else show.cheer = 0.7;
-  } else if (e.type === "carrot") {
-    const before = run.carrots;
-    if (take(run, rules, "carrot", e.id)) gainLife();
-    if (run.carrots !== before) tally.carrots += 1;
   } else if (e.type === "pie") {
-    const key = `${run.ride}:p:${e.id}`;
-    if (!run.taken.includes(key)) {
-      tally.pies += 1;
-      story.pies += 1;
-      show.cheer = 1;
-      spray(12, cart.x, cart.y + 1, "#ffe08a", 2, 4);
-    }
-    if (take(run, rules, "pie", e.id)) gainLife();
+    show.cheer = 1;
+    spray(12, cart.x, cart.y + 1, "#ffe08a", 2, 4);
   } else if (e.type === "bell") show.rung.set(e.id, 0);
-  else if (e.type === "post") {
-    post = e.id;
-    show.flipped.set(e.id, 0);
-    keep();
-  } else if (e.type === "finish") finished = 1e-6;
+  else if (e.type === "post") show.flipped.set(e.id, 0);
   else if (e.type === "crash") wreck();
-}
-
-function step(): void {
-  let down = pressed;
-  let hold = held.size > 0 || pressed;
-  pressed = false;
-  if (auto) {
-    const j = auto[autoNext];
-    if (j && cart.x >= j.x - 1e-9) {
-      release = steps + j.hold;
-      down = true;
-      autoNext++;
-    }
-    hold = steps < release;
-    steps++;
-  }
-  for (const e of stepCart(
-    ride,
-    cart,
-    { held: hold, pressed: down },
-    tuning,
-    run.easy,
-  ))
-    happened(e);
+  else if (e.type === "restart") reset();
+  else if (e.type === "save") keep();
+  else if (e.type === "ridedone") go("tally");
+  else if (e.type === "over" || e.type === "won") go(e.type);
 }
 
 /** One frame of the ride. `dt` is real time. */
 function tick(dt: number): void {
-  if (cart.x >= stopAt) return;
+  if (game.cart.x >= game.stopAt) return;
   const scaled = dt * clock;
-  life.age += scaled;
   const w = show.wreck;
   if (w) {
     w.age += scaled;
@@ -336,38 +257,18 @@ function tick(dt: number): void {
     w.goatX += w.goatVx * scaled;
     w.goatVy -= 22 * scaled;
     w.goatY += w.goatVy * scaled;
-    animate(scaled);
-    if (w.age < CRASH_WAIT) return;
-    if (run.lives === 0) return go("over");
-    return place(post);
   }
-  if (!finished) story.time += scaled;
-  spare += scaled * timeScale(run, rules);
-  // The last ride ends in the hay wagon.
-  if (lastRide(run, rules) && cart.x >= ride.finish + 2) {
-    spare = 0;
-    cart.vx = 0;
-    show.cheer = 1;
-  }
-  while (spare >= STEP && !show.wreck && cart.x < stopAt) {
-    spare -= STEP;
-    step();
-  }
+  const down = pressed;
+  pressed = false;
+  for (const e of game.tick(scaled, held.size > 0, down)) happened(e);
   animate(scaled);
+  const { cart, ride } = game;
+  // The last ride ends in the hay wagon.
+  if (game.lastRide && cart.x >= ride.finish + 2) show.cheer = 1;
   if (cart.grounded && !show.wreck && cart.vx > 8) {
     const s = Math.tan(cartAngle(ride, cart));
     if (s < -0.1 && Math.random() < scaled * 40)
       spray(1, cart.x - 0.4, cart.y + 0.1, "#ffd25a", -4, 3);
-  }
-  if (finished && (finished += scaled) > 1.2) {
-    if (!lastRide(run, rules)) go("tally");
-    else {
-      if (!debug) {
-        saved = null;
-        store("run", "null");
-      }
-      go("won");
-    }
   }
 }
 
@@ -386,6 +287,7 @@ function animate(dt: number): void {
   }
   show.bits = show.bits.filter((b) => b.age < b.life);
   if (show.wreck) return;
+  const { cart, ride } = game;
   show.wheel += (cart.vx * dt) / 0.28;
   const angle = cartAngle(ride, cart);
   show.angle += (angle - show.angle) * (1 - Math.exp(-dt * 20));
@@ -423,11 +325,10 @@ function open(title: string, lines: string[], choices: Choice[]): void {
 }
 
 const easyChoice = (): Choice => [
-  `Easier setting: ${easy ? "on" : "off"}`,
+  `Easier setting: ${box.easy ? "on" : "off"}`,
   () => {
-    easy = !easy;
-    store("easy", easy ? "1" : "0");
-    run.easy = easy;
+    box.easy = !box.easy;
+    storeBox();
     go(page);
   },
 ];
@@ -436,20 +337,23 @@ const clockText = (s: number) =>
   `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 function summary(): string[] {
-  const where = [...new Set(story.lost)].map(
-    (r) => `${every[r]!.name}: ${story.lost.filter((x) => x === r).length}`,
+  const where = [...new Set(game.lost)].map(
+    (r) => `${every[r]!.name}: ${game.lost.filter((x) => x === r).length}`,
   );
   return [
-    `Rides reached: ${story.reached} of ${rides.length}`,
-    `Lives lost: ${story.lost.length}${where.length ? ` (${where.join(", ")})` : ""}`,
-    `Pies: ${story.pies} of ${rides.length * rules.piesForLife}`,
-    `Time: ${clockText(story.time)}. ${run.easy ? "Easier" : "Standard"} setting.${debug ? " Debug run." : ""}`,
+    `Rides reached: ${Math.min(game.run.ride + 1, rides.length)} of ${rides.length}`,
+    `Lives lost: ${game.lost.length}${where.length ? ` (${where.join(", ")})` : ""}`,
+    `Pies: ${game.pies} of ${rides.length * rules.piesForLife}`,
+    `Time: ${clockText(game.time)}. ${game.run.easy ? "Easier" : "Standard"} setting.${debug ? " Debug run." : ""}`,
   ];
 }
 
 function go(next: Page): void {
   if (next !== page) since = performance.now();
+  // Going to the title from a ride is leaving the box.
+  if (next === "title" && (page === "game" || page === "paused")) leave();
   page = next;
+  if (next === "game") game.go();
   held.clear();
   pressed = false;
   byId("pause").hidden = page !== "game";
@@ -457,12 +361,10 @@ function go(next: Page): void {
   const back: Choice = ["Back to the title", () => go("title")];
   if (page === "game") card.hidden = true;
   else if (page === "title") {
+    const saved = savedRun();
     const choices: Choice[] = saved
       ? [
-          [
-            `Go on: ${rideNow(saved.run, rules, rides, cellar).name}`,
-            continueRun,
-          ],
+          [`Go on: ${rideNow(saved, rules, rides, cellar).name}`, continueRun],
           ["Start over", startRun],
         ]
       : [["Start", startRun]];
@@ -480,13 +382,13 @@ function go(next: Page): void {
     open("How to play", HOW_TO, [["Back", () => go("title")]]);
   else if (page === "intro")
     open(
-      current().name,
+      game.rideName,
       [
-        `Ride ${run.ride + 1} of ${rides.length}`,
-        ...(current() === cellar
+        `Ride ${game.rideAt + 1} of ${rides.length}`,
+        ...(game.isCellar
           ? ["All four pies! The cart turns off down a secret hatch."]
           : []),
-        hint(),
+        game.hint,
       ],
       [["Go", () => go("game")], back],
     );
@@ -497,22 +399,22 @@ function go(next: Page): void {
       [
         ["Go on", () => go("game")],
         ["Start over", () => (debug ? hopRide(0) : startRun())],
-        easyChoice(),
         ["Debug", debugCard],
         back,
       ],
     );
-  else if (page === "tally")
+  else if (page === "tally") {
+    const { carrots, pies, piesThere, lost } = game.tally;
     open(
-      `${current().name}: done`,
+      `${game.rideName}: done`,
       [
-        `Carrots: ${tally.carrots}`,
-        `Pies: ${tally.pies} of ${ride.pies.length}`,
-        `Lives lost: ${tally.lost}`,
+        `Carrots: ${carrots}`,
+        `Pies: ${pies} of ${piesThere}`,
+        `Lives lost: ${lost}`,
       ],
       [["Next ride", nextRide], back],
     );
-  else if (page === "over")
+  } else if (page === "over")
     open(
       "No lives left",
       ["The goat is fine. It wants another go.", ...summary()],
@@ -548,6 +450,7 @@ function debugCard(): void {
   ] as const) {
     const b = button(label, () => {
       cannotLose = safe;
+      game.cannotLose = debug && safe;
       debugCard();
     });
     if (cannotLose === safe) b.className = "on";
@@ -591,8 +494,8 @@ function sliders(): void {
     input.oninput = () => {
       tuning[key] = Number(input.value);
       name.textContent = `${key} ${+tuning[key].toFixed(3)}`;
-      ride = buildRide(current().road, tuning);
-      place(Math.min(post, ride.posts.length - 1));
+      game.rebuild();
+      reset();
     };
     input.onchange = () => input.blur();
     label.append(name, input);
@@ -601,6 +504,13 @@ function sliders(): void {
 }
 
 // ---------------------------------------------------------------- Input
+
+function leave(): void {
+  for (const e of game.leave()) if (e.type === "save") keep();
+}
+addEventListener("pagehide", () => {
+  if (page === "game" || page === "paused") leave();
+});
 
 function back(): void {
   if (page === "game") go("paused");
@@ -715,22 +625,22 @@ function text(
 function hud(): void {
   words.getContext("2d")!.clearRect(0, 0, words.width, words.height);
   if (page === "title" || page === "howto" || page === "debug") return;
+  const { ride, cart, post, lifeChange } = game;
   ctx.fillStyle = "#0b0f1fb0";
   ctx.fillRect(0, 0, W, 18);
   // Lives, carrots, the two pies.
   text("Lives", 5, 13);
-  text(String(run.lives), 34, 13, 16, "#ff8f8f");
+  text(String(game.lives), 34, 13, 16, "#ff8f8f");
   ctx.fillStyle = "#ff8a1f";
   ctx.beginPath();
   ctx.moveTo(56, 5);
   ctx.lineTo(64, 5);
   ctx.lineTo(59, 15);
   ctx.fill();
-  text(`${run.carrots}/${rules.carrotsForLife}`, 68, 13);
+  text(`${game.run.carrots}/${rules.carrotsForLife}`, 68, 13);
   text("Pies", 112, 13);
   ride.pies.forEach((p, i) => {
-    const got = run.taken.includes(`${run.ride}:p:${p.id}`);
-    ctx.fillStyle = got ? "#f2b95c" : "#3a4270";
+    ctx.fillStyle = game.gone("pie", p.id) ? "#f2b95c" : "#3a4270";
     ctx.beginPath();
     ctx.ellipse(141 + i * 15, 11, 6, 5, 0, Math.PI, 0);
     ctx.fill();
@@ -751,17 +661,19 @@ function hud(): void {
   });
   ctx.fillStyle = "#fff";
   ctx.fillRect(at(cart.x) - 2, 6, 5, 7);
-  if (life.age < 1.5 && life.delta)
+  const { delta, age } = lifeChange;
+  // Below the line, so neither hides the other.
+  if (age < 1.5 && delta)
     text(
-      life.delta > 0 ? "+1 life" : "-1 life",
+      `${delta > 0 ? "+" : ""}${delta} ${Math.abs(delta) === 1 ? "life" : "lives"}`,
       W / 2,
-      60 - life.age * 10,
+      76 - age * 10,
       28,
-      life.delta > 0 ? "#7dff9a" : "#ff7b7b",
+      delta > 0 ? "#7dff9a" : "#ff7b7b",
       "center",
     );
-  if (page === "game" && cart.x < 12 && post < 0)
-    text(hint(), W / 2, 34, 14, "#ffe9a8", "center");
+  if (page === "game" && game.message)
+    text(game.message, W / 2, 34, 14, "#ffe9a8", "center");
   if (debug) text("Debug", 5, H - 5, 12, "#ffd25a");
 }
 
@@ -786,15 +698,15 @@ function frame(now: number): void {
   lastTime = now;
   readPad();
   if (page === "game") tick(dt);
+  const { ride, cart } = game;
   draw(ctx, show, {
     ride,
     cart,
-    gone: (kind, id) => run.taken.includes(`${run.ride}:${kind[0]}:${id}`),
-    last: lastRide(run, rules),
-    sunset:
-      current().time === "sunset"
-        ? Math.min(1, Math.max(0, cart.x / ride.finish))
-        : undefined,
+    gone: (kind, id) => game.gone(kind, id),
+    last: game.lastRide,
+    sunset: game.sunset
+      ? Math.min(1, Math.max(0, cart.x / ride.finish))
+      : undefined,
   });
   hud();
   requestAnimationFrame(frame);
@@ -819,43 +731,47 @@ async function start(): Promise<void> {
 
   // For the browser check.
   Object.assign(window, {
-    cartState: () => ({
-      page,
-      debug,
-      ride: run.ride,
-      name: current().name,
-      x: cart.x,
-      y: cart.y,
-      speed: cart.vx,
-      grounded: cart.grounded,
-      jumping: held.size > 0,
-      finish: ride.finish,
-      lives: run.lives,
-      carrots: run.carrots,
-      pies: story.pies,
-      post,
-      bells: [...cart.bells],
-      bellX: ride.bells[0]?.x,
-      pieX: ride.pies[0]?.x,
-      wheelX: ride.wheels[0]?.x0,
-      chainX: ride.track.find((p) => p.chain !== undefined)?.x0,
-      crashes,
-      wrecked: !!show.wreck,
-      /** The cart's place in the picture, in picture pixels. */
-      screen: {
-        x: (cart.x - show.left) * TILE,
-        y: H - (cart.y - show.bottom) * TILE,
-      },
-      auto: auto?.length ?? null,
-    }),
+    cartState: () => {
+      const { run, ride, cart } = game;
+      return {
+        page,
+        debug,
+        ride: game.rideAt,
+        name: game.rideName,
+        x: cart.x,
+        y: cart.y,
+        speed: cart.vx,
+        grounded: cart.grounded,
+        jumping: held.size > 0,
+        finish: ride.finish,
+        lives: game.lives,
+        carrots: run.carrots,
+        pies: game.pies,
+        post: game.post,
+        message: game.message,
+        bells: [...cart.bells],
+        bellX: ride.bells[0]?.x,
+        pieX: ride.pies[0]?.x,
+        wheelX: ride.wheels[0]?.x0,
+        chainX: ride.track.find((p) => p.chain !== undefined)?.x0,
+        crashes,
+        wrecked: !!show.wreck,
+        /** The cart's place in the picture, in picture pixels. */
+        screen: {
+          x: (cart.x - show.left) * TILE,
+          y: H - (cart.y - show.bottom) * TILE,
+        },
+        auto: auto?.length ?? null,
+      };
+    },
     /** Ride by itself, at a faster clock, stopping at a place. */
     cartDrive: (o: { auto?: boolean; clock?: number; stopAt?: number }) => {
       if (o.clock !== undefined) clock = o.clock;
       stopAt = o.stopAt ?? Infinity;
+      game.stopAt = stopAt;
       if (o.auto !== undefined) {
         autoOn = o.auto;
-        if (autoOn) plan();
-        else auto = null;
+        plan();
       }
     },
   });
