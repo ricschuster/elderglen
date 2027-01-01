@@ -187,6 +187,22 @@ export function takeOff(
   return slot === "boots" ? eq.removeBoots(inv) : eq.remove(inv, slot);
 }
 
+/**
+ * The pack slot where `item`, just off the farmer, now lies, so it can be in the hand: `from` when the swap left it
+ * there, else a slot that did not hold it `before`. Undefined when the pack has not changed, as for a guest.
+ */
+export function handSlot(
+  inv: Inventory,
+  before: readonly (string | undefined)[],
+  item: string,
+  from?: number,
+): number | undefined {
+  if (from !== undefined && inv.slot(from)?.id === item) return from;
+  for (let i = 0; i < inv.size; i++)
+    if (before[i] !== item && inv.slot(i)?.id === item) return i;
+  return undefined;
+}
+
 /** What the trash target did with a stack. */
 export type TrashResult =
   | { kind: "trashed"; id: string; count: number }
