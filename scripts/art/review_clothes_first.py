@@ -75,7 +75,7 @@ def figure(body, d=0, f=0, hat=None, colour=None, shirt=None, trousers=None, col
             n = (np.array(hat_img)[4 + ey:, 4 + ex:20 + ex, 3] > 0).sum(1)
             brim = META["brim"].get(hat)
             last = np.nonzero(n == n.max())[0][-1] if brim is None else y - 4 + brim
-            img[:last + 1] = 0
+            img[:max(0, last + 1)] = 0
             if hat in META["tuck"]:
                 lo, hi = (c - META["anchor"][0] for c in META["tuck"][hat])
                 img[np.nonzero(n)[0][-1] + 1:] = 0

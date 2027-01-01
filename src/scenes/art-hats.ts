@@ -14,7 +14,7 @@ import {
 } from "../core/body";
 import { hatById } from "../core/hats";
 import { dyeSharedHat, hatPlace, hatTrim } from "../core/wearpic";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { isGiftRibbon } from "./art-ribbons";
 import { type WholeCell, wholeCell } from "./art-sheets";
 
 /** The body cell, as in `art-body.ts`, which imports this file. */
@@ -31,15 +31,19 @@ export interface HatDrawn {
   tint: number;
 }
 
+/** The picture a hat is worn with: the heart ribbons all share the Parade Ribbon's, each in its colour. */
+const pictureId = (id: string) => (isGiftRibbon(id) ? "parade-ribbon" : id);
+
 /** A hat's own cell for a direction. Left is the side view mirrored, unless the hat has a left view. */
 function ownCell(
   scene: Phaser.Scene,
   id: string,
   dir: BodyDir,
 ): { cell: WholeCell; flip: boolean } | undefined {
-  const cell = wholeCell(scene, `hat-${id}-${dir}`);
+  const name = `hat-${pictureId(id)}`;
+  const cell = wholeCell(scene, `${name}-${dir}`);
   if (cell || dir !== "left") return cell && { cell, flip: false };
-  const side = wholeCell(scene, `hat-${id}-right`);
+  const side = wholeCell(scene, `${name}-right`);
   return side && { cell: side, flip: true };
 }
 
@@ -55,8 +59,6 @@ export function wornHat(
   const { key, flip } = sheetCell({ dir, frame, name: "" }, "hat", body);
   const tint = parseInt(colour.slice(1), 16);
   if (id === undefined) return { key, flip, tint };
-  if (isGiftRibbon(id))
-    return { key: ribbonHatKey(scene, id, colour, key), flip, tint: WHITE };
   const own = ownCell(scene, id, dir);
   if (own)
     return {
@@ -150,7 +152,7 @@ export function drawHatForTrim(
   }
   drawCell(ctx, own.cell, at.x, at.y);
   ctx.restore();
-  return hatTrim(fit, id, body, frame);
+  return hatTrim(fit, pictureId(id), body, frame);
 }
 
 /** A piece's own 16 by 16 icon in a colour, if it has one. */
