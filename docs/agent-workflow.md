@@ -58,6 +58,9 @@ says a shape pass follows, so it does not polish pixels itself.
 - **One deliverable per brief** (2027-01-01, 22 of 25 agents ended over 100k). A check script, the
   fixes it leads to and the picture sheets are three packages. An agent starts at about 33k, so
   about 67k is left for the work.
+- **Report the sizes.** Each handoff carries the last line of `python3 scripts/agent-sizes.py`, and
+  the next session sizes its packages by it. In the session of 2027-01-01 the largest agents mostly had
+  the broadest briefs. It is guidance (owner): nothing stops an agent.
 - **No new work for a running agent.** Changed inputs, such as new pictures to check, go to a
   fresh agent or the coordinator.
 - **Keep briefs' reading narrow:** name note sections and line ranges, not whole notes. Long
