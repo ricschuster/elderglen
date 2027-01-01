@@ -11,14 +11,13 @@ import {
   wearNow,
 } from "../core/debugedit";
 import { gearLines } from "../core/equipment";
-import { hatById } from "../core/hats";
 import { canHaveQuality } from "../core/hasquality";
 import { STACK_SIZE } from "../core/inventory";
 import { allItems, itemById, ITEM_GROUPS, type ItemDef } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
 import type { GameState } from "../core/save";
-import { hatCell, playerBody } from "./art-body";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { playerBody } from "./art-body";
+import { wornHat } from "./art-hats";
 import { wornShape } from "./pack-worn";
 import { CellGrid, DETAIL_W, DETAIL_X, detailPanel } from "./item-grid";
 import { button, inset, INK, TEXT } from "./ui-kit";
@@ -45,20 +44,13 @@ function wearPicture(
 ) {
   const colour = Phaser.Display.Color.HexStringToColor(e.color).color;
   if (e.kind !== "hat") return wornShape(scene, e.kind, x, y, colour);
-  const cell = hatCell("down", 0, playerBody());
-  const ribbon = isGiftRibbon(e.id);
+  const h = wornHat(scene, e.id, e.color, playerBody(), "down", 0);
   return scene.add
-    .image(
-      x,
-      y,
-      ribbon
-        ? ribbonHatKey(scene, e.id, hatById(e.id)!.color, cell.key)
-        : cell.key,
-    )
+    .image(x, y, h.key, "__BASE")
     .setOrigin(0.5, at)
-    .setFlipX(cell.flip)
+    .setFlipX(h.flip)
     .setScale(4)
-    .setTint(ribbon ? 0xffffff : colour);
+    .setTint(h.tint);
 }
 
 /** What the Items page remembers while the menu is up and between openings. */

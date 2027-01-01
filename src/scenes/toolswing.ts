@@ -30,6 +30,7 @@ import {
   PLAYER_ORIGIN_Y,
   playerBody,
   playerHair,
+  playerShirtLayer,
   playerLook,
 } from "./art-body";
 import { liftFigure } from "./depth";
@@ -227,10 +228,10 @@ export class ToolSwing {
 
   /** The shirt's top row in the idle cell: where the arms hang from on this body. */
   private shoulderRow(facing: BodyDir): number {
-    const id = `${playerBody()}:${facing}`;
+    const id = `${playerBody()}:${playerShirtLayer()}:${facing}`;
     const known = this.rows.get(id);
     if (known !== undefined) return known;
-    const d = this.layer("shirt", facing);
+    const d = this.layer(playerShirtLayer(), facing);
     let i = 3;
     while (i < d.length && d[i] === 0) i += 4;
     const row = i < d.length ? Math.floor(i / 4 / BODY_W) : GROUND_TOP;
@@ -250,7 +251,7 @@ export class ToolSwing {
     top: number,
     sides: readonly ("left" | "right")[],
   ): void {
-    const raw = this.layer("shirt", facing);
+    const raw = this.layer(playerShirtLayer(), facing);
     const sum = (i: number) => raw[i]! + raw[i + 1]! + raw[i + 2]!;
     let dark = Infinity;
     for (let i = 0; i < raw.length; i += 4)
@@ -267,6 +268,10 @@ export class ToolSwing {
     const cloth = lookTones(look.shirt, undefined);
     const skin = tones(lookTones(look.skin, "s"));
     const shirt = tones(cloth);
+    // A piece's trims keep their drawn colours, and go with the sleeve they are on.
+    if (playerShirtLayer() !== "shirt")
+      for (let i = 0; i < raw.length; i += 4)
+        if (raw[i + 3]) shirt.push([...raw.slice(i, i + 3)].join());
     const of = (x: number, y: number, list: string[]) => {
       const i = at(x, y);
       return d[i + 3]! > 0 && list.includes([...d.slice(i, i + 3)].join());
@@ -330,7 +335,7 @@ export class ToolSwing {
   /** Where the two arms hang from, in cell columns: the left or near one first. */
   private shoulders(facing: BodyDir, top: number): [number, number] {
     if (facing === "left" || facing === "right") return [6, 9];
-    const d = this.layer("shirt", facing);
+    const d = this.layer(playerShirtLayer(), facing);
     const row = [...Array(BODY_W).keys()].filter(
       (x) => d[((top + 2) * BODY_W + x) * 4 + 3]! > 0,
     );
@@ -339,7 +344,7 @@ export class ToolSwing {
 
   /** The first row under the shirt's chest, and the first under its whole length (a skirt's hem). */
   private belt(facing: BodyDir, top: number): { waist: number; hem: number } {
-    const d = this.layer("shirt", facing);
+    const d = this.layer(playerShirtLayer(), facing);
     const mid = (y: number) => d[(y * BODY_W + 8) * 4 + 3]! > 0;
     let waist = top + 2;
     while (waist < top + 7 && mid(waist)) waist++;

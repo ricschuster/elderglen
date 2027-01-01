@@ -49,7 +49,9 @@ import { paintPeople, PLAYER_LOOK, type PersonLook } from "./art-people";
 import type { PlayerLook } from "../core/look";
 import { parseBodyId } from "../core/body";
 import { paintBody, paintPlayerBody, paintVillagers } from "./art-body";
-import { dressedLook } from "../core/look";
+import { type DressedLook, dressedLook, wornColour } from "../core/look";
+import type { BodyDir } from "../core/body";
+import { type HatDrawn, wornHat } from "./art-hats";
 import { playerLook } from "../core/mirror";
 import type { Players } from "../core/players";
 import { isWearItem, type Wardrobe } from "../core/hats";
@@ -694,37 +696,31 @@ export function personLookOf(look: PlayerLook): PersonLook {
 export function paintLook(
   scene: Phaser.Scene,
   playerKey: string,
-  look: PlayerLook,
-  hatted = false,
+  look: DressedLook,
+  hat: string | boolean = false,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintPlayerBody(
-    scene,
-    playerKey,
-    body,
-    personLookOf(look),
-    look.hairStyle,
-    hatted,
-  );
+  paintPlayerBody(scene, playerKey, body, personLookOf(look), look.hairStyle, {
+    hat,
+    ...look.cut,
+  });
 }
 
-/** A farmer's figure into a texture of its own: the mirror's preview and the other players. */
+/**
+ * A farmer's figure into a texture of its own: the mirror's preview and the other players. `hat` is the
+ * id of the hat that goes on it, so the hair is trimmed to that hat.
+ */
 export function paintFigure(
   scene: Phaser.Scene,
   key: string,
-  look: PlayerLook,
-  hatted = false,
+  look: DressedLook,
+  hat: string | boolean = false,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintBody(
-    scene,
-    key,
-    body,
-    personLookOf(look),
-    look.hairStyle,
-    undefined,
-    hatted,
-  );
+  paintBody(scene, key, body, personLookOf(look), look.hairStyle, undefined, {
+    hat,
+    ...look.cut,
+  });
 }
 
 /** Another player's figure, with their own face and clothes (note 158). Returns its texture key. */
@@ -735,14 +731,32 @@ export function paintOther(
 ): string {
   const key = `player-other-${id}`;
   const look = playerLook(state, id);
+  const wardrobe = state.players.has(id)
+    ? state.players.get(id).wardrobe
+    : undefined;
   paintFigure(
     scene,
     key,
-    state.players.has(id)
-      ? dressedLook(look, state.players.get(id).wardrobe)
-      : look,
+    wardrobe ? dressedLook(look, wardrobe) : look,
+    wardrobe?.worn,
   );
   return key;
+}
+
+/** The hat to draw over `paintOther`'s figure, undefined when that player wears none. */
+export function otherHat(
+  scene: Phaser.Scene,
+  state: { look: PlayerLook; players: Players },
+  id: string,
+  dir: BodyDir = "down",
+  frame = 0,
+): HatDrawn | undefined {
+  if (!state.players.has(id)) return undefined;
+  const { wardrobe } = state.players.get(id);
+  const colour = wornColour(wardrobe, "hat");
+  if (!colour) return undefined;
+  const { body } = playerLook(state, id);
+  return wornHat(scene, wardrobe.worn, colour, body, dir, frame);
 }
 
 /** Paint the player of a running game, worn clothes included. Cheap when nothing changed. */
@@ -754,7 +768,7 @@ export function paintPlayer(
     scene,
     PLAYER_KEY,
     dressedLook(playerLook(state, state.players.localId), state.wardrobe),
-    state.wardrobe.worn !== undefined,
+    state.wardrobe.worn,
   );
 }
 

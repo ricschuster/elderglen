@@ -5,10 +5,10 @@
 import type Phaser from "phaser";
 import type { PieceKind } from "../core/clothes";
 import { DEFAULT_LOOK, tintHex, type PlayerLook } from "../core/look";
-import { hatById, wearDef, wearParts } from "../core/hats";
+import { wearDef, wearParts } from "../core/hats";
 import { paintFigure, setWearIcons } from "./art";
-import { BODY_H, BODY_W, hatCell, playerBody } from "./art-body";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { BODY_H, BODY_W, playerBody } from "./art-body";
+import { clothIconKey, wornHat } from "./art-hats";
 
 export interface Picture {
   key: string;
@@ -56,27 +56,25 @@ function bounds(w: number, h: number, on: (i: number) => boolean) {
     : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
 }
 
-/** The hat sheet cell to draw for a hat, facing the viewer: a gift ribbon has its own colours. */
+/** The picture to draw over a figure for a hat, facing the viewer. */
 export function hatSheet(
   scene: Phaser.Scene,
   id: string,
   colour: string,
   body: string,
 ): { key: string; tint: number } {
-  const cell = hatCell("down", 0, body as PlayerLook["body"]).key;
-  const def = hatById(id);
-  return def && isGiftRibbon(id)
-    ? { key: ribbonHatKey(scene, id, def.color, cell), tint: 0xffffff }
-    : { key: cell, tint: parseInt(colour.slice(1), 16) };
+  return wornHat(scene, id, colour, body as PlayerLook["body"], "down", 0);
 }
 
-/** A hat alone, cut to its own box. */
+/** A hat alone: its own icon, or the worn picture cut to its own box. */
 export function hatPicture(
   scene: Phaser.Scene,
   id: string,
   colour: string,
   body: string,
 ): Picture {
+  const icon = clothIconKey(scene, "hat", id, colour);
+  if (icon) return { key: icon, frame: "__BASE", tint: 0xffffff };
   const { key, tint } = hatSheet(scene, id, colour, body);
   const texture = scene.textures.get(key);
   if (!texture.has(FRAME)) {
@@ -93,7 +91,7 @@ export function hatPicture(
 }
 
 /**
- * A shirt or a pair of trousers alone: the pixels of the standing figure that change with its
+ * A shirt or a pair of trousers alone: the icon of the piece `id`, or for one without an icon the pixels of the standing figure that change with its
  * colour, with the dark outline next to them.
  */
 export function garmentPicture(
@@ -101,12 +99,15 @@ export function garmentPicture(
   kind: PieceKind,
   colour: string,
   look: PlayerLook,
+  id?: string,
 ): Picture {
+  const icon = id && clothIconKey(scene, "wear", id, colour);
+  if (icon) return { key: icon, frame: "__BASE", tint: 0xffffff };
   const key = `garment-${kind}-${colour}-${look.body}`;
   const picture = { key, frame: FRAME, tint: 0xffffff };
   if (scene.textures.exists(key)) return picture;
   const paint = (temp: string, c: string) => {
-    paintFigure(scene, temp, { ...look, [kind]: c });
+    paintFigure(scene, temp, { ...look, cut: undefined, [kind]: c });
     return pixels(scene, temp, BODY_W, BODY_H);
   };
   const a = paint("garment-a", colour);
@@ -174,7 +175,7 @@ function wearIconKey(scene: Phaser.Scene, item: string): string | undefined {
   const p =
     kind === "hat"
       ? hatPicture(scene, id, colour, body)
-      : garmentPicture(scene, kind, colour, { ...DEFAULT_LOOK, body });
+      : garmentPicture(scene, kind, colour, { ...DEFAULT_LOOK, body }, id);
   const frame = scene.textures.getFrame(p.key, p.frame);
   const tex = scene.textures.createCanvas(key, 16, 16);
   if (!frame || !tex) return undefined;

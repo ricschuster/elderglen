@@ -8,8 +8,8 @@ import { hatById } from "../core/hats";
 import { dressedLook, wornColour } from "../core/look";
 import type { GameState } from "../core/save";
 import { personLookOf } from "./art";
-import { hatCell, paintBody, PLAYER_ORIGIN_Y } from "./art-body";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { paintBody, PLAYER_ORIGIN_Y } from "./art-body";
+import { wornHat } from "./art-hats";
 import { tipOn } from "./marks";
 import { icon, INK, TEXT } from "./ui-kit";
 
@@ -31,7 +31,7 @@ export function saveFigure(
     personLookOf(look),
     look.hairStyle,
     key,
-    g.wardrobe.worn !== undefined,
+    { hat: g.wardrobe.worn, ...look.cut },
   );
   scene.add
     .image(x, footY, key)
@@ -39,21 +39,14 @@ export function saveFigure(
     .setScale(scale);
   const hat = g.wardrobe.worn ? hatById(g.wardrobe.worn) : undefined;
   if (!hat) return;
-  const cell = hatCell("down", 0, look.body);
-  const ribbon = isGiftRibbon(hat.id);
-  const tint = Phaser.Display.Color.HexStringToColor(
-    wornColour(g.wardrobe, "hat") ?? "#ffffff",
-  ).color;
+  const colour = wornColour(g.wardrobe, "hat") ?? hat.color;
+  const h = wornHat(scene, hat.id, colour, look.body, "down", 0);
   scene.add
-    .image(
-      x,
-      footY,
-      ribbon ? ribbonHatKey(scene, hat.id, hat.color, cell.key) : cell.key,
-    )
+    .image(x, footY, h.key, "__BASE")
     .setOrigin(0.5, PLAYER_ORIGIN_Y)
     .setScale(scale)
-    .setFlipX(cell.flip)
-    .setTint(ribbon ? 0xffffff : tint);
+    .setFlipX(h.flip)
+    .setTint(h.tint);
 }
 
 /**

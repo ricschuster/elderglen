@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-human-m-wear-apron-skirt-down-0",
+    "people-human-m-wear-apron-skirt-down-1",
+    "people-human-m-wear-apron-skirt-down-2",
+    "people-human-m-wear-apron-skirt-down-3",
+    "people-human-m-wear-apron-skirt-right-0",
+    "people-human-m-wear-apron-skirt-right-1",
+    "people-human-m-wear-apron-skirt-right-2",
+    "people-human-m-wear-apron-skirt-right-3",
+    "people-human-m-wear-apron-skirt-up-0",
+    "people-human-m-wear-apron-skirt-up-1",
+    "people-human-m-wear-apron-skirt-up-2",
+    "people-human-m-wear-apron-skirt-up-3"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

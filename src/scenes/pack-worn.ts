@@ -1,6 +1,5 @@
 import Phaser from "phaser";
 import type { PieceKind } from "../core/clothes";
-import { bodyFrame } from "../core/body";
 import { bootsById, ringById } from "../core/equipment";
 import { hatById, wearName } from "../core/hats";
 import { wornColour } from "../core/look";
@@ -8,7 +7,7 @@ import { WORN_PLACES, type WornKey } from "../core/wornslots";
 import type { GameState } from "../core/save";
 import { wearInReach } from "../core/wear";
 import { hatCell, playerBody, PLAYER_ORIGIN_Y } from "./art-body";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { wornHat } from "./art-hats";
 import { paintPlayer } from "./art";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { itemIcon } from "./ui-items";
@@ -150,12 +149,9 @@ export class WornPanel {
     return `${slotName}: nothing`;
   }
 
-  /** The colour of the hat, shirt or trousers in a slot, dye included. */
-  private colour(key: "hat" | PieceKind): number | undefined {
-    const hex =
-      wornColour(this.state.wardrobe, key) ??
-      (key === "hat" ? undefined : this.state.look[key]);
-    return hex ? Phaser.Display.Color.HexStringToColor(hex).color : undefined;
+  /** The colour of the shirt or trousers the farmer has on when a slot is empty. */
+  private everyday(key: PieceKind): number {
+    return Phaser.Display.Color.HexStringToColor(this.state.look[key]).color;
   }
 
   /** A slot's shape: faint when empty, else in its colour with a dark edge. */
@@ -197,15 +193,13 @@ export class WornPanel {
             .rectangle(cx, cy, SIZE + 2, SIZE + 2)
             .setStrokeStyle(4, COLOR.gold),
         );
-      if (key === "hat" || key === "shirt" || key === "pants") {
-        this.shape(key, cx, cy, this.colour(key));
-        if (key === "hat" && this.hatWaiting) this.invite(cx, cy);
-        continue;
-      }
       const id = this.wornId(key);
       const icon = id ? itemIcon(this.scene, cx, cy, id, 36) : undefined;
       if (icon) this.drawn.push(icon);
+      else if (key === "shirt" || key === "pants")
+        this.shape(key, cx, cy, this.everyday(key));
       else this.shape(key, cx, cy, id ? INK : undefined);
+      if (key === "hat" && this.hatWaiting) this.invite(cx, cy);
     }
     this.drawHat();
   }
@@ -216,16 +210,8 @@ export class WornPanel {
     const def = id ? hatById(id) : undefined;
     this.hat.setVisible(def !== undefined);
     if (!def) return;
-    const f = bodyFrame("down", false, 0, false);
-    const cell = hatCell(f.dir, 0, playerBody());
-    const ribbon = isGiftRibbon(def.id);
-    this.hat
-      .setTexture(
-        ribbon
-          ? ribbonHatKey(this.scene, def.id, def.color, cell.key)
-          : cell.key,
-      )
-      .setFlipX(cell.flip)
-      .setTint(ribbon ? 0xffffff : this.colour("hat")!);
+    const colour = wornColour(this.state.wardrobe, "hat")!;
+    const h = wornHat(this.scene, def.id, colour, playerBody(), "down", 0);
+    this.hat.setTexture(h.key, "__BASE").setFlipX(h.flip).setTint(h.tint);
   }
 }

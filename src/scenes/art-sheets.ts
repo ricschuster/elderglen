@@ -35,6 +35,7 @@ const pngs = {
       "!/art/people/*/*-hair-*",
       "!/art/people/*/*-acc-*",
       "!/art/people/*/*-outfit-*",
+      "!/art/people/*/*-wear-*",
     ],
     {
       query: "?url",
@@ -55,6 +56,7 @@ const names = {
       "!/art/people/*/*-hair-*",
       "!/art/people/*/*-acc-*",
       "!/art/people/*/*-outfit-*",
+      "!/art/people/*/*-wear-*",
     ],
     {
       import: "default",
@@ -72,6 +74,7 @@ const lazyPeoplePngs = import.meta.glob<string>(
     "/art/people/*/*-hair-*.png",
     "/art/people/*/*-acc-*.png",
     "/art/people/*/*-outfit-*.png",
+    "/art/people/*/*-wear-*.png",
   ],
   { query: "?url", import: "default" },
 );
@@ -80,6 +83,7 @@ const lazyPeopleNames = import.meta.glob<unknown>(
     "/art/people/*/*-hair-*.json",
     "/art/people/*/*-acc-*.json",
     "/art/people/*/*-outfit-*.json",
+    "/art/people/*/*-wear-*.json",
   ],
   { import: "default" },
 );
@@ -189,6 +193,39 @@ export function artSheets(): Sheet[] {
   return sheets;
 }
 
+/** True when a body has a sheet for a layer that is loaded on demand. */
+export const hasLayer = (body: string, layer: string): boolean =>
+  `/art/people/${body}/people-${body}-${layer}.png` in lazyPeoplePngs;
+
+/** Sheets kept whole (note 170): a game shows few of their cells, and those are cut and coloured on first use. */
+const WHOLE = new Set(["people-hats", "items-clothes"]);
+const wholeCells = new Map<
+  string,
+  { sheet: string; i: number; file: NameFile }
+>();
+
+/** A cell of a whole sheet: the picture, the cell's box in it, and the sheet's name file. */
+export interface WholeCell {
+  name: string;
+  image: CanvasImageSource;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  file: NameFile;
+}
+
+export function wholeCell(
+  scene: Phaser.Scene,
+  name: string,
+): WholeCell | undefined {
+  const at = wholeCells.get(name);
+  if (!at) return undefined;
+  const { file, i, sheet } = at;
+  const image = scene.textures.get(sheet).getSourceImage() as HTMLImageElement;
+  return { name, image, ...cellRect(i, file.cell, image.width), file };
+}
+
 /** The loader key of a sheet's picture. */
 export const sheetTextureKey = (s: Sheet) => `art-sheet-${s.name}`;
 
@@ -215,6 +252,12 @@ export function registerSheets(scene: Phaser.Scene, sheets: Sheet[]): void {
     if (problems.length > 0) {
       for (const p of problems) console.warn(`art: ${p}`);
       textures.remove(loaded);
+      continue;
+    }
+    if (WHOLE.has(s.name)) {
+      s.file.names.forEach((name, i) =>
+        wholeCells.set(name, { sheet: loaded, i, file: s.file }),
+      );
       continue;
     }
     s.file.names.forEach((key, i) => {

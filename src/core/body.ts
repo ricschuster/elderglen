@@ -120,6 +120,14 @@ const rgb = (hex: string): [number, number, number] => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 
+/** How a hat with its own picture trims the hair (note 170), in the cell's rows and columns. */
+export interface HairTrim {
+  /** The last row without hair, where that is not the hat's lowest row at full width. */
+  brim?: number;
+  /** A hat that wraps the head: hair shows only between these columns, and none below the hat. */
+  tuck?: [number, number];
+}
+
 /**
  * Take off the hair a hat would cover or let through (note 150): every hair pixel from the top of
  * the cell down to the hat's brim, its lowest row at full width. Hair below the brim stays. Both
@@ -129,18 +137,28 @@ export function hairUnderHat(
   hair: Uint8ClampedArray,
   hat: Uint8ClampedArray,
   width: number,
+  trim: HairTrim = {},
 ): void {
   let brim = -1;
   let widest = 1;
+  let last = -1;
   for (let y = 0; y * width * 4 < hat.length; y++) {
     let n = 0;
     for (let x = 0; x < width; x++) if (hat[(y * width + x) * 4 + 3]) n++;
+    if (n) last = y;
     if (n >= widest) {
       widest = n;
       brim = y;
     }
   }
-  hair.fill(0, 0, (brim + 1) * width * 4);
+  brim = trim.brim ?? brim;
+  hair.fill(0, 0, Math.max(0, brim + 1) * width * 4);
+  if (!trim.tuck) return;
+  const [lo, hi] = trim.tuck;
+  for (let i = 0; i < hair.length; i += 4) {
+    const x = (i / 4) % width;
+    if (x < lo || x > hi || i >= (last + 1) * width * 4) hair.fill(0, i, i + 4);
+  }
 }
 
 /**

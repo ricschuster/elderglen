@@ -460,7 +460,7 @@ import {
 } from "../core/furniture";
 import { hatById, HAT_HOW } from "../core/hats";
 import { wornColour } from "../core/look";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { wornHat } from "./art-hats";
 import { greenhouseHolds } from "../core/greenhouse";
 import { isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
@@ -469,6 +469,7 @@ import {
   iconKey,
   lightStillKey,
   paintPlayer,
+  otherHat,
   paintOther,
   TOOL_ICONS,
   toolTierKey,
@@ -795,7 +796,6 @@ export class FarmScene extends Phaser.Scene {
   /** What the light map texture holds, so `drawGlow` refills it only on a change. */
   private readonly lightRedraw = new LightRedraw();
   private labelView = "";
-  private hatTint = { id: "", color: 0 };
   labelTags: {
     /** Whether anything is there now; a tag over empty ground stays off (note 148). */
     there?: () => boolean;
@@ -1231,6 +1231,7 @@ export class FarmScene extends Phaser.Scene {
           (o) => this.uiCamera.ignore(o),
           () => this.map,
           (id) => paintOther(this, this.state, id),
+          (id, dir, frame) => otherHat(this, this.state, id, dir, frame),
         )
       : undefined;
     if (this.net instanceof GuestSession) {
@@ -4030,33 +4031,26 @@ export class FarmScene extends Phaser.Scene {
     if (at >= 0) this.select(at);
   }
 
-  /** The worn hat, as a placeholder block on top of the player sprite. */
+  /** The worn hat, over the player sprite. */
   private drawHat(): void {
     const worn = this.state.wardrobe.worn;
     const def = worn ? hatById(worn) : undefined;
     this.hat.setVisible(def !== undefined);
     if (!def) return;
     const f = bodyFrame(this.facing, false, 0, false);
-    const cell = hatCell(
+    const h = wornHat(
+      this,
+      def.id,
+      wornColour(this.state.wardrobe, "hat")!,
+      playerBody(),
       f.dir,
       Number(this.bodyName.split("-")[1] ?? 0),
-      playerBody(),
     );
-    // A gift ribbon is the straw hat with its band recoloured, so it takes no tint.
-    const ribbon = isGiftRibbon(def.id);
-    const key = ribbon
-      ? ribbonHatKey(this, def.id, def.color, cell.key)
-      : cell.key;
-    if (this.hat.frame.texture.key !== key) this.hat.setTexture(key);
-    this.hat.setFlipX(cell.flip);
-    const colour = wornColour(this.state.wardrobe, "hat")!;
-    if (this.hatTint.id !== colour)
-      this.hatTint = {
-        id: colour,
-        color: Phaser.Display.Color.HexStringToColor(colour).color,
-      };
+    if (this.hat.frame.texture.key !== h.key)
+      this.hat.setTexture(h.key, "__BASE");
     this.hat
-      .setTint(ribbon ? 0xffffff : this.hatTint.color)
+      .setFlipX(h.flip)
+      .setTint(h.tint)
       .setPosition(this.player.x, this.player.y);
   }
 

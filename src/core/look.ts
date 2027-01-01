@@ -310,10 +310,30 @@ export function wornColour(
   return (kind === "hat" ? hatById(id) : pieceById(kind, id))?.color;
 }
 
+/** A look to paint, with the ids of the shirt and trousers that are on: each may have its own cut (note 170). */
+export interface DressedLook extends PlayerLook {
+  cut?: { shirt?: string; pants?: string };
+}
+
+/** The same look with one shirt or pair of trousers on, in a colour: to try a piece. */
+export function tryOn(
+  look: DressedLook,
+  kind: PieceKind,
+  id: string,
+  colour: string,
+): DressedLook {
+  return { ...look, [kind]: colour, cut: { ...look.cut, [kind]: id } };
+}
+
 /** The look to paint: a worn shirt or trousers replaces the creator's colour (note 146 G32). */
-export function dressedLook(look: PlayerLook, wardrobe: Wardrobe): PlayerLook {
+export function dressedLook(look: PlayerLook, wardrobe: Wardrobe): DressedLook {
+  const shirt = wardrobe.wornOf("shirt");
+  const pants = wardrobe.wornOf("pants");
   return {
     ...look,
+    ...(shirt || pants
+      ? { cut: { ...(shirt && { shirt }), ...(pants && { pants }) } }
+      : {}),
     shirt: wornColour(wardrobe, "shirt") ?? look.shirt,
     pants: wornColour(wardrobe, "pants") ?? look.pants,
   };

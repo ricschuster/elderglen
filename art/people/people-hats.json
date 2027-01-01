@@ -1,0 +1,42 @@
+{
+  "cell": [24, 28],
+  "names": [
+    "hat-jesters-cap-down",
+    "hat-jesters-cap-right",
+    "hat-jesters-cap-up",
+    "hat-lantern-hood-down",
+    "hat-lantern-hood-right",
+    "hat-lantern-hood-up",
+    "hat-tailored-tricorn-down",
+    "hat-tailored-tricorn-right",
+    "hat-tailored-tricorn-up",
+    "hat-wide-leather-hat-down",
+    "hat-wide-leather-hat-right",
+    "hat-wide-leather-hat-up"
+  ],
+  "ramp": "c",
+  "tones": ["#470a27", "#6b0f2b", "#941b2f", "#bd2d32", "#e0604c", "#f7a17c"],
+  "fit": {
+    "anchor": [4, 10],
+    "brim": {
+      "lantern-hood": 12
+    },
+    "tuck": {
+      "lantern-hood": [5, 18]
+    },
+    "head_top": {
+      "dwarf-f": 9,
+      "dwarf-m": 9,
+      "elf-f": 3,
+      "elf-m": 3,
+      "halfling-child-f": 14,
+      "halfling-child-m": 14,
+      "halfling-f": 9,
+      "halfling-m": 9,
+      "human-f": 6,
+      "human-m": 6,
+      "wizard-f": 6,
+      "wizard-m": 6
+    }
+  }
+}

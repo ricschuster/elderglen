@@ -378,7 +378,7 @@ export class TailorScene extends Phaser.Scene {
     const picture =
       kind === "hat"
         ? hatPicture(this, id, paint, look.body)
-        : garmentPicture(this, kind, paint, look);
+        : garmentPicture(this, kind, paint, look, id);
     return pictureImage(this, x, y, picture, box);
   }
 

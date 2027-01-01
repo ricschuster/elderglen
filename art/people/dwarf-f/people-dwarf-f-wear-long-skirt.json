@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-dwarf-f-wear-long-skirt-down-0",
+    "people-dwarf-f-wear-long-skirt-down-1",
+    "people-dwarf-f-wear-long-skirt-down-2",
+    "people-dwarf-f-wear-long-skirt-down-3",
+    "people-dwarf-f-wear-long-skirt-right-0",
+    "people-dwarf-f-wear-long-skirt-right-1",
+    "people-dwarf-f-wear-long-skirt-right-2",
+    "people-dwarf-f-wear-long-skirt-right-3",
+    "people-dwarf-f-wear-long-skirt-up-0",
+    "people-dwarf-f-wear-long-skirt-up-1",
+    "people-dwarf-f-wear-long-skirt-up-2",
+    "people-dwarf-f-wear-long-skirt-up-3"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

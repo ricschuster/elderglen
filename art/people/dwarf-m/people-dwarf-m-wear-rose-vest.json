@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-dwarf-m-wear-rose-vest-down-0",
+    "people-dwarf-m-wear-rose-vest-down-1",
+    "people-dwarf-m-wear-rose-vest-down-2",
+    "people-dwarf-m-wear-rose-vest-down-3",
+    "people-dwarf-m-wear-rose-vest-right-0",
+    "people-dwarf-m-wear-rose-vest-right-1",
+    "people-dwarf-m-wear-rose-vest-right-2",
+    "people-dwarf-m-wear-rose-vest-right-3",
+    "people-dwarf-m-wear-rose-vest-up-0",
+    "people-dwarf-m-wear-rose-vest-up-1",
+    "people-dwarf-m-wear-rose-vest-up-2",
+    "people-dwarf-m-wear-rose-vest-up-3"
+  ],
+  "ramp": "c",
+  "tones": ["#470a27", "#6b0f2b", "#941b2f", "#bd2d32", "#e0604c", "#f7a17c"]
+}
