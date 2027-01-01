@@ -189,7 +189,7 @@ for (const [size, width, height, touch] of SIZES) {
   await p.evaluate(async () => {
     const { HATS } = await import("/src/core/hats.ts");
     const g = window.__game.registry.get("state");
-    for (const h of HATS) g.wardrobe.add(h.id);
+    for (const h of HATS) g.inventory.add(`hat:${h.id}`);
     for (let i = 0; i < 9; i++)
       g.mail.queue(`fit-${i}`, 1, {
         id: `fit-${i}`,

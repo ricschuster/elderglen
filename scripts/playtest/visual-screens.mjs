@@ -131,9 +131,9 @@ const CASES = {
     await ev(async () => {
       const g = window.__game.registry.get("state");
       const { HATS } = await import("/src/core/hats.ts");
-      for (const h of HATS.slice(0, 5)) g.wardrobe.add(h.id);
-      g.wardrobe.addPiece("shirt", "plain-shirt");
-      g.wardrobe.addPiece("shirt", "field-smock");
+      for (const h of HATS.slice(0, 5)) g.inventory.add(`hat:${h.id}`);
+      g.inventory.add("shirt:plain-shirt");
+      g.inventory.add("shirt:field-smock");
     });
     await open("hats");
     const worn = () =>
@@ -474,7 +474,7 @@ const CASES = {
     const dyes = ["tomato", "pumpkin", "daffodil", "kale", "snowdrop", "grape"];
     await give(dyes.map((id) => [id, 1]));
     await get((g) => {
-      g.wardrobe.wearPiece("shirt", "plain-shirt");
+      g.wardrobe.setWorn("shirt", "shirt:plain-shirt");
     });
     await open("tailor", { mode: "dye" });
     const goods = () =>

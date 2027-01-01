@@ -1250,8 +1250,7 @@ try {
       await ev((style) => {
         const f = window.__game.scene.getScene("farm");
         f.state.look.hairStyle = style;
-        f.state.wardrobe.add("straw-boater");
-        f.state.wardrobe.wear("straw-boater");
+        f.state.wardrobe.setWorn("hat", "hat:straw-boater");
       }, style);
       // Worn things are painted again when a screen closes.
       await ev(() =>
