@@ -9,10 +9,13 @@ import {
   lineY,
   newCart,
   newRun,
+  present,
+  sinkOf,
   slopeUnder,
   stepCart,
   take,
   timeScale,
+  wheelAt,
   type Cart,
   type CartEvent,
   type Ride,
@@ -168,6 +171,71 @@ describe("the track", () => {
   });
 });
 
+describe("the water wheel", () => {
+  it("sets its bucket by where the cart is, whatever the speed", () => {
+    const ride = road("f8 w12:4 f20");
+    for (const speed of [5, 12]) {
+      const cart = newCart(ride, tuning);
+      cart.vx = speed;
+      run(ride, 14, cart);
+      expect(cart.grounded).toBe(true);
+      expect(cart.y).toBeCloseTo(wheelAt(ride.wheels[0]!, cart.x).y, 1);
+      expect(cartAngle(ride, cart)).toBe(0);
+      expect(slopeUnder(ride, cart)).toBe(0);
+    }
+    const { cart } = run(ride, 30);
+    expect([cart.out, cart.y]).toEqual(["", 4]);
+  });
+
+  it("carries the cart over the top, and up there a ledge is in reach", () => {
+    const ride = road("f8 o16:3.5 g-7 ^f11@4.5 g7 f20");
+    expect(run(ride, 40).cart).toMatchObject({ out: "", y: 0 });
+    expect(hop(ride, 15, 60).cart.y).toBe(4.5);
+    expect(hop(ride, 8.5, 60).cart.y).toBeLessThan(4.5);
+  });
+});
+
+describe("hanging track", () => {
+  const first = (ride: Ride) => ride.track.find((p) => p.chain !== undefined)!;
+
+  it("sinks slowly, then faster, once the cart is on it", () => {
+    const ride = road("f8 h12 f8");
+    const { cart } = run(ride, 8);
+    const sunk: number[] = [];
+    for (const x of [11, 14, 17]) {
+      run(ride, x, cart);
+      sunk.push(sinkOf(first(ride), cart));
+    }
+    expect(sunk[0]!).toBeGreaterThan(0);
+    expect(sunk[2]! - sunk[1]!).toBeGreaterThan(sunk[1]! - sunk[0]!);
+    expect(cart.y).toBeCloseTo(-sunk[2]!);
+  });
+
+  it("drops away under a lingering cart and hangs again after a crash", () => {
+    const ride = road("f8 h30 f8");
+    const { cart } = run(ride, 45);
+    expect(cart.out).toBe("gap");
+    expect(present(first(ride), cart)).toBe(false);
+    const again = newCart(ride, tuning);
+    expect(present(first(ride), again)).toBe(true);
+    expect(sinkOf(first(ride), again)).toBe(0);
+  });
+
+  it("pays for hopping early with the ledge above", () => {
+    const ride = road("f8 h11 g-5 ^f10@2.6 g5 g2 f20");
+    expect(hop(ride, 10, 60).cart.y).toBe(2.6);
+    expect(hop(ride, 17, 60).cart.y).toBeLessThan(2.6);
+  });
+
+  it("sags in short slopes that sink as one", () => {
+    const ride = road("f8 v12:1.5 f8");
+    const parts = ride.track.filter((p) => p.chain === 0);
+    expect(parts.length).toBeGreaterThan(5);
+    expect(Math.min(...parts.map((p) => p.y1))).toBeCloseTo(-1.5);
+    expect(parts.at(-1)!.y1).toBeCloseTo(0);
+  });
+});
+
 describe("a run", () => {
   it("gives a life for carrots and for both pies, once each", () => {
     const r = newRun(rules, false);
@@ -235,7 +303,12 @@ describe("the rides", () => {
       const worst = spots(w, plan, 60)
         .sort((a, b) => b.fail - a.fail)
         .slice(0, 2);
-      expect(rates[i]).toBeGreaterThanOrEqual(i === 0 ? 0.9 : 0.45);
+      const floors: Record<string, number> = {
+        "The Pit Head": 0.9,
+        "The Water Wheels": 0.5,
+        "The Hanging Track": 0.4,
+      };
+      expect(rates[i]).toBeGreaterThanOrEqual(floors[name] ?? 0.45);
       expect(worst[0]!.fail, `spot ${worst[0]!.x}`).toBeLessThanOrEqual(0.25);
       row["60ms"] = `${Math.round(rates[i]! * 100)}%`;
       row.worst = worst

@@ -9,6 +9,8 @@ const REACH_UP = 1.8;
 const BUCKET = 16;
 const RUN_OUT = 30; // track past the finish
 const CARROT_SPACING = 1.3;
+const WHEEL_STEP = 0.5; // length of one slope of a wheel's path
+const SAG_STEP = 1.5; // and of a sagging chain piece
 
 export interface Tuning {
   cruise: number;
@@ -43,6 +45,10 @@ export interface Tuning {
   /** A track end further above than this is passed under. */
   faceDepth: number;
   fallDepth: number;
+  /** Hanging track: it sinks this times the seconds since touched, squared. */
+  sinkRate: number;
+  /** Hanging track that has sunk this far drops away. */
+  sinkSnap: number;
 }
 
 export interface RunRules {
@@ -63,6 +69,23 @@ export interface Piece {
   bell?: number;
   /** Track hung above the road: passing under its end is no crash. */
   shelf?: boolean;
+  /** Set for the level bucket of this water wheel. */
+  wheel?: number;
+  /** Set for hanging track: which chained piece this slope is part of. */
+  chain?: number;
+  /** Hanging track's own sinking values, kept from the build. */
+  rate?: number;
+  snap?: number;
+}
+
+/** A water wheel: the height of its bucket follows where the cart is. */
+export interface Wheel {
+  x0: number;
+  x1: number;
+  y0: number;
+  rise: number;
+  /** Over the top: up by `rise` in the middle and down again. */
+  over: boolean;
 }
 
 /** A line of carrots along a jump, and the speed it was drawn for. */
@@ -100,12 +123,46 @@ export interface Ride {
   posts: Post[];
   finish: number;
   arcs: Arc[];
+  wheels: Wheel[];
   /** What lies near each stretch of x, so a step stays cheap. */
   buckets: Bucket[];
 }
 
 export const slopeOf = (p: Piece) => (p.y1 - p.y0) / (p.x1 - p.x0);
 export const lineY = (p: Piece, x: number) => p.y0 + slopeOf(p) * (x - p.x0);
+
+/** How high a wheel's bucket stands while the cart is at `x`. */
+export function wheelHeight(w: Wheel, x: number): number {
+  const f = Math.min(1, Math.max(0, (x - w.x0) / (w.x1 - w.x0)));
+  const turn = w.over ? 2 * Math.PI * f : Math.PI * f;
+  return w.y0 + (w.rise * (1 - Math.cos(turn))) / 2;
+}
+
+/** What drawing a wheel needs while the cart is at `x`. */
+export function wheelAt(w: Wheel, x: number) {
+  const f = Math.min(1, Math.max(0, (x - w.x0) / (w.x1 - w.x0)));
+  const way = w.over || w.rise >= 0 ? 1 : -1;
+  return {
+    /** The level bucket. */
+    y: wheelHeight(w, x),
+    /** How far the wheel has turned, in radians. */
+    angle: way * f * (w.over ? 2 : 1) * Math.PI,
+    hubX: (w.x0 + w.x1) / 2,
+    hubY: w.y0 + w.rise / 2,
+    radius: Math.max(Math.abs(w.rise) / 2 + 1, (w.x1 - w.x0) * 0.3),
+  };
+}
+
+/** How far a hanging piece has sunk below where it hangs at rest. */
+export function sinkOf(p: Piece, cart: Cart): number {
+  if (p.chain === undefined) return 0;
+  const since = cart.hung[p.chain];
+  return since === undefined ? 0 : p.rate! * (cart.time - since) ** 2;
+}
+
+/** The height of a piece at `x` as this cart finds it. */
+export const heightAt = (p: Piece, x: number, cart: Cart) =>
+  lineY(p, x) - sinkOf(p, cart);
 
 /** Take off speed that makes a fully held jump reach `jumpHeight`. */
 export function jumpSpeed(t: Tuning): number {
@@ -141,6 +198,12 @@ function fly(
  *   not move on, so the words after it are the harder way underneath
  * - `^f8@2.5`, `^d8:2@3` a shelf hung that far above, laid like bell track but
  *   always there. `=f8@2` hangs bell track the same way
+ * - `w12:4` and `w12:-4` a water wheel over 12: its level bucket carries the
+ *   cart up or down 4 while it rolls across. `o12:3` rides over the top: up 3
+ *   and down again. The bucket's height depends only on where the cart is
+ * - `h7`, `h7:1.5`, `h7:-2` hanging track, level, up or down. It starts to sink
+ *   when the cart touches it, slowly, then faster, and drops away in the end
+ * - `v9:1.5` hanging track sagging 1.5 in the middle, in short slopes
  * - `c5@0.6` a line of 5 carrots, 0.6 above the height here. The line follows the
  *   track it starts over, up and down hill
  * - `a7` carrots along a held jump taken here at speed 7, `t7` along a tap.
@@ -158,8 +221,10 @@ export function buildRide(lines: string[], t: Tuning): Ride {
     posts: [],
     finish: 0,
     arcs: [],
+    wheels: [],
     buckets: [],
   };
+  let chains = 0;
   const rows: { from: number; count: number }[] = [];
   let x = 0;
   let y = 0;
@@ -188,6 +253,34 @@ export function buildRide(lines: string[], t: Tuning): Ride {
         x += n;
         y = y1;
       }
+    } else if (kind === "w" || kind === "o") {
+      const over = kind === "o";
+      const wheel = { x0: x, x1: x + n, y0: y, rise: rise!, over };
+      const id = ride.wheels.push(wheel) - 1;
+      const parts = Math.ceil(n / WHEEL_STEP);
+      for (let i = 1; i <= parts; i++) {
+        const x1 = wheel.x0 + (n * i) / parts;
+        const y1 = wheelHeight(wheel, x1);
+        ride.track.push({ x0: x, y0: y, x1, y1, wheel: id });
+        x = x1;
+        y = y1;
+      }
+    } else if (kind === "h" || kind === "v") {
+      const parts = kind === "v" ? Math.ceil(n / SAG_STEP) : 1;
+      const from = { x, y };
+      for (let i = 1; i <= parts; i++) {
+        const f = i / parts;
+        const x1 = from.x + n * f;
+        const y1 =
+          kind === "v"
+            ? from.y - rise! * Math.sin(Math.PI * f)
+            : from.y + (rise ?? 0) * f;
+        const chained = { chain: chains, rate: t.sinkRate, snap: t.sinkSnap };
+        ride.track.push({ x0: x, y0: y, x1, y1, ...chained });
+        x = x1;
+        y = i === parts && kind === "v" ? from.y : y1;
+      }
+      chains++;
     } else if (kind === "g") x += n;
     else if (kind === "s") y += n;
     else if (kind === "c") {
@@ -285,6 +378,10 @@ export interface Cart {
   carrots: number[];
   pies: number[];
   bells: number[];
+  /** Seconds this cart has been rolling. */
+  time: number;
+  /** When each hanging piece was first touched. Replaced, never changed. */
+  hung: (number | undefined)[];
   out: "" | "gap" | "bump";
   done: boolean;
 }
@@ -311,6 +408,8 @@ export function newCart(ride: Ride, t: Tuning, post = -1): Cart {
     carrots: [],
     pies: [],
     bells: [],
+    time: 0,
+    hung: [],
     out: "",
     done: false,
   };
@@ -332,7 +431,25 @@ export type CartEvent =
   | { type: "crash"; why: "gap" | "bump" };
 
 export const present = (p: Piece, cart: Cart) =>
-  p.bell === undefined || cart.bells.includes(p.bell);
+  (p.bell === undefined || cart.bells.includes(p.bell)) &&
+  (p.chain === undefined || sinkOf(p, cart) < p.snap!);
+
+/** Starts the clock of a hanging piece the first time it is stood on. */
+function touch(cart: Cart, p: Piece): void {
+  if (p.chain === undefined || cart.hung[p.chain] !== undefined) return;
+  const hung = [...cart.hung];
+  hung[p.chain] = cart.time;
+  cart.hung = hung;
+}
+
+/** How fast a hanging piece is going down. */
+const sinking = (p: Piece, cart: Cart) =>
+  p.chain === undefined
+    ? 0
+    : 2 * p.rate! * (cart.time - (cart.hung[p.chain] ?? cart.time));
+
+/** The slope as the cart feels it: a wheel's bucket is level. */
+const feltSlope = (p: Piece) => (p.wheel === undefined ? slopeOf(p) : 0);
 
 const bucketAt = (ride: Ride, x: number) =>
   ride.buckets[
@@ -350,11 +467,13 @@ export function stepCart(
   const events: CartEvent[] = [];
   if (cart.out) return events;
   const ledge = easy ? t.easyLedge : t.ledge;
+  cart.time += STEP;
 
   cart.buffer = input.pressed ? t.bufferTime : cart.buffer - STEP;
   if (cart.buffer > 0 && (cart.grounded || cart.coyote > 0)) {
     const rise = cart.grounded
-      ? slopeOf(ride.track[cart.on]!) * cart.vx
+      ? slopeOf(ride.track[cart.on]!) * cart.vx -
+        sinking(ride.track[cart.on]!, cart)
       : cart.offRise;
     cart.vy = jumpSpeed(t) + t.slopeJump * Math.max(0, rise);
     cart.grounded = false;
@@ -365,7 +484,7 @@ export function stepCart(
   }
 
   if (cart.grounded) {
-    const s = slopeOf(ride.track[cart.on]!);
+    const s = feltSlope(ride.track[cart.on]!);
     const vx =
       cart.vx + (-s * t.slopeAccel + (t.cruise - cart.vx) * t.drift) * STEP;
     cart.vx = Math.min(t.maxSpeed, Math.max(t.minSpeed, vx));
@@ -380,22 +499,23 @@ export function stepCart(
   let under: Piece | undefined;
   if (cart.grounded) {
     const now = ride.track[cart.on]!;
-    const expected = lineY(now, cart.x);
-    if (cart.x < now.x1) under = now;
+    const expected = heightAt(now, cart.x, cart);
+    if (cart.x < now.x1) under = present(now, cart) ? now : undefined;
     else
       for (const p of bucket.track)
         if (
           over(p) &&
-          Math.abs(lineY(p, cart.x) - expected) <= ledge &&
-          (!under || lineY(p, cart.x) > lineY(under, cart.x))
+          Math.abs(heightAt(p, cart.x, cart) - expected) <= ledge &&
+          (!under || heightAt(p, cart.x, cart) > heightAt(under, cart.x, cart))
         )
           under = p;
     if (under) {
-      cart.y = lineY(under, cart.x);
+      touch(cart, under);
+      cart.y = heightAt(under, cart.x, cart);
       cart.on = ride.track.indexOf(under);
     } else {
       // Off the end: the cart keeps the vertical speed of the slope.
-      cart.vy = cart.offRise = slopeOf(now) * cart.vx;
+      cart.vy = cart.offRise = slopeOf(now) * cart.vx - sinking(now, cart);
       cart.y = expected;
       cart.grounded = false;
       cart.coyote = t.coyoteTime;
@@ -407,25 +527,26 @@ export function stepCart(
     cart.y += cart.vy * STEP;
     for (const p of bucket.track) {
       if (!over(p)) continue;
-      const line = lineY(p, cart.x);
-      if (cart.y > line || prevY - lineY(p, prevX) < -ledge) continue;
+      const line = heightAt(p, cart.x, cart);
+      if (cart.y > line || prevY - heightAt(p, prevX, cart) < -ledge) continue;
       // Rising through from just under a lip also counts as getting on.
       const lip = prevX < p.x0 && cart.y >= line - ledge;
       if (!lip && cart.vy > slopeOf(p) * cart.vx) continue;
-      if (!under || line > lineY(under, cart.x)) under = p;
+      if (!under || line > heightAt(under, cart.x, cart)) under = p;
     }
     if (under) {
-      const along = t.slopeMatch * slopeOf(under) * cart.vx;
+      const along = t.slopeMatch * feltSlope(under) * cart.vx;
       const impact = Math.max(0, along - cart.vy);
       const hardness = (impact - t.softImpact) / (t.hardImpact - t.softImpact);
       // Coming down on a downhill is the reward: it keeps the speed.
-      const taken = 1 + slopeOf(under) / t.wholeFall;
+      const taken = 1 + feltSlope(under) / t.wholeFall;
       const loss =
         t.maxLoss *
         Math.min(1, Math.max(0, hardness)) *
         Math.min(1, Math.max(0, taken));
       cart.vx = Math.max(t.minSpeed, cart.vx * (1 - loss));
-      cart.y = lineY(under, cart.x);
+      touch(cart, under);
+      cart.y = heightAt(under, cart.x, cart);
       cart.vy = 0;
       cart.grounded = true;
       cart.on = ride.track.indexOf(under);
@@ -446,8 +567,8 @@ export function stepCart(
         cart.x >= p.x0 &&
         !p.shelf &&
         present(p, cart) &&
-        cart.y < p.y0 - ledge &&
-        cart.y > p.y0 - t.faceDepth
+        cart.y < p.y0 - sinkOf(p, cart) - ledge &&
+        cart.y > p.y0 - sinkOf(p, cart) - t.faceDepth
       )
         cart.out = "bump";
   if (!cart.grounded && cart.y < bucket.floor - t.fallDepth) cart.out = "gap";
@@ -488,19 +609,19 @@ export function stepCart(
 
 /** The slope of the highest track at or below the cart, for drawing. */
 export function slopeUnder(ride: Ride, cart: Cart): number | undefined {
-  if (cart.grounded) return slopeOf(ride.track[cart.on]!);
+  if (cart.grounded) return feltSlope(ride.track[cart.on]!);
   let best: Piece | undefined;
   for (const p of bucketAt(ride, cart.x).track) {
     if (cart.x < p.x0 || cart.x >= p.x1 || !present(p, cart)) continue;
-    const y = lineY(p, cart.x);
-    if (y <= cart.y && (!best || y > lineY(best, cart.x))) best = p;
+    const y = heightAt(p, cart.x, cart);
+    if (y <= cart.y && (!best || y > heightAt(best, cart.x, cart))) best = p;
   }
-  return best && slopeOf(best);
+  return best && feltSlope(best);
 }
 
 /** How the cart is tipped, in radians. Positive is nose up. */
 export function cartAngle(ride: Ride, cart: Cart): number {
-  if (cart.grounded) return Math.atan(slopeOf(ride.track[cart.on]!));
+  if (cart.grounded) return Math.atan(feltSlope(ride.track[cart.on]!));
   return Math.atan((cart.vy / cart.vx) * 0.3);
 }
 
