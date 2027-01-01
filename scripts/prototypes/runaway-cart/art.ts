@@ -1,13 +1,17 @@
 // The picture of the prototype: plain shapes in full colour, and the camera.
 import {
   cartAngle,
+  heightAt,
   lineY,
   present,
+  sinkOf,
   slopeOf,
+  wheelAt,
   type Cart,
   type Piece,
   type Ride,
   type Tuning,
+  type Wheel,
 } from "../../../src/core/runawaycart";
 
 export const W = 384;
@@ -214,7 +218,7 @@ const joined = (ride: Ride, cart: Cart, p: Piece, x: number, y: number) =>
       present(q, cart) &&
       q.x0 <= x + 0.05 &&
       q.x1 >= x - 0.05 &&
-      Math.abs(lineY(q, x) - y) < 0.4,
+      Math.abs(heightAt(q, x, cart) - y) < 0.4,
   );
 
 export function draw(c: Ctx, show: Show, scene: Scene): void {
@@ -233,7 +237,8 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
 
   // Trestles first, faint, so heights can be read.
   for (const p of ride.track) {
-    if (p.bell !== undefined) continue;
+    if (p.bell !== undefined || p.wheel !== undefined) continue;
+    if (p.chain !== undefined) continue;
     for (let x = Math.ceil(p.x0 / 3) * 3; x < p.x1; x += 3)
       if (seen(x)) box(c, "#2f3562", sx(x) - 1, sy(lineY(p, x)) + 5, 3, H);
   }
@@ -289,6 +294,10 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
     disc(c, colour, x, y - 36, 3);
   });
 
+  for (const w of ride.wheels)
+    if (w.x1 > show.left - 6 && w.x0 < show.left + W / TILE + 6)
+      drawWheel(c, w, cart.x, sx, sy);
+
   // Track, with bell track over the road it replaces.
   for (const p of [...ride.track].sort(
     (a, b) => Number(a.bell !== undefined) - Number(b.bell !== undefined),
@@ -296,8 +305,28 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
     if (!seen(p.x0, 40) || !seen(p.x1, 40)) {
       if (p.x1 < show.left || p.x0 > show.left + W / TILE) continue;
     }
+    if (p.wheel !== undefined) continue;
     const there = present(p, cart);
+    const sink = sinkOf(p, cart);
+    const hung = p.chain !== undefined;
     c.save();
+    if (hung) {
+      // A chain at each end of the whole piece, then the piece where it is now.
+      for (const [x, y, dx] of [
+        [p.x0, p.y0, -0.01],
+        [p.x1, p.y1, 0.01],
+      ] as const) {
+        const more = ride.track.some(
+          (q) => q.chain === p.chain && q.x0 <= x + dx && q.x1 >= x + dx,
+        );
+        if (more || !there) continue;
+        c.setLineDash([3, 2]);
+        line(c, "#8d93b5", 2, sx(x), 0, sx(x), sy(y - sink));
+        c.setLineDash([]);
+      }
+      if (!there) c.globalAlpha = Math.max(0, 0.7 - (sink - p.snap!) * 0.12);
+      c.translate(0, sink * TILE);
+    }
     if (p.bell !== undefined) {
       const age = show.rung.get(p.bell);
       if (!there) c.globalAlpha = 0.4;
@@ -314,7 +343,7 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
       if (!seen(x)) continue;
       line(
         c,
-        "#4b2f22",
+        hung ? (sink > 1 ? "#d2452f" : "#b9793a") : "#4b2f22",
         5,
         sx(x),
         sy(lineY(p, x)) + 3,
@@ -322,7 +351,7 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
         sy(lineY(p, x + 0.25)) + 3,
       );
     }
-    if (!there) c.setLineDash([5, 4]);
+    if (!there && !hung) c.setLineDash([5, 4]);
     line(
       c,
       "#e9eeff",
@@ -340,7 +369,8 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
       [p.x0, p.y0, 1],
       [p.x1, p.y1, -1],
     ] as const) {
-      if (joined(ride, cart, p, x, y) || !seen(x)) continue;
+      if (!there && hung) continue;
+      if (joined(ride, cart, p, x, y - sink) || !seen(x)) continue;
       box(c, "#ffb02e", sx(x) + (side > 0 ? 0 : -4), sy(y) - 3, 4, 10);
     }
     c.restore();
@@ -451,6 +481,57 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
     c.globalAlpha = 1;
   }
   c.restore();
+}
+
+/** A big wheel turning behind, and the level bucket the cart rolls on. */
+function drawWheel(
+  c: Ctx,
+  w: Wheel,
+  at: number,
+  sx: (x: number) => number,
+  sy: (y: number) => number,
+): void {
+  const now = wheelAt(w, at);
+  const x = sx(now.hubX);
+  const y = sy(now.hubY);
+  const r = now.radius * TILE;
+  c.strokeStyle = "#7a5234";
+  c.lineWidth = 5;
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.stroke();
+  for (let i = 0; i < 8; i++) {
+    const a = now.angle + (i * Math.PI) / 4;
+    const ex = x + Math.cos(a) * r;
+    const ey = y + Math.sin(a) * r;
+    line(c, "#5d3f2c", 3, x, y, ex, ey);
+    poly(c, "#3f76a8", [
+      ex - 6,
+      ey,
+      ex + 6,
+      ey,
+      ex + 4,
+      ey + 8,
+      ex - 4,
+      ey + 8,
+    ]);
+  }
+  disc(c, "#c9a25e", x, y, 5);
+  // How far the bucket travels, marked at both ends.
+  const low = Math.min(w.y0, w.y0 + w.rise);
+  const high = Math.max(w.y0, w.y0 + w.rise);
+  const left = sx(w.x0);
+  const right = sx(w.x1);
+  for (const side of [left, right]) {
+    line(c, "#6f7bb5", 1, side, sy(low), side, sy(high));
+    line(c, "#6f7bb5", 1, side - 4, sy(high), side + 4, sy(high));
+    line(c, "#6f7bb5", 1, side - 4, sy(low), side + 4, sy(low));
+  }
+  const top = sy(now.y);
+  box(c, "#b9793a", left, top + 1, Math.round(right - left), 5);
+  for (let px = left + 6; px < right - 2; px += 11)
+    box(c, "#6b3b1a", px, top + 1, 2, 5);
+  line(c, "#e9eeff", 2, left, top, right, top);
 }
 
 /** Drawn about the point where the wheels meet the rail. */

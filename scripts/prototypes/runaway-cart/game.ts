@@ -28,7 +28,9 @@ const tuning: Tuning = { ...content.tuning };
 const HINTS = [
   "Tap to hop. Hold to jump higher.",
   "The faster you go, the further you jump.",
+  "Ride the wheel. Jump off where you want to go.",
   "Hop into a bell to move the track.",
+  "This track sinks. Keep moving.",
 ];
 const HOW_TO = [
   "The goat ate the brake rope. The cart does not stop.",
@@ -798,6 +800,8 @@ async function start(): Promise<void> {
       bells: [...cart.bells],
       bellX: ride.bells[0]?.x,
       pieX: ride.pies[0]?.x,
+      wheelX: ride.wheels[0]?.x0,
+      chainX: ride.track.find((p) => p.chain !== undefined)?.x0,
       crashes,
       wrecked: !!show.wreck,
       /** The cart's place in the picture, in picture pixels. */

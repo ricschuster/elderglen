@@ -143,7 +143,7 @@ try {
   await p.waitForTimeout(180);
   await drive(p, { clock: 0 });
   await shot(p, "2-mid-jump");
-  for (let ride = 0; ride < 3; ride++) {
+  for (let ride = 0; ride < 5; ride++) {
     if (ride > 0) await press(p, "Go");
     if (ride === 1) {
       await drive(p, { clock: 3 });
@@ -151,7 +151,16 @@ try {
       await drive(p, { clock: 0 });
       await shot(p, "3-downhill");
     }
-    if (ride === 2) {
+    // A machine in use: ride onto it, stop the clock and take the picture.
+    const machine = async (at, name) => {
+      await drive(p, { clock: 3, stopAt: at });
+      await until(p, `s.x >= ${at}`);
+      await p.waitForTimeout(400);
+      await shot(p, name);
+    };
+    if (ride === 2) await machine((await state(p)).wheelX + 6, "wheel");
+    if (ride === 4) await machine((await state(p)).chainX + 5.5, "hanging");
+    if (ride === 3) {
       const { bellX } = await state(p);
       await drive(p, { clock: 2, stopAt: bellX - 3.5 });
       await until(p, `s.x >= ${bellX - 3.5}`);
@@ -167,11 +176,11 @@ try {
     const s = await state(p);
     check(
       `ride ${ride + 1} finished`,
-      s.page === (ride < 2 ? "tally" : "won"),
+      s.page === (ride < 4 ? "tally" : "won"),
       `page ${s.page}, crashes ${s.crashes}`,
     );
     await p.waitForTimeout(700);
-    if (ride < 2) {
+    if (ride < 4) {
       await press(p, "Next ride");
       check(`ride ${ride + 2} begins`, (await state(p)).ride === ride + 1);
     }
