@@ -9,7 +9,7 @@ replaces candidates 1 and 2 of note 11 and keeps its rules: cozy, optional, shor
 - The small game at the inn is a **lantern box**: a dwarf made cabinet. A lamp inside throws moving shadows on a screen, and a
   lever works the hero. It is this world's arcade machine.
 - **The Lamplighter** comes first. Carry a flame along a dark road, jump the gaps and light twelve lamps.
-- **The Runaway Cart** comes later, as a second box. It is the cart ride of note 155, moved out of the mine.
+- **The Runaway Cart** comes later, as a second box (built 2027-01-01, note 171). It is the cart ride of note 155, moved out of the mine.
 - **Prize (Stardew):** finish a game and get that box as furniture, playable at home.
 - **Any time the inn is open (Stardew).** No opponents, so hearts never change.
 - **Two modes (Stardew's cart game, as the owner knows it).** The **twelve lamps** start with 3 lives, and more can be won on the
