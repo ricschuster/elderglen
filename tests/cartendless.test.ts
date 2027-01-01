@@ -10,7 +10,7 @@ import {
   type LinePiece,
 } from "../src/core/cartline";
 import { STEP, buildRide, newCart, stepCart } from "../src/core/runawaycart";
-import { forgiveness, solve } from "./runawayCartBot";
+import { forgiveness, replay, solve } from "./runawayCartBot";
 import { lineRider, lineRun, pieceWorld, planFor } from "./runawayCartLineBot";
 
 const { tuning, endless } = content;
@@ -32,6 +32,24 @@ describe("the pieces of the endless line", () => {
         forgiveness(w, plan, 60 * endless.topPace, 40),
         piece.name,
       ).toBeGreaterThanOrEqual(0.5);
+    }
+  }, 60_000);
+
+  it("reward a rung bell with a kinder, richer road", () => {
+    const belled = LINE_PIECES.filter((p) => p.road.join(" ").includes("B"));
+    expect(belled.length).toBeGreaterThan(0);
+    for (const piece of belled) {
+      const ride = buildRide(piece.road, tuning);
+      const [rung, missed] = (["ring", "miss"] as const).map((bells) => {
+        const w = { ride, tuning, bells };
+        const plan = solve(w).jumps!;
+        return {
+          rate: forgiveness(w, plan, 60, 40),
+          carrots: replay(w, plan).carrots.length,
+        };
+      });
+      expect(rung!.rate, piece.name).toBeGreaterThanOrEqual(missed!.rate);
+      expect(rung!.carrots, piece.name).toBeGreaterThan(missed!.carrots);
     }
   }, 60_000);
 

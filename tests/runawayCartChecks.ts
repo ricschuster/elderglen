@@ -9,6 +9,7 @@ import {
   type RideData,
 } from "../src/core/runawaycart";
 import {
+  firstBell,
   forgiveness,
   replay,
   solve,
@@ -56,21 +57,53 @@ export const find = (name: string) =>
 const bellsOf = (ride: Ride) =>
   ride.bells.length ? (["ring", "miss"] as const) : [undefined];
 
-/** The share of runs that finish with presses off by 60 ms. */
-export function rateOf(name: string) {
-  let known = rated.get(name);
-  if (!known) rated.set(name, (known = measure(name)));
+/**
+ * The share of runs that finish with presses off by 60 ms. With bells, the
+ * road where they are missed, unless `bells` asks for the one where they ring.
+ */
+export function rateOf(name: string, bells: "ring" | "miss" = "miss") {
+  const key = `${name} ${bells}`;
+  let known = rated.get(key);
+  if (!known) rated.set(key, (known = measure(name, bells)));
   return known;
 }
 
-/** Each ride is measured once for each test file. */
+/** Each road is measured once for each test file. */
 const rated = new Map<string, ReturnType<typeof measure>>();
 
-function measure(name: string) {
+function measure(name: string, bells: "ring" | "miss") {
   const ride = buildRide(find(name).road, tuning);
-  const w: World = { ride, tuning, bells: bellsOf(ride).at(-1) };
+  const w: World = {
+    ride,
+    tuning,
+    bells: ride.bells.length ? bells : undefined,
+  };
   const plan = solve(w).jumps!;
-  return { w, plan, rate: forgiveness(w, plan, 60) };
+  const rate = forgiveness(w, plan, 60);
+  const carrots = replay(w, plan).carrots.length;
+  return { w, plan, rate, carrots };
+}
+
+const worstSpot = (w: World, plan: Jump[]) =>
+  spots(w, plan, 60).sort((a, b) => b.fail - a.fail)[0]!;
+
+/** A rung bell is a reward: the road after it is kinder and richer. */
+function checkBells(name: string): void {
+  it(`${name} rewards a rung bell`, () => {
+    const rung = rateOf(name, "ring");
+    const missed = rateOf(name);
+    expect(rung.rate).toBeGreaterThanOrEqual(missed.rate);
+    expect(rung.carrots).toBeGreaterThan(missed.carrots);
+    const spot = worstSpot(rung.w, rung.plan);
+    expect(spot.fail, `spot ${spot.x}`).toBeLessThanOrEqual(0.25);
+    expect(quietOf(rung.w, rung.plan), "quiet stretch").toBeLessThanOrEqual(4);
+    expect(firstBell(rung.w, rung.plan, 60)).toBeGreaterThanOrEqual(0.75);
+    console.log(
+      `${name}: 60 ms ${rung.rate} rung, ${missed.rate} missed; ` +
+        `carrots ${rung.carrots} rung, ${missed.carrots} missed; ` +
+        `quiet rung ${quietOf(rung.w, rung.plan).toFixed(2)} s`,
+    );
+  }, 60_000);
 }
 
 /**
@@ -111,6 +144,7 @@ function quietOf(w: World, plan: Jump[]): number {
 }
 
 export function checkRide(name: string): void {
+  if (find(name).road.some((line) => /(^| )B/.test(line))) checkBells(name);
   it(`${name} can be finished every way`, () => {
     const ride = buildRide(find(name).road, tuning);
     const row: Record<string, string> = {};

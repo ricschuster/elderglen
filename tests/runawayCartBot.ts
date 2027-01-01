@@ -187,6 +187,24 @@ export function forgiveness(
 }
 
 /**
+ * Of the runs that get as far as the first bell with presses off by up to
+ * `ms`, the share that ring it. A fall before it says nothing about the bell.
+ */
+export function firstBell(w: World, jumps: Jump[], ms: number, trials = 100) {
+  const shake = shaker(ms);
+  const bell = w.ride.bells[0]!;
+  let reached = 0;
+  let rung = 0;
+  for (let i = 0; i < trials; i++) {
+    const end = replay(w, jumps.map(shake), undefined, bell.x + 1);
+    if (end.out) continue;
+    reached++;
+    if (end.bells.includes(bell.id)) rung++;
+  }
+  return rung / reached;
+}
+
+/**
  * For each jump alone: the share of tries that crash before the next one is
  * made good, when only that jump is off by up to `ms`.
  */
