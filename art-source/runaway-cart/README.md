@@ -137,3 +137,112 @@ The signal post and the wagon stand on the line: their last row is the one just 
 
 In the wagon the goat's anchor, (32, 52) in its own frame, goes on the wagon's pixel (44, 43). The front
 heap then hides the muzzle of `goat-hay-0`.
+
+## The scenery (`scenery/`)
+
+A look of its own for each ride. Made the same way: `scenery_seed.py` drew the drafts (frozen),
+`scenery_hand.py` is the hand pass, `scenery_kit.py` holds the shared helpers. The PNGs are the source and
+both scripts refuse to overwrite them without `--force`. `python3 art-source/runaway-cart/scenery_review.py`
+writes `cart-scenery.png` (2x) and `cart-scenery-1x.png` to `art-source/build/review/`; with `pieces` it also
+checks every strip for a seam. Its `Ride` class shows how the pictures are placed.
+
+The rule: the track, the carrots and the gaps are always easier to see than anything here. So nothing is
+carrot orange or rail white, and nothing is a long level line. Keep it so when placing pieces: no lit
+piece (lantern, crystal, sun) on the road itself.
+
+### How the layers move
+
+"Speed" is the share of the camera's movement, the same number for left and right and for up and down.
+Three kinds of layer:
+
+- **Sky:** stands still, fills the 384 x 216 picture.
+- **Wall:** repeats in both directions, so it works at any height.
+- **Strip:** repeats along x. Its height on the screen is the "row" in the table for its top edge, moved by
+  the camera's height times the speed, and held within 30 pixels of that row, so a long drop never pushes
+  it out of the picture. Fill from its last row down (or from its first row up, for a strip from the
+  roof) with the colour given.
+
+Draw in the order of the table, pieces with the layer they name, then the play layer.
+
+| Ride | Picture | Size | Kind, speed | Row | Fill |
+| --- | --- | --- | --- | --- | --- |
+| 1 Pit Head | `pit-sky` | 384 x 216 | sky | | |
+| | `pit-far` | 512 x 110 | strip, 0.1 | 62 | down `azure 1` #25337a |
+| | `pit-near` | 512 x 80 | strip, 0.3 | 128 | down `azure 0` #14144c |
+| 2 Long Drop | `drop-sky` | 384 x 216 | sky | | |
+| | `drop-far` | 512 x 130 | strip, 0.08 | 52 | down `shoal 0` #323e5c |
+| | `drop-mist` | 384 x 60 | strip, 0.15 | 128 | down `shoal 0` #323e5c |
+| | `drop-near` | 512 x 110 | strip, 0.3 | 138 | down `azure 0` #14144c |
+| 3 Water Wheels | `gorge-wall` | 384 x 216 | wall, 0.1 | | |
+| | `gorge-far` | 384 x 216 | wall, 0.25 | | |
+| | `gorge-near` | 384 x 84 | strip, 0.4 | 150 | down `sage 0` #16242e |
+| 4 Bell Line | `hall-wall` | 384 x 216 | wall, 0.12 | | |
+| | `hall-pillar` | 384 x 216 | wall, 0.35 | | |
+| 5 Hanging Track | `cave-wall` | 384 x 216 | wall, 0.12 | | |
+| | `cave-top` | 384 x 92 | strip from the roof, 0.25 | -14 | up `root 0` #2a0c3d |
+| | `cave-low` | 384 x 84 | strip, 0.35 | 150 | down `water 0` #070b42 |
+| 6 Last Mile | `mile-*-sky` | 384 x 216 | sky | | |
+| | `mile-*-far` | 512 x 96 | strip, 0.06 | 90 | down, see below |
+| | `mile-*-mid` | 512 x 96 | strip, 0.15 | 118 | down, see below |
+| | `mile-*-near` | 384 x 80 | strip, 0.35 | 160 | down, see below |
+| 7 Root Cellar | `cellar-wall` | 384 x 216 | wall, 0.15 | | |
+| | `cellar-low` | 384 x 72 | strip, 0.35 | 158 | down `post 0` #3d2623 |
+| | `cellar-top` | 384 x 84 | strip from the roof, 0.35 | -6 | up `post 0` #3d2623 |
+
+**The Last Mile's light.** Every `mile-` picture comes three times, pixel for pixel in the same places: `day`
+(late afternoon), `gold` and `dusk` (sunset). Draw one set and the next one over it with rising alpha:
+`day` to `gold` from 25 to 50 percent of the ride, `gold` to `dusk` from 65 to 90 percent. Only the sun
+moves as well: its top at row 14, 44 and 74. It is drawn after the sky and before `far`, so it sinks behind the hills.
+
+| Fill | `far` | `mid` | `near` |
+| --- | --- | --- | --- |
+| `day` | `shoal 2` #728b9e | `sage 2` #53787a | `sage 1` #2f4a52 |
+| `gold` | `limewash 1` #72627a | `linen 0` #704360 | `limewash 0` #484057 |
+| `dusk` | `limewash 0` #484057 | `wool 0` #332433 | `sage 0` #16242e |
+
+### Single pieces
+
+Placed now and then, one or two in the picture at a time, at the speed of the layer named. "Foot" means the last
+row stands on that layer's ground, a few pixels into it.
+
+| Files | Size | Layer | Use |
+| --- | --- | --- | --- |
+| `pit-tower` | 72 x 112 | before `pit-near` | the winding tower, once near the start; foot |
+| `pit-shed`, `pit-heap` | 58 x 40, 64 x 24 | `pit-near` | foot |
+| `drop-moon` | 64 x 64 | sky | once, top right, behind everything |
+| `drop-cloud` | 96 x 22 | `drop-far` | may drift, 2 pixels a second |
+| `drop-spire` | 48 x 120 | before `drop-near` | foot hidden by the strip |
+| `drop-hut` | 56 x 44 | before `drop-near` | on a crag of its own, foot hidden |
+| `gorge-fall-0` to `-2` | 20 x 48 | `gorge-wall` | repeats down; loop, 110 ms each |
+| `gorge-lip` | 36 x 14 | `gorge-wall` | over the top of a fall, 8 left of it and 8 above; a fall from above the picture needs none |
+| `gorge-foam-0` to `-2` | 48 x 20 | after `gorge-near` | at the foot of a fall, 14 left of it; loop, 140 ms each |
+| `gorge-fern` | 44 x 34 | `gorge-far` | hangs from the top of the picture or from rock |
+| `hall-lantern`, `hall-rod` | 17 x 30, 3 x 16 | `hall-wall` | the rod repeats upwards from column 7 of the lantern |
+| `hall-glow`, `hall-glow-core` | 63 x 63, 35 x 35 | with the lantern | soft light, drawn first: alpha 0.22 and 0.3, middle on the flame (8, 14); let it breathe by 0.04 over 2 s |
+| `hall-banner`, `hall-face` | 24 x 56, 64 x 84 | `hall-wall` | on the bare wall; the face at most twice in a ride |
+| `cave-crystal-0` to `-2` | 48 x 44 | `cave-wall` | 0 for about 2 s, then 1 and 2 for 120 ms each |
+| `cave-shard-0` to `-2` | 20 x 20 | `cave-low` | the same, at another moment |
+| `cave-glow` | 63 x 63 | with the crystal | drawn first, alpha 0.25, 8 left of it and 14 above |
+| `cave-pillar` | 40 x 96 | `cave-wall` | repeats up and down through the picture |
+| `mile-*-sun` | 48 x 48 | after the sky | see above |
+| `mile-*-farm` | 64 x 44 | before `near` | foot |
+| `mile-*-scarecrow`, `-pines` | 30 x 40, 52 x 60 | `near` | foot |
+| `cellar-shelf` | 72 x 72 | `cellar-wall` | a niche in the earth; keep it off the height of a row of carrots if you can |
+| `cellar-lamp`, `cellar-glow` | 17 x 30, 63 x 63 | `cellar-wall` | as in the hall, with `hall-rod` and `hall-glow-core` |
+| `cellar-sacks`, `cellar-barrel` | 64 x 36, 34 x 40 | `cellar-low` | foot |
+
+### What holds the bells and pies up
+
+In the play layer, at full speed, drawn before the track. Places are from the bell's pivot and the pie's place to the
+picture's top left corner.
+
+| Files | Size | Top left at | Use |
+| --- | --- | --- | --- |
+| `bell-post` | 46 x 28 | pivot (-17, -23) | outdoors: post and arm |
+| `bell-post-down` | 7 x 16 | pivot (+20, +5) | repeats down to the foot of the picture, behind the track |
+| `bell-beam` | 46 x 14 | pivot (-23, -26) | inside: a beam on iron rods |
+| `bell-beam-up` | 46 x 16 | pivot (-23, -42) | repeats up to the top of the picture |
+| `pie-crag` | 46 x 40 | pie (-23, -12) | outdoors: a tooth of rock, the ledge in front of it |
+| `pie-crag-down` | 46 x 32 | pie (-23, +28) | repeats down |
+| `pie-nook` | 46 x 52 | pie (-23, -34) | inside: a pillar with a small lit window, the ledge is its sill |
+| `pie-nook-down` | 46 x 16 | pie (-23, +18) | repeats down |
