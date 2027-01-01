@@ -18,6 +18,7 @@ Every recording and track is CC0 or CC-BY with a row in `docs/audio/LICENCES.md`
 | Short tunes (level up, bundle, hearts, morning, evening) | Our own notes played with sampled harp, marimba, glockenspiel and recorder (same recipes) | Warm, and in one family |
 | Music | Downloaded CC0 and CC-BY tracks in 18 slots | Owner preference |
 | The lantern box tune (note 157) | Our own notes (`scripts/audio/music/lantern.mjs`) on the sampled harp and glockenspiel, made by `ingest-recorded.mjs` | The tune is a small machine's own |
+| The Runaway Cart tune (note 171) | Our own notes (`scripts/audio/music/cart.mjs`) on the sampled alto recorder and marimba and recorded wood, made by `ingest-recorded.mjs` | A goat's jig, unlike the first box |
 
 The feel is short, soft, warm and natural: wood, soil, water, cloth, leaves. No beeps. Menus are quiet wood and
 paper, footsteps stay under the tools. The old synthesised recipes stay in `scripts/audio/sfx/` and
@@ -128,7 +129,7 @@ hooked either.
 
 Slots (ids): `title`, `spring`, `summer`, `fall`, `winter` (farm by day), `night`, `rain`, `village`,
 `mines`, `beach`, `woods`, `interior`, `festival`, `night-market`, `heart-event`, `wedding`, `bundle`
-(a stinger, no loop), `fishing`, `lantern-box` (80 s, 120 bpm, -19 LUFS, sampled harp and glockenspiel). Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
+(a stinger, no loop), `fishing`, `lantern-box` (80 s, 120 bpm, -19 LUFS, sampled harp and glockenspiel), `runaway-cart` (97 s, a jig in 6/8 at 138, -19 LUFS, sampled alto recorder, marimba and wood). Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
 beach, interior, and the bundle stinger); six are synthesised placeholders (mines, festival, night-market,
 heart-event, wedding, fishing). Which is which is in
 `docs/audio/LICENCES.md` and `scripts/audio/external.json`.
@@ -136,7 +137,7 @@ heart-event, wedding, fishing). Which is which is in
 Priority, first match wins (`chooseMusic`):
 
 1. Scene overrides: title, options, lobby and farm choice play `title`; heart event scene plays
-   `heart-event` (or the event data's `music` id, mapped through the aliases); wedding scene `wedding`; the lantern box `lantern-box`;
+   `heart-event` (or the event data's `music` id, mapped through the aliases); wedding scene `wedding`; the lantern box `lantern-box`; the cart box `runaway-cart`;
    the end scene and a completed hall `bundle`; the fishing scene `fishing`.
 2. Festival: on a festival map on a festival day `festival`; the Night Market after its opening time
    (and outdoors in the village) `night-market`.

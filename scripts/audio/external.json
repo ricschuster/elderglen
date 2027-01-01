@@ -150,6 +150,14 @@
       "loopStart": 0.5,
       "loopEnd": 80.5,
       "source": "sampled"
+    },
+    "runaway-cart": {
+      "file": "music/runaway-cart.ogg",
+      "gain": 1,
+      "loop": true,
+      "loopStart": 0.5,
+      "loopEnd": 97.8913,
+      "source": "sampled"
     }
   },
   "sfx": {

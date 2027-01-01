@@ -94,6 +94,7 @@ describe("manifest and files", () => {
       "bundle",
       "fishing",
       "lantern-box",
+      "runaway-cart",
     ];
     for (const s of slots) expect(MUSIC[s], s).toBeDefined();
   });

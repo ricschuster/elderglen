@@ -5,7 +5,8 @@
 // one loudness (so `gain` in the recipe is the level in the game), encode. Per loop: cut, filter, cross
 // fade the tail into the head, set to the target LUFS. Records the slots in external.json, which
 // build.mjs reads, so a build never renders over them. Run build.mjs afterwards (it writes the manifest).
-// The lantern box tune (music/lantern.mjs) is our own notes on the sampled instruments, made here too.
+// The two small games' tunes (music/lantern.mjs, music/cart.mjs) are our own notes on the sampled
+// instruments, made here too.
 import { readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -13,6 +14,7 @@ import { SR, LOOP_PAD, dcBlock, padLoop } from "./lib/dsp.mjs";
 import { decodeFile, encodeOgg, measureLufs } from "./lib/encode.mjs";
 import { SFX, AMBIENT, INSTRUMENTS } from "./recorded.mjs";
 import { renderLantern } from "./music/lantern.mjs";
+import { renderCart } from "./music/cart.mjs";
 import { DEFS_A } from "./sfx/defs-a.mjs";
 import { DEFS_B } from "./sfx/defs-b.mjs";
 
@@ -199,6 +201,30 @@ for (const [id, a] of Object.entries(AMBIENT)) {
     loopEnd: +(LOOP_PAD + y.length / SR).toFixed(4),
   };
 }
+/** A small game's own tune: a seamless stereo loop with its entry in external.json. */
+function writeTune(id, channels) {
+  const [left, right] = channels.map((x) => padLoop(x));
+  const both = new Float32Array(left.length * 2);
+  for (let i = 0; i < left.length; i++) {
+    both[i * 2] = left[i];
+    both[i * 2 + 1] = right[i];
+  }
+  const { lufs } = measureLufs(both, 2);
+  // A little under the other tracks (-18), so the soft effects stay clear of the tune.
+  encodeOgg(both, join(out, "music", `${id}.ogg`), {
+    ch: 2,
+    q: 4,
+    gainDb: -19 - lufs,
+  });
+  ext.music[id] = {
+    file: `music/${id}.ogg`,
+    gain: 1,
+    loop: true,
+    loopStart: LOOP_PAD,
+    loopEnd: +(left.length / SR - LOOP_PAD).toFixed(4),
+    source: "sampled",
+  };
+}
 if (!only || only.includes("lantern-box")) {
   // A note is levelled to the same peak whatever its sample, cached: the tune repeats itself.
   const notes = new Map();
@@ -207,31 +233,16 @@ if (!only || only.includes("lantern-box")) {
     if (!notes.has(key)) notes.set(key, layer(["note", inst, midi, { d }]).x);
     return notes.get(key);
   };
-  const [left, right] = renderLantern({
-    note,
-    click: layer([406270, 0, 0.08, { hp: 200, lp: 2500 }]).x,
-  }).map((x) => padLoop(x));
-  const both = new Float32Array(left.length * 2);
-  for (let i = 0; i < left.length; i++) {
-    both[i * 2] = left[i];
-    both[i * 2 + 1] = right[i];
-  }
-  const { lufs } = measureLufs(both, 2);
-  // A little under the other tracks (-18), so the soft jump stays clear of the tune.
-  encodeOgg(both, join(out, "music", "lantern-box.ogg"), {
-    ch: 2,
-    q: 4,
-    gainDb: -19 - lufs,
-  });
-  ext.music["lantern-box"] = {
-    file: "music/lantern-box.ogg",
-    gain: 1,
-    loop: true,
-    loopStart: LOOP_PAD,
-    loopEnd: +(left.length / SR - LOOP_PAD).toFixed(4),
-    source: "sampled",
-  };
+  writeTune(
+    "lantern-box",
+    renderLantern({
+      note,
+      click: layer([406270, 0, 0.08, { hp: 200, lp: 2500 }]).x,
+    }),
+  );
 }
+if (!only || only.includes("runaway-cart"))
+  writeTune("runaway-cart", renderCart({ source, instruments: INSTRUMENTS }));
 writeFileSync(extPath, JSON.stringify(ext, null, 2) + "\n");
 console.log(
   `${Object.keys(ext.sfx).length} effects, ${Object.keys(ext.ambient).length} loops recorded`,
