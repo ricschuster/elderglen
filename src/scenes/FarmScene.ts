@@ -370,6 +370,7 @@ import {
   type Vec,
 } from "../core/movement";
 import { aimAt } from "../core/aim";
+import { rowBeds } from "../core/rowwork";
 import { createControls, type Controls } from "./controls";
 import {
   DEFAULT_SCHEME,
@@ -743,6 +744,8 @@ export class FarmScene extends Phaser.Scene {
   private exitArmed = false;
   /** The last tile a held hoe or can worked by mouse drag. */
   private dragTile: { x: number; y: number } | undefined;
+  /** Where the farmer stood when the held Use or mouse began. */
+  private dragFrom: { x: number; y: number } | undefined;
   /** The tile the held key works just now, when it is not the faced one (`dragSoilWork`). */
   private rowAim: Vec | undefined;
   /** The row a held key works: a y for a walk to the side, an x for one up or down. */
@@ -3387,6 +3390,7 @@ export class FarmScene extends Phaser.Scene {
       this.controls.profile !== "desktop"
     ) {
       this.dragTile = undefined;
+      this.dragFrom = undefined;
       this.farDragTold = false;
       this.rowLine = undefined;
       const miss = this.rowMiss;
@@ -3397,6 +3401,7 @@ export class FarmScene extends Phaser.Scene {
     const held = heldAt(this.state, this.selected);
     const needs = (v: Vec): boolean =>
       tapUse(this.state, this.map, held, v.x, v.y) === "use";
+    const from = (this.dragFrom ??= { ...this.pos });
     const t = this.aimTile();
     // Not at the press itself: a click that dug the bed beside the farmer said so as well (note 148, player n6).
     if (
@@ -3418,7 +3423,10 @@ export class FarmScene extends Phaser.Scene {
       if (last && needs(t)) this.workRow(t);
       return;
     }
-    const row = this.rowTiles(t, needs, this.rowLine);
+    const stepped = !!last || from.x !== this.pos.x || from.y !== this.pos.y;
+    // Still at the press: the row begins with the first step.
+    if (!stepped) this.dragTile = undefined;
+    const row = this.rowTiles(t, needs, this.rowLine, stepped);
     this.rowLine = row.line;
     for (const at of row.tiles)
       if ((last || at.x !== t.x || at.y !== t.y) && needs(at)) this.workRow(at);
@@ -3450,7 +3458,12 @@ export class FarmScene extends Phaser.Scene {
     // The press itself did its own work: the row begins with the first step.
     if (!last) return;
     const { soil } = this.store;
-    const row = this.rowTiles(t, (v) => soil.isRipe(v.x, v.y), this.pickLine);
+    const row = this.rowTiles(
+      t,
+      (v) => soil.isRipe(v.x, v.y),
+      this.pickLine,
+      true,
+    );
     this.pickLine = row.line;
     for (const at of row.tiles) {
       if (!soil.isRipe(at.x, at.y)) continue;
@@ -3476,38 +3489,20 @@ export class FarmScene extends Phaser.Scene {
     }
   }
 
-  /**
-   * The beds a held can or seed packet reaches while the farmer walks: the one underfoot and the one ahead, in the row
-   * walked along, else in the row beside it. The row once begun is kept till the key comes up. A step too high or too
-   * low watered nothing at all (note 148, player n2). Not for the hoe, which would dig up the ground beside.
-   */
+  /** The beds of the row walked along that a held key reaches from here (`rowBeds`). */
   private rowTiles(
     ahead: Vec,
     needs: (v: Vec) => boolean,
     kept: number | undefined,
+    stepped: boolean,
   ): { tiles: Vec[]; line?: number } {
     const ts = this.map.tileSize;
     const here = tileOf(this.pos, PLAYER, ts);
     const flat = this.facing === "left" || this.facing === "right";
-    const own = flat ? here.y : here.x;
-    const both = (line: number): Vec[] =>
-      flat
-        ? [
-            { x: here.x, y: line },
-            { x: ahead.x, y: line },
-          ]
-        : [
-            { x: line, y: here.y },
-            { x: line, y: ahead.y },
-          ];
-    const foot = (flat ? this.pos.y - PLAYER.h / 2 : this.pos.x) / ts - own;
-    const near = foot < 0.5 ? -1 : 1;
-    const lines =
-      kept === undefined ? [own, own + near, own - near] : [own, kept];
-    const line = lines.find((l) => both(l).some(needs));
-    if (line === undefined)
-      return { tiles: [], ...(kept === undefined ? {} : { line: kept }) };
-    return { tiles: both(line), line };
+    const foot = flat
+      ? (this.pos.y - PLAYER.h / 2) / ts - here.y
+      : this.pos.x / ts - here.x;
+    return rowBeds({ here, ahead, flat, foot, stepped }, needs, kept);
   }
 
   /** The third bed worked with a press of its own: say that a row can be done in one go. */

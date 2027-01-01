@@ -38,6 +38,14 @@ catch and stayed open for the next one.
 6. **Warnings before a cast** stay, as one farm message, and spend no bait: nothing bites here now and from
    when, the lake opens at noon, the pier permit.
 
+### Built: bait and lures in the Pack
+
+Ruling 3 is built (`src/core/rodfit.ts`, the Pack). Press or drop bait or a lure on a rod to fit it; right
+click the rod with an empty hand, or keep a finger on it past the words, to take off. Decided while building:
+a lure that has been cast with is thrown away when it comes off (the old rule), so the first press says so and
+a second does it; a lure pressed on a rod with full lure room replaces the last one; a split stack of bait
+goes on whole; a guest still fishes without bait or lures.
+
 ## Kept from play (note 148)
 
 - A bite waits 2 seconds, and for 0.8 seconds after a miss a press does nothing.
