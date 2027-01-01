@@ -13,6 +13,7 @@ import {
   replay,
   solve,
   spots,
+  type Jump,
   type World,
 } from "./runawayCartBot";
 
@@ -33,6 +34,19 @@ const SECONDS: Record<string, [number, number]> = {
   "The Last Mile": [70, 80],
   "The Root Cellar": [45, 60],
 };
+/**
+ * The longest stretch with nothing to press, in seconds, for each ride as it
+ * stands, so that it cannot creep back.
+ */
+const QUIET: Record<string, number> = {
+  "The Pit Head": 3.4,
+  "The Long Drop": 5.7,
+  "The Water Wheels": 3.2,
+  "The Bell Line": 5.5,
+  "The Hanging Track": 3.2,
+  "The Last Mile": 5.9,
+  "The Root Cellar": 17,
+};
 /** The new rides are proved from their posts in every way too. */
 const EVERY_WAY_FROM_POSTS = ["The Last Mile", "The Root Cellar"];
 
@@ -48,6 +62,43 @@ export function rateOf(name: string) {
   const w: World = { ride, tuning, bells: bellsOf(ride).at(-1) };
   const plan = solve(w).jumps!;
   return { w, plan, rate: forgiveness(w, plan, 60) };
+}
+
+/**
+ * The longest time the cart rolls with nothing to press: from a landing (or
+ * the start) to the next press, or to the finish. The stretch after each
+ * signal post is a breather and does not count.
+ */
+function quietOf(w: World, plan: Jump[]): number {
+  let longest = 0;
+  let since = 0;
+  let step = 0;
+  let made = 0;
+  let flying = false;
+  let post = -1;
+  let breather = false;
+  const end = () => {
+    if (!breather) longest = Math.max(longest, step * STEP - since);
+    breather = false;
+  };
+  replay(w, plan, undefined, Infinity, (c, next) => {
+    step++;
+    if (next > made) {
+      end();
+      made = next;
+      flying = true;
+    }
+    if (flying && c.grounded) {
+      flying = false;
+      since = step * STEP;
+    }
+    if (c.post > post) {
+      post = c.post;
+      breather = true;
+    }
+  });
+  if (!flying) end();
+  return longest;
 }
 
 export function checkRide(name: string): void {
@@ -113,9 +164,12 @@ export function checkRide(name: string): void {
     ]
       .filter((x) => x <= ride.finish)
       .sort((a, b) => a - b);
-    row.quiet = Math.max(
-      ...marks.slice(1).map((x, i) => x - marks[i]!),
-    ).toFixed(1);
+    const quiet = quietOf(w, plan);
+    row["quiet s"] = quiet.toFixed(2);
+    expect(quiet, "longest quiet stretch").toBeLessThanOrEqual(QUIET[name]!);
+    row.bare = Math.max(...marks.slice(1).map((x, i) => x - marks[i]!)).toFixed(
+      1,
+    );
     console.table({ [name]: row });
   }, 60_000);
 }
