@@ -3,9 +3,11 @@ import Phaser from "phaser";
 import { giveItem } from "../core/debug";
 import {
   DEBUG_WEAR,
+  clearWear,
   debugSearch,
   giveAllWear,
   takeOffWear,
+  giveWearNow,
   wearNow,
 } from "../core/debugedit";
 import { gearLines } from "../core/equipment";
@@ -275,7 +277,7 @@ export class ItemsPage {
     const item = this.items[this.grid.shown];
     if (!item) return;
     if (isWear(item)) {
-      wearNow(this.state, item.kind, item.id);
+      giveWearNow(this.state, item.kind, item.id);
       this.say(`You wear the ${item.name}.`);
       return this.grid.draw();
     }
@@ -312,7 +314,11 @@ export class ItemsPage {
         `All ${group} given.`,
       ],
       ["Take off", () => takeOffWear(this.state, item.kind), "Taken off."],
-      [`Clear all ${group}`, () => w.clear(item.kind), `All ${group} cleared.`],
+      [
+        `Clear all ${group}`,
+        () => clearWear(this.state, item.kind),
+        `All ${group} cleared.`,
+      ],
     ];
     rows.forEach(([text, run, said], i) =>
       this.detail.push(

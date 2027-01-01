@@ -3,12 +3,13 @@ import { ACHIEVEMENTS, hasHat } from "./achievements";
 import { dishById } from "./dishes";
 import { furnitureById } from "./furniture";
 import { ORDINARY_FISH } from "./fishing";
-import { hatById } from "./hats";
+import { hatById, wearId } from "./hats";
 import { absorbElderfruit } from "./elderfruit";
 import { ELDERFRUIT, itemById } from "./items";
 import { dateOf } from "./calendar";
 import { marenInvites } from "./guides";
 import type { GameState } from "./save";
+import { giveHatOnce } from "./wear";
 
 /**
  * Mail and letters (`docs/design/51_mail_and_letters.md`). A trigger on day N
@@ -21,7 +22,7 @@ import type { GameState } from "./save";
 export interface Attachment {
   gold?: number;
   items?: { id: string; count: number }[];
-  /** A hat id to add to the wardrobe. */
+  /** A hat, by its own id; it goes to the pack with the items, unless the player has had one. */
   hat?: string;
   /** A furniture id; the piece goes to the pack with the items. */
   furniture?: string;
@@ -256,7 +257,7 @@ function itemsFit(
 }
 
 /**
- * Open a delivered letter. Gold and a hat apply at once; items and furniture go to the pack
+ * Open a delivered letter. Gold applies at once; items, a hat and furniture go to the pack
  * all together, or not at all and the letter stays `opened`. A taken letter
  * never gives its gift again. Reading a kept letter is allowed any time.
  */
@@ -274,9 +275,11 @@ export function openLetter(
     e.state = "taken";
     return { ok: true, letter, gift: [], pending: false };
   }
+  const hat = a.hat && !g.wardrobe.has(a.hat) ? a.hat : undefined;
   const packed = [
     ...(a.items ?? []),
     ...(a.furniture ? [{ id: a.furniture, count: 1 }] : []),
+    ...(hat ? [{ id: wearId("hat", hat), count: 1 }] : []),
   ];
   if (packed.length > 0 && !itemsFit(g, packed)) {
     e.state = "opened";
@@ -294,6 +297,7 @@ export function openLetter(
   }
   for (const i of a.items ?? []) {
     g.inventory.add(i.id, i.count);
+    g.wardrobe.note(i.id);
     if (i.id === ELDERFRUIT) absorbElderfruit(g);
     gift.push(`${i.count} x ${itemById(i.id)?.name ?? i.id}`);
   }
@@ -305,8 +309,8 @@ export function openLetter(
     gift.push(
       `A recipe: ${dishById(a.recipe)?.name ?? itemById(a.recipe)?.name ?? a.recipe}`,
     );
-  if (a.hat && g.wardrobe.add(a.hat))
-    gift.push(`A hat: ${hatById(a.hat)?.name ?? a.hat}`);
+  if (hat && giveHatOnce(g, hat))
+    gift.push(`A hat: ${hatById(hat)?.name ?? hat}`);
   e.state = "taken";
   return { ok: true, letter, gift, pending: false };
 }

@@ -171,7 +171,7 @@ try {
       ([id, items, hats]) => {
         const p = window.__game.registry.get("state").players.get(id);
         for (const [item, n] of items) p.inventory.add(item, n);
-        for (const h of hats) p.wardrobe.add(h);
+        for (const h of hats) p.inventory.add(`hat:${h}`);
       },
       [id, items, hats],
     );

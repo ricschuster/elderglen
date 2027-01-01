@@ -74,8 +74,8 @@ describe("the clock at a festival held in place (note 111, owner 2026-11-29)", (
 
   it("a hatted player on the square falls in at the start and is done before the clock holds again", () => {
     const g = game("spring", 10, 13 * 60);
-    g.wardrobe.add("parade-ribbon");
-    g.wardrobe.wear("parade-ribbon");
+    g.wardrobe.note("hat:parade-ribbon");
+    g.wardrobe.setWorn("hat", "hat:parade-ribbon");
     enterFestival(g);
     startParade(g);
     expect(joinParade(g, "hearthwell", 80, 75)).toBeUndefined();
@@ -84,8 +84,8 @@ describe("the clock at a festival held in place (note 111, owner 2026-11-29)", (
 
   it("runs the clock on for a late player's extra lap, so the march never stops half way", () => {
     const g = game("spring", 10, 13 * 60);
-    g.wardrobe.add("parade-ribbon");
-    g.wardrobe.wear("parade-ribbon");
+    g.wardrobe.note("hat:parade-ribbon");
+    g.wardrobe.setWorn("hat", "hat:parade-ribbon");
     enterFestival(g);
     startParade(g);
     g.day.clock.minutes = PARADE_START + 10;

@@ -11,6 +11,7 @@ import {
 import type { Bite, FishDef } from "./fishing";
 import type { PlayerId } from "./players";
 import type { GameState } from "./save";
+import { giveHatOnce } from "./wear";
 import { parseTime } from "./villagers";
 
 /**
@@ -145,7 +146,7 @@ export function payIcePrize(g: GameState): IcePrize | undefined {
   const out: IcePrize = { frostfin: false };
   if (!g.festivalsJoined.includes(HAT_KEY)) {
     g.festivalsJoined.push(HAT_KEY);
-    if (g.wardrobe.add(data.hat)) out.hat = data.hat;
+    if (giveHatOnce(g, data.hat)) out.hat = data.hat;
   }
   const key = winKey(g.day.clock.day);
   if (

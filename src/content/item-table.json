@@ -2089,6 +2089,534 @@
     "keep": true
   },
   {
+    "id": "hat:alder-ribbon",
+    "name": "Young Tree Tie",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:aldreth-ribbon",
+    "name": "Post Bundle Tie",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:aurelle-ribbon",
+    "name": "Bandage Tie",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:barnaby-ribbon",
+    "name": "Barnaby's Hatband",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:beetle-head-hat",
+    "name": "Beetle-head Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:bramwell-ribbon",
+    "name": "Old Apron Lace",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:brass-bow",
+    "name": "Brass Bow",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:bridgewright-cap",
+    "name": "Bridgewright Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:buttercup-wreath",
+    "name": "Buttercup Wreath",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:clay-cap",
+    "name": "Clay Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:cordelia-ribbon",
+    "name": "Matching Hat Strip",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:cove-dusk-cap",
+    "name": "Cove Dusk Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:craftsmans-cap",
+    "name": "Craftsman's Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:cuthbert-ribbon",
+    "name": "The 'Urgent' Ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:dilly-ribbon",
+    "name": "Second Prize Ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:dockside-band",
+    "name": "Dockside Band",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:dorrie-ribbon",
+    "name": "First Apron String",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:dunmar-ribbon",
+    "name": "Page 211 Marker",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:elderfruit-circlet",
+    "name": "Elderfruit Circlet",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:far-road-hat",
+    "name": "Far Road Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:feathered-cap",
+    "name": "Feathered Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:fitch-ribbon",
+    "name": "Parcel Ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:fur-lined-hood",
+    "name": "Fur-lined Hood",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:gilded-derby",
+    "name": "Gilded Derby",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:grand-sunhat",
+    "name": "Grand Sunhat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:harbour-cap",
+    "name": "Harbor Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:hard-hat",
+    "name": "Hard Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:harvest-crown",
+    "name": "Harvest Crown",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:hattie-ribbon",
+    "name": "Hattie's Apron String",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:hen-mask",
+    "name": "Hen Mask",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:hester-knit-cap",
+    "name": "Hester's Knit Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:hester-ribbon",
+    "name": "Edging with a Loose End",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:holly-hat",
+    "name": "Holly Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:icewarden-cap",
+    "name": "Icewarden's Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:jesters-cap",
+    "name": "Jester's Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:korvi-ribbon",
+    "name": "The Hammer Cord",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:lakeside-reed-hat",
+    "name": "Lakeside Reed Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:lantern-hood",
+    "name": "Lantern Hood",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:linen-bonnet",
+    "name": "Linen Bonnet",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:linnet-ribbon",
+    "name": "Linnet's Hair Ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:maren-ribbon",
+    "name": "Maren's Hand Wrap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:marl-ribbon",
+    "name": "First Yard of Line",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:marsh-heron-hat",
+    "name": "Marsh Heron Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:mine-mouth-hood",
+    "name": "Mine Mouth Hood",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:odette-ribbon",
+    "name": "Ribbon, Forty Gold",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:oilskin-hat",
+    "name": "Oilskin Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:parade-ribbon",
+    "name": "Parade Ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:peaked-cap",
+    "name": "Peaked Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:pim-ribbon",
+    "name": "River Root Ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:plaid-brim",
+    "name": "Plaid Brim",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:podge-ribbon",
+    "name": "Roasting String",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:rosette-hat",
+    "name": "Rosette Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:rosmarin-ribbon",
+    "name": "Rosmarin's Hat Ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:rufus-ribbon",
+    "name": "First Knife Cord",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:rundahl-ribbon",
+    "name": "Greencoat Lining",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:rushie-ribbon",
+    "name": "Line from the Tangle",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:seed-wreath",
+    "name": "Seed Wreath",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:skull-mask-hat",
+    "name": "Skull Mask Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:slate-cap",
+    "name": "Slate Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:snow-cap",
+    "name": "Snow Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:snowbound-hall-cap",
+    "name": "Snowbound Hall Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:spotted-bow",
+    "name": "Spotted Bow",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:spyglass-band",
+    "name": "Spyglass Band",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:square-festival-hat",
+    "name": "Square Festival Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:straw-boater",
+    "name": "Straw Boater",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:summit-crown",
+    "name": "Summit Crown",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:summit-lamp-hat",
+    "name": "Summit Lamp Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:sun-bonnet",
+    "name": "Sun Bonnet",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-bucket",
+    "name": "Bucket Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-cloche",
+    "name": "Cloche",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-flatcap",
+    "name": "Flat Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-hood",
+    "name": "Quilted Hood",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-pillbox",
+    "name": "Pillbox Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-sunhat",
+    "name": "Tailored Sunhat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-tricorn",
+    "name": "Tricorn",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tailored-turban",
+    "name": "Silk Wrap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tall-brim",
+    "name": "Tall Brim",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tall-red-cap",
+    "name": "Tall Red Cap",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:thalwen-ribbon",
+    "name": "Wrapping off a Cup",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:thatch-pin",
+    "name": "Thatch Pin",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:thistle-ribbon",
+    "name": "Thistle's Page Marker",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:tilda-ribbon",
+    "name": "Plumb Line Cord",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:toby-ribbon",
+    "name": "Bit of Barge Rope",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:trimmed-festival-hat",
+    "name": "Trimmed Festival Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:walter-ribbon",
+    "name": "Lamp Holder's String",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:wide-leather-hat",
+    "name": "Wide Leather Hat",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:wool-beret",
+    "name": "Wool Beret",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "hat:wren-ribbon",
+    "name": "Branch Marker",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "hattie-supper",
     "name": "Hattie's Supper",
     "sellPrice": 150,
@@ -3212,6 +3740,54 @@
     "sellPrice": 100
   },
   {
+    "id": "pants:cream-breeches",
+    "name": "Cream Breeches",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:meadow-trousers",
+    "name": "Meadow Pants",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:night-trousers",
+    "name": "Night Pants",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:plum-trousers",
+    "name": "Plum Pants",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:river-breeches",
+    "name": "River Breeches",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:rust-trousers",
+    "name": "Rust Pants",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:slate-trousers",
+    "name": "Slate Pants",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:work-trousers",
+    "name": "Work Pants",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "paper-lantern",
     "name": "Paper lantern",
     "sellPrice": 0,
@@ -4059,6 +4635,84 @@
     "id": "ship-bell",
     "name": "Small ship bell",
     "sellPrice": 260
+  },
+  {
+    "id": "shirt:barley-shirt",
+    "name": "Barley Shirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:embergrain-shirt",
+    "name": "Embergrain Shirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:field-smock",
+    "name": "Field Smock",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:honey-shirt",
+    "name": "Honey Shirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:lantern-shirt",
+    "name": "Lantern Shirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:moss-jerkin",
+    "name": "Moss Jerkin",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:night-tunic",
+    "name": "Night Tunic",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:plain-shirt",
+    "name": "Plain Shirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:plum-blouse",
+    "name": "Plum Blouse",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:river-tunic",
+    "name": "River Tunic",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:rose-vest",
+    "name": "Rose Vest",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:snowdrift-shirt",
+    "name": "Snowdrift Shirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "shirt:stripe-shirt",
+    "name": "Stripe Shirt",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "silverthread",

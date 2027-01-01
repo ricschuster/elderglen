@@ -7,7 +7,7 @@ import { categoryOf } from "./artisan";
 import { itemById } from "./items";
 import { QUALITIES, splitQuality, type Quality } from "./quality";
 import type { Wallet } from "./shop";
-import type { Wardrobe } from "./hats";
+import { wearId, type Wardrobe } from "./hats";
 
 /** One good a bundle takes, how many of it, and the lowest quality allowed. */
 export interface BundleItem {
@@ -262,7 +262,7 @@ export class Hall {
 
   /**
    * Hats still to take from a finished bundle with a hat reward. Nothing is
-   * stored: the hats owned from the set are the picks used.
+   * stored: the hats of the set the player has ever had are the picks used.
    */
   hatPicksLeft(bundleId: string, wardrobe: Wardrobe): number {
     const hats = this.bundles.find((b) => b.id === bundleId)?.reward.hats;
@@ -271,12 +271,19 @@ export class Hall {
     return Math.max(0, hats.choose - taken);
   }
 
-  /** Take one hat of a finished bundle's set. False if it is not on offer, is owned, or no picks are left. */
-  claimHat(bundleId: string, hatId: string, wardrobe: Wardrobe): boolean {
+  /** Take one hat of a finished bundle's set into the pack. False if it is not on offer, was had before, no picks are left or the pack is full. */
+  claimHat(
+    bundleId: string,
+    hatId: string,
+    wardrobe: Wardrobe,
+    inv: Inventory,
+  ): boolean {
     const hats = this.bundles.find((b) => b.id === bundleId)?.reward.hats;
     if (!hats || !hats.from.includes(hatId)) return false;
     if (this.hatPicksLeft(bundleId, wardrobe) < 1) return false;
-    return wardrobe.add(hatId);
+    const item = wearId("hat", hatId);
+    if (wardrobe.has(hatId) || !inv.add(item, 1)) return false;
+    return wardrobe.note(item);
   }
 
   /** Bundles in rooms that have appeared. */

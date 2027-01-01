@@ -212,14 +212,17 @@ describe("buying at a stall", () => {
     expect(g.money).toBe(10);
   });
 
-  it("sells a hat once and refuses a second", () => {
+  it("sells a hat into the pack, again if wanted, and refuses a full pack", () => {
     const g = at(d, EVENING);
     const hat = marketStock("hatmaker", d)[0]!;
     expect(counterName(hat)).toBe(hatById(hat.hat!)!.name);
     expect(buyAtStall(g, "hatmaker", hat)).toBe(true);
     expect(g.wardrobe.has(hat.hat!)).toBe(true);
     expect(g.money).toBe(100000 - 1200);
-    expect(marketProblem(g, "hatmaker", hat)).toMatch(/already have/);
+    expect(g.inventory.count(`hat:${hat.hat}`)).toBe(1);
+    expect(marketProblem(g, "hatmaker", hat)).toBeUndefined();
+    for (let n = 0; g.inventory.add(`filler-${n}`); n++);
+    expect(marketProblem(g, "hatmaker", hat)).toMatch(/pack is full/);
   });
 
   it("sells the fireplace for 15,000g", () => {

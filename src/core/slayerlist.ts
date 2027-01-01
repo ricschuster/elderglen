@@ -1,6 +1,7 @@
 import { claimSlayerItem, claimSlayerRing, SLAYER_RINGS } from "./combat";
 import { SLAYER_GOALS, slayerKills, type SlayerGoal } from "./creatures";
-import { HATS, type HatDef } from "./hats";
+import { HATS, wearId, type HatDef } from "./hats";
+import { buyWear, hasWear } from "./wear";
 import { itemById } from "./items";
 import type { LetterDef } from "./mail";
 import type { RingDef } from "./equipment";
@@ -100,6 +101,10 @@ export function wallList(g: GameState): {
   }));
 }
 
+/** The item a reward is: a hat goes by its item id. */
+const itemOf = (r: SlayerReward): string =>
+  r.kind === "hat" ? wearId("hat", r.id) : r.id;
+
 /** A letter that carries the reward when the pack had no room. */
 function postReward(g: GameState, goal: SlayerGoal, r: SlayerReward): void {
   const letter: LetterDef = {
@@ -108,7 +113,7 @@ function postReward(g: GameState, goal: SlayerGoal, r: SlayerReward): void {
     title: "Your reward",
     body: "Your pack was full! I counted the pockets. So here's your reward by post. You earned it: you went down, and you came back up. Next time, leave one pocket empty.",
     trigger: { kind: "first-achievement" },
-    attachment: { items: [{ id: r.id, count: r.count }] },
+    attachment: { items: [{ id: itemOf(r), count: r.count }] },
   };
   g.mail.queue(letter.id, g.day.clock.day + 1, letter);
 }
@@ -128,7 +133,7 @@ export function claimGoal(g: GameState, id: string): string | undefined {
   let problem: string | undefined;
   if (reward.kind === "ring") problem = claimSlayerRing(g, reward.id);
   else if (reward.kind === "item") problem = claimSlayerItem(g, goal.id);
-  else g.wardrobe.add(reward.id);
+  else if (!buyWear(g, itemOf(reward))) problem = FULL;
   // "You already have it": found elsewhere, the goal is still done.
   if (problem === FULL) postReward(g, goal, reward);
   else if (problem && problem !== "You already have it.") return problem;
@@ -137,9 +142,9 @@ export function claimGoal(g: GameState, id: string): string | undefined {
   return undefined;
 }
 
-/** True when the player owns the ring (carried or worn) or the hat. */
+/** True when the player has the ring (carried or worn) or the hat. */
 function owns(g: GameState, r: SlayerReward): boolean {
-  if (r.kind === "hat") return g.wardrobe.has(r.id);
+  if (r.kind === "hat") return hasWear(g, "hat", r.id);
   return g.inventory.count(r.id) > 0 || g.equipment.worn().includes(r.id);
 }
 
@@ -160,8 +165,9 @@ export function buyReward(g: GameState, id: string): string | undefined {
   if (!r || r.price === undefined) return "She does not sell that.";
   if (owns(g, r)) return "You already have one.";
   if (g.money < r.price) return "Not enough money.";
-  if (r.kind === "hat") g.wardrobe.add(r.id);
-  else if (!g.inventory.add(r.id, 1)) return FULL;
+  if (r.kind === "hat") {
+    if (!buyWear(g, itemOf(r))) return FULL;
+  } else if (!g.inventory.add(r.id, 1)) return FULL;
   g.money -= r.price;
   return undefined;
 }

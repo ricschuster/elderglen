@@ -50,6 +50,8 @@ import { takeOff, wearFromPack, wearInSlot } from "./packmenu";
 import type { Intent } from "./protocol";
 import { seeded } from "./rng";
 import type { GameState } from "./save";
+import { isWearItem, isWearKind, type WearKind } from "./hats";
+import { packWearOf, takeOffItem, wearItem } from "./wear";
 import { shrineAct } from "./shrine";
 import { ORES } from "./ore";
 import { buy, sell, sellAll } from "./shop";
@@ -209,7 +211,22 @@ export function applyRestIntent(
     }
     case "equip": {
       // Rings and boots on the sender's own body: an id puts it on (in `slot` when given), a slot alone takes off.
-      const { id, slot } = intent;
+      // A hat, shirt or trousers goes in its own slot; `from` is the pack slot it lies in (note 169).
+      const { id, slot, from } = intent;
+      if (isWearKind(slot) || (isId(id) && isWearItem(id))) {
+        if (
+          (id !== undefined && !isId(id)) ||
+          (from !== undefined && !Number.isInteger(from))
+        )
+          return "bad equip";
+        return asPlayer(g, by, () =>
+          id === undefined
+            ? takeOffItem(g, slot as WearKind)
+            : slot !== undefined && !isWearKind(slot)
+              ? "That cannot be worn."
+              : wearItem(g, id as string, from as number | undefined, slot),
+        );
+      }
       const spot =
         slot === "boots" ||
         (typeof slot === "number" &&
@@ -238,17 +255,16 @@ export function applyRestIntent(
       });
     }
     case "wardrobe-wear": {
-      // Wear or store a hat, shirt or pants from the sender's own wardrobe (note 53). No id takes the piece off.
+      // The Hats screen: a piece in the sender's pack by its own id, on. No id takes the worn one off into the pack.
       const { piece: kind, id } = intent;
       if (!isTailorKind(kind) || (id !== undefined && !isId(id)))
         return "bad wardrobe-wear";
       return asPlayer(g, by, () => {
-        const w = g.wardrobe;
-        const ok =
-          kind === "hat"
-            ? w.wear(id as string | undefined)
-            : w.wearPiece(kind, id as string | undefined);
-        return ok ? undefined : "You do not have that.";
+        const worn = g.wardrobe.wornOf(kind);
+        if (worn === id) return undefined;
+        if (id === undefined) return takeOffItem(g, kind);
+        const item = packWearOf(g, kind, id as string);
+        return item ? wearItem(g, item) : "You do not have that.";
       });
     }
     case "smith-buy":
@@ -419,7 +435,7 @@ function homeBuild(g: GameState, by: PlayerId): unknown {
 const isTailorKind = (v: unknown): v is TailorKind =>
   v === "hat" || v === "shirt" || v === "pants";
 
-/** The sewing machine and the dye pots (note 96). Goods leave the sender's pack; pieces go to the sender's own wardrobe (note 53). */
+/** The sewing machine and the dye pots (note 96). Goods leave the sender's pack; pieces go into it (note 169). */
 function applyTailor(
   g: GameState,
   by: PlayerId,

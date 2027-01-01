@@ -5,8 +5,7 @@ import { LANTERN_BOX } from "./lanternbox";
 import { MIRROR } from "./mirror";
 import { isWeapon } from "./combat";
 import { RODS } from "./fishing";
-import { ringById } from "./equipment";
-import { bootsById } from "./equipment";
+import { isWearable } from "./equipment";
 
 /**
  * Whether a thing in hand is handed over as a gift. What the farmer works, fights or dresses with never is: a tap on
@@ -20,5 +19,4 @@ export const giftable = (id: string): boolean =>
   id !== MIRROR &&
   !isWeapon(id) &&
   !RODS.some((r) => r.id === id) &&
-  !ringById(id) &&
-  !bootsById(id);
+  !isWearable(id);

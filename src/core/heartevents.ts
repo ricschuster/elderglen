@@ -12,6 +12,7 @@ import { hatById } from "./hats";
 import { itemById } from "./items";
 import { letterById, type LetterDef } from "./mail";
 import type { GameState } from "./save";
+import { giveHatOnce } from "./wear";
 import {
   dayContext,
   parseTime,
@@ -542,7 +543,7 @@ export function completeEvent(
       if (l) g.mail.queue(l.id, day + 1);
     } else if (c.cmd === "give") {
       if (c.hat) {
-        if (g.wardrobe.add(c.hat)) words.push(`A hat: ${hatById(c.hat)?.name}`);
+        if (giveHatOnce(g, c.hat)) words.push(`A hat: ${hatById(c.hat)?.name}`);
         continue;
       }
       const id = c.item ?? c.furniture;

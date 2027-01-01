@@ -2,6 +2,7 @@
 // its occupant's things except tools wait here, under their player id, until they collect them. Free of
 // Phaser and the DOM.
 import { isObject } from "./guards";
+import { itemsOfPiece } from "./furniture";
 import { itemById } from "./items";
 import type { PlayerId } from "./players";
 import type { GameState } from "./save";
@@ -98,8 +99,7 @@ export function evictToLostFound(
   }
   for (const p of [...g.furniture.each(homeMap)]) {
     g.furniture.removeRecord(p);
-    addLost(g, key, p.id, 1);
-    if (p.item) addLost(g, key, p.item, 1);
+    for (const id of itemsOfPiece(p)) addLost(g, key, id, 1);
   }
 }
 

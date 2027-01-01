@@ -1,3 +1,4 @@
+import { isWearItem } from "./hats";
 import { QUALITIES, withQuality } from "./quality";
 
 export const SLOT_COUNT = 12;
@@ -5,6 +6,9 @@ export const SLOT_COUNT = 12;
 export const BACKPACK_SIZES = [12, 24, 36];
 export const MAX_SLOTS = 36;
 export const STACK_SIZE = 999;
+/** The most of an item one slot holds: a hat, shirt or pair of trousers has a slot of its own (note 169). */
+export const stackSize = (id: string): number =>
+  isWearItem(id) ? 1 : STACK_SIZE;
 
 /** The player's backpack: a fixed number of slots, each a stack of one item. */
 export class Inventory {
@@ -86,10 +90,9 @@ export class Inventory {
 
   /** How many of an item would fit right now. */
   room(id: string): number {
+    const most = stackSize(id);
     return this.slots.reduce(
-      (n, s) =>
-        n +
-        (s === undefined ? STACK_SIZE : s.id === id ? STACK_SIZE - s.count : 0),
+      (n, s) => n + (s === undefined ? most : s.id === id ? most - s.count : 0),
       0,
     );
   }
@@ -97,20 +100,28 @@ export class Inventory {
   /** Add items. All or nothing: returns false if they do not all fit. */
   add(id: string, n = 1): boolean {
     if (n <= 0 || this.room(id) < n) return false;
+    const most = stackSize(id);
     let left = n;
     for (let i = 0; i < this.slots.length && left > 0; i++) {
       const s = this.slots[i];
       if (s?.id !== id) continue;
-      const put = Math.min(left, STACK_SIZE - s.count);
+      const put = Math.min(left, most - s.count);
       s.count += put;
       left -= put;
     }
     for (let i = 0; i < this.slots.length && left > 0; i++) {
       if (this.slots[i] !== undefined) continue;
-      const put = Math.min(left, STACK_SIZE);
+      const put = Math.min(left, most);
       this.slots[i] = { id, count: put };
       left -= put;
     }
+    return true;
+  }
+
+  /** Put one item in place of the single one in a slot, or empty it. False when the slot holds none or several. */
+  swapOne(i: number, id: string | undefined): boolean {
+    if (this.slots[i]?.count !== 1) return false;
+    this.slots[i] = id === undefined ? undefined : { id, count: 1 };
     return true;
   }
 

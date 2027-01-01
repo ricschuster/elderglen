@@ -1,18 +1,19 @@
 import dyeData from "../content/dyes.json";
 import tailorData from "../content/tailoring.json";
 import { CLOTH, DYE_INPUTS, artisanById } from "./artisan";
-import { pieceById, clampTint, type TailorKind, type Tint } from "./clothes";
+import { clampTint, type TailorKind, type Tint } from "./clothes";
 import { TAILORED_SEP, bootsById, tailoredParts } from "./equipment";
-import { hatById } from "./hats";
+import { wearDef, wearId } from "./hats";
 import { roeSpeciesOf } from "./pondspecies";
 import { splitQuality } from "./quality";
+import { giveWear } from "./wear";
 import type { GameState } from "./save";
 import { hasFlag } from "./worldflags";
 
 /**
  * Tailoring (`docs/design/96_tailoring.md`): the sewing machine and the dye pots in the
  * Hatter's house. One cloth in the feed and one item in the spool make one piece; the
- * spool item picks the piece (`content/tailoring.json`). Pieces go to the wardrobe. Pure
+ * spool item picks the piece (`content/tailoring.json`). Pieces go to the backpack (note 169). Pure
  * rules, placeholder numbers.
  */
 /** Cloth a piece costs (placeholder, note 96). */
@@ -32,10 +33,7 @@ export const spoolRowOf = (item: string): SpoolRow | undefined => {
 };
 
 export const pieceName = (kind: TailorKind, id: string): string =>
-  (kind === "hat" ? hatById(id) : pieceById(kind, id))?.name ?? id;
-
-const owns = (g: GameState, kind: TailorKind, id: string): boolean =>
-  kind === "hat" ? g.wardrobe.has(id) : g.wardrobe.hasPiece(kind, id);
+  wearDef(kind, id)?.name ?? id;
 
 export type SewResult =
   | { ok: true; kind: TailorKind; id: string; name: string }
@@ -51,20 +49,22 @@ export function sewProblem(g: GameState, spool: string): string | undefined {
   if (g.inventory.count(CLOTH) < CLOTH_COST)
     return `You need ${CLOTH_COST} cloth in the feed.`;
   if (g.inventory.count(spool) < 1) return "You have none of that to spool.";
-  if (owns(g, row.kind, row.id))
-    return `You already have the ${pieceName(row.kind, row.id).toLowerCase()}.`;
+  // The cloth and the spool item leave first, and may free the slot the piece needs.
+  const probe = g.inventory.copy();
+  probe.remove(CLOTH, CLOTH_COST);
+  probe.remove(spool, 1);
+  if (probe.room(wearId(row.kind, row.id)) < 1) return "Your pack is full.";
   return undefined;
 }
 
-/** Sew a piece: the cloth and the spool item are used up, the piece goes to the wardrobe. */
+/** Sew a piece: the cloth and the spool item are used up, the piece goes to the backpack. */
 export function sew(g: GameState, spool: string): SewResult {
   const problem = sewProblem(g, spool);
   if (problem) return { ok: false, reason: problem };
   const row = spoolRowOf(spool)!;
   g.inventory.remove(CLOTH, CLOTH_COST);
   g.inventory.remove(spool, 1);
-  if (row.kind === "hat") g.wardrobe.add(row.id);
-  else g.wardrobe.addPiece(row.kind, row.id);
+  giveWear(g, wearId(row.kind, row.id));
   return {
     ok: true,
     kind: row.kind,
@@ -191,7 +191,6 @@ export function dyePiece(
   pots: readonly string[],
   tint: Tint,
 ): string | undefined {
-  if (!owns(g, kind, id)) return "You do not have that piece.";
   if (g.wardrobe.wornOf(kind) !== id)
     return "Wear the piece before you dye it.";
   if (pots.length !== POT_COLOURS.length) return "Every pot needs one item.";
@@ -205,15 +204,13 @@ export function dyePiece(
   for (const [item, n] of need)
     if (g.inventory.count(item) < n) return "You do not have all six.";
   for (const [item, n] of need) g.inventory.remove(item, n);
-  g.wardrobe.setTint(kind, id, clampTint(tint));
+  g.wardrobe.dyeWorn(kind, clampTint(tint));
   return undefined;
 }
 
-/** Take the dye off a piece, free. */
+/** Take the dye off a worn piece, free. */
 export function undye(g: GameState, kind: TailorKind, id: string): boolean {
-  if (!owns(g, kind, id) || !g.wardrobe.tintOf(kind, id)) return false;
-  g.wardrobe.setTint(kind, id, undefined);
-  return true;
+  return !!g.wardrobe.tintOf(kind, id) && g.wardrobe.dyeWorn(kind, undefined);
 }
 
 // ---- the Hatter's house
