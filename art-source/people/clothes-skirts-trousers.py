@@ -44,10 +44,12 @@ def swap(row, xs, to):
 # ---- skirts -------------------------------------------------------------------------
 
 
-def outline(body, view, frame, longer):
-    """{row: (first, last column)} of a skirt: today's shape, its hem `longer` rows lower."""
+def outline(body, view, frame, longer, hem_row=None):
+    """{row: (first, last column)} of a skirt: today's shape, its hem `longer` rows lower or at `hem_row`."""
     woman = body[:-1] + "f"
     y, x0, x1 = cb.band(body, view, frame)
+    if view == 1 and "wizard" in body:
+        x1 = min(x1, 10)  # the hand that swings forward is not hip
     old = cb.split(woman, view, frame if view == 1 else 0)[1]
     rows = np.nonzero(old.any(1))[0]
     spans = [(int(np.nonzero(old[r])[0][0]), int(np.nonzero(old[r])[0][-1])) for r in rows[-2:]]
@@ -57,6 +59,7 @@ def outline(body, view, frame, longer):
         hem = (wide[0] - 1, wide[1] + 1)
     low = int(rows[-1]) + (frame % 2 if view != 1 else 0)
     low = max(low + longer, y + (3 if longer >= 0 else 2))
+    low = hem_row or low
     out = {}
     for r in range(y + 1, low):
         k = r - y
@@ -120,8 +123,10 @@ def pleated_skirt(body, view, frame):
 def long_skirt(body, view, frame):
     """To the boots, in broad folds, with a gold and cream border above the hem."""
     c = blank(body, view, frame, [*WOOL[:1], *WOOL[1:2] * 5])
-    low = max(outline(body, view, frame, 0))
-    spans = outline(body, view, frame, 32 + frame % 2 - low)
+    spans = outline(body, view, frame, 0, 32 + frame % 2)
+    if view == 1 and frame % 2 and "elf" in body:  # room for the stride
+        a, b = spans[max(spans)]
+        spans[max(spans)] = (a - 1, b + 1)
     fill(c, spans, lambda x, n: 4 if x < 2 else 2 if x >= n - 2 else 3)
     a, b = spans[max(spans)]
     fold = (a + b) // 2
@@ -147,7 +152,7 @@ def apron_skirt(body, view, frame):
             a, b = max(8 - half, spans[r][0] + 1), min(7 + half, spans[r][1] - 1)
             c[r, a:b + 1] = CREAM[4]
             c[r, b] = CREAM[3]
-            if r == rows[-2]:
+            if r == rows[-2] and body != "halfling-m":  # his belly leaves too little white for a fold
                 c[r, a:b + 1] = CREAM[2]
     elif view == 1:
         for r in rows[:-1]:
@@ -182,8 +187,9 @@ class Legs:
 
     def find(self):
         """Each leg from the hem up, as [(row, first column, last column), ...]; the near leg last."""
-        fork = [r for r in range(self.top + 2, 36) if self.runs(r)
-                and (len(self.runs(r)) > 1 or self.view == 1 and len(self.runs(r)[0]) < 7)]
+        fork = [r for r in range(self.top + 2, 36) if self.runs(r) and not self.hand(r)
+                and (len(self.runs(r)) > 1 or self.view == 1 and len(self.runs(r)[0]) < 7
+                     or self.view != 1 and not self.runs(r)[0][0] < 8 <= self.runs(r)[0][-1])]  # one leg up
         legs = [[], []]
         for r in reversed(fork):
             parts = self.runs(r)
@@ -191,6 +197,22 @@ class Legs:
                 left = p[0] + p[-1] < 15 if self.view != 1 else len(parts) > 1 and p is parts[0]
                 legs[0 if left else 1].append((r, int(p[0]), int(p[-1])))
         return [leg for leg in legs if leg]
+
+    def hand(self, r):
+        """From the side: is this row still hip, parted only by the hand in front of it?"""
+        parts = self.runs(r)
+        hand = cb.hands(self.body, self.view, self.frame)[r]
+        return self.view == 1 and len(parts) > 1 and hand[parts[0][-1] + 1:parts[1][0]].all()
+
+    def raised(self, leg):
+        """Front and back: the leg that is up in a walk step."""
+        return self.view != 1 and leg[0][0] < max(other[0][0] for other in self.legs)
+
+    def part(self, rows):
+        """From the side, standing: a dark line between two wide legs that would run together."""
+        if self.view == 1 and self.frame % 2 == 0:
+            for r, a, b in rows:
+                self.c[r, (a + b) // 2] = WOOL[1]
 
     def near(self):
         return self.legs if self.view != 1 else self.legs[-1:]
@@ -216,12 +238,19 @@ def work(t):
     """Tan patches: both knees in front, one on the seat."""
     for leg in t.near():
         k = 1 if t.short else 2
-        for r, a, b in leg[k:k + 2]:
+        rows = leg[k:k + 2]
+        if t.view == 0 and t.frame % 2:  # the knee sinks a row, and may lie above the fork
+            r, a, b = leg[0]
+            if not t.raised(leg):
+                rows = [(r - 1, a, b), (r - 2, a, b)]
+            elif len(leg) < 4:
+                rows = [(y, a, b) for y in (r - 1, r - 2) if y == r - 1 or y > t.top + 2]
+        for r, a, b in rows:
             if t.view != 2:
                 swap(t.c[r], range(a + 1, b), TAN)
     if t.view == 2:
         for r in (t.top + 1, t.top + 2):
-            swap(t.c[r], (9, 10), TAN)
+            swap(t.c[r], (9, 10), [CREAM[2]] * 6)  # paler reads as a hole
 
 
 def river(t):
@@ -243,9 +272,9 @@ def meadow(t):
         n = 2 if t.short else 4
         for r, a, b in leg[:n]:
             t.widen(r, a, b, *t.outer(a, b))
+        t.part(leg[:n])
         r, a, b = leg[0]
         ga, gb = t.outer(a, b)
-        t.widen(r, a, b, ga, gb)
         if r < 35:
             t.c[r + 1, max(0, a - ga):b + gb + 1] = WOOL[0]
             t.c[r + 1, max(0, a - ga) + 1:b + gb] = WOOL[1]
@@ -271,6 +300,8 @@ def slate(t):
             x = (a + b) // 2 if t.view == 1 else a + 1 if a + b < 15 else b - 1
             t.c[r, x] = SILVER[4]
     for r in range(t.top + 1, legs_from):
+        if t.hand(r):
+            continue
         on = np.nonzero(t.c[r])[0]
         xs = [on[0] + 1, on[-1] - 1] if t.view != 1 else [t.near()[0][-1][1] + 1]
         for x in xs:
@@ -283,6 +314,7 @@ def plum(t):
     for leg in t.legs:
         for r, a, b in leg[1:-1] if len(leg) > 2 else leg[1:]:
             t.widen(r, a, b, *t.outer(a, b))
+        t.part(leg[1:-1] if len(leg) > 2 else leg[1:])
         r, a, b = leg[0]
         t.c[r, a + 1:b] = GOLD[2]
         t.c[r, a + 1] = GOLD[3]

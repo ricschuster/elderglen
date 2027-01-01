@@ -80,6 +80,10 @@ def figure(body, d=0, f=0, hat=None, colour=None, shirt=None, trousers=None, col
                 lo, hi = (c - META["anchor"][0] for c in META["tuck"][hat])
                 img[np.nonzero(n)[0][-1] + 1:] = 0
                 img[:, :lo] = img[:, hi + 1:] = 0
+        elif hat_img and d != 1 and k == "body" and hat in META["tuck"]:  # an elf's ears
+            lo, hi = (c - META["anchor"][0] for c in META["tuck"][hat])
+            last = np.nonzero((np.array(hat_img)[4 + ey:, :, 3] > 0).any(1))[0][-1]
+            img[:last + 1, :lo] = img[:last + 1, hi + 1:] = 0
         out.alpha_composite(Image.fromarray(img), (4 + ex, 4 + ey))
     if hat_img:
         out.alpha_composite(hat_img)

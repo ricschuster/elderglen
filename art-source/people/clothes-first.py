@@ -60,13 +60,15 @@ def swap(row, xs, to, frm=CLOTH):
             row[x] = to[frm.index(row[x])]
 
 
-def stripe(c, view, _frame, _short):
+def stripe(c, view, frame, _short):
     top = int(np.nonzero(c.any(1))[0][0])
     # From the side the arm breaks the stripes up, so there is only one.
     for y in (top + 2,) if view == 1 else (top + 2, top + 4):
         swap(c[y], range(16), LINEN)
     if view == 0:
         swap(c[top], range(16), LINEN)
+    if view != 1 and frame % 2:
+        Cut(c, view).sleeves(LINEN, 4, 1)  # the arm that hangs longer in a walk step
 
 
 def vest(c, view, frame, _short):
@@ -90,8 +92,12 @@ def vest(c, view, frame, _short):
                     r[x] = CLOTH[1] if x not in (7, 8) else GOLD
         else:
             spans = runs(r)  # the sleeve: mid body standing, swung back or forward walking
+            if frame % 2 == 0 and len(spans) == 2 and spans[1][0] - spans[0][-1] == 2 and r[spans[1][0]] == CLOTH[4]:
+                swap(r, spans[1][:-1], LINEN)  # on a narrow body it touches the front edge
             for s in spans[1:-1] if frame % 2 == 0 else spans[:1] if frame == 1 and spans[1:] else spans[1:]:
                 swap(r, s, LINEN)
+    if view != 1:
+        Cut(c, view).sleeves(LINEN, 0)  # the long arm of a walk step, down to the cuff
 
 
 class Cut:
@@ -128,9 +134,9 @@ class Cut:
         """The darkest cloth shade is only used for the end of a sleeve."""
         self.c[self.c == CLOTH[1]] = to[3]
 
-    def sleeves(self, to, skip):
-        """Front and back: the sleeves from `skip` rows below the shoulder down to the hand."""
-        for y in range(self.top + 2 + skip, 36):
+    def sleeves(self, to, skip, rows=36):
+        """Front and back: the sleeves from `skip` rows below the shoulder down to the hand, or `rows` of them."""
+        for y in range(self.top + 2 + skip, min(36, self.top + 2 + skip + rows)):
             swap(self.c[y], [x for x in ALL if x < self.lo or x > self.hi], to)
 
     @property
@@ -146,9 +152,13 @@ def smock(c, view, _frame, _short):
     """Wide linen collar, a gathered row under it, loose hem over the waistband."""
     s = Cut(c, view)
     s.cuffs(LINEN)
-    s.put(0, ALL, LINEN)
+    s.put(0, ALL, [LINEN[4]] * 6)  # the palest cream: the darker ones read as bare shoulders
     if view != 1:
-        s.put(1, range(s.lo, s.hi + 1), LINEN)
+        s.put(1, range(s.lo, s.hi + 1), [LINEN[4]] * 6)
+        for x in range(s.lo, s.hi + 1):  # a dark line where it meets the neck
+            y = s.top + (c[s.top, x] == 0)
+            if view == 2 or c[s.top, x] == 0 or 0 in c[s.top, x - 1:x + 2]:
+                c[y, x] = CLOTH[1]
         s.dot(2, range(s.lo, 8, 2), CLOTH[1])
         s.dot(2, range(s.hi, 7, -2), CLOTH[1])
 
@@ -202,6 +212,7 @@ def blouse(c, view, _frame, _short):
     if view == 0:
         s.put(1, range(6, 10), LINEN)
         s.put(2, (7, 8), LINEN)
+    c[s.top:s.top + 3][np.isin(c[s.top:s.top + 3], LINEN[1:4])] = LINEN[4]  # paler than skin
     for y in (s.top + 1, s.top + 2):  # one pixel wider than the arm, where the cell has room
         xs = np.nonzero(c[y])[0]
         for x, out, shade in ((xs[0], -1, CLOTH[5]), (xs[-1], 1, CLOTH[3])):
