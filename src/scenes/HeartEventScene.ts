@@ -84,6 +84,7 @@ import { PLAYER_KEY } from "./placeholder-textures";
 import { footWords, WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import { takeEsc } from "./escape";
 import { STATE_KEY } from "./state";
+import { dispatch } from "./guestlive";
 import { loadDeviceSettings, resumeSave } from "./storage";
 import { DialogueBox } from "./DialogueScene";
 import { villagerById } from "../core/villagers";
@@ -1382,6 +1383,9 @@ export class HeartEventScene extends Phaser.Scene {
       this.state.day.clock.day,
       false,
     );
+    // A guest's copy shows it at once; the host records and pays it against their own record (note 53).
+    if (currentSession() instanceof GuestSession && !isWeddingId(this.event.id))
+      dispatch(this.state, { kind: "heart-event", id: this.event.id });
     resumeSave(this.state);
     if (words.length === 0) return this.close();
     this.say(
