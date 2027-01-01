@@ -861,7 +861,7 @@ export class RunawayCartScene extends Phaser.Scene {
     const half = Math.ceil(rows.length / 2);
     const step = onTouch() ? 32 : 28;
     const w = 640;
-    const h = 250 + half * step;
+    const h = 196 + half * step;
     const y = (MENU_H - h) / 2;
     this.cardSize = { w, h };
     this.board((MENU_W - w) / 2, y, w, h);

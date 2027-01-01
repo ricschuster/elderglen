@@ -210,6 +210,16 @@ export class CartGame {
     return this.line?.sceneryAt(this.cart.x);
   }
 
+  /** The scenery at a place on the endless line. */
+  sceneryAt(x: number): string | undefined {
+    return this.line?.sceneryAt(x);
+  }
+
+  /** How fast the clock runs: the setting on the rides, the distance on the line. */
+  get pace(): number {
+    return this.line ? linePace(this.distance) : timeScale(this.run, rules);
+  }
+
   get rideName(): string {
     return this.data.name;
   }
@@ -345,8 +355,7 @@ export class CartGame {
       return this.events;
     }
     this.pressed ||= pressed;
-    this.spare +=
-      dt * (this.line ? linePace(this.distance) : timeScale(this.run, rules));
+    this.spare += dt * this.pace;
     // The last ride ends in the hay wagon.
     if (this.lastRide && this.cart.x >= this.ride.finish + 2) {
       this.spare = 0;
