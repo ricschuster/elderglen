@@ -111,6 +111,25 @@ describe("the track", () => {
     expect(long.cart.vx).toBeGreaterThan(flat.cart.vx);
   });
 
+  it("keeps all its speed coming down on a hill, even held right down", () => {
+    for (const line of ["d90:45", "d90:30"]) {
+      const { cart, events } = hop(road(line), 5, 60, 10);
+      expect(landing(events), line).toMatchObject({ loss: 0 });
+      expect(cart.vx, line).toBeGreaterThanOrEqual(10);
+    }
+    for (const line of ["f60", "u60:20"])
+      expect(landing(hop(road(line), 5, 60, 10).events), line).toMatchObject({
+        how: "hard",
+      });
+  });
+
+  it("passes under a shelf and lands on it from above", () => {
+    const under = road("f8 ^f8@1.4 f20");
+    expect(run(under, 20).cart).toMatchObject({ out: "", y: 0 });
+    const { cart } = hop(under, 5, 60);
+    expect(cart).toMatchObject({ out: "", y: 1.4 });
+  });
+
   it("crashes in a gap or on a track end, and forgives a small ledge", () => {
     expect(run(road("f8 g4 f8"), 20).cart.out).toBe("gap");
     expect(run(road("f8 s+1 f8"), 20).cart.out).toBe("bump");
@@ -215,7 +234,8 @@ describe("the rides", () => {
       const worst = spots(w, plan, 60)
         .sort((a, b) => b.fail - a.fail)
         .slice(0, 2);
-      expect(worst[0]!.fail, `spot ${worst[0]!.x}`).toBeLessThan(0.5);
+      expect(rates[i]).toBeGreaterThanOrEqual(i === 0 ? 0.9 : 0.45);
+      expect(worst[0]!.fail, `spot ${worst[0]!.x}`).toBeLessThanOrEqual(0.25);
       row["60ms"] = `${Math.round(rates[i]! * 100)}%`;
       row.worst = worst
         .map((s) => `x${s.x}: ${Math.round(s.fail * 100)}%`)
@@ -223,6 +243,28 @@ describe("the rides", () => {
       report[name] = row;
     }, 30_000);
   }
+
+  it("draws each carrot arc for the speed the cart has there", () => {
+    for (const { name, ride } of built) {
+      const w: World = {
+        ride,
+        tuning,
+        bells: ride.bells.length ? "miss" : undefined,
+      };
+      const speeds: number[] = [];
+      replay(w, solve(w).jumps!, undefined, Infinity, (c) =>
+        ride.arcs.forEach((a, i) => {
+          if (speeds[i] === undefined && c.x >= a.x) speeds[i] = c.vx;
+        }),
+      );
+      ride.arcs.forEach((a, i) =>
+        expect(
+          Math.abs(a.speed / speeds[i]! - 1),
+          `${name} at ${a.x}: ${a.speed} for ${speeds[i]!.toFixed(1)}`,
+        ).toBeLessThan(0.15),
+      );
+    }
+  });
 
   it("is most forgiving on the first ride", () => {
     console.table(report);

@@ -33,6 +33,8 @@ export interface Tuning {
   maxLoss: number;
   /** How much a slope counts against the fall: downhill softens a landing. */
   slopeMatch: number;
+  /** A downhill this steep takes any landing whole; gentler ones in part. */
+  wholeFall: number;
   /** A landing losing less than this share is "smooth". */
   smoothLoss: number;
   /** A track end this far above the cart is still climbed. */
@@ -59,6 +61,15 @@ export interface Piece {
   y1: number;
   /** Set for bell track: only there once this bell has rung. */
   bell?: number;
+  /** Track hung above the road: passing under its end is no crash. */
+  shelf?: boolean;
+}
+
+/** A line of carrots along a jump, and the speed it was drawn for. */
+export interface Arc {
+  x: number;
+  speed: number;
+  held: boolean;
 }
 
 export interface Item {
@@ -88,6 +99,7 @@ export interface Ride {
   bells: Item[];
   posts: Post[];
   finish: number;
+  arcs: Arc[];
   /** What lies near each stretch of x, so a step stays cheap. */
   buckets: Bucket[];
 }
@@ -127,6 +139,8 @@ function fly(
  * - `g3` gap, `s+1` and `s-2` step the height up or down
  * - `=f8`, `=u8:2`, `=d8:2` bell track for the last bell: laid from here, does
  *   not move on, so the words after it are the harder way underneath
+ * - `^f8@2.5`, `^d8:2@3` a shelf hung that far above, laid like bell track but
+ *   always there. `=f8@2` hangs bell track the same way
  * - `c5@0.6` a line of 5 carrots, 0.6 above the height here
  * - `a7` carrots along a held jump taken here at speed 7, `t7` along a tap.
  *   `a7@-1` takes off 1 tile back
@@ -142,26 +156,31 @@ export function buildRide(lines: string[], t: Tuning): Ride {
     bells: [],
     posts: [],
     finish: 0,
+    arcs: [],
     buckets: [],
   };
   let x = 0;
   let y = 0;
   const add = (list: Item[], ix: number, iy: number) =>
     list.push({ id: list.length, x: ix, y: iy });
-  const lay = (x1: number, y1: number, bell?: number) => {
-    const p: Piece = { x0: x, y0: y, x1, y1 };
+  const lay = (x1: number, y1: number, bell?: number, lift = 0) => {
+    const p: Piece = { x0: x, y0: y + lift, x1, y1: y1 + lift };
+    if (lift > 0) p.shelf = true;
     if (bell !== undefined) p.bell = bell;
     ride.track.push(p);
   };
   const word = (w: string) => {
     const bell = w.startsWith("=");
-    const body = bell ? w.slice(1) : w;
+    const shelf = w.startsWith("^");
+    const body = bell || shelf ? w.slice(1) : w;
     const kind = body[0]!;
     const [main, at] = body.slice(1).split("@");
     const [n, rise] = main!.split(":").map(Number) as [number, number?];
     if (kind === "f" || kind === "u" || kind === "d") {
       const y1 = y + (kind === "u" ? rise! : kind === "d" ? -rise! : 0);
-      if (bell) lay(x + n, y1 + Number(at ?? 0), ride.bells.length - 1);
+      const lift = Number(at ?? 0);
+      if (bell) lay(x + n, y1, ride.bells.length - 1, lift);
+      else if (shelf) lay(x + n, y1, undefined, lift);
       else {
         lay(x + n, y1);
         x += n;
@@ -174,6 +193,7 @@ export function buildRide(lines: string[], t: Tuning): Ride {
         add(ride.carrots, x + i * CARROT_SPACING, y + Number(at ?? 0.6));
     else if (kind === "a" || kind === "t") {
       const x0 = x + Number(at ?? 0);
+      ride.arcs.push({ x: x0, speed: n, held: kind === "a" });
       const arc = { vy: jumpSpeed(t), holdLeft: t.holdTime };
       let ax = x0;
       let ay = y;
@@ -246,7 +266,7 @@ export function newCart(ride: Ride, t: Tuning, post = -1): Cart {
   const from = ride.posts[post];
   const x = from?.x ?? 1;
   const on = ride.track.findIndex(
-    (p) => p.bell === undefined && x >= p.x0 && x < p.x1,
+    (p) => p.bell === undefined && !p.shelf && x >= p.x0 && x < p.x1,
   );
   return {
     x,
@@ -370,7 +390,12 @@ export function stepCart(
       const along = t.slopeMatch * slopeOf(under) * cart.vx;
       const impact = Math.max(0, along - cart.vy);
       const hardness = (impact - t.softImpact) / (t.hardImpact - t.softImpact);
-      const loss = t.maxLoss * Math.min(1, Math.max(0, hardness));
+      // Coming down on a downhill is the reward: it keeps the speed.
+      const taken = 1 + slopeOf(under) / t.wholeFall;
+      const loss =
+        t.maxLoss *
+        Math.min(1, Math.max(0, hardness)) *
+        Math.min(1, Math.max(0, taken));
       cart.vx = Math.max(t.minSpeed, cart.vx * (1 - loss));
       cart.y = lineY(under, cart.x);
       cart.vy = 0;
@@ -391,6 +416,7 @@ export function stepCart(
       if (
         prevX < p.x0 &&
         cart.x >= p.x0 &&
+        !p.shelf &&
         present(p, cart) &&
         cart.y < p.y0 - ledge &&
         cart.y > p.y0 - t.faceDepth
