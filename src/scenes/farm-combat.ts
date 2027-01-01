@@ -171,6 +171,37 @@ export function updateAttack(farm: FarmScene, parts: Parts): void {
   swing(farm, weapon);
 }
 
+/** Distances from the player to the water a cast of this rod would cross. None: there is nothing to fish ahead. */
+function castWater(farm: FarmScene, rodId: string): number[] {
+  const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  const step = FACING_STEP[farm.facing];
+  // Any outdoor map with water can be fished: Hearthwell's river arm (the
+  // Night Market pier, note 14) is one; its water kind drives the fish table.
+  return isFarmMap(farm.mapId) ||
+    isAreaMap(farm.mapId) ||
+    mineFloorOf(farm.mapId) !== undefined ||
+    !farm.map.indoors
+    ? waterAhead(
+        farm.map,
+        here.x,
+        here.y,
+        step.x,
+        step.y,
+        rodById(rodId)!.range,
+      )
+    : [];
+}
+
+/** True with a rod in hand at the water: a press there is a cast, from the moment it goes down. */
+export function atWater(farm: FarmScene): boolean {
+  const held = heldAt(farm.state, farm.selected);
+  return (
+    held.kind === "item" &&
+    !!rodById(held.id) &&
+    castWater(farm, held.id).length > 0
+  );
+}
+
 /**
  * Use a rod: it needs water in front of the player within the rod's range (note 21). Each press is one round
  * (note 168): what stands in the way of it is said here, before the charge, and costs nothing.
@@ -178,18 +209,9 @@ export function updateAttack(farm: FarmScene, parts: Parts): void {
 export function cast(farm: FarmScene, rodId: string): void {
   // A late press for the fish that just got away (note 148, player 29).
   if (performance.now() < farm.rodRest) return;
-  const rod = rodById(rodId)!;
   const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const step = FACING_STEP[farm.facing];
-  // Any outdoor map with water can be fished: Hearthwell's river arm (the
-  // Night Market pier, note 14) is one; its water kind drives the fish table.
-  const water =
-    isFarmMap(farm.mapId) ||
-    isAreaMap(farm.mapId) ||
-    mineFloorOf(farm.mapId) !== undefined ||
-    !farm.map.indoors
-      ? waterAhead(farm.map, here.x, here.y, step.x, step.y, rod.range)
-      : [];
+  const water = castWater(farm, rodId);
   const no = (line: string): void => {
     farm.message = line;
     farm.render();

@@ -40,7 +40,7 @@ import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
 import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
 import { creatureTileTest } from "./farm-creatures";
-import { fightState } from "./farm-combat";
+import { atWater, fightState } from "./farm-combat";
 import { petAtTile } from "./farm-pet";
 import { roomThing, roomThingUnder } from "./farm-room";
 import {
@@ -1333,13 +1333,15 @@ export function tapVector(farm: FarmScene, dt: number): Vec {
 
 /**
  * The tap-duration scheme (note 27): a touch on the right half, released under
- * 0.25 s, is Use; held longer it is Action. No drawn button.
+ * 0.25 s, is Use; held longer it is Action. No drawn button. A rod at the water is used as the finger lands.
  */
 export function initTapDuration(farm: FarmScene): void {
   let down: { id: number; at: number; x: number; y: number } | undefined;
   const onDown = (p: Phaser.Input.Pointer): void => {
     const half = p.x > farm.scale.gameSize.width / 2;
     if (!half || farm.hud.covers(p.x, p.y) || farm.controls.claims?.(p)) return;
+    // At the water the finger that goes down draws the rod back (note 168).
+    if (atWater(farm)) return farm.use();
     down = { id: p.id, at: farm.time.now, x: p.x, y: p.y };
   };
   const onUp = (p: Phaser.Input.Pointer): void => {

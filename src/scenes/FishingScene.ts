@@ -356,7 +356,8 @@ export class FishingScene extends Phaser.Scene {
     if (this.cfg.guest) return this.castRemote(this.cfg.guest);
     const g = this.state;
     const { season } = dateOf(g.day.clock.day);
-    const base = g.tackle.effects(this.rod.id, this.cfg.kind === "sea");
+    const sea = this.cfg.kind === "sea";
+    const base = g.tackle.effects(this.rod.id, sea);
     // A floated lantern's luck lifts the rare bites until morning (placeholder).
     const fx = { ...base, rare: base.rare * luckRare(g) };
     this.effects = fx;
@@ -391,7 +392,7 @@ export class FishingScene extends Phaser.Scene {
     g.day.act(cost, CAST_MINUTES);
     // The clock stood at 7:10 through a whole morning's fishing (note 148, player m12).
     this.farm.drawHud();
-    for (const name of g.tackle.spend(this.rod.id)) {
+    for (const name of g.tackle.spend(this.rod.id, sea)) {
       const bait = BAITS.find((b) => b.name === name);
       const item = bait ?? LURES.find((l) => l.name === name);
       this.say(`${name} ${bait ? "used up" : "worn out"}.`, item?.id);
@@ -699,9 +700,12 @@ export class FishingScene extends Phaser.Scene {
     const { width, height } = this.scale.gameSize;
     const { zoom } = this.cameras.main;
     const k = cam.zoom / zoom;
+    // By touch the world starts beside the toolbar, so its camera does not begin at the window's corner.
+    const left = (cam.x - width / 2) / zoom + MENU_W / 2;
+    const top = (cam.y - height / 2) / zoom + MENU_H / 2;
     return {
-      x: (x - w / 2 - cam.worldView.x) * k - width / 2 / zoom + MENU_W / 2,
-      y: (y - h / 2 - cam.worldView.y) * k - height / 2 / zoom + MENU_H / 2,
+      x: (x - w / 2 - cam.worldView.x) * k + left,
+      y: (y - h / 2 - cam.worldView.y) * k + top,
       w: w * k,
       h: h * k,
     };
