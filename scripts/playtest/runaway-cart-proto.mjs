@@ -240,6 +240,31 @@ try {
   await until(p, "s.page !== 'game'", 60000);
   check("cellar: finished", (await state(p)).page === "tally");
 
+  // The endless line: ride it, crash, and the best score is kept.
+  await p.goto(URL_PAGE);
+  await p.waitForFunction(() => window.cartState);
+  await press(p, "The Endless Line");
+  await press(p, "Start");
+  await drive(p, { auto: true, clock: 6, stopAt: 1e9 });
+  await press(p, "Go");
+  await until(p, "s.x > 300 || s.page !== 'game'");
+  await drive(p, { clock: 0 });
+  await shot(p, "endless");
+  const far = await state(p);
+  check(
+    "endless: rides with a live score",
+    far.endless && far.page === "game" && far.score > 300,
+    `score ${far.score}`,
+  );
+  await drive(p, { auto: false, clock: 6 });
+  await until(p, "s.page === 'over'");
+  const done = await state(p);
+  check("endless: one life", done.crashes === 1 && done.best === done.score);
+  await shot(p, "endless-over");
+  await p.reload();
+  await p.waitForFunction(() => window.cartState);
+  check("endless: best is kept", (await state(p)).best === done.score);
+
   // Debug leaves the save alone, and ?dev has the sliders.
   await p.goto(`${URL_PAGE}?dev`);
   await p.waitForFunction(() => window.cartState);

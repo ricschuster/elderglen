@@ -46,6 +46,9 @@ Six rides of about 60 to 75 seconds, so a clean run takes 6 to 8 minutes. Each h
   landings, and wins the same prize.
 - **The endless line.** One life, no easier setting, speed rising slowly. Score is distance plus carrots and pies, with the
   villagers' best scores to beat.
+  As built: 24 short pieces in three steps, picked by a seed for each run, with a calm one after two hard ones and a carrot
+  breather every seventh. The physics stays as on the rides; the clock runs faster, up to 1.5 times at 2000 tiles, so every
+  jump arc still fits. A point a tile, 5 a carrot, 50 a pie. Open from the start.
 - **Lessons and tips.** Ride 2 opens with a wide gap over a lower road, so a short jump costs nothing. The first carrot, pie and
   lost life each show one line, one at a time. Falling just short twice at the same gap gives a tip.
 - **Leaving.** On the ground it is free and the run waits at the last post. In the air it counts as the fall, as in the first box.

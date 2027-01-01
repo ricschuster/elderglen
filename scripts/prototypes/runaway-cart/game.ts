@@ -13,16 +13,19 @@ import {
 import {
   CART_RIDES,
   CartGame,
+  ENDLESS_NAME,
   newCartSave,
   type CartGameEvent,
 } from "../../../src/core/cartgame";
 import {
+  cartBoard,
   keepCartGame,
   loadCartBox,
   saveCartBox,
   type CartBox,
 } from "../../../src/core/cartbox";
 import { solve, type Jump } from "../../../tests/runawayCartBot";
+import { lineOf, lineRider } from "../../../tests/runawayCartLineBot";
 import { H, TILE, W, draw, follow, newShow, type Show } from "./art";
 
 const { rules } = content;
@@ -47,6 +50,7 @@ const CARD_GUARD = 600;
 type Page =
   | "title"
   | "howto"
+  | "endless"
   | "intro"
   | "game"
   | "paused"
@@ -96,6 +100,8 @@ let auto: Jump[] | null = null;
 let clock = 1;
 let stopAt = Infinity;
 let crashes = 0;
+/** The endless line's best before the run being played. */
+let bestBefore = 0;
 
 function keep(): void {
   if (debug) return;
@@ -120,6 +126,11 @@ function plan(): void {
   game.pilot = null;
   auto = null;
   if (!autoOn) return;
+  if (game.isEndless) {
+    const rider = lineRider(lineOf(game));
+    game.pilot = (cart) => rider.pilot(cart);
+    return;
+  }
   const { ride, post } = game;
   const world = { ride, tuning, easy: game.run.easy, post };
   auto = solve({ ...world, bells: "ring" }).jumps ?? solve(world).jumps ?? null;
@@ -151,6 +162,26 @@ function startRun(): void {
   keep();
   go("intro");
 }
+
+/** A run on the endless line, with a seed of its own. */
+function startEndless(): void {
+  debug = false;
+  bestBefore = box.best;
+  const seed = Math.floor(Math.random() * 2 ** 32);
+  setGame(CartGame.endless(seed, tuning));
+  box.seen = true;
+  keep();
+  go("intro");
+}
+
+/** The villagers' scores with the best one among them. */
+const table = () =>
+  `<p>${cartBoard(box.best)
+    .map((e, i) => {
+      const line = `${i + 1}. ${e.name} ${e.score}`;
+      return e.you ? `<b>${line}</b>` : line;
+    })
+    .join("<br>")}</p>`;
 
 function continueRun(): void {
   const saved = savedRun();
@@ -373,18 +404,28 @@ function go(next: Page): void {
       ["A goat, a cart, and no brake."],
       [
         ...choices,
+        [ENDLESS_NAME, () => go("endless")],
         ["How to play", () => go("howto")],
         easyChoice(),
         ["Debug", debugCard],
       ],
     );
+  } else if (page === "endless") {
+    open(
+      ENDLESS_NAME,
+      ["One life. How far can you go?"],
+      [["Start", startEndless], back],
+    );
+    card.querySelector("p")!.insertAdjacentHTML("afterend", table());
   } else if (page === "howto")
     open("How to play", HOW_TO, [["Back", () => go("title")]]);
   else if (page === "intro")
     open(
       game.rideName,
       [
-        `Ride ${game.rideAt + 1} of ${rides.length}`,
+        ...(game.isEndless
+          ? []
+          : [`Ride ${game.rideAt + 1} of ${rides.length}`]),
         ...(game.isCellar
           ? ["All four pies! The cart turns off down a secret hatch."]
           : []),
@@ -398,7 +439,16 @@ function go(next: Page): void {
       [],
       [
         ["Go on", () => go("game")],
-        ["Start over", () => (debug ? hopRide(0) : startRun())],
+        [
+          "Start over",
+          () => {
+            if (game.isEndless) {
+              leave();
+              startEndless();
+            } else if (debug) hopRide(0);
+            else startRun();
+          },
+        ],
         ["Debug", debugCard],
         back,
       ],
@@ -414,6 +464,19 @@ function go(next: Page): void {
       ],
       [["Next ride", nextRide], back],
     );
+  } else if (page === "over" && game.isEndless) {
+    const board = cartBoard(box.best);
+    const place = cartBoard(game.score).findIndex((e) => e.you) + 1;
+    open(
+      "The end of the line",
+      [
+        `Score: ${game.score}${game.score > bestBefore ? ". Your best yet." : ""}`,
+        `${game.distance} tiles, ${game.carrotsCaught} carrots, ${game.piesCaught} pies`,
+        `Best: ${box.best}. This run places ${place} of ${board.length}.`,
+      ],
+      [["Again", startEndless], back],
+    );
+    card.querySelector("button")!.insertAdjacentHTML("beforebegin", table());
   } else if (page === "over")
     open(
       "No lives left",
@@ -628,6 +691,23 @@ function hud(): void {
   const { ride, cart, post, lifeChange } = game;
   ctx.fillStyle = "#0b0f1fb0";
   ctx.fillRect(0, 0, W, 18);
+  if (game.isEndless) {
+    text(`Score ${game.score}`, 5, 13, 16, "#ffe9a8");
+    text(`${game.distance} tiles`, 110, 13);
+    text(`${game.carrotsCaught} carrots`, 180, 13, 14, "#ffb060");
+    text(`${game.piesCaught} pies`, 260, 13);
+    text(
+      `Best ${Math.max(box.best, game.score)}`,
+      W - 5,
+      13,
+      14,
+      "#fff",
+      "right",
+    );
+    if (page === "game" && game.message)
+      text(game.message, W / 2, 34, 14, "#ffe9a8", "center");
+    return;
+  }
   // Lives, carrots, the two pies.
   text("Lives", 5, 13);
   text(String(game.lives), 34, 13, 16, "#ff8f8f");
@@ -704,9 +784,13 @@ function frame(now: number): void {
     cart,
     gone: (kind, id) => game.gone(kind, id),
     last: game.lastRide,
-    sunset: game.sunset
-      ? Math.min(1, Math.max(0, cart.x / ride.finish))
-      : undefined,
+    // The endless line passes through the evening now and then.
+    sunset:
+      game.scenery === "mile"
+        ? 0.5
+        : game.sunset
+          ? Math.min(1, Math.max(0, cart.x / ride.finish))
+          : undefined,
   });
   hud();
   requestAnimationFrame(frame);
@@ -744,6 +828,9 @@ async function start(): Promise<void> {
         grounded: cart.grounded,
         jumping: held.size > 0,
         finish: ride.finish,
+        endless: game.isEndless,
+        score: game.score,
+        best: box.best,
         lives: game.lives,
         carrots: run.carrots,
         pies: game.pies,
