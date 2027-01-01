@@ -233,7 +233,7 @@ export class PackScene extends Phaser.Scene {
       });
     }
     // Said on them as well: a row of faint squares was taken for free room (note 148, player 24).
-    this.add
+    this.tooltip.avoid = this.add
       .text(
         480,
         top + (locked * (CELL + GAP) - GAP) / 2,
