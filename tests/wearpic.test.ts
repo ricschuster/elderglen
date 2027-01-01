@@ -49,6 +49,21 @@ describe("hair under a hat with its own picture (note 170)", () => {
     expect(seen(hair, 6)).toEqual(["......", "......", ...all.slice(2)]);
   });
 
+  it("keeps the hair in a hat's own opening, and none beside or over it", () => {
+    const bonnet = ["......", ".####.", ".#..#.", ".#..#.", "......"];
+    const hair = cells(Array(5).fill("######") as string[]);
+    hairUnderHat(hair, cells(bonnet), 6, { brim: 3 });
+    const open = Array(2).fill("..##..") as string[];
+    expect(seen(hair, 6)).toEqual(["......", "......", ...open, "######"]);
+    const side = ["......", ".####.", ".##...", ".##...", "......"];
+    const fringe = cells(Array(5).fill("######") as string[]);
+    hairUnderHat(fringe, cells(side), 6, { brim: 3, side: true });
+    expect(seen(fringe, 6)[2]).toBe("..###.");
+    const cap = cells(Array(5).fill("######") as string[]);
+    hairUnderHat(cap, cells(bonnet), 6);
+    expect(seen(cap, 6).slice(0, 2)).toEqual(["......", "......"]);
+  });
+
   it("tucks hair in: none outside the columns and none below the hat", () => {
     const hair = cells(all);
     hairUnderHat(hair, cells(hat), 6, { brim: 1, tuck: [1, 4] });

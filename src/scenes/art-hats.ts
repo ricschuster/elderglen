@@ -152,16 +152,26 @@ export function drawHatForTrim(
   }
   drawCell(ctx, own.cell, at.x, at.y);
   ctx.restore();
-  return hatTrim(fit, pictureId(id), body, frame);
+  return {
+    ...hatTrim(fit, pictureId(id), body, frame),
+    side: dir === "left" || dir === "right",
+  };
 }
 
-/** A piece's own 16 by 16 icon in a colour, if it has one. */
+/**
+ * A piece's own 16 by 16 icon in a colour, if it has one. A heart ribbon's is drawn in its own
+ * colours, so a dyed one has none and shows the ribbon as it is worn.
+ */
 export function clothIconKey(
   scene: Phaser.Scene,
   kind: "hat" | "wear",
   id: string,
   colour: string,
 ): string | undefined {
+  if (kind === "hat" && isGiftRibbon(id))
+    return colour === hatById(id)?.color && scene.textures.exists(`icon-${id}`)
+      ? `icon-${id}`
+      : undefined;
   const name = `icon-${kind}-${id}`;
   const key = `${name}-${colour}`;
   if (scene.textures.exists(key)) return key;

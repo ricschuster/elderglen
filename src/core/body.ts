@@ -126,12 +126,16 @@ export interface HairTrim {
   brim?: number;
   /** A hat that wraps the head: hair shows only between these columns, and none below the hat. */
   tuck?: [number, number];
+  /** Seen from the side, facing right: a hat's opening has the hat behind it only. */
+  side?: boolean;
 }
 
 /**
  * Take off the hair a hat would cover or let through (note 150): every hair pixel from the top of
  * the cell down to the hat's brim, its lowest row at full width. Hair below the brim stays. Both
- * are RGBA pixel data of one cell, `width` pixels wide.
+ * are RGBA pixel data of one cell, `width` pixels wide. A hat with a drawn opening (a `brim` of its
+ * own) keeps the hair in it, or a strip of bare scalp shows: hat above and behind, and from the
+ * front on both sides.
  */
 export function hairUnderHat(
   hair: Uint8ClampedArray,
@@ -152,7 +156,18 @@ export function hairUnderHat(
     }
   }
   brim = trim.brim ?? brim;
-  hair.fill(0, 0, Math.max(0, brim + 1) * width * 4);
+  const on = (x: number, y: number) => hat[(y * width + x) * 4 + 3]! > 0;
+  const columns = [...Array(width).keys()];
+  const opening = (x: number, y: number) =>
+    trim.brim !== undefined &&
+    columns.some((c) => c < x && on(c, y)) &&
+    (trim.side || columns.some((c) => c > x && on(c, y))) &&
+    Array.from({ length: y }, (_, r) => on(x, r)).some(Boolean);
+  for (let y = 0; y <= brim && y * width * 4 < hair.length; y++)
+    for (const x of columns) {
+      const i = (y * width + x) * 4;
+      if (hair[i + 3] && !opening(x, y)) hair.fill(0, i, i + 4);
+    }
   if (!trim.tuck) return;
   const [lo, hi] = trim.tuck;
   for (let i = 0; i < hair.length; i += 4) {
