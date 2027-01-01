@@ -465,6 +465,27 @@ export function nextEvent(
   return dueEvents(g, ctx, defs)[0];
 }
 
+/**
+ * A guest's event, played on their own copy and now asked of the host (note 53): it must be one the
+ * player is still owed. The clock went on while they watched, so only the window's start is held to,
+ * and the place is theirs to say. Call as that player.
+ */
+export function finishGuestEvent(
+  g: GameState,
+  id: unknown,
+): string | undefined {
+  const e = typeof id === "string" ? eventById(id) : undefined;
+  const { day, minutes } = g.day.clock;
+  if (
+    !e ||
+    (e.window && minutes < parseTime(e.window.from)) ||
+    !dueEvents(g, { day, weather: g.weather, place: e.place }).includes(e)
+  )
+    return "That moment is not yours just now.";
+  completeEvent(g, e, day);
+  return undefined;
+}
+
 // ---- Replay list -----------------------------------------------------------
 
 /** One line of a person's event list on the Social tab (note 62, decision 9). */
