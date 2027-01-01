@@ -85,6 +85,9 @@ export function hatPicture(
     if (!data) return { key, frame: "__BASE", tint };
     const b = bounds(width, height, (i) => data[i + 3]! > 0);
     texture.add(FRAME, 0, b.x, b.y, b.w, b.h);
+    // Phaser draws a texture's first added frame when none is named. Keep that the whole cell, or the
+    // worn hat is drawn as the crop, down at the farmer's feet (owner, 2027-01-01).
+    texture.firstFrame = "__BASE";
   }
   return { key, frame: FRAME, tint };
 }

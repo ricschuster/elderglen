@@ -147,6 +147,18 @@ const CASES = {
     );
     await tap(label("hats", "Wear"));
     check((await worn())[0] !== "", "hats: a tap on Wear puts the hat on");
+    // The hat screen adds a cropped frame to the hat's picture; the Pack must still draw the whole cell.
+    await kit.closeAll();
+    await open("menu", { tab: "pack" });
+    const size = await ev(() => {
+      const { hat } = window.__game.scene.getScene("pack").worn;
+      return [hat.visible, hat.frame.width, hat.frame.height].join();
+    });
+    check(
+      size === "true,16,36",
+      `hats: the Pack draws the new hat on the head (${size})`,
+    );
+    await open("hats");
     await tap(label("hats", "Clothes"));
     await tap(kit.cell("hats", 0));
     await tap(label("hats", "Wear"));
