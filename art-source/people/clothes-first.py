@@ -51,9 +51,10 @@ def skirt_row(front):
     return gaps[0] + 1 if gaps else 99
 
 
-def stripe(c, view, _frame, skirt):
+def stripe(c, view, _frame, skirt, _short):
     top = int(np.nonzero(c.any(1))[0][0])
-    for y in (top + 2, top + 4):
+    # From the side the arm breaks the stripes up, so there is only one.
+    for y in (top + 2,) if view == 1 else (top + 2, top + 4):
         swap(c[y], range(16), LINEN)
     low = int(np.nonzero(c.any(1))[0][-1])
     if skirt < 99:  # a skirt: one pale band above its hem
@@ -62,7 +63,7 @@ def stripe(c, view, _frame, skirt):
         swap(c[top], range(16), LINEN)
 
 
-def vest(c, view, frame, skirt):
+def vest(c, view, frame, skirt, _short):
     top = int(np.nonzero(c.any(1))[0][0])
     low = int(np.nonzero(c.any(1))[0][-1])
     for y in range(top, low + 1):
@@ -89,12 +90,13 @@ def vest(c, view, frame, skirt):
                 swap(r, s, LINEN)
 
 
-def breeches(c, _view, _frame, _skirt):
-    for y in range(30, 33):
+def breeches(c, _view, _frame, _skirt, short):
+    cuff = 31 if short else 29  # short legs show more cream and less stocking
+    for y in range(cuff + 1, 33):
         swap(c[y], range(16), SOCK, WOOL)
     for x in range(16):
-        if c[29, x] in WOOL[1:]:
-            c[29, x] = WOOL[1]
+        if c[cuff, x] in WOOL[1:]:
+            c[cuff, x] = WOOL[1]
 
 
 PIECES = {"stripe-shirt": ("shirt", stripe), "rose-vest": ("shirt", vest),
@@ -166,7 +168,8 @@ def main():
             skirts = [skirt_row(a[:36, f * 16:f * 16 + 16]) for f in range(4)]
             for view in range(3):
                 for f in range(4):
-                    draw(a[view * 36:view * 36 + 36, f * 16:f * 16 + 16], view, f, skirts[f])
+                    draw(a[view * 36:view * 36 + 36, f * 16:f * 16 + 16], view, f, skirts[f],
+                         body.startswith(("dwarf", "halfling")))
             px.write_indexed(a, os.path.join(HERE, "clothes", body, f"{name}.png"))
     for name, text in ICONS.items():
         px.write_indexed(hf.grid(text, 16, 0, 16), os.path.join(HERE, "..", "icons-wear", f"icon-wear-{name}.png"))

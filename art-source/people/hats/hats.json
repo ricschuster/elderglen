@@ -5,6 +5,9 @@
   "brim": {
     "lantern-hood": 12
   },
+  "tuck": {
+    "lantern-hood": [5, 18]
+  },
   "head_top": {
     "dwarf-f": 9,
     "dwarf-m": 9,

@@ -4,6 +4,7 @@
 Stacks the layers as src/scenes/art-body.ts does: recolour by ramp, hair trimmed by the hat.
 Usage: review_clothes_first.py [out folder]
 """
+import importlib.util
 import json
 import os
 import sys
@@ -18,6 +19,9 @@ import px  # noqa: E402
 
 P = os.path.join(SRC, "people")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(SRC, "build", "review")
+spec = importlib.util.spec_from_file_location("hats_sizes", os.path.join(P, "hats-sizes.py"))
+SIZES = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(SIZES)
 META = json.load(open(os.path.join(P, "hats", "hats.json")))
 HATS = {"wide-leather-hat": "#8a5a32", "tailored-tricorn": "#3a3a48",
         "jesters-cap": "#7a4fb5", "lantern-hood": "#e8802a"}
@@ -40,20 +44,26 @@ def rgba(idx, ramp=None, colour=None):
     return Image.fromarray(out)
 
 
-def figure(body, d=0, f=0, hat=None, colour=None, shirt=None, trousers=None, colours=None):
-    """One figure on a 24 by 40 canvas; body column 0 is canvas column 4, body row 0 is row 4."""
+def figure(body, d=0, f=0, hat=None, colour=None, shirt=None, trousers=None, colours=None,
+           style="short", size=None):
+    """One figure on a 24 by 40 canvas; body column 0 is canvas column 4, body row 0 is row 4.
+
+    `style` is the hairstyle. `size` takes a hat from hats-sizes.py, on a 28 by 43 canvas (2 more
+    columns each side, 3 more rows on top)."""
     colours = colours or {}
+    ex, ey = (2, 3) if size else (0, 0)
+    w, h = 24 + 2 * ex, 40 + ey
     hat_img = None
     if hat:
-        h = px.read_indexed(os.path.join(P, "hats", f"{hat}.png"))[:, d * 24:d * 24 + 24]
-        hat_img = Image.new("RGBA", (24, 40))
+        cells = SIZES.sheet(hat, size) if size else px.read_indexed(os.path.join(P, "hats", f"{hat}.png"))
+        hat_img = Image.new("RGBA", (w, h))
         y = META["head_top"][body] + f % 2 - META["anchor"][1] + 4
-        src = rgba(h, "cloth", colour or HATS[hat])
-        hat_img.alpha_composite(src.crop((0, max(0, -y), 24, 28)), (0, max(0, y)))
-    out = Image.new("RGBA", (24, 40))
-    for k, ramp, c in [("hair-short-back", "hair", "hair"), ("body", "skin", "skin"), ("eyes", None, None),
+        src = rgba(cells[:, d * w:d * w + w], "cloth", colour or HATS[hat])
+        hat_img.alpha_composite(src.crop((0, max(0, -y), w, src.height)), (0, max(0, y)))
+    out = Image.new("RGBA", (w, h))
+    for k, ramp, c in [(f"hair-{style}-back", "hair", "hair"), ("body", "skin", "skin"), ("eyes", None, None),
                        ("boots", "wool", "boots"), ("trousers", "wool", "trousers"), ("shirt", "cloth", "shirt"),
-                       ("hair-short-front", "hair", "hair")]:
+                       (f"hair-{style}-front", "hair", "hair")]:
         worn = {"shirt": shirt, "trousers": trousers}.get(k)
         path = os.path.join(P, "clothes", body, f"{worn}.png") if worn else os.path.join(P, "walk", body, f"{k}.png")
         if not os.path.exists(path):
@@ -62,11 +72,15 @@ def figure(body, d=0, f=0, hat=None, colour=None, shirt=None, trousers=None, col
         col = colours.get(k) or (CLOTHES[worn][1] if worn else LOOK[c] if c else None)
         img = np.array(rgba(a, ramp, col))
         if hat_img and k.startswith("hair"):
-            n = (np.array(hat_img)[4:, 4:20, 3] > 0).sum(1)
+            n = (np.array(hat_img)[4 + ey:, 4 + ex:20 + ex, 3] > 0).sum(1)
             brim = META["brim"].get(hat)
             last = np.nonzero(n == n.max())[0][-1] if brim is None else y - 4 + brim
             img[:last + 1] = 0
-        out.alpha_composite(Image.fromarray(img), (4, 4))
+            if hat in META["tuck"]:
+                lo, hi = (c - META["anchor"][0] for c in META["tuck"][hat])
+                img[np.nonzero(n)[0][-1] + 1:] = 0
+                img[:, :lo] = img[:, hi + 1:] = 0
+        out.alpha_composite(Image.fromarray(img), (4 + ex, 4 + ey))
     if hat_img:
         out.alpha_composite(hat_img)
     return out
@@ -75,7 +89,8 @@ def figure(body, d=0, f=0, hat=None, colour=None, shirt=None, trousers=None, col
 def grounded(fig):
     """The figure over the game's soft ground shadow."""
     im = Image.new("RGBA", fig.size)
-    ImageDraw.Draw(im).ellipse((6, 36, 17, 39), fill=(20, 24, 40, 80))
+    x, y = (fig.width - 24) // 2, fig.height - 40
+    ImageDraw.Draw(im).ellipse((6 + x, 36 + y, 17 + x, 39 + y), fill=(20, 24, 40, 80))
     im.alpha_composite(fig)
     return im
 

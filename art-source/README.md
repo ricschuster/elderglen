@@ -330,6 +330,9 @@ every body, placed by `hats.json`) from the grids in `people/hats-first.py`, and
 `people/clothes/<body>/<id>.png` (64 by 108, as the base shirt and trousers) from `people/clothes-first.py`;
 icons in `icons-wear/icon-hat-*` and `icon-wear-*`. The scripts are the source: change a pixel there and run
 them again. Not exported to the game yet. Review sheet: `scripts/art/review_clothes_first.py`.
+`people/hats/sizes/` (from `people/hats-sizes.py`) holds the same hats in three more sizes, for the owner's choice
+only and never exported; `scripts/art/review_hat_sizes.py` shows them, and all seven pieces on the ten bodies.
+`tuck` in `hats.json` names the hoods that take all the hair inside: none beside the hood or below its hem.
 
 ## Who does what
 
