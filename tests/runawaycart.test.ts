@@ -1,0 +1,258 @@
+import { describe, expect, it } from "vitest";
+import content from "../src/content/runaway-cart.json";
+import {
+  STEP,
+  buildRide,
+  cartAngle,
+  crash,
+  finishRide,
+  newCart,
+  newRun,
+  slopeUnder,
+  stepCart,
+  take,
+  timeScale,
+  type Cart,
+  type CartEvent,
+  type Ride,
+} from "../src/core/runawaycart";
+import {
+  forgiveness,
+  replay,
+  solve,
+  spots,
+  type World,
+} from "./runawayCartBot";
+
+const { tuning, rules, rides } = content;
+const idle = { held: false, pressed: false };
+const road = (line: string) => buildRide([line], tuning);
+
+/** Runs without pressing until `x`, a crash or ten seconds. */
+function run(ride: Ride, x: number, cart: Cart = newCart(ride, tuning)) {
+  const events: CartEvent[] = [];
+  for (let i = 0; i < 1200 && !cart.out && cart.x < x; i++)
+    events.push(...stepCart(ride, cart, idle, tuning));
+  return { cart, events };
+}
+
+/** One jump taken at `x`, held for `hold` steps, until the cart is down. */
+function hop(ride: Ride, x: number, hold: number, speed = tuning.cruise) {
+  const { cart } = run(ride, x);
+  cart.vx = speed;
+  const from = cart.x;
+  const events: CartEvent[] = [];
+  let top = cart.y;
+  for (let i = 0; i < 600 && !cart.out && (i === 0 || !cart.grounded); i++) {
+    const input = { held: i < hold, pressed: i === 0 };
+    events.push(...stepCart(ride, cart, input, tuning));
+    top = Math.max(top, cart.y);
+  }
+  return { cart, events, top, length: cart.x - from };
+}
+
+const landing = (events: CartEvent[]) => events.find((e) => e.type === "land")!;
+
+describe("the track", () => {
+  it("speeds the cart downhill, slows it uphill and drifts to cruise", () => {
+    expect(run(road("d20:8"), 20).cart.vx).toBeGreaterThan(tuning.cruise + 2);
+    expect(run(road("u20:5"), 20).cart.vx).toBeLessThan(tuning.cruise - 1);
+    expect(run(road("d80:60"), 80).cart.vx).toBe(tuning.maxSpeed);
+    expect(run(road("u80:60"), 60).cart.vx).toBe(tuning.minSpeed);
+    const ride = road("f60");
+    const cart = newCart(ride, tuning);
+    cart.vx = 12;
+    run(ride, 50, cart);
+    expect(cart.vx).toBeLessThan(11);
+    expect(cart.vx).toBeGreaterThan(tuning.cruise);
+  });
+
+  it("stays on over a crest and reports the slope", () => {
+    const ride = road("u8:3 d8:3 f20");
+    const cart = newCart(ride, tuning);
+    while (cart.x < 14) {
+      stepCart(ride, cart, idle, tuning);
+      expect(cart.grounded).toBe(true);
+    }
+    expect(slopeUnder(ride, cart)).toBeCloseTo(-3 / 8);
+    expect(cartAngle(ride, cart)).toBeLessThan(0);
+  });
+
+  it("jumps higher when held and further when faster", () => {
+    const ride = road("f60");
+    const tap = hop(ride, 5, 1);
+    const full = hop(ride, 5, 60);
+    expect(full.top).toBeCloseTo(tuning.jumpHeight, 0);
+    expect(tap.top).toBeLessThan(full.top - 1);
+    expect(hop(ride, 5, 60, 12).length).toBeGreaterThan(full.length + 3);
+  });
+
+  it("is thrown by a rising end, and a rise adds to a jump", () => {
+    const ride = road("u8:4 g20 f4");
+    const { cart } = run(ride, 8.05);
+    expect(cart.grounded).toBe(false);
+    expect(cart.vy).toBeGreaterThan(2);
+    const up = hop(road("u30:15"), 5, 60);
+    const flat = hop(road("f60"), 5, 60);
+    expect(up.cart.out).toBe("");
+    expect(up.top - (5 - 1) * 0.5).toBeGreaterThan(flat.top);
+  });
+
+  it("loses speed on a hard landing and keeps it downhill", () => {
+    const flat = hop(road("f60"), 5, 60, 10);
+    const hard = landing(flat.events);
+    expect(hard).toMatchObject({ how: "hard" });
+    expect(flat.cart.vx).toBeLessThan(10);
+    expect(flat.cart.vx).toBeGreaterThanOrEqual(10 * (1 - tuning.maxLoss));
+    const down = hop(road("d60:30"), 5, 1, 10);
+    expect(landing(down.events)).toMatchObject({ how: "smooth" });
+    expect(down.cart.vx).toBeGreaterThan(10 * (1 - tuning.smoothLoss));
+    const long = hop(road("d60:30"), 5, 60, 10);
+    expect(long.cart.vx).toBeGreaterThan(flat.cart.vx);
+  });
+
+  it("crashes in a gap or on a track end, and forgives a small ledge", () => {
+    expect(run(road("f8 g4 f8"), 20).cart.out).toBe("gap");
+    expect(run(road("f8 s+1 f8"), 20).cart.out).toBe("bump");
+    expect(run(road("f8 s+0.3 f8"), 14).cart).toMatchObject({
+      out: "",
+      y: 0.3,
+    });
+    expect(run(road("f8 s-2 f8"), 15).cart).toMatchObject({ out: "", y: -2 });
+  });
+
+  it("swings bell track into place only when the bell rings", () => {
+    const ride = road("B3@3 f12 =f10 g10 f20");
+    expect(run(ride, 30).cart.out).toBe("gap");
+    const cart = newCart(ride, tuning);
+    const events: CartEvent[] = [];
+    for (let i = 0; i < 400; i++)
+      events.push(
+        ...stepCart(ride, cart, { held: true, pressed: i === 0 }, tuning),
+      );
+    expect(events).toContainEqual({ type: "bell", id: 0 });
+    expect(run(ride, 30, cart).cart.out).toBe("");
+  });
+
+  it("restarts from the last post passed", () => {
+    const ride = road("f10 S9 f10 S f10");
+    const { cart, events } = run(ride, 25);
+    expect(events.filter((e) => e.type === "post")).toHaveLength(2);
+    expect(cart.post).toBe(1);
+    expect(newCart(ride, tuning, 0)).toMatchObject({ x: 10, vx: 9 });
+    expect(newCart(ride, tuning, cart.post)).toMatchObject({
+      x: 20,
+      vx: tuning.cruise,
+      grounded: true,
+    });
+  });
+});
+
+describe("a run", () => {
+  it("gives a life for carrots and for both pies, once each", () => {
+    const r = newRun(rules, false);
+    for (let i = 0; i < rules.carrotsForLife - 1; i++)
+      expect(take(r, rules, "carrot", i)).toBe(false);
+    expect(take(r, rules, "carrot", 0)).toBe(false); // already counted
+    expect(take(r, rules, "carrot", 99)).toBe(true);
+    expect(take(r, rules, "pie", 0)).toBe(false);
+    expect(take(r, rules, "pie", 0)).toBe(false);
+    expect(take(r, rules, "pie", 1)).toBe(true);
+    expect(r.lives).toBe(rules.lives + 2);
+  });
+
+  it("ends without lives and fills them after a ride", () => {
+    const r = newRun(rules, false);
+    expect(crash(r)).toBe(false);
+    expect(crash(r)).toBe(false);
+    finishRide(r, rules);
+    expect([r.ride, r.lives]).toEqual([1, rules.lives]);
+    for (let i = 1; i < rules.lives; i++) expect(crash(r)).toBe(false);
+    expect(crash(r)).toBe(true);
+    const easy = newRun(rules, true);
+    expect(easy.lives).toBe(rules.easyLives);
+    expect(timeScale(easy, rules)).toBeLessThan(1);
+  });
+});
+
+describe("the rides", () => {
+  const built = rides.map((r) => ({ ...r, ride: buildRide(r.road, tuning) }));
+  const report: Record<string, object> = {};
+  const rates: number[] = [];
+
+  for (const [i, { name, ride }] of built.entries()) {
+    it(`${name} can be finished every way`, () => {
+      const row: Record<string, string> = {};
+      const bells = ride.bells.length
+        ? (["ring", "miss"] as const)
+        : [undefined];
+      for (const easy of [false, true])
+        for (const bell of bells)
+          for (const pies of [false, true]) {
+            const w: World = { ride, tuning, easy, bells: bell, pies };
+            const label = `${easy ? "easier" : "standard"} ${bell ?? ""} ${pies ? "pies" : ""}`;
+            const { jumps, stuck } = solve(w);
+            expect(jumps, `${label}: stuck at ${stuck}`).not.toBeNull();
+            let steps = 0;
+            const end = replay(w, jumps!, undefined, Infinity, () => steps++);
+            expect(end.out, label).toBe("");
+            expect(end.x).toBeGreaterThanOrEqual(ride.finish);
+            if (pies) expect(end.pies).toHaveLength(2);
+            const seconds = steps * STEP;
+            expect(seconds, label).toBeGreaterThan(60);
+            expect(seconds, label).toBeLessThan(76);
+            if (!easy && !pies) row[`${bell ?? ""} s`] = seconds.toFixed(0);
+          }
+      for (let post = 0; post < ride.posts.length; post++)
+        expect(
+          solve({ ride, tuning, post }).jumps,
+          `from post ${post}`,
+        ).not.toBeNull();
+
+      const w: World = { ride, tuning, bells: bells.at(-1) };
+      const plan = solve(w).jumps!;
+      rates[i] = forgiveness(w, plan, 60);
+      const worst = spots(w, plan, 60)
+        .sort((a, b) => b.fail - a.fail)
+        .slice(0, 2);
+      expect(worst[0]!.fail, `spot ${worst[0]!.x}`).toBeLessThan(0.5);
+      row["60ms"] = `${Math.round(rates[i]! * 100)}%`;
+      row.worst = worst
+        .map((s) => `x${s.x}: ${Math.round(s.fail * 100)}%`)
+        .join(", ");
+      report[name] = row;
+    }, 30_000);
+  }
+
+  it("is most forgiving on the first ride", () => {
+    console.table(report);
+    for (const rate of rates.slice(1))
+      expect(rates[0]!).toBeGreaterThan(rate + 0.2);
+  });
+
+  it("has two pies and two posts each, and no long dull stretch", () => {
+    for (const { name, ride } of built) {
+      expect(ride.pies).toHaveLength(2);
+      expect(ride.posts).toHaveLength(2);
+      const marks = [
+        ...ride.track.flatMap((p) => [p.x0, p.x1]),
+        ...[...ride.carrots, ...ride.pies, ...ride.bells].map((o) => o.x),
+        ...ride.posts.map((p) => p.x),
+      ]
+        .filter((x) => x <= ride.finish)
+        .sort((a, b) => a - b);
+      // About three seconds at normal speed.
+      for (let i = 1; i < marks.length; i++)
+        expect(
+          marks[i]! - marks[i - 1]!,
+          `${name} at ${marks[i - 1]}`,
+        ).toBeLessThanOrEqual(3 * tuning.cruise + 1);
+    }
+  });
+
+  it("needs the speed of the hills on the Long Drop", () => {
+    const flat = { ...tuning, slopeAccel: 0 };
+    const ride = buildRide(rides[1]!.road, flat);
+    expect(solve({ ride, tuning: flat }).jumps).toBeNull();
+  });
+});
