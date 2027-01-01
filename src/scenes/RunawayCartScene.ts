@@ -24,6 +24,7 @@ import {
   RUNAWAY_CART,
   type Word,
 } from "./cart-art";
+import { CartSound } from "./cart-sound";
 import { takeEsc } from "./escape";
 import { drawCabinetFrame } from "./lantern-art";
 import { bodyText, heldOnPads, onTouch } from "./LanternBoxScene";
@@ -61,6 +62,7 @@ interface Choice {
 export class RunawayCartScene extends Phaser.Scene {
   private from: CartStart = {};
   private art!: CartArt;
+  private noise!: CartSound;
   private game_!: CartGame;
   private page: Page = "intro";
   private since = 0;
@@ -110,6 +112,7 @@ export class RunawayCartScene extends Phaser.Scene {
       .setDepth(-2);
     this.cabinet = this.add.graphics().setDepth(-1);
     this.art = new CartArt(this);
+    this.noise = new CartSound().follow(this.events);
     this.picture = this.add
       .image(MENU_W / 2, MENU_H / 2, this.art.key)
       .setDepth(-0.8);
@@ -147,6 +150,7 @@ export class RunawayCartScene extends Phaser.Scene {
   /** Every event of the game. Sounds belong here. */
   private hear(e: CartGameEvent): void {
     this.art.happened(e, this.game_);
+    this.noise.hear(e);
     if (e.type === "restart") {
       this.held.clear();
       this.pressed = false;
@@ -186,6 +190,7 @@ export class RunawayCartScene extends Phaser.Scene {
   override update(_time: number, delta: number): void {
     if (this.cameras.main.zoom !== this.zoom) this.layout();
     this.readPad();
+    this.noise.frame(this.game_, this.page, delta / 1000);
     const game = this.game_;
     const dt = (Math.min(delta, 50) / 1000) * this.clock;
     if (this.page === "game" && game.cart.x < game.stopAt) {

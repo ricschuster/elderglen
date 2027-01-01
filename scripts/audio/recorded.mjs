@@ -165,8 +165,8 @@ export const SFX = {
   "lantern.lever": { db: -24, cooldownMs: 300, v: [[[406270, 0, 0.16, { lp: 2000, r: 0.7, g: -3 }], [162807, 0.06, 0.26, { hp: 200, lp: 3500, r: 0.8, g: -10, t: 0.12 }], [369710, 0, 0.3, { lp: 1500, r: 0.65, t: 0.42 }], [340567, 0.02, 0.24, { lp: 1200, hp: 60, g: -4, t: 0.43 }]]] },
   // The Runaway Cart (note 171): light and wooden, its pitched notes in G major.
   "cart.hop": { db: -33, pitch: 0.06, gainJitter: 0.1, cooldownMs: 60, v: [[1.35, 0.5], [1.5, 1.3]].map(([r, leaf]) => [[369710, 0, 0.14, { hp: 200, lp: 2800, r, fo: 60 }], [411148, leaf, 0.12, { hp: 400, lp: 3500, g: -11, t: 0.01, fi: 10, fo: 70 }]]) },
-  "cart.land": { db: -35, pitch: 0.06, gainJitter: 0.1, cooldownMs: 60, v: [0.85, 0.95, 1.05].map((r) => [[369710, 0, 0.16, { lp: 1600, r, fo: 80 }], thud({ g: -6 })]) },
-  "cart.land-smooth": { db: -30, cooldownMs: 120, v: [[[369710, 0, 0.16, { lp: 1600, g: -4, fo: 80 }], n("marimba", 79, 0.03, 0, 0.6), n("marimba", 83, 0.11, -2, 0.7)]] },
+  "cart.land": { db: -31, pitch: 0.06, gainJitter: 0.1, cooldownMs: 60, v: [0.85, 0.95, 1.05].map((r) => [[369710, 0, 0.16, { lp: 1600, r, fo: 80 }], thud({ g: -6 })]) },
+  "cart.land-smooth": { db: -27, cooldownMs: 120, v: [[[369710, 0, 0.16, { lp: 1600, g: -4, fo: 80 }], n("marimba", 79, 0.03, 0, 0.6), n("marimba", 83, 0.11, -2, 0.7)]] },
   "cart.land-hard": { db: -26, pitch: 0.05, cooldownMs: 200, v: [[[349268, 0.29, 0.6, { hp: 90, lp: 4500, fo: 200 }], thud({ g: -2 })]] },
   "cart.carrot": { db: -33, pitch: 0.08, gainJitter: 0.12, cooldownMs: 40, v: [[0.08, 0.13], [1.18, 0.11], [1.96, 0.1], [3.62, 0.08]].map(([at, len]) => [[379343, at, len, { hp: 350, lp: 5500, fi: 3, fo: 40 }]]) },
   "cart.pie": { db: -26, cooldownMs: 200, v: [[thud({ g: -10 }), ...run("marimba", [67, 71, 74], 0.07, { d: 0.7 }), n("marimba", 79, 0.24, -1, 0.9)]] },
@@ -199,5 +199,5 @@ export const AMBIENT = {
   drip: { tame: true, src: 392668, at: 0.3, len: 19.2, hp: 200, lp: 6000, level: -34, gain: 0.55 },
   hearth: { tame: true, src: 418274, at: 0.2, len: 17.6, hp: 80, lp: 6000, level: -32, gain: 0.5 },
   // The cart's wheels (note 171): the scene plays it and sets pitch and volume by the cart's speed.
-  "cart.roll": { tame: true, src: 403159, at: 3, len: 11, hp: 70, lp: 3500, level: -31, gain: 0.6 },
+  "cart.roll": { tame: true, src: 403159, at: 3, len: 11, hp: 70, lp: 3500, level: -31, gain: 1.4 },
 };
