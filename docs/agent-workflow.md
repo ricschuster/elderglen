@@ -55,6 +55,11 @@ says a shape pass follows, so it does not polish pixels itself.
   see its own count, so this is a sizing target, not a hard cap.
 - **Pair items only when they touch the same few files** (one reading cost covers both).
   Otherwise one item per package.
+- **One deliverable per brief** (2027-01-01, 22 of 25 agents ended over 100k). A check script, the
+  fixes it leads to and the picture sheets are three packages. An agent starts at about 33k, so
+  about 67k is left for the work.
+- **No new work for a running agent.** Changed inputs, such as new pictures to check, go to a
+  fresh agent or the coordinator.
 - **Keep briefs' reading narrow:** name note sections and line ranges, not whole notes. Long
   built logs live in their own file (for example `119_first_glimpse_built.md`); the agent reads
   only the entries the brief names.
