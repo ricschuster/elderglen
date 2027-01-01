@@ -314,18 +314,42 @@ const CASES = {
   },
 
   async fishing() {
-    await give([["plain-bait", 20]]);
-    await get((g) => g.tackle.load(undefined));
+    // A round has no panel (note 168): a tap that is over casts, and nothing but the line and its one word shows.
+    await give([["hazel-rod", 1]]);
     await open("fishing", {
-      rod: "heron-rod",
+      rod: "hazel-rod",
       water: [2, 3, 4, 5],
       at: { x: 10, y: 10 },
     });
-    const bait = () => get((g) => g.tackle.rig("heron-rod").bait?.count ?? 0);
-    const slot = () => pic("fishing", "ui-slot", 1);
-    await holds("fishing", slot(), "the bait slot", bait);
-    await tap(slot());
-    check((await bait()) > 0, "fishing: a tap on the bait slot fits bait");
+    const f = (src) =>
+      ev(
+        (src) =>
+          new Function("f", `return ${src}`)(
+            window.__game.scene.getScene("fishing"),
+          ),
+        src,
+      );
+    check((await f("f.phase")) === "wait", "fishing: a tap casts");
+    check(
+      (await f("f.frame.visible || !!f.card")) === false,
+      "fishing: no panel stands by the water",
+    );
+    await ev(() => {
+      const f = window.__game.scene.getScene("fishing");
+      f.pending = { kind: "trash", item: "driftwood" };
+      f.timer = 0;
+    });
+    await sleepMs(300);
+    const spot = kit.toPage("fishing", [480, 300]);
+    await tap(spot);
+    check((await f("f.phase")) === "card", "fishing: a tap hauls it in");
+    await sleepMs(900);
+    await tap(spot);
+    await sleepMs(300);
+    check(
+      !(await scene("fishing")) && (await scene("farm")),
+      "fishing: a tap closes the card and the farm runs",
+    );
   },
 
   async packrod() {

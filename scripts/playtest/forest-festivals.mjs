@@ -100,12 +100,11 @@ async function fair() {
 
 const fishing = () =>
   p.evaluate(() => {
-    if (!window.__game.scene.isActive("fishing")) return null;
     const s = window.__game.scene.getScene("fishing");
     const f = s.fight;
     return {
+      on: window.__game.scene.isActive("fishing"),
       phase: s.phase,
-      text: s.text.text,
       kind: s.cfg.kind,
       counts: !!s.cfg.ice,
       up: f ? f.barPos + f.setup.width / 2 < f.fishPos : false,
@@ -127,22 +126,31 @@ async function frostday() {
   await bot.useAt(46, 30, { x: 46, y: 31 });
   await sleepMs(700);
   let f = await fishing();
-  if (!f) return finding(`frostday: no cast at the hole: ${await said()}`);
+  if (!f.on) return finding(`frostday: no cast at the hole: ${await said()}`);
   log(`cast at the hole: ${JSON.stringify(f)}`);
   if (!f.counts) finding("frostday: the hole does not count for the contest");
-  await shot("hole-aim");
+  await shot("hole-cast");
   let down = false;
   const hold = async (on) => {
     if (on === down) return;
     down = on;
     await (on ? p.keyboard.down("Space") : p.keyboard.up("Space"));
   };
-  let casts = 0;
+  let casts = 1;
   let last = "";
   for (const end = Date.now() + 200000; Date.now() < end;) {
     f = await fishing();
-    if (!f) break;
-    if (f.phase !== last) log(`${f.phase}: ${f.text.replace(/\n/g, " / ")}`);
+    if (!f.on) {
+      // Every round is one cast (note 168): the next is a new press, and every charge lands in the hole.
+      await hold(false);
+      if (f.caught > 0 || ++casts > 12) break;
+      last = "";
+      await sleepMs(900);
+      await p.keyboard.press("KeyC", { delay: 90 });
+      await sleepMs(300);
+      continue;
+    }
+    if (f.phase !== last) log(f.phase);
     const entered = f.phase !== last;
     last = f.phase;
     if (f.caught > 0) break;
@@ -153,15 +161,8 @@ async function frostday() {
       continue;
     }
     await hold(false);
-    if (f.phase === "aim") {
-      if (++casts > 12) break;
-      // Every charge lands in the hole.
-      await hold(true);
-      await sleepMs(90);
-      await hold(false);
-      await sleepMs(200);
-    } else if (f.phase === "hook" || f.phase === "result") {
-      await sleepMs(f.phase === "result" ? 600 : 30);
+    if (f.phase === "hook" || f.phase === "card") {
+      await sleepMs(f.phase === "card" ? 900 : 30);
       await p.keyboard.press("Space", { delay: 60 });
       await sleepMs(150);
     } else await sleepMs(40);
@@ -170,7 +171,8 @@ async function frostday() {
   f = await fishing();
   log(`after ${casts} casts: ${JSON.stringify(f)}`);
   await shot("hole-catch");
-  await p.keyboard.press("Escape");
+  await sleepMs(900);
+  if (f.on) await p.keyboard.press("Space", { delay: 60 });
   await sleepMs(800);
   const count = await farm((s) => s.ice?.caught ?? 0);
   log(`the contest counts ${count}`);
