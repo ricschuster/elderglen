@@ -36,6 +36,7 @@ import { CartSound } from "./cart-sound";
 import { currentSession, GuestSession } from "../net/session";
 import { takeEsc } from "./escape";
 import { drawCabinetFrame } from "./lantern-art";
+import { boxFrameKey } from "./box-art";
 import { bodyText, boxTimeWords, heldOnPads, onTouch } from "./LanternBoxScene";
 import { cardZoom, pictureScale, type BoxCard } from "../core/boxscreen";
 import { keepBlended } from "./box-picture";
@@ -84,6 +85,14 @@ const SIGN_ROWS = 62;
 const BAR_ROWS = 19;
 /** Picture rows the won card may take, under the top bar and over the goat in the hay. */
 const WON_ROWS = 82;
+/** The prize cabinet's screen in its picture: left, top, width, height. */
+const SCREEN = [6, 21, 19, 14] as const;
+/** The prize comes to life: dark until the first, flickering until the second (ms). */
+const FLICKER_AT = 600;
+const LIT_AT = 1500;
+/** The wheel takes this long to get up to speed, then turns a frame at this pace (ms). */
+const SPIN_UP = 1600;
+const FRAME_MS = 140;
 
 const HOW_TO: { text: string; icons: string[] }[] = [
   {
@@ -129,6 +138,8 @@ export class RunawayCartScene extends Phaser.Scene {
   /** The best score on the endless line as the run began. */
   private bestBefore = 0;
   private newWin = false;
+  /** Moves the prize on the card of a first win, by the time since the card came up. */
+  private prize: ((ms: number) => void) | undefined;
   private firstVisit = false;
   private picture!: Phaser.GameObjects.Image;
   private cabinet!: Phaser.GameObjects.Graphics;
@@ -242,6 +253,8 @@ export class RunawayCartScene extends Phaser.Scene {
     this.game_ = game;
     this.newWin = false;
     this.bestBefore = this.art.best = this.box.best;
+    // The brake lever is let go.
+    audio.sfx("cart.track-swing");
     this.fresh();
     this.keep();
     this.show("intro");
@@ -349,6 +362,7 @@ export class RunawayCartScene extends Phaser.Scene {
   override update(_time: number, delta: number): void {
     if (this.cameras.main.zoom !== this.zoom) this.layout();
     this.readPad();
+    this.prize?.(this.time.now - this.since);
     this.showTime();
     this.noise.frame(this.game_, this.page, delta / 1000);
     // A finger lifted or lost without a word from the screen holds nothing.
@@ -590,6 +604,7 @@ export class RunawayCartScene extends Phaser.Scene {
     this.things = [];
     this.buttons = [];
     this.timeLine = undefined;
+    this.prize = undefined;
     this.cardSize = undefined;
     if (!same) {
       this.focus = 0;
@@ -687,9 +702,15 @@ export class RunawayCartScene extends Phaser.Scene {
     this.buttons.push({ ui, choice });
   }
 
-  private words(text: string, y: number, title = false, wrap = 560): number {
+  private words(
+    text: string,
+    y: number,
+    title = false,
+    wrap = 560,
+    x = MENU_W / 2,
+  ): number {
     const t = this.add
-      .text(MENU_W / 2, y, text, {
+      .text(x, y, text, {
         ...(title ? (onTouch() ? fontPx(4) : TEXT.title) : bodyText()),
         color: INK.ink,
         align: "center",
@@ -727,6 +748,7 @@ export class RunawayCartScene extends Phaser.Scene {
     const { y, room } = this.place(w, h, SIGN_ROWS, PICTURE_H - SIGN_ROWS - 4);
     let row = y + Math.max(0, (room - h) / 2);
     this.board((MENU_W - w) / 2, row, w, h);
+    if (this.box.won) this.wonMark(MENU_W / 2 + 236, row + 32);
     row = this.words(status, row + 28) + 8;
     if (time) {
       row = this.words(time, row) + 6;
@@ -965,7 +987,24 @@ export class RunawayCartScene extends Phaser.Scene {
     );
   }
 
-  /** High up and low in height, so the goat in the hay stays in view. */
+  /** The mark on the title of one who has won: the finish flag and the word. */
+  private wonMark(x: number, y: number): void {
+    const plate = this.add.graphics();
+    plate.fillStyle(0x170f0b).fillRoundedRect(x - 48, y - 19, 96, 38, 8);
+    plate.fillStyle(0x96c8ff).fillRoundedRect(x - 45, y - 16, 90, 32, 6);
+    const flag = this.add
+      .image(x - 24, y, this.art.icon([["mark-finish", 0, 0]]))
+      .setScale(2);
+    const word = this.add
+      .text(x + 14, y, "Won", { ...TEXT.body, color: INK.ink })
+      .setOrigin(0.5);
+    this.things.push(plate, flag, word);
+  }
+
+  /**
+   * High up and low in height, so the goat in the hay stays in view. The first win shows the
+   * prize beside the words; later ones are shorter.
+   */
   private wonCard(): void {
     const game = this.game_!;
     const seconds = Math.round(game.time);
@@ -973,30 +1012,88 @@ export class RunawayCartScene extends Phaser.Scene {
     const carrots = game.run.taken.filter(
       (k) => k.split(":")[1] === "c",
     ).length;
-    const w = 700;
-    const h = 212;
+    const first = this.newWin;
+    const w = 760;
+    const h = first ? 252 : 212;
     const { y } = this.place(w, h, BAR_ROWS, WON_ROWS);
-    this.board((MENU_W - w) / 2, y, w, h);
-    let row = this.words("The goat made it down!", y + 22, true) + 6;
+    const left = (MENU_W - w) / 2;
+    this.board(left, y, w, h);
+    // The words keep clear of the prize.
+    const side = first ? 140 : 0;
+    const wrap = w - side - 60;
+    const mid = MENU_W / 2 + side / 2;
+    let row = this.words("The goat made it down!", y + 22, true, wrap, mid) + 6;
     row =
       this.words(
         `Time: ${time}   Carrots: ${carrots}   Pies: ${game.pies} of ${rules.rides * rules.piesForLife}`,
         row,
         false,
-        660,
+        wrap,
+        mid,
       ) + 4;
     this.words(
-      this.newWin
-        ? "Korvi will hear of this. Look in your mailbox tomorrow."
+      first
+        ? "This cart box is yours. Korvi sends it with tomorrow's mail."
         : "The goat would do it all again.",
       row,
       false,
-      660,
+      wrap,
+      mid,
     );
-    const below = y + h - 66;
-    this.choice(this.titleChoice, MENU_W / 2 - 288, below, 280);
-    this.choice(this.leaveChoice, MENU_W / 2 + 8, below, 280);
+    if (first) this.showPrize(left + 40, y + 20);
+    const bh = onTouch() ? 56 : 48;
+    [
+      {
+        label: ENDLESS_NAME,
+        act: () => {
+          this.putDown();
+          this.startEndless();
+        },
+      },
+      this.titleChoice,
+      this.leaveChoice,
+    ].forEach((choice, i) =>
+      this.choice(choice, MENU_W / 2 - 346 + i * 234, y + h - bh - 18, 224, bh),
+    );
     this.drawMarker(!onTouch());
+  }
+
+  /** The player's own cart box comes to life: its screen flickers on, then its wheel turns. */
+  private showPrize(x: number, y: number): void {
+    const scale = 3;
+    const [sx, sy, sw, sh] = SCREEN;
+    const glow = this.add.graphics();
+    const cab = this.add
+      .image(x, y, boxFrameKey(CART_BOX, 0))
+      .setOrigin(0)
+      .setScale(scale);
+    const dark = this.add
+      .rectangle(
+        x + sx * scale,
+        y + sy * scale,
+        sw * scale,
+        sh * scale,
+        0x0b0f1f,
+      )
+      .setOrigin(0);
+    this.things.push(glow, cab, dark);
+    this.prize = (ms) => {
+      const lit = ms >= LIT_AT;
+      // Short, uneven blinks that grow longer.
+      const blink =
+        ms >= FLICKER_AT && [1, 0, 0, 1, 0, 1, 1, 0, 1][(ms / 100 - 6) | 0];
+      dark.setAlpha(lit ? 0 : blink ? 0.15 : 0.96);
+      const t = Math.max(0, ms - LIT_AT);
+      const turned = t < SPIN_UP ? (t * t) / (2 * SPIN_UP) : t - SPIN_UP / 2;
+      cab.setTexture(boxFrameKey(CART_BOX, Math.floor(turned / FRAME_MS) % 6));
+      glow.clear();
+      const shine = lit ? Math.min(1, t / 500) : blink ? 0.5 : 0;
+      for (const r of [60, 48, 36])
+        glow
+          .fillStyle(0x96c8ff, 0.22 * shine)
+          .fillCircle(x + 16 * scale, y + 28 * scale, r);
+    };
+    this.prize(this.time.now - this.since);
   }
 
   /** Dev builds: what is on the screen, and the short cuts of the playtest. */

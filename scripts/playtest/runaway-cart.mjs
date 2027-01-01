@@ -1,10 +1,11 @@
 // The Runaway Cart's box (note 171): open it in the inn by key and by click, every menu, a real
 // jump by key, mouse and touch, pause, leave on the ground and go on, crash to the end, win by
-// Debug's short cut, save and load, the letter next morning, play the box at home, and a tablet.
+// Debug's short cut (the first win with its prize, a later one, the Endless Line from there, the
+// Won mark; the prize as art-source/build/review/cart-won.gif), save and load, the letter next morning, play the box at home, and a tablet.
 // `desktop` or `tablet` runs one part; with neither, both run side by side. Runs its own server unless BASE_URL is given, so that file writes by
 // others do not reload the page. Shots go to art-source/build/review/cart-menu-*.png.
 //   node scripts/playtest/runaway-cart.mjs
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
@@ -192,6 +193,88 @@ const toInn = async () => {
   await sleepMs(1200);
 };
 
+const PRIZE = "This cart box is yours.";
+/** The last ride to the hay, from the title, and the prize given time to come to life. */
+async function win(touch = false) {
+  await p.evaluate(async () => {
+    const { newCartSave } = await import("/src/core/cartgame.ts");
+    const sc = window.__game.scene.getScene("cart-box");
+    sc.box.standard = { ...newCartSave(false), ride: 5 };
+    sc.show("title");
+  });
+  await press("Go on:", touch);
+  await press("Go", touch);
+  await drive(12);
+  await onPage("won", 60000);
+  await p.evaluate(() => window.cartDrive({ clock: 1 }));
+  await sleepMs(3500);
+}
+/** On the card of a first win, then the Won mark, a later win and the Endless Line from it. */
+async function afterFirstWin(name, touch = false) {
+  expect(
+    (await shows(PRIZE)) && (await shows("The Endless Line")),
+    `${name}: the first win gives the prize and offers the Endless Line`,
+  );
+  await shot(`won-${name}`);
+  await press("Back to the title", touch);
+  expect(await shows("Won"), `${name}: the title is marked Won`);
+  await shot(`title-won-${name}`);
+  await win(touch);
+  expect(
+    !(await shows(PRIZE)) && (await shows("The goat would do it all again.")),
+    `${name}: a later win has no prize`,
+  );
+  await shot(`won-again-${name}`);
+  await press("The Endless Line", touch);
+  await onPage("intro");
+  expect(
+    await shows("One life."),
+    `${name}: the won card starts the Endless Line`,
+  );
+  await press("Back to the title", touch);
+  await onPage("title");
+}
+/** The prize coming to life as a GIF, its time set by hand so every step is seen. */
+async function film() {
+  const dir = fs.mkdtempSync(`${REVIEW}cart-won-`);
+  const step = 100;
+  try {
+    await p.evaluate(() => {
+      const sc = window.__game.scene.getScene("cart-box");
+      window.__prize = sc.prize;
+      sc.prize = undefined;
+    });
+    const times = [];
+    for (let ms = 0; ms <= 4500; ms += step) {
+      await p.evaluate((ms) => window.__prize(ms), ms);
+      await sleepMs(50);
+      times.push(ms);
+      await p.screenshot({
+        path: `${dir}/${String(times.length).padStart(3, "0")}.png`,
+        clip: { x: 260, y: 80, width: 760, height: 480 },
+      });
+    }
+    await p.evaluate(() => {
+      window.__game.scene.getScene("cart-box").prize = window.__prize;
+    });
+    execFileSync("python3", [
+      "-I",
+      "-c",
+      `import sys,glob,json
+from PIL import Image
+f=[Image.open(n).convert("RGB") for n in sorted(glob.glob(sys.argv[1]+"/*.png"))]
+t=json.loads(sys.argv[3])
+d=[b-a for a,b in zip(t,t[1:])]+[1200]
+f[0].save(sys.argv[2],save_all=True,append_images=f[1:],duration=d,loop=0)`,
+      dir,
+      `${REVIEW}cart-won.gif`,
+      JSON.stringify(times),
+    ]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 async function desktop() {
   const {
     b,
@@ -355,9 +438,10 @@ async function desktop() {
     await drive(12);
     await onPage("won", 60000);
     await p.evaluate(() => window.cartDrive({ clock: 1 }));
-    await sleepMs(1500);
-    await shot("won-desktop");
+    await sleepMs(3500);
     expect(await game((g) => g.cartBox.won), "the win is kept");
+    await film();
+    await afterFirstWin("desktop");
     await press("Leave");
 
     // The mouse on the cabinet, after a practice run from Debug, which opens nothing again.
@@ -468,6 +552,12 @@ async function desktop() {
     await p.evaluate(() => window.cartDrive({ clock: 4 }));
     await onPage("over", 90000);
     await shot("line-over-small");
+    await press("Back to the title");
+    await p.evaluate(() => {
+      window.__game.scene.getScene("cart-box").box.won = false;
+    });
+    await win();
+    await afterFirstWin("small");
   } finally {
     for (const e of errs) finding(`page error: ${e}`);
     await b.close();
@@ -535,24 +625,12 @@ async function tablet() {
     await press("Back to the title", true);
     await shot("title-kept-tablet");
     // Still the first visit: the last ride, set in the open box.
-    await p.evaluate(() => {
-      const sc = window.__game.scene.getScene("cart-box");
-      sc.box.standard = { ...sc.box.standard, ride: 5, post: -1 };
-      sc.show("title");
-    });
-    await press("Go on:", true);
-    await press("Go", true);
-    await drive(12);
-    await onPage("won", 60000);
-    await p.evaluate(() => window.cartDrive({ clock: 1 }));
-    await sleepMs(1500);
-    await shot("won-tablet");
-    await press("Back to the title", true);
+    await win(true);
+    await afterFirstWin("tablet", true);
     expect(
       await shows("The goat has made it down."),
       "a win on the first visit changes the title's line",
     );
-    await shot("title-won-tablet");
     await press("Leave", true);
     expect(!(await active("cart-box")), "Leave closes it");
   } finally {
