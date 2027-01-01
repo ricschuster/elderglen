@@ -143,7 +143,7 @@ try {
   await p.waitForTimeout(180);
   await drive(p, { clock: 0 });
   await shot(p, "2-mid-jump");
-  for (let ride = 0; ride < 5; ride++) {
+  for (let ride = 0; ride < 6; ride++) {
     if (ride > 0) await press(p, "Go");
     if (ride === 1) {
       await drive(p, { clock: 3 });
@@ -171,21 +171,51 @@ try {
       check("bell: the rider rings it", (await state(p)).bells.length > 0);
       await shot(p, "5-bell-after");
     }
+    // The evening comes on along the last ride.
+    if (ride === 5) await machine((await state(p)).finish * 0.6, "lastmile");
     await drive(p, { clock: 10 });
     await until(p, "s.page !== 'game'", 90000);
     const s = await state(p);
     check(
       `ride ${ride + 1} finished`,
-      s.page === (ride < 4 ? "tally" : "won"),
+      s.page === (ride < 5 ? "tally" : "won"),
       `page ${s.page}, crashes ${s.crashes}`,
     );
     await p.waitForTimeout(700);
-    if (ride < 4) {
+    if (ride < 5) {
       await press(p, "Next ride");
       check(`ride ${ride + 2} begins`, (await state(p)).ride === ride + 1);
     }
   }
   await shot(p, "6-won");
+
+  // The hidden ride, from Debug.
+  await press(p, "Back to the title");
+  await press(p, "Debug");
+  check(
+    "debug: lists all seven",
+    (await p.locator("#card .row").count()) === 8,
+  );
+  await p.getByRole("button", { name: "Start", exact: true }).nth(6).click();
+  const cellar = await state(p);
+  check(
+    "cellar: takes the third place",
+    cellar.name === "The Root Cellar" && cellar.ride === 2,
+    `${cellar.name} at ${cellar.ride}`,
+  );
+  check(
+    "cellar: the ride card tells the surprise",
+    (await p.locator("#card").innerText()).includes("secret hatch"),
+  );
+  await drive(p, { auto: true, clock: 1, stopAt: 128 });
+  await press(p, "Go");
+  await drive(p, { clock: 4 });
+  await until(p, "s.x >= 128");
+  await p.waitForTimeout(300);
+  await shot(p, "cellar");
+  await drive(p, { clock: 10 });
+  await until(p, "s.page !== 'game'", 60000);
+  check("cellar: finished", (await state(p)).page === "tally");
 
   // Debug leaves the save alone, and ?dev has the sliders.
   await p.goto(`${URL_PAGE}?dev`);

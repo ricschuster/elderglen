@@ -8,22 +8,32 @@ import {
   buildRide,
   crash,
   finishRide,
+  lastRide,
   newCart,
   newRun,
+  readRun,
+  rideNow,
   stepCart,
   take,
+  CELLAR_PLACE,
   timeScale,
   cartAngle,
   type Cart,
   type CartEvent,
   type Ride,
+  type RideData,
   type Run,
   type Tuning,
 } from "../../../src/core/runawaycart";
 import { solve, type Jump } from "../../../tests/runawayCartBot";
 import { H, TILE, W, draw, follow, newShow, type Show } from "./art";
 
-const { rules, rides } = content;
+const { rules } = content;
+const rides = content.rides as RideData[];
+const cellar = content.cellar as RideData;
+/** Every ride there is, as Debug lists them: the six of a run, then the hidden one. */
+const every = [...rides, cellar];
+const HIDDEN = rides.length;
 const tuning: Tuning = { ...content.tuning };
 const HINTS = [
   "Tap to hop. Hold to jump higher.",
@@ -31,6 +41,8 @@ const HINTS = [
   "Ride the wheel. Jump off where you want to go.",
   "Hop into a bell to move the track.",
   "This track sinks. Keep moving.",
+  "Everything at once. You know how.",
+  "Nobody is looking. Eat!",
 ];
 const HOW_TO = [
   "The goat ate the brake rope. The cart does not stop.",
@@ -91,7 +103,8 @@ function store(key: string, value: string): void {
 function loadSaved(): Saved | null {
   try {
     const s = JSON.parse(load("run") ?? "null") as Saved | null;
-    return s && rides[s.run.ride] && s.run.lives > 0 && s.story ? s : null;
+    const run = readRun(s?.run, rules);
+    return run && s?.story ? { ...s, run } : null;
   } catch {
     return null;
   }
@@ -130,7 +143,7 @@ let crashes = 0;
 
 function keep(): void {
   if (debug) return;
-  saved = run.lives > 0 && rides[run.ride] ? { run, story, post } : null;
+  saved = readRun(run, rules) ? { run, story, post } : null;
   store("run", JSON.stringify(saved));
 }
 
@@ -155,8 +168,12 @@ function plan(): void {
   steps = 0;
 }
 
-function loadRide(at: number, from = -1): void {
-  ride = buildRide(rides[at]!.road, tuning);
+/** The ride the run is on now. */
+const current = () => rideNow(run, rules, rides, cellar);
+const hint = () => HINTS[every.indexOf(current())] ?? "";
+
+function loadRide(from = -1): void {
+  ride = buildRide(current().road, tuning);
   tally = { carrots: 0, pies: 0, lost: 0 };
   finished = 0;
   life = { delta: 0, age: 9 };
@@ -167,7 +184,7 @@ function startRun(): void {
   debug = false;
   run = newRun(rules, easy);
   story = { lost: [], pies: 0, time: 0, reached: 1 };
-  loadRide(0);
+  loadRide();
   keep();
   go("intro");
 }
@@ -177,7 +194,7 @@ function continueRun(): void {
   debug = false;
   ({ run, story } = saved);
   run.easy = easy;
-  loadRide(run.ride, saved.post);
+  loadRide(saved.post);
   go("intro");
 }
 
@@ -185,16 +202,22 @@ function continueRun(): void {
 function jumpTo(at: number, from = -1): void {
   debug = true;
   run = newRun(rules, easy);
-  run.ride = (at + rides.length) % rides.length;
+  const which = (at + every.length) % every.length;
+  run.ride = which === HIDDEN ? CELLAR_PLACE : which;
+  // The hidden ride comes with the pies that open it.
+  if (which === HIDDEN) run.taken = ["0:p:0", "0:p:1", "1:p:0", "1:p:1"];
   story = { lost: [], pies: 0, time: 0, reached: run.ride + 1 };
-  loadRide(run.ride, from);
+  loadRide(from);
   go("intro");
 }
+
+/** Goes to the ride `by` places on in the Debug list. */
+const hopRide = (by: number) => jumpTo(every.indexOf(current()) + by);
 
 function nextRide(): void {
   finishRide(run, rules);
   story.reached = Math.max(story.reached, run.ride + 1);
-  loadRide(run.ride);
+  loadRide();
   keep();
   go("intro");
 }
@@ -240,7 +263,7 @@ function wreck(): void {
   show.shake = 0.6;
   if (debug && cannotLose) return;
   crash(run);
-  story.lost.push(run.ride);
+  story.lost.push(every.indexOf(current()));
   tally.lost += 1;
   life = { delta: -1, age: 0 };
   keep();
@@ -321,7 +344,7 @@ function tick(dt: number): void {
   if (!finished) story.time += scaled;
   spare += scaled * timeScale(run, rules);
   // The last ride ends in the hay wagon.
-  if (run.ride === rides.length - 1 && cart.x >= ride.finish + 2) {
+  if (lastRide(run, rules) && cart.x >= ride.finish + 2) {
     spare = 0;
     cart.vx = 0;
     show.cheer = 1;
@@ -337,7 +360,7 @@ function tick(dt: number): void {
       spray(1, cart.x - 0.4, cart.y + 0.1, "#ffd25a", -4, 3);
   }
   if (finished && (finished += scaled) > 1.2) {
-    if (run.ride + 1 < rides.length) go("tally");
+    if (!lastRide(run, rules)) go("tally");
     else {
       if (!debug) {
         saved = null;
@@ -414,7 +437,7 @@ const clockText = (s: number) =>
 
 function summary(): string[] {
   const where = [...new Set(story.lost)].map(
-    (r) => `${rides[r]!.name}: ${story.lost.filter((x) => x === r).length}`,
+    (r) => `${every[r]!.name}: ${story.lost.filter((x) => x === r).length}`,
   );
   return [
     `Rides reached: ${story.reached} of ${rides.length}`,
@@ -436,7 +459,10 @@ function go(next: Page): void {
   else if (page === "title") {
     const choices: Choice[] = saved
       ? [
-          [`Go on: ${rides[saved.run.ride]!.name}`, continueRun],
+          [
+            `Go on: ${rideNow(saved.run, rules, rides, cellar).name}`,
+            continueRun,
+          ],
           ["Start over", startRun],
         ]
       : [["Start", startRun]];
@@ -454,8 +480,14 @@ function go(next: Page): void {
     open("How to play", HOW_TO, [["Back", () => go("title")]]);
   else if (page === "intro")
     open(
-      rides[run.ride]!.name,
-      [`Ride ${run.ride + 1} of ${rides.length}`, HINTS[run.ride] ?? ""],
+      current().name,
+      [
+        `Ride ${run.ride + 1} of ${rides.length}`,
+        ...(current() === cellar
+          ? ["All four pies! The cart turns off down a secret hatch."]
+          : []),
+        hint(),
+      ],
       [["Go", () => go("game")], back],
     );
   else if (page === "paused")
@@ -464,7 +496,7 @@ function go(next: Page): void {
       [],
       [
         ["Go on", () => go("game")],
-        ["Start over", () => (debug ? jumpTo(run.ride) : startRun())],
+        ["Start over", () => (debug ? hopRide(0) : startRun())],
         easyChoice(),
         ["Debug", debugCard],
         back,
@@ -472,7 +504,7 @@ function go(next: Page): void {
     );
   else if (page === "tally")
     open(
-      `${rides[run.ride]!.name}: done`,
+      `${current().name}: done`,
       [
         `Carrots: ${tally.carrots}`,
         `Pies: ${tally.pies} of ${ride.pies.length}`,
@@ -487,7 +519,7 @@ function go(next: Page): void {
       [
         [
           debug ? "Same ride again" : "Start over from ride 1",
-          () => (debug ? jumpTo(run.ride) : startRun()),
+          () => (debug ? hopRide(0) : startRun()),
         ],
         back,
       ],
@@ -522,7 +554,7 @@ function debugCard(): void {
     lose.append(b);
   }
   card.append(lose);
-  rides.forEach((r, i) => {
+  every.forEach((r, i) => {
     const title = document.createElement("p");
     title.textContent = `${i + 1}. ${r.name}`;
     const row = document.createElement("div");
@@ -559,7 +591,7 @@ function sliders(): void {
     input.oninput = () => {
       tuning[key] = Number(input.value);
       name.textContent = `${key} ${+tuning[key].toFixed(3)}`;
-      ride = buildRide(rides[run.ride]!.road, tuning);
+      ride = buildRide(current().road, tuning);
       place(Math.min(post, ride.posts.length - 1));
     };
     input.onchange = () => input.blur();
@@ -598,7 +630,7 @@ addEventListener("keydown", (e) => {
   if (e.repeat) return;
   if (e.code === "Escape") return back();
   if (debug && (e.code === "KeyN" || e.code === "KeyB"))
-    return jumpTo(run.ride + (e.code === "KeyN" ? 1 : -1));
+    return hopRide(e.code === "KeyN" ? 1 : -1);
   if (page === "game") {
     if (e.code === "KeyP") return go("paused");
     if (!JUMP.has(e.code)) return;
@@ -729,7 +761,7 @@ function hud(): void {
       "center",
     );
   if (page === "game" && cart.x < 12 && post < 0)
-    text(HINTS[run.ride] ?? "", W / 2, 34, 14, "#ffe9a8", "center");
+    text(hint(), W / 2, 34, 14, "#ffe9a8", "center");
   if (debug) text("Debug", 5, H - 5, 12, "#ffd25a");
 }
 
@@ -758,7 +790,11 @@ function frame(now: number): void {
     ride,
     cart,
     gone: (kind, id) => run.taken.includes(`${run.ride}:${kind[0]}:${id}`),
-    last: run.ride === rides.length - 1,
+    last: lastRide(run, rules),
+    sunset:
+      current().time === "sunset"
+        ? Math.min(1, Math.max(0, cart.x / ride.finish))
+        : undefined,
   });
   hud();
   requestAnimationFrame(frame);
@@ -787,6 +823,7 @@ async function start(): Promise<void> {
       page,
       debug,
       ride: run.ride,
+      name: current().name,
       x: cart.x,
       y: cart.y,
       speed: cart.vx,

@@ -165,28 +165,52 @@ const noise = (n: number) => {
   return v - Math.floor(v);
 };
 
-/** Deep blue mountain in three slow layers. */
-function background(c: Ctx, show: Show): void {
+/** Between two "#rrggbb" colours. */
+const blend = (a: string, b: string, f: number) =>
+  `#${[1, 3, 5]
+    .map((i) => {
+      const from = parseInt(a.slice(i, i + 2), 16);
+      const to = parseInt(b.slice(i, i + 2), 16);
+      return Math.round(from + (to - from) * f)
+        .toString(16)
+        .padStart(2, "0");
+    })
+    .join("")}`;
+
+/** Deep blue mountain in three slow layers, or the evening outside it. */
+function background(c: Ctx, show: Show, sunset?: number): void {
+  // Out of the mountain: blue gives way to evening, and the sun goes down.
+  const dusk = sunset === undefined ? 0 : Math.min(1, sunset * 1.6);
+  const late = sunset === undefined ? 0 : Math.max(0, sunset * 2 - 1);
   const sky = c.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, "#101845");
-  sky.addColorStop(1, "#2a4484");
+  sky.addColorStop(
+    0,
+    blend(blend("#101845", "#5a4a9a", dusk), "#2c2466", late),
+  );
+  sky.addColorStop(
+    1,
+    blend(blend("#2a4484", "#ffb35a", dusk), "#e0604f", late),
+  );
   c.fillStyle = sky;
   c.fillRect(0, 0, W, H);
-  for (let i = 0; i < 40; i++)
-    box(c, "#9fb4ff", noise(i) * W, noise(i + 50) * 90, 1, 1);
+  if (sunset === undefined)
+    for (let i = 0; i < 40; i++)
+      box(c, "#9fb4ff", noise(i) * W, noise(i + 50) * 90, 1, 1);
+  else disc(c, "#ffe08a", W * 0.72, 55 + sunset * 95, 22);
   const layers: [string, number, number, number, number][] = [
     ["#25346f", 0.08, 90, 70, 60],
     ["#1d2a5c", 0.2, 140, 100, 45],
     ["#172248", 0.4, 178, 64, 34],
   ];
   for (const [colour, depth, base, step, height] of layers) {
+    const tint = blend(colour, "#a8506a", dusk * (1 - depth * 1.6));
     const shift = show.left * TILE * depth;
     const rise = Math.max(-40, Math.min(40, show.bottom * depth * 5));
     const first = Math.floor(shift / step) - 1;
     for (let i = first; i < first + W / step + 3; i++) {
       const x = i * step - shift;
       const y = base + rise - height * (0.5 + noise(i * depth + depth));
-      poly(c, colour, [
+      poly(c, tint, [
         x - step,
         H,
         x - step,
@@ -208,6 +232,8 @@ export interface Scene {
   /** Items already counted are gone. */
   gone: (kind: "carrot" | "pie", id: number) => boolean;
   last: boolean;
+  /** On the ride at sunset, how far along it is, from 0 to 1. */
+  sunset?: number;
 }
 
 /** Whether the road goes on from an end of a piece. */
@@ -228,7 +254,7 @@ export function draw(c: Ctx, show: Show, scene: Scene): void {
   const seen = (x: number, room = 3) =>
     x > show.left - room && x < show.left + W / TILE + room;
   c.save();
-  background(c, show);
+  background(c, show, scene.sunset);
   if (show.shake > 0)
     c.translate(
       Math.round(Math.sin(show.time * 90) * 4 * show.shake),
