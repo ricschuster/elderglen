@@ -365,6 +365,9 @@ with the host against 36 without, SM-X210 44 against 43). Battery temperature ro
 The compute side gives no reason to lower the cap of 8 players on a tablet host. The recommendation stands as "8, check
 again once the plugin exists" (step 8, #973).
 
+**The host keeps ticking when frames are slow.** A browser drawing slow frames back to back can hold `setInterval` off for
+over ten seconds (seen with the CPU throttled six times), so a frame that finds a tick missed runs it (`RoomHost`).
+
 **Frame rate on the tablets (measured, one finding).** Frames a second in the app over 12 s: SM-T500 48 to 52 on a new
 farm, the hall, the mines (floors 30 and 100), the Night Market and a home with two children; SM-X210 62 to 65. The
 exception is `late-game-100` (day 100, full pack, all skills 8): SM-T500 36 fps (p95 frame 50 ms, worst 83 ms), SM-X210 43
