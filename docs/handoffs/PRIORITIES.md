@@ -11,8 +11,10 @@ session log here; the handoffs hold that.
 
 1. **Hats and clothes as backpack items, with a dresser** (note 169): the direction is the owner's, 2027-01-01. Next to build, after note 168.
    Then design the next build work with the owner.
-2. **Hat art** (note 167): nearly all hats share one drawn shape and differ only in colour. Needs new hat shapes for every body.
-   Waits for the owner's Stardew screenshots of 6 to 10 hats with clearly different shapes.
+2. **Art for hats, shirts and trousers**, on the farmer and as icons (owner, 2027-01-01). Today 88 hats share one drawn shape, 13 shirts one
+   and 8 trousers one, and each differs only in colour. The names already ask for shapes (smock, tunic, vest, stripes, breeches). 30 of the hats
+   are villagers' ribbons and ties. Waits for the owner's Stardew screenshots and the answer on how many shapes. Then a few pieces for a look
+   before the rest. Icons are what the backpack and dresser of note 169 show.
 3. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
