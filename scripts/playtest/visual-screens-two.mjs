@@ -347,7 +347,10 @@ try {
           f.facing = "right";
           f.use();
         });
-      const before = await read(host, (p) => p.fishing.total);
+      // The catches are the farm's, not one player's.
+      const caught = (page) =>
+        page.evaluate(() => window.__game.registry.get("state").fishing.total);
+      const before = await caught(host);
       await cast();
       check(
         await until("f.hostBite?.kind === 'fish'"),
@@ -364,10 +367,12 @@ try {
       check(await until("f.phase === 'card'"), "fishing: the card shows");
       await sleepMs(900);
       await kit.tap(spot);
-      await agree(
-        (p) => p.fishing.total,
-        (v) => v === before + 1,
-        "fishing: the catch counts, on both sides",
+      // The guest's copy of the shared log is refreshed only on joining and each morning, so ask the host.
+      await sleepMs(1000);
+      const now = await caught(host);
+      check(
+        now === before + 1,
+        `fishing: the host counts the catch (${before} to ${now})`,
       );
       check(
         !(await kit.scene("fishing")) && (await kit.scene("farm")),
