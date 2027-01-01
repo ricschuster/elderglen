@@ -1,6 +1,7 @@
 // The RoomWorld adapter over a real GameState (note 53, steps 2, 5, 6 and 7 together). The Room
 // asks it to admit guests, apply intents, step the day end and make snapshots. Free of Phaser and
 // the DOM. Only a small first set of intent kinds is wired (see `apply`).
+import { isBox } from "./boxes";
 import { queueFeastLetter } from "./feastexchange";
 import { DAY_END as CLOCK_END } from "./clock";
 import { DayEndTracker, type DayEndDecision, type Presence } from "./dayend";
@@ -725,7 +726,7 @@ export class GameRoomWorld implements RoomWorld {
         queueMail(
           g,
           day,
-          LETTERS.filter((l) => l.trigger.kind === "lantern-box"),
+          LETTERS.filter((l) => isBox(l.trigger.kind)),
         );
         g.mail.deliver(day);
       });

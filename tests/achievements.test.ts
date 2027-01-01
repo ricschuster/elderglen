@@ -21,10 +21,12 @@ describe("achievements", () => {
       ACHIEVEMENTS.length,
     );
     const hatted = ACHIEVEMENTS.filter(hasHat);
-    // Only the lantern box's two give no hat (note 157).
+    // Only the game boxes' give no hat (notes 157, 171).
     expect(ACHIEVEMENTS.filter((a) => !hasHat(a)).map((a) => a.id)).toEqual([
       "twelfth-lamp",
       "never-went-out",
+      "goat-arrived",
+      "every-last-pie",
     ]);
     expect(new Set(hatted.map((a) => a.hat.id)).size).toBe(hatted.length);
     for (const a of hatted) {

@@ -336,5 +336,21 @@
     "kind": "lampsClean",
     "threshold": 0,
     "secret": true
+  },
+  {
+    "id": "goat-arrived",
+    "name": "The Goat Arrives",
+    "goal": "Finish the last ride of The Runaway Cart",
+    "kind": "cartArrive",
+    "threshold": 0,
+    "secret": false
+  },
+  {
+    "id": "every-last-pie",
+    "name": "Every Last Pie",
+    "goal": "Arrive with all twelve pies in one run (standard setting)",
+    "kind": "cartFeast",
+    "threshold": 0,
+    "secret": true
   }
 ]

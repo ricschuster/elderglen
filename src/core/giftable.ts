@@ -1,7 +1,7 @@
 import { isToolId } from "./toolitems";
 import { isKeepsake } from "./keepsakes";
 import { HOMEWARD_PIN } from "./items";
-import { LANTERN_BOX } from "./lanternbox";
+import { isBox } from "./boxes";
 import { MIRROR } from "./mirror";
 import { isWeapon } from "./combat";
 import { RODS } from "./fishing";
@@ -15,7 +15,7 @@ export const giftable = (id: string): boolean =>
   !isToolId(id) &&
   !isKeepsake(id) &&
   id !== HOMEWARD_PIN &&
-  id !== LANTERN_BOX &&
+  !isBox(id) &&
   id !== MIRROR &&
   !isWeapon(id) &&
   !RODS.some((r) => r.id === id) &&

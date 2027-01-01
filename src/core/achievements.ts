@@ -42,7 +42,11 @@ export type AchievementKind =
   /** Any player has lit all twelve lamps at the lantern box (note 157). */
   | "lampsAll"
   /** Any player has lit them on the standard setting without losing a life. */
-  | "lampsClean";
+  | "lampsClean"
+  /** Any player's goat has arrived at the box of The Runaway Cart (note 171). */
+  | "cartArrive"
+  /** Any player has arrived with every pie in one run on the standard setting. */
+  | "cartFeast";
 
 /** The picture of each kind of goal on the achievements page: a mark, an item, or the coin when neither. */
 export const GOAL_PICTURE: Record<
@@ -66,6 +70,8 @@ export const GOAL_PICTURE: Record<
   summit: { mark: "tick" },
   lampsAll: { item: "lantern-box" },
   lampsClean: { item: "lantern-box" },
+  cartArrive: { item: "cart-box" },
+  cartFeast: { item: "cart-box" },
 };
 
 export interface AchievementDef {
@@ -76,7 +82,7 @@ export interface AchievementDef {
   threshold: number;
   /** Hidden on the list until earned. */
   secret: boolean;
-  /** The hat it puts on sale. The lantern box's two have none: the box itself is the reward (note 157). */
+  /** The hat it puts on sale. The game boxes' have none: the box itself is the reward (notes 157, 171). */
   hat?: { id: string; name: string; color: string; price: number };
 }
 
@@ -217,6 +223,10 @@ export function met(g: GameState, a: AchievementDef): boolean {
       return g.players.each().some((p) => p.lanternBox.won);
     case "lampsClean":
       return g.players.each().some((p) => p.lanternBox.clean);
+    case "cartArrive":
+      return g.players.each().some((p) => p.cartBox.won);
+    case "cartFeast":
+      return g.players.each().some((p) => p.cartBox.feast);
     case "fishAll":
       // Waits for the whole roster of note 21: a part roster never counts.
       return (
@@ -277,6 +287,8 @@ export function progress(
       return to(ringProgress(g).find((r) => r.id === "ring1")?.percent ?? 0);
     case "lampsAll":
     case "lampsClean":
+    case "cartArrive":
+    case "cartFeast":
       return to(met(g, a) ? 1 : 0, 1);
   }
 }

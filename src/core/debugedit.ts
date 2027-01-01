@@ -1,5 +1,6 @@
 import lamplighter from "../content/lamplighter.json";
 import { newRun } from "./lamplighter";
+import { newCartSave } from "./cartgame";
 import { PANTS, SHIRTS, type TailorKind } from "./clothes";
 import { homeDresser } from "./dresser";
 import { HATS, isWearItem, wearId, wearParts } from "./hats";
@@ -106,6 +107,17 @@ export function setLanternStretch(g: GameState, stretch: number): void {
 /** The twelve lamps count as lit: Korvi's letter comes the next morning (not a clean run). */
 export function grantLanternWin(g: GameState): void {
   g.lanternBox.won = true;
+}
+
+/** The Runaway Cart (note 171): the standard run set to start at a ride (from 0). */
+export function setCartRide(g: GameState, ride: number): void {
+  g.cartBox.easy = false;
+  g.cartBox.standard = { ...newCartSave(false), ride };
+}
+
+/** The goat counts as arrived: Korvi's letter comes the next morning (not the pie one). */
+export function grantCartWin(g: GameState): void {
+  g.cartBox.won = true;
 }
 
 /** Every hat, shirt and pair of trousers, as the debug menu lists them. */

@@ -545,6 +545,12 @@
     "keep": true
   },
   {
+    "id": "cart-box",
+    "name": "The Runaway Cart",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "carved-bead",
     "name": "Carved bead",
     "sellPrice": 55

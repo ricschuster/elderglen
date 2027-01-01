@@ -359,8 +359,9 @@ export const GUEST_SCREENS = [
   "mirror",
   // A guest's own mailbox beside their cabin door: letters are read through the host (note 110 rule 3).
   "mailbox",
-  // The lantern box: each player's own game (note 157).
+  // The game boxes: each player's own game (notes 157, 171).
   "lantern-box",
+  "cart-box",
 ];
 
 /** True when a guest may open this screen kind. */
