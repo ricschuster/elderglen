@@ -3,7 +3,7 @@ import { reasonText } from "../core/tools";
 import { PAINTED_FLOWER } from "../core/goods";
 import { paintedFlowerAt } from "./art-terrain";
 import { lotAt } from "./art-village";
-import { talksAcross } from "../core/counters";
+import { keeperUnder, talksAcross } from "../core/counters";
 import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
@@ -97,6 +97,30 @@ const COUNTER = 3;
 /** How far along it a counter is looked for from behind. */
 const DESK = 5;
 
+/** The shop keeper at a counter whose head a tap is just over, when the tile has nothing else and nobody on it. */
+function keeperBelow(farm: FarmScene, tile: Vec, tap: Vec) {
+  const { x, y } = tile;
+  if (
+    farm.map.exitAt(x, y) ||
+    farm.map.serviceAt(x, y) ||
+    loreAt(farm.mapId, x, y) ||
+    mirrorAt(farm, tile) ||
+    roomThingUnder(farm, tile) ||
+    presentAt(farm.villagers, x, y) ||
+    presentAt(farm.villagers, x, y + 1)
+  )
+    return undefined;
+  const keepers = farm.villagers.flatMap((v) => {
+    const s = farm.villagerSprites.get(v.id);
+    if (!s?.box.visible || v.lying || v.ahead) return [];
+    if (!SHOPS.some((shop) => shop.keeper === v.id) || !deskOf(farm, v))
+      return [];
+    const body = s.box.getBounds();
+    return [{ v, x: body.centerX, top: body.bottom - headTop(s.box) }];
+  });
+  return keeperUnder(keepers, tap)?.v;
+}
+
 /** How far up a door's or shelf's picture stands over its own tile. */
 const TALL = 3;
 
@@ -126,8 +150,11 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
     place(tile.x, tile.y) ??
     (farm.walkBlocked(tile.x, tile.y) ? place(tile.x, tile.y + 1) : undefined);
   // A person in front of their own door: a finger on them means them, not the name of the house (note 148).
-  const person = personAtPoint(farm, w.x, w.y);
-  const onThem = !!person && onFigure(farm, person.id, w.x, w.y);
+  const figure = personAtPoint(farm, w.x, w.y);
+  const above =
+    figure || tag ? undefined : keeperBelow(farm, tile, { x: w.x, y: w.y });
+  const person = figure ?? above;
+  const onThem = !!above || (!!person && onFigure(farm, person.id, w.x, w.y));
   if (tag && !onThem && (inTag || !under)) {
     // The nearest tile of the place, so an exit at the map's edge is walked out of.
     const near = (v: number, from: number, size: number) =>

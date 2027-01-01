@@ -192,18 +192,22 @@ try {
       .save()
       .findIndex((s) => s && s.id === "hazel-rod");
   });
-  // The first tap opens the shop too since player n21.
-  for (const want of ["shop", "shop"]) {
+  // The first tap opens the shop too since player n21. The last one is on the shelf or air over the head.
+  for (const [want, up] of [
+    ["shop", 0.6],
+    ["shop", 0.6],
+    ["shop", 1.4],
+  ]) {
     const o = await farm((f) => {
       const v = f.villagers.find((v) => v.id === "odette");
       return { x: v.x, y: v.y };
     });
     // On the hair: higher is air over the head, where the name tag hung until note 150 took the tags away.
-    await tap(o.x + 0.5, o.y - 0.6);
+    await tap(o.x + 0.5, o.y - up);
     await sleepMs(4500);
     const open = await scenes();
     check(
-      `the keeper's head tapped opens the ${want}`,
+      `the keeper tapped ${up} up opens the ${want}`,
       open.includes(want),
       open,
     );
@@ -212,6 +216,22 @@ try {
       await sleepMs(400);
     }
   }
+  log(
+    "behind the counter",
+    await farm((f) => {
+      const k = f.villagers.find((v) => v.id === "odette");
+      const out = [];
+      for (let y = k.y - 2; y <= k.y; y++)
+        for (let x = k.x - 5; x <= k.x + 5; x++)
+          if (f.map.exitAt(x, y) || f.map.serviceAt(x, y))
+            out.push(`${x},${y}:${f.map.serviceAt(x, y)?.kind ?? "exit"}`);
+      let open = 0;
+      for (let y = k.y - 2; y <= k.y; y++)
+        for (let x = k.x - 5; x <= k.x + 5; x++)
+          if (!f.walkBlocked(x, y)) open++;
+      return `keeper ${k.x},${k.y}; open tiles ${open}; things: ${out.join(" ") || "none"}`;
+    }),
+  );
   check(
     "the rod is still there",
     await farm((f) => f.state.inventory.count("hazel-rod") > 0),

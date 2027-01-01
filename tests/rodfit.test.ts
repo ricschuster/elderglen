@@ -55,6 +55,42 @@ describe("fitting a rod from the pack", () => {
     expect(inv.count("moth-lure")).toBe(0);
   });
 
+  it("changes a worn lure for a fresh one of its kind, in the same place", () => {
+    const t = new Tackle();
+    const inv = pack(["glint-lure", 2]);
+    t.rig(heron.id).lures = [
+      { id: "glint-lure", left: 3 },
+      { id: "moth-lure", left: LURE_CASTS },
+    ];
+    expect(fitFromSlot(t, inv, heron, 0).kind).toBe("done");
+    expect(t.rig(heron.id).lures).toEqual([
+      { id: "glint-lure", left: LURE_CASTS },
+      { id: "moth-lure", left: LURE_CASTS },
+    ]);
+    expect(inv.count("glint-lure")).toBe(1);
+    expect(inv.count("glint-lure#3")).toBe(1);
+  });
+
+  it("refuses the same lure with the same casts left", () => {
+    const t = new Tackle();
+    const inv = pack(["glint-lure#3", 1]);
+    t.rig(heron.id).lures = [{ id: "glint-lure", left: 3 }];
+    expect(fitFromSlot(t, inv, heron, 0)).toEqual({
+      kind: "no",
+      why: "A Glint Lure is on that rod already.",
+    });
+    expect(inv.slot(0)).toEqual({ id: "glint-lure#3", count: 1 });
+  });
+
+  it("keeps both lures of a kind when the worn one has no room", () => {
+    const t = new Tackle();
+    const inv = fill(pack(["glint-lure", 2]));
+    t.rig(heron.id).lures = [{ id: "glint-lure", left: 3 }];
+    const before = JSON.stringify([inv.save(), t.save()]);
+    expect(fitFromSlot(t, inv, heron, 0).kind).toBe("no");
+    expect(JSON.stringify([inv.save(), t.save()])).toBe(before);
+  });
+
   it("changes nothing when what comes off has no room", () => {
     const t = new Tackle();
     const inv = fill(pack(["moth-lure", 2]));

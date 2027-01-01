@@ -109,9 +109,12 @@ export function fitFromSlot(
   if (!bait && rod.lures === 0)
     return { kind: "no", why: `The ${rod.name} has no room for a lure.` };
   const rig = t.rig(rod.id);
-  if (!bait && rig.lures.some((l) => l.id === lureParts(id)!.id))
+  // A lure of the same kind changes places with it, unless they are as worn as each other.
+  const fresh = lureParts(id);
+  const same = fresh ? rig.lures.findIndex((l) => l.id === fresh.id) : -1;
+  if (same >= 0 && rig.lures[same]!.left === fresh!.left)
     return { kind: "no", why: `A ${nameOf(id)} is on that rod already.` };
-  const full = !bait && rig.lures.length >= rod.lures;
+  const full = !bait && same < 0 && rig.lures.length >= rod.lures;
   let came: string | undefined;
   const why = whole(t, inv, rod, (r) => {
     if (bait) {
@@ -123,13 +126,16 @@ export function fitFromSlot(
       came = `${nameOf(old.id)} came back.`;
       return giveBack(inv, from, old.id, old.count) ? undefined : NO_ROOM;
     }
-    const old = full ? r.lures.pop() : undefined;
+    const old = same >= 0 ? r.lures[same] : full ? r.lures.pop() : undefined;
     // The one held, not the first of its kind in the pack.
     const held = inv.slot(from)!;
     const slots = inv.save();
     slots[from] = held.count > 1 ? { id, count: held.count - 1 } : null;
-    const no = equipLure(t, inv, rod, id);
-    if (no !== undefined) return no;
+    if (same >= 0) r.lures[same] = fresh!;
+    else {
+      const no = equipLure(t, inv, rod, id);
+      if (no !== undefined) return no;
+    }
     inv.load(slots, true);
     if (!old) return undefined;
     came = `${nameOf(old.id)} came back.`;
