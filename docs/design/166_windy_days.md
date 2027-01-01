@@ -1,6 +1,7 @@
 # 166 Windy days
 
-Status: built 2026-12-31. The look is approved for spring and fall; open: no petals in summer, and the wind cannot be heard. Settled 2026-12-31 (owner: "windy days would be great ... Lets make
+Status: built 2026-12-31. The look is approved for spring and fall; no petals in summer and a louder wind built
+2026-12-31, the wind not yet heard by the owner. Settled 2026-12-31 (owner: "windy days would be great ... Lets make
 those happen").
 
 ## Why
@@ -35,8 +36,9 @@ pages). The chances, the pictures and the rules here are ours.
 - The wind (`src/core/ambient.ts`): a `windy` crown row as the storm's, gusts with 2.5 to 7.5 s of calm (else 7 to 21 s),
   and one way a day (`windDir`). Other weathers sway as before.
 - Petals and leaves: the maths and numbers in `src/core/drift.ts` (`DRIFT`, listed in `07_tuning_numbers.md`), drawn by
-  `src/scenes/drift.ts` in the farm scene and in outdoor heart events. In summer (debug) they are petals; in winter
-  none fly. A gust pushes them on where the trees sway.
+  `src/scenes/drift.ts` in the farm scene and in outdoor heart events. In summer (debug) and winter none fly. A gust pushes them on where the trees sway.
+- Sound: the wind loop is level 2 on a windy day and 2.8 in a storm (`ambientLevels`). It was 0.5 and 0.8, about 25 dB
+  under the music by file measurement, so it could not be heard. The winter and mountain wind stays at 1.
 - Told ahead: `forecastWords` (bed, weather glass, road news), a morning report line, the icon `ui-weather-wind`.
 - Trees sway on the farm and in the wild areas (note 163). In the village a windy day shows in what flies.
 - The first petals and leaves (3 to 6 px, half as many) could hardly be seen, so they are now 4 to 8 px and twice as many.
