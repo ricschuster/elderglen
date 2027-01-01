@@ -138,17 +138,27 @@ describe("the line a seed gives", () => {
     }
   });
 
-  it("changes its scenery now and then", () => {
-    const line = new CartLine(3, tuning);
-    const cart = newCart(line.ride, tuning);
-    const seen = new Set<string>();
-    for (; cart.x < 3000; cart.x += 20) {
-      line.advance({ ...cart });
-      line.advance(cart);
-      seen.add(line.sceneryAt(cart.x));
+  it("changes its scenery soon enough, and not back to the one before", () => {
+    for (let seed = 1; seed <= 100; seed++) {
+      const line = new CartLine(seed * 7919, tuning);
+      const cart = newCart(line.ride, tuning);
+      const shown: string[] = [];
+      let since = 0;
+      let longest = 0;
+      for (; cart.x < 2500; cart.x += 10) {
+        line.advance(cart);
+        const now = line.sceneryAt(cart.x);
+        if (now !== shown.at(-1)) {
+          expect(shown.slice(-2)).not.toContain(now);
+          shown.push(now);
+          since = cart.x;
+        }
+        longest = Math.max(longest, cart.x - since);
+      }
+      expect(new Set(shown).size).toBeGreaterThan(3);
+      expect(longest).toBeLessThan(700);
     }
-    expect(seen.size).toBeGreaterThan(3);
-  });
+  }, 60_000);
 
   it("can be run for three minutes, whatever the seed", () => {
     for (let seed = 1; seed <= 200; seed++) {

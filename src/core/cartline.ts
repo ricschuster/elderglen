@@ -117,6 +117,8 @@ export class CartLine {
   private end = { x: 0, y: 0 };
   private ids = { carrots: 0, pies: 0, bells: 0, wheels: 0, chains: 0 };
   private scene = { name: "", from: 0 };
+  /** The last two backdrops, the one now first. */
+  private shown: string[] = [];
 
   constructor(
     seed: number,
@@ -199,9 +201,13 @@ export class CartLine {
     ids.bells += part.bells.length;
     ids.wheels += part.wheels.length;
     ids.chains += chains.length;
-    // The backdrop changes now and then, to one that suits the road.
-    if (!this.scene.name || x - this.scene.from >= rules.sceneTiles)
+    // The backdrop changes now and then, to one that suits the road and was not
+    // one of the last two: it waits for a piece that brings such a one.
+    const due = x - this.scene.from >= rules.sceneTiles;
+    if (!this.scene.name || (due && !this.shown.includes(piece.scenery))) {
       this.scene = { name: piece.scenery, from: x };
+      this.shown = [piece.scenery, ...this.shown].slice(0, 2);
+    }
     this.laid.push({
       piece,
       x0: x,
