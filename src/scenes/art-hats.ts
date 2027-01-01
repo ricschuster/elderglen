@@ -152,7 +152,10 @@ export function drawHatForTrim(
   }
   drawCell(ctx, own.cell, at.x, at.y);
   ctx.restore();
-  return hatTrim(fit, pictureId(id), body, frame);
+  return {
+    ...hatTrim(fit, pictureId(id), body, frame),
+    side: dir === "left" || dir === "right",
+  };
 }
 
 /**

@@ -440,7 +440,7 @@ try {
                   ear++;
                 if (
                   !hair &&
-                  !tuck &&
+                  (!tuck || y < top + 4) &&
                   lab.hairTones.has(before.get(k)) &&
                   lab.layer(body, "body", dir, f).has(k)
                 )
@@ -499,8 +499,10 @@ try {
   tell(all.earOut, "head outside a hood", (e) => `${e.body} ${e.px}`);
   const baldest = (e) => Object.entries(e.bald).sort((a, b) => b[1] - a[1])[0];
   tell(
-    all.bald.filter((e) => baldest(e)[1] >= 3),
-    "skin where the hair was, 3 pixels or more",
+    all.bald.filter(
+      (e) => baldest(e)[1] >= (WHOLE_HEAD.includes(e.hat) ? 1 : 3),
+    ),
+    "skin where the hair was, 3 pixels or more, 1 on a whole-head hat",
     (e) => `${e.body} ${baldest(e).join(" ")}`,
   );
   fs.writeFileSync(`${OUT}/hats-all.json`, JSON.stringify(all, null, 1));
