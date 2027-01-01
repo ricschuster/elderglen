@@ -23,6 +23,8 @@ Size, frames, timing and foot are those of the first box (`art-source/lantern-bo
 pillars and the brass gear: the maker is the same. Its own are the walnut and blued steel, the
 wheel on a piece of track and the daylight behind the glass. The glass is 17 x 13 at (7, 21), its middle
 21 above the foot, so a glow can sit where the first box has its own; make it pale blue, not amber. The goat eats a carrot between frames 1 and 2.
+The four spokes make a quarter turn clockwise over the six frames, in six steps of their own, so the wheel glides.
+That was drawn into the PNGs later; the scripts would bring the old wheel back.
 
 `scripts/art/export_lantern.py` recolours both cabinets with the `home` palette variant, so the wood
 and the outlines of the two match in the inn. Export the top bar icons and the sign on the shared palette:

@@ -51,8 +51,8 @@ hollow in the heap behind the head are part of all three `goat-hay-` pictures, s
 Made the same way: `things_seed.py` drew the drafts (frozen), `things_hand.py` is the hand pass,
 `things_kit.py` holds the shared helpers. The PNGs are the source and both scripts refuse to
 overwrite them without `--force`. Never force them: a later review changed the PNGs themselves (dust,
-steam, `signal-passed`, `chain-hook`, `hay-wagon-front`), and the `hang-` and `chain-strain-` pictures
-exist only as PNGs. `python3 art-source/runaway-cart/things_review.py` writes
+steam, `signal-passed`, `chain-hook`, `hay-wagon-front`), and the `hang-`, `chain-strain-`, `trough-` and
+`finish-` pictures exist only as PNGs. `python3 art-source/runaway-cart/things_review.py` writes
 `cart-things-sheet.png` and `cart-things-scene.png` to `art-source/build/review/`; its `Scene` class
 shows how every picture is placed.
 
@@ -113,7 +113,7 @@ for those 200 ms, the chain below it goes. Both chains of a piece do this togeth
 
 The rim stands still and only the spokes, clasps and buckets go round, so the light stays right and
 nothing shimmers. Draw order: spokes, rim, small buckets, clasps, arm, hub, `bucket-big-back`, goat and
-cart, `bucket-big-front`, then water and splash.
+cart, `bucket-big-front`, water, trough, splash.
 
 | Files | Size | Anchor | Use |
 | --- | --- | --- | --- |
@@ -127,6 +127,22 @@ cart, `bucket-big-front`, then water and splash.
 | `bucket-big-front` | 52 x 24 | (26, 0): floor centre on the line | the bright floor edge (48 wide) and the tub |
 | `water-0` to `-2` | 36 x 12 | row 2 on the water line | repeats along x, loop, 160 ms each |
 | `splash-0` to `-2` | 27 x 18 | (13, 17) on the water | 90 ms each, when a bucket meets the water |
+
+**The trough** holds the water up: a wooden mill trough on legs, the wood of the trestles. `w` is the water line
+(hub + r - 2), `hx` the hub; the water runs from `hx - r - 10` up to `hx + r + 10`. Places are top left corners.
+
+| Files | Size | Top left at | Use |
+| --- | --- | --- | --- |
+| `trough-leg` | 7 x 16 | (leg - 3, w + 23) | repeats down to the foot of the picture |
+| `trough-mid` | 36 x 15 | (as the water, w + 4) | the front boards, repeats along x in the same places as `water-`, the last one moved back too |
+| `trough-leg-top` | 11 x 20 | (leg - 5, w + 3) | a batten over the boards with its bracket, one at each leg |
+| `trough-left` | 9 x 26 | (hx - r - 15, w - 5) | the end board, 5 outside the water |
+| `trough-right` | 9 x 26 | (hx + r + 6, w - 5) | the same on the right |
+
+The legs' middles are `hx - 27` and `hx + 27`; from `wheel-rim-76` up also `hx - 81` and `hx + 81`. One
+`trestle-brace` fits between the middle two, top left at (hx - 23, w + 24). All of it is still. Draw it after the
+water and before the splash, in this order: brace, `trough-leg`, `trough-mid`, `trough-leg-top`, the two ends.
+Five rows of water stay in sight, and the boards hide the small buckets as they dip.
 
 The big bucket travels with the cart. With `f` the share of the wheel's span the cart has crossed, the
 bucket's centre is at `x0 + 20 + f * (width - 40)` pixels and its floor at the height the rules give. So
@@ -152,6 +168,20 @@ always: the bucket goes over from left to right, also on a wheel that lowers it.
 
 The signal post and the wagon stand on the line: their last row is the one just above it.
 
+### The finish
+
+A wooden gate for every ride but the last, which has the hay wagon. The cart goes through it, past the near post
+on the left and in front of the far post on the right.
+
+| Files | Size | Anchor | Order, duration |
+| --- | --- | --- | --- |
+| `finish-back` | 72 x 76 | (36, 76): ground centre on the line | still: far post, beam, roof, chequered board |
+| `finish-front` | 72 x 76 | the same | still: the near post |
+| `finish-flag-0`, `-1` | 30 x 24 | (24, 92): top left at 24 left of the gate's middle, 92 above the line | loop, 220 ms each; stands on the near post |
+
+Draw order: track, `finish-back`, goat and cart, `finish-front`, flag. The gate needs level track for 30 pixels
+on both sides of its middle. Its feet stand on the row just above the line, like the signal post.
+
 ### Dust, sparks, the hay wagon
 
 | Files | Size | Anchor | Order, duration |
@@ -170,7 +200,7 @@ heap stays below the mouthful in all three `goat-hay-` pictures.
 A look of its own for each ride. Made the same way: `scenery_seed.py` drew the drafts (frozen),
 `scenery_hand.py` is the hand pass, `scenery_kit.py` holds the shared helpers. The PNGs are the source and
 both scripts refuse to overwrite them without `--force`. Never force them: a later review changed the PNGs
-themselves (foam, crags, nook, cave and gorge wall, glow, day sun, pillar, skies, shelf), and the scripts
+themselves (foam, crags, nook, cave and gorge wall, glow, day sun, moon, pillar, skies, shelf), and the scripts
 would bring the old pictures back. `python3 art-source/runaway-cart/scenery_review.py`
 writes `cart-scenery.png` (2x) and `cart-scenery-1x.png` to `art-source/build/review/`; with `pieces` it also
 checks every strip for a seam. Its `Ride` class shows how the pictures are placed.
