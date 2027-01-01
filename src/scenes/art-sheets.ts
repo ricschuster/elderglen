@@ -36,6 +36,8 @@ const pngs = {
       "!/art/people/*/*-acc-*",
       "!/art/people/*/*-outfit-*",
       "!/art/people/*/*-wear-*",
+      // The Runaway Cart's sheets load when its box is opened (`cart-art.ts`).
+      "!/art/cart/**",
     ],
     {
       query: "?url",
@@ -63,6 +65,7 @@ const names = {
       "!/art/people/*/*-acc-*",
       "!/art/people/*/*-outfit-*",
       "!/art/people/*/*-wear-*",
+      "!/art/cart/**",
     ],
     {
       import: "default",

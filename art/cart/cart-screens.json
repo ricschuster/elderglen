@@ -1,0 +1,29 @@
+{
+  "cell": [384, 216],
+  "names": [
+    "rc-cave-wall",
+    "rc-cellar-wall",
+    "rc-drop-sky",
+    "rc-gorge-far",
+    "rc-gorge-wall",
+    "rc-hall-pillar",
+    "rc-hall-wall",
+    "rc-mile-day-sky",
+    "rc-mile-dusk-sky",
+    "rc-mile-gold-sky",
+    "rc-pit-sky"
+  ],
+  "sizes": {
+    "rc-cave-wall": [384, 216],
+    "rc-cellar-wall": [384, 216],
+    "rc-drop-sky": [384, 216],
+    "rc-gorge-far": [384, 216],
+    "rc-gorge-wall": [384, 216],
+    "rc-hall-pillar": [384, 216],
+    "rc-hall-wall": [384, 216],
+    "rc-mile-day-sky": [384, 216],
+    "rc-mile-dusk-sky": [384, 216],
+    "rc-mile-gold-sky": [384, 216],
+    "rc-pit-sky": [384, 216]
+  }
+}

@@ -1,7 +1,9 @@
 # Runaway Cart art (note 171)
 
-The goat and its mine cart for the second lantern box. Drawn on the shared palette, not wired
-into the game yet. The PNGs in `play/` are the source: `seed.py` made the drafts (frozen) and
+The goat and its mine cart for the second lantern box. Drawn on the shared palette.
+`python3 scripts/art/export_cart.py` packs `play/`, `things/`, `scenery/` and the top bar icons of
+`box/` into `art/cart/`, which the game loads when the box is opened (`src/scenes/cart-art.ts`).
+Run it again after a picture changes. The PNGs in `play/` are the source: `seed.py` made the drafts (frozen) and
 `hand.py` is the hand pass over them. Both refuse to overwrite a picture without `--force`. Never force
 them: a later review changed the PNGs themselves (tumble, look, hay, fast and fall).
 
