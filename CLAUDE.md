@@ -79,7 +79,8 @@ android, knip, size): `docs/commands.md`.
 - Build work goes through sub-agents, one work package at a time, with Claude
   coordinating; checks are tiered (fast per agent, full once per pull request). Read
   `docs/agent-workflow.md` before starting the first sub-agent of a session. Before each spawn,
-  name the one deliverable of the brief; if it has an "and", split it (guide: about 100k tokens).
+  name the one deliverable of the brief; if it has an "and", split it (guide: about 100k
+  tokens, up to 130k is fine, 150k means it was two packages).
 - Significant technical or design decisions get an ADR in `docs/decisions/`.
 - Design notes live in `docs/design/`; session handoffs in `docs/handoffs/`.
 - Keep changes small and focused; update docs when behaviour or design changes.

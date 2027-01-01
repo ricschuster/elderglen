@@ -42,9 +42,9 @@ def main():
     rows.sort(reverse=True)
     for size, name in rows:
         print(f"{size // 1000:4}k  {name}")
-    over = sum(size > 120_000 for size, _ in rows)
+    over = sum(size >= 150_000 for size, _ in rows)
     print(f"Agent sizes: {len(rows)} agents, median {rows[len(rows) // 2][0] // 1000}k, "
-          f"largest {rows[0][0] // 1000}k, {over} over 120k (guide: about 100k).")
+          f"largest {rows[0][0] // 1000}k, {over} at 150k or more (guide: about 100k, up to 130k is fine, 150k means split it).")
 
 
 if __name__ == "__main__":
