@@ -323,6 +323,71 @@ try {
       );
     },
 
+    async fishing() {
+      // The whole round on the guest's own screen (note 168); the bite and the catch are the host's.
+      await give([["hazel-rod", 1]]);
+      await goto("delta", 61, 32);
+      const fish = (src) =>
+        guest.evaluate(
+          (src) =>
+            new Function("f", `return ${src}`)(
+              window.__game.scene.getScene("fishing"),
+            ),
+          src,
+        );
+      const until = async (src) => {
+        for (let i = 0; i < 60 && !(await fish(src)); i++) await sleepMs(100);
+        return fish(src);
+      };
+      const cast = () =>
+        guest.evaluate(() => {
+          const f = window.__game.scene.getScene("farm");
+          const bag = f.state.inventory.save();
+          f.select(bag.findIndex((x) => x?.id === "hazel-rod"));
+          f.facing = "right";
+          f.use();
+        });
+      // The catches are the farm's, not one player's.
+      const caught = (page) =>
+        page.evaluate(() => window.__game.registry.get("state").fishing.total);
+      const before = await caught(host);
+      await cast();
+      check(
+        await until("f.hostBite?.kind === 'fish'"),
+        "fishing: the host says what bites on the guest's line",
+      );
+      check(
+        await until("f.phase === 'hook'"),
+        "fishing: the bite comes after a wait of the guest's own",
+      );
+      const spot = kit.toPage("fishing", [480, 300]);
+      await kit.tap(spot);
+      check(await until("f.phase === 'fight'"), "fishing: a tap hooks it");
+      await fish("f.fight.state = 'caught'");
+      check(await until("f.phase === 'card'"), "fishing: the card shows");
+      await sleepMs(900);
+      await kit.tap(spot);
+      // The guest's copy of the shared log is refreshed only on joining and each morning, so ask the host.
+      await sleepMs(1000);
+      const now = await caught(host);
+      check(
+        now === before + 1,
+        `fishing: the host counts the catch (${before} to ${now})`,
+      );
+      check(
+        !(await kit.scene("fishing")) && (await kit.scene("farm")),
+        "fishing: then the guest stands on the bank",
+      );
+      await cast();
+      await until("f.hostBite");
+      await kit.tap(spot);
+      await sleepMs(600);
+      check(
+        !(await kit.scene("fishing")) && (await kit.scene("farm")),
+        "fishing: a tap takes the line in",
+      );
+    },
+
     async journal() {
       await kit.open("journal");
       const before = await kit.texts("journal");

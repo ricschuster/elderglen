@@ -38,6 +38,19 @@ catch and stayed open for the next one.
 6. **Warnings before a cast** stay, as one farm message, and spend no bait: nothing bites here now and from
    when, the lake opens at noon, the pier permit.
 
+### Built: the round on the water
+
+Built 2027-01-01 in `src/scenes/FishingScene.ts`, `cast()` in `src/scenes/farm-combat.ts` and
+`src/core/besidefarmer.ts` (where the bar and card stand). The press that starts a round charges it, and a press let
+go early is a short cast. A round ends only once the press that ended it is up, so it cannot cast again. The farm is
+still paused during a round and runs between rounds. Warnings before a cast, and the news after it, are farm messages.
+At an hour when nothing bites the cast is refused, so the old "Wait for the fish" button is gone. The fishing tune
+holds for 12 seconds between rounds.
+
+Not built: other players do not see the rod and line. They never did: the position message carries no such field, so
+it needs a protocol change. A guest's copy of the catch log is refreshed only on joining and each morning, so "New!"
+and the teaching line can show again to a guest until the next day.
+
 ### Built: bait and lures in the Pack
 
 Ruling 3 is built (`src/core/rodfit.ts`, the Pack). Press or drop bait or a lure on a rod to fit it; right

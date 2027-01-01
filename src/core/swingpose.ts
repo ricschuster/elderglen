@@ -234,7 +234,7 @@ const pose = (k: Key, facing: BodyDir, dip = false): SwingPose => ({
 
 const sideOf = (f: BodyDir): Side => (f === "left" ? "right" : f);
 
-/** The rod's two held poses (the fishing screen sets them; they have no end time). */
+/** The rod's two held poses (the fishing scene sets them; they have no end time). */
 export function rodPose(facing: BodyDir, out: boolean): SwingPose {
   return pose(ROD[sideOf(facing)][out ? "out" : "back"], facing);
 }

@@ -13,6 +13,9 @@ The open items at the end are not decided. It answers the design half of
 issue #181. Slices 1 and 2 are built (see "Built in slices 1 and 2"), and the
 bait and lure half of slice 3 (see "Built in slice 3, part one"), and the delta's marsh lake and sea with the fisher's counter (see "Built in slice 3, part two"), and shellfish pots (see "Built in slice 4, part one"), and the fishing professions with the Pearl Lobster on the rod (see "Built in slice 4, part two"); the rest is not.
 
+Built 2027-01-01 (note 168): fishing has no panel. Each round is one cast, drawn at the farmer and the water, and bait
+and lures go on the rod in the Pack. Where this note describes the old fishing screen, note 168 wins.
+
 ## Why
 
 The Water room has six fishing bundles, and The Catch (bundle 28) needs it too

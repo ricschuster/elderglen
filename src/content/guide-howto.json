@@ -278,7 +278,7 @@
     "icon": "reedling",
     "lines": [
       {
-        "text": "Hold Space, or press and hold, to draw back. Let go to cast.",
+        "text": "Hold to draw back, let go to cast.",
         "pics": ["key:Space", "reed-pole"],
         "touchPics": ["reed-pole"]
       },

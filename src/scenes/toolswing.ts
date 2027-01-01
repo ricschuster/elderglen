@@ -100,7 +100,7 @@ export class ToolSwing {
     this.drops = scene.add.graphics();
   }
 
-  /** True during a swing; the rod held under the fishing screen does not count. */
+  /** True during a swing; a rod held still while fishing does not count. */
   get swinging(): boolean {
     return !!this.now && !this.now.held;
   }
@@ -121,7 +121,7 @@ export class ToolSwing {
       this.now = { kind, icon, facing, ms: 0 };
   }
 
-  /** The rod held back or out until `end`: the farm stands still under the fishing screen. */
+  /** The rod held back or out until `end`: the farm stands still while the player fishes. */
   rod(icon: string | undefined, facing: BodyDir, held: "back" | "out"): void {
     if (icon && this.scene.textures.exists(icon))
       this.now = { kind: "rod", icon, facing, ms: 0, held };

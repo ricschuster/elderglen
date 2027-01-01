@@ -125,14 +125,14 @@ export class Tackle {
   }
 
   /**
-   * Spend one cast: a bait and a cast of each lure. Returns the names of
-   * anything used up, for the message.
+   * Spend one cast, at the sea or at fresh water: a bait and a cast of each lure. Sea bait does nothing off the sea,
+   * so it stays on. Returns the names of anything used up, for the message.
    */
-  spend(rodId: string): string[] {
+  spend(rodId: string, sea = false): string[] {
     const rig = this.rigs.get(rodId);
     if (!rig) return [];
     const gone: string[] = [];
-    if (rig.bait) {
+    if (rig.bait && (sea || !baitById(rig.bait.id)?.sea)) {
       rig.bait.count -= 1;
       if (rig.bait.count <= 0) {
         gone.push(baitById(rig.bait.id)?.name ?? rig.bait.id);

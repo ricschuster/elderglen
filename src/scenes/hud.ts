@@ -698,6 +698,20 @@ export class Hud {
     return this.usePressed;
   }
 
+  /** What the toolbar covers now at the window's left and foot, in pixels of the window. */
+  get room(): { left: number; foot: number } {
+    const low = !this.touch && !this.barUp;
+    return {
+      left: this.insetLeft(this.scale),
+      foot: low ? (this.uh - this.barBox.y) * this.scale : 0,
+    };
+  }
+
+  /** The finger left the Use button while a screen had the farm paused. */
+  dropUse(): void {
+    this.usePressed = false;
+  }
+
   /**
    * By touch the column is a window on the whole backpack, and its button turns a page: 1-9, 10-18, 16-24, and round
    * again. In rows of twelve it went 1-9, 4-12, 13-21, and a player lost the rod (note 148, players m20 and n15). What
