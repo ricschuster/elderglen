@@ -581,6 +581,7 @@ const REASONS: Record<string, string> = {
   "a chest is in the way": "A chest is there. Empty it and pick it up first.",
   "not a chest": "That is not a chest.",
   "no chest": "Out of chests.",
+  "empty the dresser first": "Empty the dresser before picking it up.",
   "chest not empty": "Empty the chest before picking it up.",
   "chest will not move": "The chest will not budge that way.",
   "no pot": "Out of shellfish pots.",

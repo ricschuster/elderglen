@@ -81,6 +81,8 @@ describe("mail", () => {
     expect(nextLetter(g)).toBe("test-gift");
     // Make room, use the mailbox again.
     g.inventory.remove("filler-0", STACK_SIZE);
+    // The hat needs a slot of its own (note 169).
+    g.inventory.remove("filler-1", STACK_SIZE);
     const again = openLetter(g, "test-gift", defs);
     expect(again.ok && again.pending).toBe(false);
     expect(g.money).toBe(money + 500);

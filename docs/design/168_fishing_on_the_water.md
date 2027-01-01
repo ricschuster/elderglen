@@ -55,12 +55,12 @@ and the teaching line can show again to a guest until the next day.
 
 Ruling 3 is built (`src/core/rodfit.ts`, the Pack). Press or drop bait or a lure on a rod to fit it; right
 click the rod with an empty hand, or keep a finger on it past the words, to take off. Decided while building:
-a lure that has been cast with is thrown away when it comes off (the old rule), so the first press says so and
-a second does it; a lure pressed on a rod with full lure room replaces the last one; a split stack of bait
+a lure pressed on a rod with full lure room replaces the last one, and a worn one of its own kind; a split stack of bait
 goes on whole; a guest still fishes without bait or lures.
 
-**Changed by the owner, 2027-01-01 (Stardew), not built yet:** a used lure is no longer thrown away. Taken off or replaced, it comes back to
-the backpack with the casts it has left, one to a slot, and can go on again.
+**Changed by the owner, 2027-01-01 (Stardew), built the same day:** a used lure is no longer thrown away. Taken off or replaced, it comes
+back to the backpack with the casts it has left, one to a slot, and can go on again. Its item id is `<lure>#<casts left>`
+(`src/core/tackleid.ts`); an unused one keeps the plain id. With a full backpack it stays on the rod, and one line says so.
 
 ## Kept from play (note 148)
 

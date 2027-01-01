@@ -3,6 +3,9 @@ import tackleData from "../content/tackle.json";
 import type { Inventory } from "./inventory";
 import type { RodDef } from "./fishing";
 import type { GameState } from "./save";
+import { LURE_CASTS, lureItemId, lureParts } from "./tackleid";
+
+export { LURE_CASTS, lureItemId, lureParts };
 
 /**
  * Bait and lures on a rod (note 21, slice 3). Bait is spent per cast and
@@ -52,8 +55,6 @@ export const baitById = (id: string | undefined) =>
 export const lureById = (id: string | undefined) =>
   LURES.find((l) => l.id === id);
 
-/** Casts a lure lasts. */
-export const LURE_CASTS = 20;
 /** Chance a Magpie Hook fight shows a treasure chest in the bar, and the share of treasures that are purses. */
 export const TREASURE_CHANCE = 0.2;
 export const PURSE_SHARE = 0.6;
@@ -228,25 +229,27 @@ export function removeBait(
   return undefined;
 }
 
-/** Fit a lure from the backpack into a free lure slot. Returns why not, or undefined. */
+/** Fit a lure from the backpack, unused or used, into a free lure slot. Returns why not, or undefined. */
 export function equipLure(
   t: Tackle,
   inv: Inventory,
   rod: RodDef,
-  lureId: string,
+  item: string,
 ): string | undefined {
-  if (!lureById(lureId)) return "That is not a lure.";
+  const lure = lureParts(item);
+  if (!lure) return "That is not a lure.";
   if (rod.lures === 0) return "This rod has no lure slot.";
-  if (inv.count(lureId) <= 0) return "You have none of that lure.";
+  if (inv.count(item) <= 0) return "You have none of that lure.";
   const rig = t.rig(rod.id);
-  if (rig.lures.some((l) => l.id === lureId)) return "That lure is on already.";
+  if (rig.lures.some((l) => l.id === lure.id))
+    return "That lure is on already.";
   if (rig.lures.length >= rod.lures) return "The lure slots are full.";
-  inv.remove(lureId, 1);
-  rig.lures.push({ id: lureId, left: LURE_CASTS });
+  inv.remove(item, 1);
+  rig.lures.push(lure);
   return undefined;
 }
 
-/** Take a lure off. An unused one returns to the backpack; a worn one is thrown away. */
+/** Take a lure off and back into the backpack, with the casts it has left. */
 export function removeLure(
   t: Tackle,
   inv: Inventory,
@@ -256,7 +259,7 @@ export function removeLure(
   const rig = t.rig(rod.id);
   const slot = rig.lures[index];
   if (!slot) return undefined;
-  if (slot.left === LURE_CASTS && !inv.add(slot.id, 1))
+  if (!inv.add(lureItemId(slot.id, slot.left), 1))
     return "No room in the backpack for the lure.";
   rig.lures.splice(index, 1);
   return undefined;

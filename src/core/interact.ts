@@ -45,6 +45,7 @@ import { rodById } from "./fishing";
 import {
   catalogueStyleOf,
   furnitureById,
+  isDresser,
   anchorFromFaced,
   footprintSize,
   ORIEL_TRUNK,
@@ -328,6 +329,29 @@ function useOn(
     machineHere: machineBefore,
   });
   return cue ? { kind: "tool", result, cue } : { kind: "tool", result };
+}
+
+/**
+ * True when Use on this tile opens a dresser as Action does: anything in hand but what takes it up, is stood
+ * down in the house, is swung or carries the player off.
+ */
+export function useOpensDresser(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+  held: Held,
+): boolean {
+  if (!isHouseMap(mapId) || !isDresser(g.furniture.at(mapId, x, y)))
+    return false;
+  if (isLiftTool(held)) return false;
+  if (held.kind !== "item") return true;
+  return !(
+    isWeapon(held.id) ||
+    isTravelItem(held.id) ||
+    furnitureById(held.id) ||
+    decorById(held.id)
+  );
 }
 
 /** The silo rule for an already-read held thing (`useSiloIntent` reads the slot itself). */
@@ -772,6 +796,11 @@ function actionTarget(
     );
   if (isHouseMap(mapId)) {
     const piece = g.furniture.at(mapId, x, y);
+    // A dresser opens its screen (note 169); the axe or pickaxe takes an empty one up.
+    if (isDresser(piece))
+      return target("Open the dresser", () =>
+        open("dresser", { mapId, x, y }, "chest.open"),
+      );
     if (piece === LANTERN_BOX)
       return target(LANTERN_WORDS, () => open(LANTERN_BOX));
     if (furnitureById(piece)?.station === "workbench")

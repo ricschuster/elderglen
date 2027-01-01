@@ -212,19 +212,10 @@ describe("hats and the counter", () => {
     expect(g.money).toBe(60);
   });
 
-  it("wears only owned hats", () => {
-    const g = newGame();
-    expect(g.wardrobe.wear("wool-beret")).toBe(false);
-    g.wardrobe.add("wool-beret");
-    expect(g.wardrobe.wear("wool-beret")).toBe(true);
-    expect(g.wardrobe.wear(undefined)).toBe(true);
-    expect(g.wardrobe.worn).toBeUndefined();
-  });
-
   it("saves hats, and old or bad saves load with none", () => {
     const g = newGame();
-    g.wardrobe.add("straw-boater");
-    g.wardrobe.wear("straw-boater");
+    g.wardrobe.note("hat:straw-boater");
+    g.wardrobe.setWorn("hat", "hat:straw-boater");
     const back = deserialize(serialize(g))!;
     expect(back.wardrobe.list()).toEqual(["straw-boater"]);
     expect(back.wardrobe.worn).toBe("straw-boater");

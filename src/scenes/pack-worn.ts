@@ -1,13 +1,13 @@
 import Phaser from "phaser";
-import { pieceById, type PieceKind } from "../core/clothes";
-import { bodyFrame } from "../core/body";
+import { isSkirt, type PieceKind } from "../core/clothes";
 import { bootsById, ringById } from "../core/equipment";
-import { hatById } from "../core/hats";
+import { hatById, wearName } from "../core/hats";
 import { wornColour } from "../core/look";
 import { WORN_PLACES, type WornKey } from "../core/wornslots";
 import type { GameState } from "../core/save";
+import { wearInReach } from "../core/wear";
 import { hatCell, playerBody, PLAYER_ORIGIN_Y } from "./art-body";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { wornHat } from "./art-hats";
 import { paintPlayer } from "./art";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { itemIcon } from "./ui-items";
@@ -112,7 +112,10 @@ export class WornPanel {
       const sy = y + row * STEP;
       const { hit } = slot(scene, sx, sy, "empty", UNIT);
       hit.on("pointerdown", () => on.tap(key));
-      hit.on("pointerover", () => on.say(this.describe(key)));
+      // A mouse only: after a tap this came last and wrote over what the tap said.
+      hit.on("pointerover", (p: Phaser.Input.Pointer) => {
+        if (!p.wasTouch) on.say(this.describe(key));
+      });
       // A finger "leaves" as it lifts: keep the words up after a tap.
       hit.on("pointerout", (p: Phaser.Input.Pointer) => {
         if (!p.wasTouch) on.say(undefined);
@@ -130,32 +133,28 @@ export class WornPanel {
   wornId(key: WornKey): string | undefined {
     if (key === "boots") return this.state.equipment.wornBoots();
     if (typeof key === "number") return this.state.equipment.worn()[key];
-    return this.state.wardrobe.wornOf(key);
+    return this.state.wardrobe.wornItem(key);
   }
 
   /** What a slot is and holds, in words. */
   describe(key: WornKey): string {
     const id = this.wornId(key);
-    const def =
+    const name =
       id === undefined
         ? undefined
-        : key === "hat"
-          ? hatById(id)
-          : key === "shirt" || key === "pants"
-            ? pieceById(key, id)
-            : (ringById(id) ?? bootsById(id));
-    const slotName = EMPTY_NAMES[key]!;
-    if (def) return `${slotName}: ${def.name}`;
+        : (wearName(id) ?? (ringById(id) ?? bootsById(id))?.name);
+    const slotName =
+      key === "pants" && isSkirt(this.state.wardrobe.pantsWorn)
+        ? "Skirt"
+        : EMPTY_NAMES[key]!;
+    if (name) return `${slotName}: ${name}`;
     if (key === "shirt" || key === "pants") return `${slotName}: everyday`;
     return `${slotName}: nothing`;
   }
 
-  /** The colour of the hat, shirt or trousers in a slot, dye included. */
-  private colour(key: "hat" | PieceKind): number | undefined {
-    const hex =
-      wornColour(this.state.wardrobe, key) ??
-      (key === "hat" ? undefined : this.state.look[key]);
-    return hex ? Phaser.Display.Color.HexStringToColor(hex).color : undefined;
+  /** The colour of the shirt or trousers the farmer has on when a slot is empty. */
+  private everyday(key: PieceKind): number {
+    return Phaser.Display.Color.HexStringToColor(this.state.look[key]).color;
   }
 
   /** A slot's shape: faint when empty, else in its colour with a dark edge. */
@@ -164,10 +163,10 @@ export class WornPanel {
     this.drawn.push(wornShape(this.scene, kind, cx, cy, fill));
   }
 
-  /** A hat is owned and none is on. */
+  /** A hat is in the pack and none is on. */
   get hatWaiting(): boolean {
-    const w = this.state.wardrobe;
-    return w.worn === undefined && w.list().length > 0;
+    const worn = this.state.wardrobe.worn;
+    return worn === undefined && wearInReach(this.state, "hat").length > 0;
   }
 
   /** A gold edge and a plus: the faint shape alone did not read as something to press. */
@@ -197,15 +196,13 @@ export class WornPanel {
             .rectangle(cx, cy, SIZE + 2, SIZE + 2)
             .setStrokeStyle(4, COLOR.gold),
         );
-      if (key === "hat" || key === "shirt" || key === "pants") {
-        this.shape(key, cx, cy, this.colour(key));
-        if (key === "hat" && this.hatWaiting) this.invite(cx, cy);
-        continue;
-      }
       const id = this.wornId(key);
       const icon = id ? itemIcon(this.scene, cx, cy, id, 36) : undefined;
       if (icon) this.drawn.push(icon);
+      else if (key === "shirt" || key === "pants")
+        this.shape(key, cx, cy, this.everyday(key));
       else this.shape(key, cx, cy, id ? INK : undefined);
+      if (key === "hat" && this.hatWaiting) this.invite(cx, cy);
     }
     this.drawHat();
   }
@@ -216,16 +213,8 @@ export class WornPanel {
     const def = id ? hatById(id) : undefined;
     this.hat.setVisible(def !== undefined);
     if (!def) return;
-    const f = bodyFrame("down", false, 0, false);
-    const cell = hatCell(f.dir, 0, playerBody());
-    const ribbon = isGiftRibbon(def.id);
-    this.hat
-      .setTexture(
-        ribbon
-          ? ribbonHatKey(this.scene, def.id, def.color, cell.key)
-          : cell.key,
-      )
-      .setFlipX(cell.flip)
-      .setTint(ribbon ? 0xffffff : this.colour("hat")!);
+    const colour = wornColour(this.state.wardrobe, "hat")!;
+    const h = wornHat(this.scene, def.id, colour, playerBody(), "down", 0);
+    this.hat.setTexture(h.key, "__BASE").setFlipX(h.flip).setTint(h.tint);
   }
 }

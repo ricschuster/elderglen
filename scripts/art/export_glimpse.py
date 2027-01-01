@@ -562,7 +562,9 @@ SCENERY = {
         "market-lanterns", "market-lanterns-lit", "market-curios", "market-curios-lit", "market-trader",
         "market-trader-lit", "market-hats", "market-hats-lit", "pier-booth", "pier-booth-lit",
         "hall-spread-a", "hall-spread-a-lit", "hall-spread-b", "hall-spread-b-lit", "hall-candles",
-        "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland", "hall-mantel"],
+        "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland", "hall-mantel",
+        # the carts' stop (note 147, "Left, can wait")
+        "travel-cart"],
     "scenery-large-spring": [
         "wedding-garland",
         "giant-oak",
@@ -1108,6 +1110,60 @@ def people():
                   names, extra=extra)
 
 
+def wear():
+    """The hats and clothes of note 170 with a picture of their own, on the base palette, listed
+    from the files that exist, so a new piece is only a new PNG:
+
+    - art/people/people-hats: hat-<id>-<down|right|up>, and -left for a PNG with a fourth view.
+      `fit` is hats.json: where the cell goes on a body, and how hair is trimmed.
+    - art/people/<body>/people-<body>-wear-<id>: as the base shirt and trousers, loaded on demand.
+    - art/items/items-clothes: the icons, icon-hat-<id> and icon-wear-<id>, all on the cloth ramp."""
+    global SEASON
+    SEASON = "spring"  # no season in these names
+
+    def pngs(d):
+        return sorted(f[:-4] for f in os.listdir(d) if f.endswith(".png")) if os.path.isdir(d) else []
+
+    def ramp(name):
+        return {"ramp": px.LETTER[name],
+                "tones": ["#%02x%02x%02x" % px.PAL[px.INDEX_OF[(name, k)]] for k in range(6)]}
+
+    hats = os.path.join(SRC, "people", "hats")
+    with open(os.path.join(hats, "hats.json")) as f:
+        fit = json.load(f)
+    cw, ch = fit.pop("cell")
+    views = fit.pop("views") + ["left"]
+    cells, names = [], []
+    for hat in pngs(hats):
+        idx = px.read_indexed(os.path.join(hats, hat + ".png"))
+        n = idx.shape[1] // cw
+        if idx.shape != (ch, n * cw) or n not in (3, 4):
+            raise SystemExit(f"hats/{hat}.png is {idx.shape[1]} by {idx.shape[0]}, not 3 or 4 cells of {cw} by {ch}")
+        for v in range(n):
+            cells.append(idx[:, v * cw:(v + 1) * cw])
+            names.append(f"hat-{hat}-{views[v]}")
+    write("people", "people-hats", px.to_rgba(pack(cells, (cw, ch))[0]), (cw, ch), names,
+          extra={**ramp("cloth"), "fit": fit})
+
+    with open(os.path.join(ROOT, "src", "content", "tailoring.json")) as f:
+        shirts = {s["id"] for s in json.load(f)["shirts"]} | {"base-shirt"}
+    for body in PEOPLE_BODIES:
+        d = os.path.join(SRC, "people", "clothes", body)
+        for piece in pngs(d):
+            idx = px.read_indexed(os.path.join(d, piece + ".png"))
+            if idx.shape != (108, 64):
+                raise SystemExit(f"clothes/{body}/{piece}.png is {idx.shape[1]} by {idx.shape[0]}, not 64 by 108")
+            layer = f"wear-{piece}"
+            write(f"people/{body}", f"people-{body}-{layer}", px.to_rgba(idx), (16, 36),
+                  [f"people-{body}-{layer}-{v}-{f}" for v in PEOPLE_DIRS for f in range(4)],
+                  extra=ramp("cloth" if piece in shirts else "wool"))
+
+    d = os.path.join(SRC, "icons-wear")
+    keys = [k for k in pngs(d) if k.startswith(("icon-hat-", "icon-wear-"))]
+    sheet, _ = pack([px.read_indexed(os.path.join(d, k + ".png")) for k in keys], (16, 16))
+    write("items", "items-clothes", px.to_rgba(sheet), (16, 16), keys, extra=ramp("cloth"))
+
+
 PET_KINDS = ["cat", "dog", "fox", "beaver"]
 PET_ROWS = [("down", 4), ("right", 4), ("up", 4)]
 
@@ -1568,6 +1624,7 @@ def main():
     for SEASON, variant in SEASONS:
         export(px.variant_palette(variant))
     people()
+    wear()
     pets()
     animals()
     creatures()
@@ -1658,4 +1715,5 @@ def export(pal):
 
 
 if __name__ == "__main__":
-    main()
+    # `export_glimpse.py wear` writes only the hats and clothes.
+    wear() if sys.argv[1:] == ["wear"] else main()

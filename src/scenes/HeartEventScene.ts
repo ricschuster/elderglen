@@ -39,7 +39,7 @@ import {
   replayMinutes,
 } from "../core/heartevents";
 import { wornColour } from "../core/look";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { type HatDrawn, wornHat } from "./art-hats";
 import { dateOf } from "../core/calendar";
 import { lampsLit, nightDepth } from "../core/clock";
 import { nightTintOn } from "../core/woodlight";
@@ -65,7 +65,6 @@ import { mapFiles, maps } from "../content/maps";
 import stages from "../content/heart-event-stages.json";
 import {
   BODY_H,
-  hatCell,
   PLAYER_BODY_KEY,
   PLAYER_ORIGIN_Y,
   playerBody,
@@ -84,6 +83,7 @@ import { PLAYER_KEY } from "./placeholder-textures";
 import { footWords, WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import { takeEsc } from "./escape";
 import { STATE_KEY } from "./state";
+import { dispatch } from "./guestlive";
 import { loadDeviceSettings, resumeSave } from "./storage";
 import { DialogueBox } from "./DialogueScene";
 import { villagerById } from "../core/villagers";
@@ -131,7 +131,7 @@ interface Actor {
   /** The worn hat: the player's own, or a signature hat. */
   hat?: Phaser.GameObjects.Image;
   /** The hat picture for a body cell, when it is not the plain cell (a gift ribbon). */
-  hatLook?: (cellKey: string) => string;
+  hatLook?: (dir: BodyDir) => HatDrawn;
   /** The way they face, on a real map. */
   dir: BodyDir;
   /** Just placed or walked, and not turned since: they look up at the next spoken line. */
@@ -1142,21 +1142,14 @@ export class HeartEventScene extends Phaser.Scene {
     a.hat = undefined;
     a.hatLook = undefined;
     if (!color) return;
-    // A gift ribbon colours only the band of the straw hat, so it takes no tint.
-    const ribbon = hatId && isGiftRibbon(hatId) ? hatId : undefined;
-    if (ribbon)
-      a.hatLook = (cellKey) => ribbonHatKey(this, ribbon, color, cellKey);
-    const down = hatCell("down", 0, a.body).key;
+    a.hatLook = (dir) => wornHat(this, hatId, color, a.body, dir, 0);
+    const down = a.hatLook("down");
     a.hat = this.world(
       this.add
-        .image(a.box.x, a.box.y, a.hatLook?.(down) ?? down)
+        .image(a.box.x, a.box.y, down.key, "__BASE")
         .setOrigin(0.5, PLAYER_ORIGIN_Y)
         .setScale(this.unit())
-        .setTint(
-          ribbon
-            ? 0xffffff
-            : Phaser.Display.Color.HexStringToColor(color).color,
-        )
+        .setTint(down.tint)
         .setVisible(a.box.visible),
     );
     if (this.cam) a.hat.setDepth(sortDepth(a.baseY) + 0.01);
@@ -1183,11 +1176,11 @@ export class HeartEventScene extends Phaser.Scene {
   /** Keep the hat and the draw order with the person. */
   private follow(who: string): void {
     const a = this.actor(who);
-    // The player's hat is a full 16 by 32 cell on the same origin as the body.
+    // The hat stands in for the body cell on the same origin as the body.
     a.hat?.setPosition(a.box.x, a.box.y);
-    if (a.hat && this.turns()) {
-      const cell = hatCell(a.dir, 0, a.body);
-      a.hat.setTexture(a.hatLook?.(cell.key) ?? cell.key).setFlipX(cell.flip);
+    if (a.hat && a.hatLook && this.turns()) {
+      const h = a.hatLook(a.dir);
+      a.hat.setTexture(h.key, "__BASE").setFlipX(h.flip);
     }
     if (this.cam) {
       a.box.setDepth(sortDepth(a.baseY));
@@ -1382,6 +1375,9 @@ export class HeartEventScene extends Phaser.Scene {
       this.state.day.clock.day,
       false,
     );
+    // A guest's copy shows it at once; the host records and pays it against their own record (note 53).
+    if (currentSession() instanceof GuestSession && !isWeddingId(this.event.id))
+      dispatch(this.state, { kind: "heart-event", id: this.event.id });
     resumeSave(this.state);
     if (words.length === 0) return this.close();
     this.say(

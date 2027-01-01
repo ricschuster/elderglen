@@ -99,3 +99,6 @@ regenerating the map drops them). Placeholders: all piece names and colours, the
 rows, cloth cost 1, the pot item list.
 
 A worn shirt or trousers, dye included, replaces the creator colours on the farmer (`dressedLook` in `src/core/look.ts`, note 146 G32).
+
+Skirts (2027-01-01, notes 169 and 170): four more pieces for the trousers slot, now 12. Kale makes the Plain Skirt, poppy the Pleated,
+cornflower the Long and pumpkin the Apron Skirt. The recipes are placeholders.

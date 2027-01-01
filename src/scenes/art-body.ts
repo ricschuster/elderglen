@@ -1,11 +1,14 @@
 import type Phaser from "phaser";
 import {
   type BodyDir,
+  type BodyFrame,
   lookTones,
   recolourPixels,
   sheetCell,
   hairUnderHat,
+  headUnderHood,
   bodyFrame,
+  type HairTrim,
   type BodyId,
   DEFAULT_BODY,
   type DrawnBodyId,
@@ -22,7 +25,22 @@ import {
   villagerLooks,
 } from "../core/villager-look";
 import { PLAYER_LOOK, villagerKey } from "./art-people";
-import { hairSheets, registerSheets, sheetTextureKey } from "./art-sheets";
+import { isSkirt } from "../core/clothes";
+import {
+  clothLayers,
+  legsUnderSkirt,
+  pieceLayer,
+  type Worn,
+} from "../core/wearpic";
+import { drawHatForTrim } from "./art-hats";
+import {
+  hairSheets,
+  hasLayer,
+  layerSheets,
+  registerSheets,
+  type Sheet,
+  sheetTextureKey,
+} from "./art-sheets";
 
 /** The composited player: 16 frames of 16 by 36, named `<dir>-<frame>`. */
 export const PLAYER_BODY_KEY = "player-body";
@@ -55,9 +73,21 @@ export function playerLook(): BodyColours {
 }
 
 let activeHair = "short";
-/** The hair the player is painted with now, and whether a hat is on it (the swing cells follow it). */
+/** The hair the player is painted with now, and the hat and cuts that are on (the swing cells follow it). */
 export function playerHair(): string {
   return activeHair;
+}
+
+let activeShirt = "shirt";
+/** The layer the player's shirt is drawn from: the shared cut or the piece's own. */
+export function playerShirtLayer(): string {
+  return activeShirt;
+}
+
+let activeSkirt: string | undefined;
+/** The layer of the skirt the player has on, if any. */
+export function playerSkirtLayer(): string | undefined {
+  return activeSkirt;
 }
 
 export {
@@ -132,7 +162,8 @@ function layerColour(
  * Composite the layered sheets for one person into a 4 by 4 canvas texture `key` (16 frames
  * of 16 by 36, named `<dir>-<frame>`), recoloured to `look`. When `singleKey` is given the
  * down idle frame is also drawn into that 16 by 36 texture. Cached: redrawn in place only
- * when the look changes. `hatted`: a hat is drawn over it, so hair above the brim is left out.
+ * when the look changes. `worn`: the hat drawn over it, so the hair it covers is left out, and the
+ * shirt and trousers, which may have a cut of their own.
  */
 export function paintBody(
   scene: Phaser.Scene,
@@ -141,22 +172,37 @@ export function paintBody(
   look: BodyColours,
   hairStyle: string = DEFAULT_HAIR_STYLE,
   singleKey?: string,
-  hatted = false,
+  worn: Worn = {},
   extras?: BodyExtras,
 ): void {
   const textures = scene.textures;
-  const asked = `${bodyId}/${hairStyle}/${hatted}`;
+  const asked = `${bodyId}/${hairStyle}/${JSON.stringify(worn)}`;
   wanted.set(key, asked);
+  const style = hairStyle;
+  let cloth = clothLayers(worn, (layer) => hasLayer(bodyId, layer));
+  const own = Object.values(cloth).filter((l) => l.startsWith("wear-"));
+  if (own.some((l) => !layerReady(scene, bodyId, l))) {
+    // The shared cut for the moment the sheets take, as with the hair below.
+    cloth = clothLayers({}, () => false);
+    void Promise.all(own.map((l) => loadPiece(scene, bodyId, l))).then((ok) => {
+      if (ok.every(Boolean) && wanted.get(key) === asked)
+        paintBody(scene, key, bodyId, look, style, singleKey, worn, extras);
+    });
+  }
   if (!hairReady(scene, bodyId, hairStyle)) {
-    const style = hairStyle;
     // Short hair for the moment the sheets take, then the same picture again in the style asked for.
     void loadHair(scene, bodyId, hairStyle).then((ok) => {
       if (ok && wanted.get(key) === asked)
-        paintBody(scene, key, bodyId, look, style, singleKey, hatted, extras);
+        paintBody(scene, key, bodyId, look, style, singleKey, worn, extras);
     });
     hairStyle = DEFAULT_HAIR_STYLE;
   }
-  if (key === PLAYER_BODY_KEY) activeHair = `${hairStyle}/${hatted}`;
+  const skirt = isSkirt(worn.pants) && cloth.trousers.startsWith("wear-");
+  if (key === PLAYER_BODY_KEY) {
+    activeHair = [hairStyle, worn.hat, cloth.shirt, cloth.trousers].join("/");
+    activeShirt = cloth.shirt;
+    activeSkirt = skirt ? cloth.trousers : undefined;
+  }
   const sig = JSON.stringify([
     bodyId,
     hairStyle,
@@ -164,9 +210,11 @@ export function paintBody(
     look.hair,
     look.shirt,
     look.pants,
+    look.legs,
     look.boots,
     look.eyes,
-    hatted,
+    worn.hat,
+    cloth,
     extras,
   ]);
   let cache = drawn.get(textures);
@@ -200,6 +248,20 @@ export function paintBody(
     extras?.outfit?.name,
   );
 
+  /** The whole trousers of a cell in the colour worn under a skirt. */
+  const legCell = (f: BodyFrame, l: BodyColours) => {
+    const base = pieceLayer("base-trousers");
+    const sheet = layerReady(scene, bodyId, base) ? base : "trousers";
+    const img = cellImage(scene, sheetCell(f, sheet, bodyId).key);
+    const m = LAYER_META[sheet];
+    if (!img || !m) return undefined;
+    sc.clearRect(0, 0, BODY_W, BODY_H);
+    sc.drawImage(img, 0, 0);
+    const { data } = sc.getImageData(0, 0, BODY_W, BODY_H);
+    recolourPixels(data, m.tones, lookTones(l.legs ?? l.pants, m.ramp));
+    return data;
+  };
+
   DIRS.forEach((dir, row) => {
     for (let frame = 0; frame < WALK_FRAMES; frame++) {
       const f = bodyFrame(dir, true, frame * WALK_FRAME_MS, false);
@@ -209,27 +271,35 @@ export function paintBody(
       ctx.save();
       ctx.translate(x + (dir === "left" ? BODY_W : 0), y);
       if (dir === "left") ctx.scale(-1, 1);
-      const hatImg = hatted
-        ? cellImage(scene, sheetCell(f, "hat", bodyId).key)
-        : undefined;
       let hat: Uint8ClampedArray | undefined;
-      if (hatImg) {
+      let trim: HairTrim | undefined;
+      if (worn.hat) {
         sc.clearRect(0, 0, BODY_W, BODY_H);
-        sc.drawImage(hatImg, 0, 0);
+        if (typeof worn.hat === "string")
+          trim = drawHatForTrim(scene, sc, worn.hat, bodyId, dir, frame);
+        const shared = cellImage(scene, sheetCell(f, "hat", bodyId).key);
+        if (!trim && shared) sc.drawImage(shared, 0, 0);
         hat = sc.getImageData(0, 0, BODY_W, BODY_H).data;
       }
       for (const layer of layers) {
-        const cell = sheetCell(f, layer, bodyId);
+        const sheet =
+          layer === "shirt" || layer === "trousers" ? cloth[layer] : layer;
+        const cell = sheetCell(f, sheet, bodyId);
         const img = cellImage(scene, cell.key);
         if (!img) continue;
+        const legs =
+          skirt && layer === "trousers" ? legCell(f, look) : undefined;
         sc.clearRect(0, 0, BODY_W, BODY_H);
         sc.drawImage(img, 0, 0);
-        const m = LAYER_META[layer];
+        const m = LAYER_META[sheet];
         const under = layer.startsWith("hair-") ? hat : undefined;
         const tint = extras?.tints?.[layer.slice(4) as FaceItem];
-        if (m || under || tint) {
+        const facing = dir === "down" || dir === "up";
+        const hood = layer === "body" && facing && trim?.tuck ? hat : undefined;
+        if (m || under || tint || hood) {
           const data = sc.getImageData(0, 0, BODY_W, BODY_H);
-          if (under) hairUnderHat(data.data, under, BODY_W);
+          if (under) hairUnderHat(data.data, under, BODY_W, trim);
+          if (hood) headUnderHood(data.data, hood, BODY_W, trim);
           if (m)
             recolourPixels(
               data.data,
@@ -237,6 +307,7 @@ export function paintBody(
               lookTones(layerColour(layer, look, extras), m.ramp),
             );
           if (tint) tintPixels(data.data, tint);
+          if (legs) legsUnderSkirt(data.data, legs);
           sc.putImageData(data, 0, 0);
         }
         // A garment's cut sheet erases what it covers.
@@ -279,6 +350,9 @@ function tintPixels(data: Uint8ClampedArray, colour: string): void {
 const wanted = new Map<string, string>();
 const loading = new Map<string, Promise<boolean>>();
 
+const layerReady = (scene: Phaser.Scene, body: DrawnBodyId, layer: string) =>
+  scene.textures.exists(`people-${body}-${layer}-down-0`);
+
 function hairReady(
   scene: Phaser.Scene,
   body: DrawnBodyId,
@@ -286,7 +360,7 @@ function hairReady(
 ): boolean {
   return (
     style === DEFAULT_HAIR_STYLE ||
-    scene.textures.exists(`people-${body}-hair-${style}-front-down-0`)
+    layerReady(scene, body, `hair-${style}-front`)
   );
 }
 
@@ -303,25 +377,47 @@ function loadHair(
   const now = loading.get(id);
   if (now) return now;
   const job = hairSheets([{ body, style }])
-    .then(async (sheets) => {
-      for (const s of sheets) {
-        const img = new Image();
-        img.src = s.url;
-        await img.decode();
-        const key = sheetTextureKey(s);
-        if (!scene.textures.exists(key)) scene.textures.addImage(key, img);
-        noteLayerMeta(
-          s.name.slice(`people-${body}-`.length),
-          s.file as { ramp?: string; tones?: string[] },
-        );
-      }
-      registerSheets(scene, sheets);
-      return hairReady(scene, body, style);
-    })
+    .then((sheets) => takeSheets(scene, body, sheets))
+    .then(() => hairReady(scene, body, style))
     .catch(() => false)
     .finally(() => loading.delete(id));
   loading.set(id, job);
   return job;
+}
+
+/** Load one piece's own cut for one body (note 170), once: one that did not come stays the shared cut. */
+function loadPiece(
+  scene: Phaser.Scene,
+  body: DrawnBodyId,
+  layer: string,
+): Promise<boolean> {
+  const id = `${body}/${layer}`;
+  let job = loading.get(id);
+  if (!job) {
+    job = layerSheets([{ body, layer }])
+      .then((sheets) => takeSheets(scene, body, sheets))
+      .then(() => layerReady(scene, body, layer))
+      .catch(() => false);
+    loading.set(id, job);
+  }
+  return job;
+}
+
+/** Make the textures of sheets that came after the boot. */
+async function takeSheets(
+  scene: Phaser.Scene,
+  body: DrawnBodyId,
+  sheets: Sheet[],
+): Promise<void> {
+  for (const s of sheets) {
+    const img = new Image();
+    img.src = s.url;
+    await img.decode();
+    const key = sheetTextureKey(s);
+    if (!scene.textures.exists(key)) scene.textures.addImage(key, img);
+    noteLayerMeta(s.name.slice(`people-${body}-`.length), s.file);
+  }
+  registerSheets(scene, sheets);
 }
 
 /**
@@ -334,14 +430,14 @@ export function paintPlayerBody(
   bodyId: BodyId = DEFAULT_BODY,
   look: BodyColours = PLAYER_LOOK,
   hairStyle: string = DEFAULT_HAIR_STYLE,
-  hatted = false,
+  worn: Worn = {},
 ): void {
   activeBody = bodyId;
   activeLook = look;
-  const paint = (key: string, single?: string, hat = false) =>
-    paintBody(scene, key, bodyId, look, hairStyle, single, hat);
-  paint(PLAYER_BODY_KEY, playerKey, hatted);
-  paint(PLAYER_BARE_KEY);
+  const paint = (key: string, on: Worn, single?: string) =>
+    paintBody(scene, key, bodyId, look, hairStyle, single, on);
+  paint(PLAYER_BODY_KEY, worn, playerKey);
+  paint(PLAYER_BARE_KEY, { ...worn, hat: false });
 }
 
 /** The bare body's standing picture: the head without its hair, for measuring how tall a people stands. */
@@ -363,7 +459,7 @@ export function paintVillagers(scene: Phaser.Scene): void {
       l.colours,
       l.hairStyle,
       undefined,
-      false,
+      {},
       l.extras,
     );
 }
@@ -382,7 +478,12 @@ const jsons = {
       "!/art/people/*/*-hair-*",
       "!/art/people/*/*-acc-*",
       "!/art/people/*/*-outfit-*",
+      "!/art/people/*/*-wear-*",
     ],
+    { import: "default", eager: true },
+  ),
+  ...import.meta.glob<{ ramp?: string; tones?: string[] }>(
+    "/art/people/*/people-*-wear-base-*.json",
     { import: "default", eager: true },
   ),
   ...import.meta.glob<{ ramp?: string; tones?: string[] }>(

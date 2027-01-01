@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import "../src/core/items";
 import { rodById } from "../src/core/fishing";
 import { Inventory, STACK_SIZE } from "../src/core/inventory";
+import { sortPack } from "../src/core/packmenu";
 import { fitFromSlot, onRod, rigLines, takeOffRig } from "../src/core/rodfit";
 import { LURE_CASTS, Tackle } from "../src/core/tackle";
 
@@ -54,6 +55,42 @@ describe("fitting a rod from the pack", () => {
     expect(inv.count("moth-lure")).toBe(0);
   });
 
+  it("changes a worn lure for a fresh one of its kind, in the same place", () => {
+    const t = new Tackle();
+    const inv = pack(["glint-lure", 2]);
+    t.rig(heron.id).lures = [
+      { id: "glint-lure", left: 3 },
+      { id: "moth-lure", left: LURE_CASTS },
+    ];
+    expect(fitFromSlot(t, inv, heron, 0).kind).toBe("done");
+    expect(t.rig(heron.id).lures).toEqual([
+      { id: "glint-lure", left: LURE_CASTS },
+      { id: "moth-lure", left: LURE_CASTS },
+    ]);
+    expect(inv.count("glint-lure")).toBe(1);
+    expect(inv.count("glint-lure#3")).toBe(1);
+  });
+
+  it("refuses the same lure with the same casts left", () => {
+    const t = new Tackle();
+    const inv = pack(["glint-lure#3", 1]);
+    t.rig(heron.id).lures = [{ id: "glint-lure", left: 3 }];
+    expect(fitFromSlot(t, inv, heron, 0)).toEqual({
+      kind: "no",
+      why: "A Glint Lure is on that rod already.",
+    });
+    expect(inv.slot(0)).toEqual({ id: "glint-lure#3", count: 1 });
+  });
+
+  it("keeps both lures of a kind when the worn one has no room", () => {
+    const t = new Tackle();
+    const inv = fill(pack(["glint-lure", 2]));
+    t.rig(heron.id).lures = [{ id: "glint-lure", left: 3 }];
+    const before = JSON.stringify([inv.save(), t.save()]);
+    expect(fitFromSlot(t, inv, heron, 0).kind).toBe("no");
+    expect(JSON.stringify([inv.save(), t.save()])).toBe(before);
+  });
+
   it("changes nothing when what comes off has no room", () => {
     const t = new Tackle();
     const inv = fill(pack(["moth-lure", 2]));
@@ -63,16 +100,44 @@ describe("fitting a rod from the pack", () => {
     expect(JSON.stringify([inv.save(), t.save()])).toBe(before);
   });
 
-  it("asks before a worn lure is thrown away", () => {
+  it("swaps a used lure for a new one with no question, and fits it again", () => {
     const t = new Tackle();
     const inv = pack(["moth-lure", 1]);
     t.rig(heron.id).lures = [{ id: "glint-lure", left: 7 }];
-    expect(fitFromSlot(t, inv, heron, 0).kind).toBe("ask");
-    expect(takeOffRig(t, inv, heron)?.kind).toBe("ask");
-    expect(inv.count("moth-lure")).toBe(1);
-    expect(fitFromSlot(t, inv, heron, 0, true).kind).toBe("done");
-    expect(inv.count("glint-lure")).toBe(0);
+    expect(fitFromSlot(t, inv, heron, 0).kind).toBe("done");
+    expect(inv.slot(0)).toEqual({ id: "glint-lure#7", count: 1 });
     expect(onRod(t, heron.id)).toEqual(["moth-lure"]);
+    expect(fitFromSlot(t, inv, heron, 0).kind).toBe("done");
+    expect(t.rig(heron.id).lures).toEqual([{ id: "glint-lure", left: 7 }]);
+    expect(inv.slot(0)).toEqual({ id: "moth-lure", count: 1 });
+  });
+
+  it("keeps a used lure on the rod when the pack is full", () => {
+    const t = new Tackle();
+    const inv = fill(pack());
+    t.rig(heron.id).lures = [{ id: "glint-lure", left: 7 }];
+    expect(takeOffRig(t, inv, heron)).toEqual({
+      kind: "no",
+      why: "No room in the backpack for the lure.",
+    });
+    expect(t.rig(heron.id).lures).toEqual([{ id: "glint-lure", left: 7 }]);
+  });
+
+  it("puts one used lure in a slot, apart from others", () => {
+    const t = new Tackle();
+    const inv = pack(["glint-lure", 1]);
+    for (let i = 0; i < 2; i++) {
+      t.rig(heron.id).lures = [{ id: "glint-lure", left: 7 }];
+      expect(takeOffRig(t, inv, heron)?.kind).toBe("done");
+    }
+    expect(inv.save().slice(0, 3)).toEqual([
+      { id: "glint-lure", count: 1 },
+      { id: "glint-lure#7", count: 1 },
+      { id: "glint-lure#7", count: 1 },
+    ]);
+    sortPack(inv);
+    expect(inv.count("glint-lure#7")).toBe(2);
+    expect(inv.save().filter((x) => x?.id === "glint-lure#7")).toHaveLength(2);
   });
 
   it("says when a rod has no room for it", () => {

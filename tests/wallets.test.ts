@@ -94,7 +94,7 @@ describe("save version 4", () => {
       expect(old.players.get("p1").money).toBe(777);
       expect(old.players.get("p1").inventory.count("parsnip")).toBe(4);
     }
-    expect(SAVE_VERSION).toBe(4);
+    expect(SAVE_VERSION).toBe(5);
   });
 
   it("skips malformed player records and bad modes", () => {

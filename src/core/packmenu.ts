@@ -2,7 +2,7 @@ import { bootsById, ringById, type Equipment } from "./equipment";
 import { isKeepsake } from "./keepsakes";
 import { LANTERN_BOX } from "./lanternbox";
 import { MIRROR } from "./mirror";
-import { STACK_SIZE, type Inventory } from "./inventory";
+import { stackSize, type Inventory } from "./inventory";
 import { allItems, itemById } from "./items";
 import { splitQuality } from "./quality";
 import { isToolId, TOOLS, toolItemId } from "./toolitems";
@@ -40,7 +40,7 @@ export function moveStack(inv: Inventory, from: number, to: number): boolean {
       s[to] = a;
       s[from] = null;
     } else if (b.id === a.id) {
-      const put = Math.min(a.count, STACK_SIZE - b.count);
+      const put = Math.min(a.count, stackSize(a.id) - b.count);
       if (put === 0) return false;
       b.count += put;
       a.count -= put;
@@ -64,7 +64,10 @@ export function splitStack(inv: Inventory, from: number, to: number): boolean {
     if (!a || a.count < 2) return false;
     const b = s[to];
     if (b && b.id !== a.id) return false;
-    const put = Math.min(Math.floor(a.count / 2), STACK_SIZE - (b?.count ?? 0));
+    const put = Math.min(
+      Math.floor(a.count / 2),
+      stackSize(a.id) - (b?.count ?? 0),
+    );
     if (put === 0) return false;
     s[to] = { id: a.id, count: (b?.count ?? 0) + put };
     a.count -= put;
@@ -94,15 +97,16 @@ export function sortPack(inv: Inventory): boolean {
     const ta = isToolId(a) ? TOOL_ORDER.indexOf(a) : -1;
     const tb = isToolId(b) ? TOOL_ORDER.indexOf(b) : -1;
     if (ta >= 0 || tb >= 0) return (ta < 0 ? 99 : ta) - (tb < 0 ? 99 : tb);
-    const ra = rank.get(splitQuality(a).base) ?? Number.MAX_SAFE_INTEGER;
-    const rb = rank.get(splitQuality(b).base) ?? Number.MAX_SAFE_INTEGER;
-    return ra - rb || a.localeCompare(b);
+    // A dyed piece sorts beside its plain one.
+    const at = (id: string) =>
+      rank.get(splitQuality(id).base.split("#")[0]!) ?? Number.MAX_SAFE_INTEGER;
+    return at(a) - at(b) || a.localeCompare(b);
   });
   const slots: Stack[] = [];
   for (const id of ids) {
     let left = totals.get(id) ?? 0;
     while (left > 0) {
-      const put = Math.min(left, STACK_SIZE);
+      const put = Math.min(left, stackSize(id));
       slots.push({ id, count: put });
       left -= put;
     }
@@ -181,6 +185,22 @@ export function takeOff(
   slot: number | "boots",
 ): boolean {
   return slot === "boots" ? eq.removeBoots(inv) : eq.remove(inv, slot);
+}
+
+/**
+ * The pack slot where `item`, just off the farmer, now lies, so it can be in the hand: `from` when the swap left it
+ * there, else a slot that did not hold it `before`. Undefined when the pack has not changed, as for a guest.
+ */
+export function handSlot(
+  inv: Inventory,
+  before: readonly (string | undefined)[],
+  item: string,
+  from?: number,
+): number | undefined {
+  if (from !== undefined && inv.slot(from)?.id === item) return from;
+  for (let i = 0; i < inv.size; i++)
+    if (before[i] !== item && inv.slot(i)?.id === item) return i;
+  return undefined;
 }
 
 /** What the trash target did with a stack. */

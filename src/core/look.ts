@@ -11,8 +11,14 @@ import {
   type DrawnBodyId,
   parseBodyId,
 } from "./body";
-import { pieceById, type PieceKind, type Tint } from "./clothes";
-import { hatById, type Wardrobe } from "./hats";
+import {
+  isSkirt,
+  pieceById,
+  type PieceKind,
+  START_SKIRT,
+  type Tint,
+} from "./clothes";
+import { hatById, type Wardrobe, wearId } from "./hats";
 
 export const PET_KINDS = ["cat", "dog", "fox", "beaver"] as const;
 export type PetKind = (typeof PET_KINDS)[number];
@@ -310,11 +316,53 @@ export function wornColour(
   return (kind === "hat" ? hatById(id) : pieceById(kind, id))?.color;
 }
 
-/** The look to paint: a worn shirt or trousers replaces the creator's colour (note 146 G32). */
-export function dressedLook(look: PlayerLook, wardrobe: Wardrobe): PlayerLook {
+/** A look to paint, with the ids of the shirt and trousers that are on: each may have its own cut (note 170). */
+export interface DressedLook extends PlayerLook {
+  cut?: { shirt?: string; pants?: string };
+  /** The creator's trousers colour, which shows on the legs under a skirt. */
+  legs?: string;
+}
+
+/** The same look with one shirt or pair of trousers on, in a colour: to try a piece. */
+export function tryOn(
+  look: DressedLook,
+  kind: PieceKind,
+  id: string,
+  colour: string,
+): DressedLook {
   return {
     ...look,
+    ...(kind === "pants" ? { legs: look.legs ?? look.pants } : {}),
+    [kind]: colour,
+    cut: { ...look.cut, [kind]: id },
+  };
+}
+
+/** The look to paint: a worn shirt or trousers replaces the creator's colour (note 146 G32). */
+export function dressedLook(look: PlayerLook, wardrobe: Wardrobe): DressedLook {
+  const shirt = wardrobe.wornOf("shirt");
+  const pants = wardrobe.wornOf("pants");
+  return {
+    ...look,
+    ...(shirt || pants
+      ? { cut: { ...(shirt && { shirt }), ...(pants && { pants }) } }
+      : {}),
+    ...(isSkirt(pants) ? { legs: look.pants } : {}),
     shirt: wornColour(wardrobe, "shirt") ?? look.shirt,
     pants: wornColour(wardrobe, "pants") ?? look.pants,
   };
+}
+
+/** A new farmer as the creator shows them: a body with a skirt has one on, in the shirt's colour (note 170). */
+export const startingLook = (look: PlayerLook): DressedLook =>
+  isFemale(look.body) ? tryOn(look, "pants", START_SKIRT, look.shirt) : look;
+
+/**
+ * Put the starting skirt on a farmer whose body was drawn with one, in the shirt colour seen now (note 170). Nothing
+ * is given when the trousers slot is taken. For a new farmer, and once for an old save.
+ */
+export function giveStartSkirt(look: PlayerLook, wardrobe: Wardrobe): void {
+  if (!isFemale(look.body) || wardrobe.pantsWorn !== undefined) return;
+  const colour = wornColour(wardrobe, "shirt") ?? look.shirt;
+  wardrobe.setWorn("pants", wearId("pants", START_SKIRT, hexToHsv(colour)));
 }

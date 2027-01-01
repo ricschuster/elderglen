@@ -17,6 +17,8 @@
  * step to a look colour's tone.
  */
 
+import type { HatFit } from "./wearpic";
+
 export interface NameFile {
   cell: [number, number];
   names: string[];
@@ -25,6 +27,8 @@ export interface NameFile {
   slices?: Record<string, [number, number, number, number]>;
   ramp?: string;
   tones?: string[];
+  /** On the hat sheet (note 170): where a hat goes on each body. */
+  fit?: HatFit;
 }
 
 const isHex = (c: unknown): boolean =>

@@ -14,6 +14,8 @@ export interface PieceDef {
   name: string;
   /** Placeholder colour as `#rrggbb`. */
   color: string;
+  /** A skirt: worn in the trousers slot (note 170). */
+  skirt?: boolean;
 }
 
 export const SHIRTS = tailorData.shirts as PieceDef[];
@@ -26,6 +28,13 @@ export const pieceById = (
   kind: PieceKind,
   id: string | undefined,
 ): PieceDef | undefined => piecesOf(kind).find((p) => p.id === id);
+
+/** What a farmer on a body with a skirt starts in (note 170). */
+export const START_SKIRT = "plain-skirt";
+
+/** True for a piece of the trousers slot that is a skirt, by its own id. */
+export const isSkirt = (id: string | undefined): boolean =>
+  pieceById("pants", id)?.skirt === true;
 
 /** A dye colour on a worn piece: hue 0 to 360, saturation and value 0 to 1 (note 96 sliders). */
 export interface Tint {

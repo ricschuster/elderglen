@@ -48,13 +48,22 @@ says a shape pass follows, so it does not polish pixels itself.
 
 ## Sizing a work package
 
-- **About 100k tokens of context at the end, one item per package** (owner, 2026-12-03). Cost
+- **About 100k tokens of context at the end, one item per package** (owner, 2026-12-03). Up to 130k
+  is fine; 150k or more means the brief held two packages (owner, 2027-01-01). Cost
   grows with steps times context, faster than the package: every step re-reads the whole
   context, and cache reads were 55% of agent cost over three weeks of transcripts. Two 90k
   agents cost less than one 180k agent, even with the reading cost paid twice. An agent cannot
   see its own count, so this is a sizing target, not a hard cap.
 - **Pair items only when they touch the same few files** (one reading cost covers both).
   Otherwise one item per package.
+- **One deliverable per brief** (2027-01-01, 8 of 25 agents ended over 150k). A check script, the
+  fixes it leads to and the picture sheets are three packages. An agent starts at about 33k, so
+  about 67k is left for the work.
+- **Report the sizes.** Each handoff carries the last line of `python3 scripts/agent-sizes.py`, and
+  the next session sizes its packages by it. In the session of 2027-01-01 the largest agents mostly had
+  the broadest briefs. It is guidance (owner): nothing stops an agent.
+- **No new work for a running agent.** Changed inputs, such as new pictures to check, go to a
+  fresh agent or the coordinator.
 - **Keep briefs' reading narrow:** name note sections and line ranges, not whole notes. Long
   built logs live in their own file (for example `119_first_glimpse_built.md`); the agent reads
   only the entries the brief names.

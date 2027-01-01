@@ -24,8 +24,8 @@ function game(minutes: number, day = SPRING_10) {
   const g = newGame();
   g.day.clock.day = day;
   g.day.clock.minutes = minutes;
-  g.wardrobe.add("parade-ribbon");
-  g.wardrobe.wear("parade-ribbon");
+  g.wardrobe.note("hat:parade-ribbon");
+  g.wardrobe.setWorn("hat", "hat:parade-ribbon");
   return g;
 }
 
@@ -56,7 +56,7 @@ describe("the player's part in the Hat Parade march (note 82)", () => {
       paradeJoinProblem(game(14 * 60, SPRING_10 + 1), "hearthwell", 66, 60),
     ).toMatch(/no march/);
     const bare = game(14 * 60);
-    bare.wardrobe.wear(undefined);
+    bare.wardrobe.setWorn("hat", undefined);
     expect(paradeJoinProblem(bare, "hearthwell", 66, 60)).toMatch(/hat/);
   });
 

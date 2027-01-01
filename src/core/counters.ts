@@ -25,3 +25,25 @@ export function keeperBehind<T extends Vec>(
     }
   return undefined;
 }
+
+/** How far over the head of a keeper at a counter, in pixels, a tap still means them: about a tile. */
+export const KEEPER_REACH = 16;
+
+/**
+ * The keeper a tap in the air or on the shelf just over their head means, in world pixels: `x` is the middle of the
+ * figure and `top` the top of the head. The caller passes only keepers behind a counter, and asks only when the tap
+ * is on nothing else. Of two within reach, the nearer side to side.
+ */
+export function keeperUnder<T extends { x: number; top: number }>(
+  keepers: readonly T[],
+  tap: Vec,
+): T | undefined {
+  return keepers
+    .filter(
+      (k) =>
+        Math.abs(tap.x - k.x) <= 8 &&
+        tap.y < k.top &&
+        tap.y >= k.top - KEEPER_REACH,
+    )
+    .sort((a, b) => Math.abs(tap.x - a.x) - Math.abs(tap.x - b.x))[0];
+}

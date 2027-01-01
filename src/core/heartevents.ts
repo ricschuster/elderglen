@@ -12,6 +12,7 @@ import { hatById } from "./hats";
 import { itemById } from "./items";
 import { letterById, type LetterDef } from "./mail";
 import type { GameState } from "./save";
+import { giveHatOnce } from "./wear";
 import {
   dayContext,
   parseTime,
@@ -464,6 +465,27 @@ export function nextEvent(
   return dueEvents(g, ctx, defs)[0];
 }
 
+/**
+ * A guest's event, played on their own copy and now asked of the host (note 53): it must be one the
+ * player is still owed. The clock went on while they watched, so only the window's start is held to,
+ * and the place is theirs to say. Call as that player.
+ */
+export function finishGuestEvent(
+  g: GameState,
+  id: unknown,
+): string | undefined {
+  const e = typeof id === "string" ? eventById(id) : undefined;
+  const { day, minutes } = g.day.clock;
+  if (
+    !e ||
+    (e.window && minutes < parseTime(e.window.from)) ||
+    !dueEvents(g, { day, weather: g.weather, place: e.place }).includes(e)
+  )
+    return "That moment is not yours just now.";
+  completeEvent(g, e, day);
+  return undefined;
+}
+
 // ---- Replay list -----------------------------------------------------------
 
 /** One line of a person's event list on the Social tab (note 62, decision 9). */
@@ -542,7 +564,7 @@ export function completeEvent(
       if (l) g.mail.queue(l.id, day + 1);
     } else if (c.cmd === "give") {
       if (c.hat) {
-        if (g.wardrobe.add(c.hat)) words.push(`A hat: ${hatById(c.hat)?.name}`);
+        if (giveHatOnce(g, c.hat)) words.push(`A hat: ${hatById(c.hat)?.name}`);
         continue;
       }
       const id = c.item ?? c.furniture;

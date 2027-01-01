@@ -47,7 +47,10 @@ await open("cart", { from: "square" });
 await sleepMs(500);
 if (!(await active("cart"))) finding("the cart screen did not open");
 else {
-  const rows = await rowsOf("cart", "menu");
+  // The stops are places on a drawing (note 167), not a menu.
+  const rows = await p.evaluate(() =>
+    window.__game.scene.getScene("cart").stops.map((s) => s.id),
+  );
   log(`cart stops: ${JSON.stringify(rows)}`);
   if (rows.length < 2) finding(`the cart lists ${rows.length} stops`);
   await p.keyboard.press("Enter");
@@ -70,11 +73,8 @@ else {
   await closeIt("shop");
 }
 
-// The hat picker and the tailor.
-for (const [kind, scene] of [
-  ["hats", "hats"],
-  ["tailor", "tailor"],
-]) {
+// The tailor.
+for (const [kind, scene] of [["tailor", "tailor"]]) {
   await bot.dismissModals();
   await open(kind);
   await sleepMs(500);

@@ -475,10 +475,10 @@ describe("resolveAction: things on the ground", () => {
     const g = newGame();
     const house = maps.get("house");
     const spot = (() => {
+      const t = newGame();
+      t.inventory.add("potted-fern");
       for (let y = 0; y < house.height; y++)
         for (let x = 0; x < house.width; x++) {
-          const t = newGame();
-          t.inventory.add("potted-fern");
           if (
             use(t, item("potted-fern"), ctx({ mapId: "house", map: house }), {
               x,

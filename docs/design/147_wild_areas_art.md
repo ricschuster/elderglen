@@ -686,6 +686,7 @@ Left, can wait:
   greyer, above all in blue, the one colour the night leaves (`wintertrack.ts`). The night light is untouched.
 - ~~**Winter drifts:** the blue outline is loud, some sides are stepped and upright.~~ Done 2026-12-29: no outline, only a pale broken
   shade at the foot (below and right); the noise lies askew and bends away from roads and walls, so sides are round (`drifts.ts`).
-- **"Cart" label** with no cart drawn: before Hearthwell's inn and on both farms.
+- ~~**"Cart" label** with no cart drawn: before Hearthwell's inn and on both farms.~~ Done 2027-01-01: `travel-cart` stands at all three;
+  the inn's stop moved one tile north, off the road. The village hall's stop is still bare: the ending walks over it, so it needs another spot.
 - **Woodland farm:** road and field are the same earth in spring and summer.
 - **Not checked by this reviewer:** autumn, rain, a tablet, the desktop app; the cove, the Beach, the mazes and the festivals only by playtest.

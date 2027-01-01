@@ -62,7 +62,8 @@ export const ACTIONS: readonly ActionInfo[] = [
   { id: "eat", label: "Eat the held food", key: "KeyF" },
   { id: "skills", label: "Skills", key: "KeyK" },
   { id: "craft", label: "Crafting", key: "KeyR" },
-  { id: "hats", label: "Hats", key: "KeyH" },
+  // The id stays "hats" so a saved binding still works; it opens the Pack, where clothes are worn (note 169).
+  { id: "hats", label: "Clothes (the Pack)", key: "KeyH" },
   { id: "journal", label: "Journal", key: "KeyJ" },
   { id: "map", label: "Map", key: "KeyM" },
   { id: "endDay", label: "End the day", key: "KeyZ" },

@@ -27,9 +27,9 @@ import { setFlag } from "../src/core/worldflags";
 const tint = { h: 120, s: 0.5, v: 0.8 };
 
 describe("tailoring content", () => {
-  it("has 13 shirts (the plain shirt and 12), 8 pants and about 30 spool rows", () => {
+  it("has 13 shirts (the plain shirt and 12), 12 pants and skirts and about 30 spool rows", () => {
     expect(SHIRTS).toHaveLength(13);
-    expect(PANTS).toHaveLength(8);
+    expect(PANTS).toHaveLength(12);
     expect(SPOOL.length).toBeGreaterThanOrEqual(29);
   });
 
@@ -76,7 +76,7 @@ describe("the sewing machine", () => {
     expect(g.wardrobe.hasPiece("pants", "work-trousers")).toBe(true);
   });
 
-  it("refuses with a line: no cloth, no spool, no pattern, a second copy", () => {
+  it("refuses with a line: no cloth, no spool, no pattern, a full pack", () => {
     const g = newGame();
     g.inventory.add("wool", 2);
     expect(sewProblem(g, "wool")).toMatch(/cloth/);
@@ -84,10 +84,15 @@ describe("the sewing machine", () => {
     expect(sewProblem(g, "stone")).toMatch(/no pattern/);
     expect(sewProblem(g, "daffodil")).toMatch(/none of that/);
     expect(sew(g, "wool").ok).toBe(true);
-    const again = sew(g, "wool");
-    expect(again.ok).toBe(false);
-    expect(g.inventory.count("wool")).toBe(1);
+    // A second copy is fine (note 169), but not with nowhere to put it.
+    g.inventory.add("wool", 1);
+    for (let n = 0; g.inventory.add(`filler-${n}`); n++);
+    expect(sew(g, "wool").ok).toBe(false);
+    expect(g.inventory.count("wool")).toBe(2);
     expect(g.inventory.count("cloth")).toBe(2);
+    g.inventory.remove("filler-0", 1);
+    expect(sew(g, "wool").ok).toBe(true);
+    expect(g.inventory.count("shirt:plain-shirt")).toBe(2);
   });
 
   it("lists the pack items the machine can sew", () => {
@@ -149,24 +154,12 @@ describe("the sewing machine", () => {
 });
 
 describe("the wardrobe and saving", () => {
-  it("wears and takes off shirts and pants, and refuses unowned ones", () => {
-    const g = newGame();
-    expect(g.wardrobe.wearPiece("shirt", "plain-shirt")).toBe(false);
-    g.wardrobe.addPiece("shirt", "plain-shirt");
-    expect(g.wardrobe.addPiece("shirt", "plain-shirt")).toBe(false);
-    expect(g.wardrobe.addPiece("shirt", "nope")).toBe(false);
-    expect(g.wardrobe.wearPiece("shirt", "plain-shirt")).toBe(true);
-    expect(g.wardrobe.wornOf("shirt")).toBe("plain-shirt");
-    g.wardrobe.wearPiece("shirt", undefined);
-    expect(g.wardrobe.wornOf("shirt")).toBeUndefined();
-  });
-
   it("round trips pieces, worn state and tints, and loads old saves", () => {
     const g = newGame();
-    g.wardrobe.addPiece("shirt", "plain-shirt");
-    g.wardrobe.wearPiece("shirt", "plain-shirt");
-    g.wardrobe.addPiece("pants", "work-trousers");
-    g.wardrobe.setTint("shirt", "plain-shirt", tint);
+    g.wardrobe.note("shirt:plain-shirt");
+    g.wardrobe.setWorn("shirt", "shirt:plain-shirt");
+    g.wardrobe.note("pants:work-trousers");
+    g.wardrobe.dyeWorn("shirt", tint);
     const back = deserialize(serialize(g))!;
     expect(back.wardrobe.listPieces("shirt")).toEqual(["plain-shirt"]);
     expect(back.wardrobe.listPieces("pants")).toEqual(["work-trousers"]);
@@ -193,8 +186,8 @@ describe("the dye pots", () => {
   const stocked = () => {
     const g = newGame();
     for (const i of six) g.inventory.add(i);
-    g.wardrobe.addPiece("shirt", "plain-shirt");
-    g.wardrobe.wearPiece("shirt", "plain-shirt");
+    g.wardrobe.note("shirt:plain-shirt");
+    g.wardrobe.setWorn("shirt", "shirt:plain-shirt");
     return g;
   };
 
@@ -229,9 +222,9 @@ describe("the dye pots", () => {
 
   it("refuses a piece not worn, a wrong colour, or missing items, and keeps the pack", () => {
     const g = stocked();
-    g.wardrobe.wearPiece("shirt", undefined);
+    g.wardrobe.setWorn("shirt", undefined);
     expect(dyePiece(g, "shirt", "plain-shirt", six, tint)).toMatch(/Wear/);
-    g.wardrobe.wearPiece("shirt", "plain-shirt");
+    g.wardrobe.setWorn("shirt", "shirt:plain-shirt");
     const wrong = [...six];
     wrong[0] = "kale";
     expect(dyePiece(g, "shirt", "plain-shirt", wrong, tint)).toMatch(/red pot/);

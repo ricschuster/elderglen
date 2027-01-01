@@ -3,7 +3,32 @@
   "views": ["down", "right", "up"],
   "anchor": [4, 10],
   "brim": {
-    "lantern-hood": 12
+    "brass-bow": 0,
+    "buttercup-wreath": 0,
+    "dockside-band": 0,
+    "elderfruit-circlet": 0,
+    "fur-lined-hood": 12,
+    "harvest-crown": 0,
+    "hen-mask": 12,
+    "lantern-hood": 12,
+    "linen-bonnet": 16,
+    "mine-mouth-hood": 12,
+    "parade-ribbon": 0,
+    "seed-wreath": 0,
+    "spotted-bow": 0,
+    "spyglass-band": 0,
+    "summit-crown": 0,
+    "sun-bonnet": 12,
+    "tailored-hood": 12,
+    "tailored-pillbox": 14,
+    "thatch-pin": 0
+  },
+  "tuck": {
+    "fur-lined-hood": [6, 17],
+    "hen-mask": [7, 16],
+    "lantern-hood": [5, 18],
+    "mine-mouth-hood": [4, 19],
+    "tailored-hood": [6, 17]
   },
   "head_top": {
     "dwarf-f": 9,

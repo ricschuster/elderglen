@@ -7,7 +7,8 @@ import { RemoteInterpolator } from "../net/interp";
 import type { NetSession } from "../net/session";
 import { sortDepth, liftFigure } from "./depth";
 import { PLAYER_ORIGIN_Y } from "./art-body";
-import { bodyFrame, dirFromIndex } from "../core/body";
+import { type BodyDir, bodyFrame, dirFromIndex } from "../core/body";
+import type { HatDrawn } from "./art-hats";
 import { TEXT } from "./ui-kit";
 
 /** A tint per player slot, on the name, so players can be told apart. */
@@ -18,6 +19,7 @@ export const tintForSlot = (n: number): number => TINTS[n % TINTS.length]!;
 
 interface Figure {
   body: Phaser.GameObjects.Image;
+  hat?: Phaser.GameObjects.Image;
   label: Phaser.GameObjects.Text;
   lastX?: number;
   lastY?: number;
@@ -38,6 +40,12 @@ export class RemotePlayerLayer {
     private readonly map: () => DeckMap,
     /** Paint a player's figure with their own face and clothes; returns the texture key. */
     private readonly figureKey: (id: string) => string,
+    /** The hat to draw over that figure, if they wear one. */
+    private readonly hatOf: (
+      id: string,
+      dir: BodyDir,
+      frame: number,
+    ) => HatDrawn | undefined,
   ) {}
 
   /** Move, add and remove figures to match the session. */
@@ -79,15 +87,37 @@ export class RemotePlayerLayer {
       f.body.setPosition(r.x, r.y).setDepth(depth);
       const lift = deckLift(this.map(), r.x, r.y);
       liftFigure(f.body, PLAYER_ORIGIN_Y, lift);
+      this.drawHat(f, this.hatOf(r.id, frame.dir, frame.frame), lift);
       if (f.label.text !== r.name) f.label.setText(r.name);
       f.label.setPosition(r.x, r.y - 34 - lift).setDepth(depth + 0.1);
     }
     for (const [id, f] of this.figures)
       if (!seen.has(id)) {
         f.body.destroy();
+        f.hat?.destroy();
         f.label.destroy();
         this.figures.delete(id);
       }
+  }
+
+  /** Put the hat on the figure, or take it off. */
+  private drawHat(f: Figure, h: HatDrawn | undefined, lift: number): void {
+    if (!h) {
+      f.hat?.destroy();
+      f.hat = undefined;
+      return;
+    }
+    if (!f.hat) {
+      f.hat = this.scene.add.image(0, 0, h.key).setOrigin(0.5, PLAYER_ORIGIN_Y);
+      this.ignoreInUi(f.hat);
+    }
+    if (f.hat.texture.key !== h.key) f.hat.setTexture(h.key, "__BASE");
+    f.hat
+      .setFlipX(h.flip)
+      .setTint(h.tint)
+      .setPosition(f.body.x, f.body.y)
+      .setDepth(f.body.depth + 0.01);
+    liftFigure(f.hat, PLAYER_ORIGIN_Y, lift);
   }
 
   /** Each figure drawn: its picture, and where its feet are (note 159's footprints). */
@@ -98,6 +128,7 @@ export class RemotePlayerLayer {
   destroy(): void {
     for (const f of this.figures.values()) {
       f.body.destroy();
+      f.hat?.destroy();
       f.label.destroy();
     }
     this.figures.clear();

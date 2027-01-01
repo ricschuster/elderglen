@@ -1,0 +1,9 @@
+{
+  "_note": "Skirts for the trousers slot (note 170). Names and colours beside the art; not in the game's content yet.",
+  "skirts": [
+    { "id": "plain-skirt", "name": "Plain Skirt", "color": "#3f7f6a" },
+    { "id": "pleated-skirt", "name": "Pleated Skirt", "color": "#a83a48" },
+    { "id": "long-skirt", "name": "Long Skirt", "color": "#4a5a98" },
+    { "id": "apron-skirt", "name": "Apron Skirt", "color": "#b87838" }
+  ]
+}

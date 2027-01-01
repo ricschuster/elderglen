@@ -6,6 +6,7 @@ import type { Outcome } from "./actions";
 import { HOUSE_LAYOUT, houseTile5, isHouseMap, legacyHouseTile } from "./house";
 import { houseWindowAt } from "./house-windows";
 import type { FarmMap } from "./map";
+import { isWearable } from "./equipment";
 import { itemById } from "./items";
 import { peopleOf, type People } from "./look";
 import type { Facing } from "./movement";
@@ -97,7 +98,23 @@ export interface PlacedFurniture {
   item?: string;
   /** A hearth lit by hand; omitted when out. */
   lit?: boolean;
+  /** What a dresser holds, as item ids with no limit (note 169); omitted when empty. */
+  holds?: string[];
 }
+
+/** True for a piece that holds hats, clothes, rings and boots (note 169). */
+export const isDresser = (id: string | undefined): boolean =>
+  furnitureById(id)?.kind === "dresser";
+
+/** A piece and all that is on or in it, as item ids: what is owed when it is taken away. */
+export const itemsOfPiece = (p: PlacedFurniture): string[] => [
+  p.id,
+  ...(p.item ? [p.item] : []),
+  ...(p.holds ?? []),
+];
+
+/** Whose home a house map is: every old tiered map is the farmhouse, a cabin is its own. */
+const homeKey = (map: string): string => (map.includes("@") ? map : "");
 
 export interface Tile {
   x: number;
@@ -262,7 +279,10 @@ export class Furniture {
 
   save(): FurnitureSave {
     return {
-      placed: this.list.map((p) => ({ ...p })),
+      placed: this.list.map((p) => ({
+        ...p,
+        ...(p.holds ? { holds: [...p.holds] } : {}),
+      })),
       stash: [...this.stash],
     };
   }
@@ -292,6 +312,15 @@ export class Furniture {
         const shown =
           typeof p.item === "string" && validShown(p.item) ? p.item : undefined;
         const added = this.add(at.map, at.x, at.y, p.id, rot);
+        const holds = Array.isArray(p.holds)
+          ? p.holds.filter(
+              (i: unknown): i is string =>
+                typeof i === "string" && isWearable(i),
+            )
+          : [];
+        if (added && isDresser(p.id) && holds.length > 0)
+          this.recordAt(at.map, at.x, at.y)!.holds = holds;
+        else this.stash.push(...holds);
         if (added && p.lit === true && isHearth(p.id))
           this.recordAt(at.map, at.x, at.y)!.lit = true;
         if (!added) {
@@ -391,9 +420,16 @@ export class Furniture {
     return this.list.filter((p) => p.id === id);
   }
 
-  /** Every piece standing on a map other than `map`, with its tile. */
+  /** Every dresser with something in it. */
+  holders(): PlacedFurniture[] {
+    return this.list.filter((p) => p.holds !== undefined);
+  }
+
+  /** Every piece of the same home standing on another of its maps, with its tile. Other homes are left alone. */
   elsewhere(map: string): PlacedFurniture[] {
-    return this.list.filter((p) => p.map !== map);
+    return this.list.filter(
+      (p) => p.map !== map && homeKey(p.map) === homeKey(map),
+    );
   }
 }
 
@@ -491,6 +527,7 @@ export function pickUpFurniture(
   )
     return fail("clear the rug first");
   if (rec.item) return fail("take the item off first");
+  if (rec.holds) return fail("empty the dresser first");
   if (g.inventory.room(rec.id) < 1) return fail("backpack full");
   g.furniture.removeRecord(rec);
   g.inventory.add(rec.id);
@@ -571,10 +608,8 @@ export function carryFurniture(
       g.furniture.add(mapId, p.x, p.y, p.id, p.rot ?? 0);
       if (p.item) g.furniture.pieceAt(mapId, p.x, p.y)!.item = p.item;
       if (p.lit) g.furniture.pieceAt(mapId, p.x, p.y)!.lit = true;
-    } else {
-      g.furniture.stash.push(p.id);
-      if (p.item) g.furniture.stash.push(p.item);
-    }
+      if (p.holds) g.furniture.pieceAt(mapId, p.x, p.y)!.holds = p.holds;
+    } else g.furniture.stash.push(...itemsOfPiece(p));
   }
   g.furniture.stash = g.furniture.stash.filter((id) => !g.inventory.add(id));
 }

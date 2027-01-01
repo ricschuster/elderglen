@@ -1,7 +1,8 @@
 import type { MarkName } from "./marks";
 import achievementData from "../content/achievements.json";
 import { CROPS } from "./crops";
-import { hatById } from "./hats";
+import { HATS, wearId } from "./hats";
+import { buyWear, hasWear } from "./wear";
 import { FISH } from "./fishing";
 import { RECIPES, buildable } from "./crafting";
 import { splitQuality } from "./quality";
@@ -292,19 +293,41 @@ export function checkAchievements(g: GameState): AchievementDef[] {
   return won;
 }
 
-/** Hats on sale at the hatter: those of earned achievements the player does not own. */
+/** What the hatter asks for a lost hat that has no price of its own (placeholder, note 07). */
+export const LOST_HAT_PRICE = 1000;
+
+/** True when the player never had the hat, or has lost it: it is in none of their places. */
+const wanting = (g: GameState, hat: string): boolean => !hasWear(g, "hat", hat);
+
+/** Hats on sale at the hatter: those of earned achievements, never had or lost (note 169, ruling 7). */
 export function hatsOnSale(g: GameState): HatAchievement[] {
   return ACHIEVEMENTS.filter(hasHat).filter(
-    (a) => g.achievements.has(a.id) && !g.wardrobe.has(a.hat.id),
+    (a) => g.achievements.has(a.id) && wanting(g, a.hat.id),
   );
+}
+
+/** Every other hat the player has had and lost, which the hatter sells again. */
+export function lostHats(
+  g: GameState,
+): { id: string; name: string; price: number }[] {
+  const earned = new Set(ACHIEVEMENTS.filter(hasHat).map((a) => a.hat.id));
+  return HATS.filter(
+    (h) => g.wardrobe.has(h.id) && !earned.has(h.id) && wanting(g, h.id),
+  ).map((h) => ({
+    id: h.id,
+    name: h.name,
+    price: h.rebuy ?? LOST_HAT_PRICE,
+  }));
 }
 
 /** Buy a hat from the hatter. Returns why not, or undefined on success. */
 export function buyHat(g: GameState, hatId: string): string | undefined {
-  const a = hatsOnSale(g).find((x) => x.hat.id === hatId);
-  if (!a || !hatById(hatId)) return "The hatter does not have that.";
-  if (g.money < a.hat.price) return "Not enough money.";
-  g.money -= a.hat.price;
-  g.wardrobe.add(hatId);
+  const hat = [...hatsOnSale(g).map((a) => a.hat), ...lostHats(g)].find(
+    (h) => h.id === hatId,
+  );
+  if (!hat) return "The hatter does not have that.";
+  if (g.money < hat.price) return "Not enough money.";
+  if (!buyWear(g, wearId("hat", hatId))) return "Your pack is full.";
+  g.money -= hat.price;
   return undefined;
 }

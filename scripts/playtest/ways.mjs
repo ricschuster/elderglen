@@ -70,6 +70,12 @@ try {
   const bot = new Bot(p, errs);
   bot.skipScenes = true;
   await bot.dismissModals();
+  // The goal box is off until a player asks for hints (note 150).
+  await p.evaluate(() => {
+    const key = "elderglen-settings";
+    const settings = JSON.parse(localStorage.getItem(key));
+    localStorage.setItem(key, JSON.stringify({ ...settings, hints: true }));
+  });
   await p.evaluate(() => {
     const g = window.__game.registry.get("state");
     g.pet.arrived = true;

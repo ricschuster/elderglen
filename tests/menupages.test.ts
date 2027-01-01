@@ -263,7 +263,7 @@ describe("guest read-only menus", () => {
     expect(guestMayOpen("mailbox")).toBe(true);
     // Still host only: the trainer, travel.
     for (const k of ["trainer", "cart"]) expect(guestMayOpen(k)).toBe(false);
-    expect(guestMayOpen("hats")).toBe(true);
+    expect(guestMayOpen("dresser")).toBe(true);
   });
 });
 

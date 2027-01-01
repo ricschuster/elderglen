@@ -27,6 +27,8 @@ import { collect as collectBar, smelt } from "./furnace";
 import { counterName } from "./festivals";
 import { buyAtStall, marketProblem, marketStock, stallOf } from "./nightmarket";
 import { sortPack } from "./packmenu";
+import { applyDresser, dresserRef } from "./dresser";
+import { wearId } from "./hats";
 import type { Intent } from "./protocol";
 import { parseRef, type ScreenRef } from "./screens";
 import type { GameState } from "./save";
@@ -43,6 +45,8 @@ import {
   restTargetsScreen,
 } from "./restintents";
 import { eat } from "./actions";
+import { buyHat } from "./achievements";
+import { finishGuestEvent } from "./heartevents";
 
 const isIndex = (v: unknown): v is number =>
   typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4096;
@@ -61,6 +65,9 @@ export const SCREEN_INTENTS: Record<string, string[]> = {
   "chest-fill": ["chest"],
   "chest-sort": ["chest"],
   "chest-colour": ["chest"],
+  "dresser-put": ["dresser"],
+  "dresser-take": ["dresser"],
+  "dresser-wear": ["dresser"],
   "camp-take": ["camp-chest"],
   cook: ["cooking"],
   smelt: ["furnace"],
@@ -101,6 +108,10 @@ export function targetsScreen(intent: Intent, open: ScreenRef): boolean {
   switch (open.kind) {
     case "chest": {
       const r = parseRef({ ...(intent.chest as object), kind: "chest" });
+      return !!r && r.map === open.map && r.x === open.x && r.y === open.y;
+    }
+    case "dresser": {
+      const r = dresserRef(intent);
       return !!r && r.map === open.map && r.x === open.x && r.y === open.y;
     }
     case "camp-chest":
@@ -168,6 +179,15 @@ export function applyScreenIntent(
         return r.ok ? undefined : r.reason;
       });
     }
+    case "hat-buy": {
+      const hat = intent.hat;
+      if (typeof hat !== "string") return "bad hat-buy";
+      // From the hatter's page, which opens anywhere, so no screen is asked of a guest.
+      return asPlayer(g, by, () => buyHat(g, hat));
+    }
+    case "heart-event":
+      // Sent when the scene ends, so no screen is open. Only the id is taken from the guest.
+      return asPlayer(g, by, () => finishGuestEvent(g, intent.id));
     case "mirror-face":
       return setFace(g, by, intent);
     case "glass-read":
@@ -222,8 +242,10 @@ export function applyScreenIntent(
     case "request-turnin":
     case "request-cancel":
       return applyHallIntent(g, by, intent);
-    default:
-      return applyRestIntent(g, by, intent);
+    default: {
+      const put = applyDresser(g, by, intent);
+      return put === null ? applyRestIntent(g, by, intent) : put;
+    }
   }
 }
 
@@ -269,7 +291,9 @@ function applyHallIntent(
         const def = g.hall.bundles.find((b) => b.id === id);
         if (typeof hat !== "string") return "bad bundle-hat";
         if (def && def.room !== intent.room) return "not in this room";
-        return g.hall.claimHat(id, hat, g.wardrobe)
+        if (g.inventory.room(wearId("hat", hat)) < 1)
+          return "Your pack is full.";
+        return g.hall.claimHat(id, hat, g.wardrobe, g.inventory)
           ? undefined
           : "You cannot take that hat.";
       }

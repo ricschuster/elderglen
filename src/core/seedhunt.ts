@@ -11,6 +11,7 @@ import {
 import { leaveFestival } from "./festivals";
 import type { PlayerId } from "./players";
 import type { GameState } from "./save";
+import { giveHatOnce } from "./wear";
 
 /**
  * The Seedswap seed hunt (note 82, owner answers 2026-11-11 and decisions
@@ -128,7 +129,7 @@ export function payHuntPrize(g: GameState): HuntPrize | undefined {
   const out: HuntPrize = { packet: false };
   if (!g.festivalsJoined.includes(HAT_KEY)) {
     g.festivalsJoined.push(HAT_KEY);
-    if (g.wardrobe.add(prize.hat)) out.hat = prize.hat;
+    if (giveHatOnce(g, prize.hat)) out.hat = prize.hat;
   }
   const key = winKey(g.day.clock.day);
   if (!g.festivalsJoined.includes(key) && g.inventory.add(prize.seed, 1)) {

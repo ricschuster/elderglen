@@ -223,6 +223,17 @@ describe("the carpenter", () => {
 });
 
 describe("house upgrade and save", () => {
+  it("does not pull furniture out of a guest's cabin", () => {
+    const g = bare();
+    g.furniture.add("house@p2", free.x, free.y, "oak-chair");
+    carryFurniture(g, maps.get("house", 1), "house");
+    expect(g.furniture.pieceAt("house@p2", free.x, free.y)?.id).toBe(
+      "oak-chair",
+    );
+    expect(g.furniture.pieceAt("house", free.x, free.y)).toBeUndefined();
+    expect(g.furniture.stash).toEqual([]);
+  });
+
   it("leaves furniture where it is when the house grows", () => {
     const g = bare();
     g.furniture.add("house", free.x, free.y, "oak-chair");
@@ -935,7 +946,7 @@ describe("per-people catalogues and the start set (note 130 F6b)", () => {
   });
 
   // The window is built into the house since 2026-12-17 (note 135), so eight pieces with the trunk (note 148).
-  it("starts a new game with the start pieces and the mirror placed and none sellable", () => {
+  it("starts a new game with the start pieces, the dresser and the mirror placed and none sellable", () => {
     const g = newGame();
     const want = [
       "oak-bed",
@@ -947,13 +958,14 @@ describe("per-people catalogues and the start set (note 130 F6b)", () => {
       "oriel-keepsake",
       "oriel-trunk",
       "home-mirror",
+      "pine-wardrobe",
     ];
     for (const id of want)
       expect(g.furniture.has(id) || g.furniture.stash.includes(id), id).toBe(
         true,
       );
     expect(g.furniture.stash).toEqual([]);
-    expect(g.furniture.count).toBe(9);
+    expect(g.furniture.count).toBe(10);
     expect(g.furniture.has("cottage-window")).toBe(false);
     expect(itemById("oriel-keepsake")?.keep).toBe(true);
     g.inventory.add("oriel-keepsake");

@@ -127,27 +127,29 @@ const CASES = {
     check((await owned()) === n + 1, "catalogue: a tap on Take takes a copy");
   },
 
-  async hats() {
-    await ev(async () => {
+  async dresser() {
+    const at = await ev(async () => {
       const g = window.__game.registry.get("state");
       const { HATS } = await import("/src/core/hats.ts");
-      for (const h of HATS.slice(0, 5)) g.wardrobe.add(h.id);
-      g.wardrobe.addPiece("shirt", "plain-shirt");
-      g.wardrobe.addPiece("shirt", "field-smock");
+      const { homeDresser } = await import("/src/core/dresser.ts");
+      const d = homeDresser(g, g.players.localId);
+      d.holds = HATS.slice(0, 5).map((h) => `hat:${h.id}`);
+      g.inventory.add("shirt:field-smock");
+      return { mapId: "house", x: d.x, y: d.y };
     });
-    await open("hats");
+    await open("dresser", at);
     const worn = () =>
       get((g) => [g.wardrobe.worn ?? "", g.wardrobe.shirtWorn ?? ""]);
     const was = String(await worn());
-    const before = await kit.texts("hats");
-    await kit.hold(await kit.cell("hats", 2), null);
+    const before = await kit.texts("dresser");
+    await kit.hold(await kit.cell("dresser", 2), null);
     check(
-      (await kit.texts("hats")) !== before && String(await worn()) === was,
-      "hats: a held finger on a hat shows its name and wears nothing",
+      (await kit.texts("dresser")) !== before && String(await worn()) === was,
+      "dresser: a held finger on a hat shows its name and wears nothing",
     );
-    await tap(label("hats", "Wear"));
-    check((await worn())[0] !== "", "hats: a tap on Wear puts the hat on");
-    // The hat screen adds a cropped frame to the hat's picture; the Pack must still draw the whole cell.
+    await tap(label("dresser", "Wear"));
+    check((await worn())[0] !== "", "dresser: a tap on Wear puts the hat on");
+    // The dresser adds a cropped frame to the hat's picture; the Pack must still draw the whole cell.
     await kit.closeAll();
     await open("menu", { tab: "pack" });
     const size = await ev(() => {
@@ -156,13 +158,30 @@ const CASES = {
     });
     check(
       size === "true,16,36",
-      `hats: the Pack draws the new hat on the head (${size})`,
+      `dresser: the Pack draws the new hat on the head (${size})`,
     );
-    await open("hats");
-    await tap(label("hats", "Clothes"));
-    await tap(kit.cell("hats", 0));
-    await tap(label("hats", "Wear"));
-    check((await worn())[1] !== "", "hats: clothes tab, a shirt is worn");
+    await open("dresser", at);
+    await tap(label("dresser", "Your things"));
+    // Worn hat, worn shirt and trousers if any, then the pack: the smock is the last cell.
+    const cells = await ev(
+      () => window.__game.scene.getScene("dresser").entries.length,
+    );
+    const held = () =>
+      ev(
+        (a) =>
+          window.__game.registry
+            .get("state")
+            .furniture.pieceAt(a.mapId, a.x, a.y).holds?.length ?? 0,
+        at,
+      );
+    const n = await held();
+    await tap(kit.cell("dresser", cells - 1));
+    await tap(label("dresser", "Put away"));
+    check((await held()) === n + 1, "dresser: a tap on Put away stores it");
+    await tap(label("dresser", "In the dresser"));
+    await tap(kit.cell("dresser", 0));
+    await tap(label("dresser", "Take out"));
+    check((await held()) === n, "dresser: a tap on Take out takes it");
   },
 
   async achievements() {
@@ -428,6 +447,82 @@ const CASES = {
     );
   },
 
+  async packrod() {
+    await give([
+      ["heron-rod", 1],
+      ["plain-bait", 20],
+      ["fine-bait", 5],
+      ["moth-lure", 1],
+    ]);
+    await get((g) => g.tackle.load(undefined));
+    await open("menu", { tab: "pack" }, "pack");
+    const rig = () =>
+      get((g) => {
+        const r = g.tackle.rig("heron-rod");
+        return [r.bait?.id ?? "", ...r.lures.map((l) => l.id)].join();
+      });
+    const cellOf = (id) =>
+      ev((id) => {
+        const s = window.__game.scene.getScene("pack");
+        const i = s.state.inventory.save().findIndex((x) => x?.id === id);
+        const b = s.cells[i].slot.hit.getBounds();
+        return [b.centerX, b.centerY];
+      }, id).then((at) => kit.toPage("pack", at));
+    const fit = async (id) => {
+      await tap(cellOf(id));
+      await tap(cellOf("heron-rod"));
+    };
+    await fit("plain-bait");
+    check(
+      (await rig()) === "plain-bait" && (await count("plain-bait")) === 0,
+      "pack rod: a tap puts the held bait on",
+    );
+    // What came off would stay in the hand: let go of it before the next stack.
+    await fit("fine-bait");
+    check(
+      (await rig()) === "fine-bait" && (await count("plain-bait")) === 20,
+      "pack rod: another bait swaps, the first comes back",
+    );
+    await tap(cellOf("plain-bait"));
+    await fit("moth-lure");
+    check(
+      (await rig()) === "fine-bait,moth-lure" &&
+        (await count("moth-lure")) === 0,
+      "pack rod: a lure goes on",
+    );
+    const words = await kit.hold(cellOf("heron-rod"), null);
+    check(
+      /Fine Bait x5/.test(words) && (await rig()) === "fine-bait,moth-lure",
+      `pack rod: a held finger shows what is on it (${words})`,
+    );
+    // The lift picked the rod up: put it down, then hold on past the words.
+    await tap(cellOf("heron-rod"));
+    const longHold = async () => {
+      const [x, y] = await cellOf("heron-rod");
+      const cdp = await p.context().newCDPSession(p);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x, y }],
+      });
+      await sleepMs(1800);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      await sleepMs(500);
+    };
+    await longHold();
+    check(
+      (await rig()) === "fine-bait" && (await count("moth-lure")) === 1,
+      "pack rod: holding on takes the lure off",
+    );
+    await longHold();
+    check(
+      (await rig()) === "" && (await count("fine-bait")) === 5,
+      "pack rod: and then the bait",
+    );
+  },
+
   async report() {
     await kit.closeAll();
     // A night with much to say, so there are two pages.
@@ -498,7 +593,7 @@ const CASES = {
     const dyes = ["tomato", "pumpkin", "daffodil", "kale", "snowdrop", "grape"];
     await give(dyes.map((id) => [id, 1]));
     await get((g) => {
-      g.wardrobe.wearPiece("shirt", "plain-shirt");
+      g.wardrobe.setWorn("shirt", "shirt:plain-shirt");
     });
     await open("tailor", { mode: "dye" });
     const goods = () =>

@@ -148,6 +148,7 @@ export const GOOD_IDS: ReadonlySet<string> = new Set([
   "driftwood",
   "elderfruit",
   "frost-berry",
+  "animal-catalogue",
   "elf-letter",
   "carriers-mark",
   "feather",

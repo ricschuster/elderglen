@@ -120,27 +120,87 @@ const rgb = (hex: string): [number, number, number] => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 
+/** How a hat with its own picture trims the hair (note 170), in the cell's rows and columns. */
+export interface HairTrim {
+  /** The last row without hair, where that is not the hat's lowest row at full width. */
+  brim?: number;
+  /** A hat that wraps the head: hair shows only between these columns, and none below the hat. */
+  tuck?: [number, number];
+  /** Seen from the side, facing right: a hat's opening has the hat behind it only. */
+  side?: boolean;
+}
+
 /**
  * Take off the hair a hat would cover or let through (note 150): every hair pixel from the top of
  * the cell down to the hat's brim, its lowest row at full width. Hair below the brim stays. Both
- * are RGBA pixel data of one cell, `width` pixels wide.
+ * are RGBA pixel data of one cell, `width` pixels wide. A hat with a drawn opening (a `brim` of its
+ * own) keeps the hair in it, or a strip of bare scalp shows: hat above and behind, and from the
+ * front on both sides.
  */
 export function hairUnderHat(
   hair: Uint8ClampedArray,
   hat: Uint8ClampedArray,
   width: number,
+  trim: HairTrim = {},
 ): void {
   let brim = -1;
   let widest = 1;
+  let last = -1;
   for (let y = 0; y * width * 4 < hat.length; y++) {
     let n = 0;
     for (let x = 0; x < width; x++) if (hat[(y * width + x) * 4 + 3]) n++;
+    if (n) last = y;
     if (n >= widest) {
       widest = n;
       brim = y;
     }
   }
-  hair.fill(0, 0, (brim + 1) * width * 4);
+  brim = trim.brim ?? brim;
+  const on = (x: number, y: number) => hat[(y * width + x) * 4 + 3]! > 0;
+  const columns = [...Array(width).keys()];
+  const opening = (x: number, y: number) =>
+    trim.brim !== undefined &&
+    columns.some((c) => c < x && on(c, y)) &&
+    (trim.side || columns.some((c) => c > x && on(c, y))) &&
+    Array.from({ length: y }, (_, r) => on(x, r)).some(Boolean);
+  for (let y = 0; y <= brim && y * width * 4 < hair.length; y++)
+    for (const x of columns) {
+      const i = (y * width + x) * 4;
+      if (hair[i + 3] && !opening(x, y)) hair.fill(0, i, i + 4);
+    }
+  if (!trim.tuck) return;
+  const [lo, hi] = trim.tuck;
+  for (let i = 0; i < hair.length; i += 4) {
+    const x = (i / 4) % width;
+    if (x < lo || x > hi || i >= (last + 1) * width * 4) hair.fill(0, i, i + 4);
+  }
+}
+
+/**
+ * Take off what sticks out of a hood on either side (an elf's ear tips): body pixels outside the `tuck` columns, in the
+ * hat's own rows. For the front and back views only; from the side it would cut a nose.
+ */
+export function headUnderHood(
+  body: Uint8ClampedArray,
+  hat: Uint8ClampedArray,
+  width: number,
+  trim: HairTrim = {},
+): void {
+  if (!trim.tuck) return;
+  const [lo, hi] = trim.tuck;
+  const row = (i: number) => Math.floor(i / 4 / width);
+  let first = Infinity;
+  let last = -1;
+  for (let i = 0; i < hat.length; i += 4)
+    if (hat[i + 3]) {
+      first = Math.min(first, row(i));
+      last = row(i);
+    }
+  for (let i = 0; i < body.length; i += 4) {
+    const x = (i / 4) % width;
+    if ((x < lo || x > hi) && row(i) >= first && row(i) <= last)
+      body.fill(0, i, i + 4);
+  }
 }
 
 /**

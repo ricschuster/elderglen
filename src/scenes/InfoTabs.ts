@@ -29,7 +29,7 @@ import { frame } from "./panel";
 import { hearts as heartRow, mark, tipOn, type Tip } from "./marks";
 import { itemCell } from "./ui-items";
 import { addPortrait } from "./portrait";
-import { iconKey, paintOther } from "./art";
+import { iconKey, otherHat, paintOther } from "./art";
 import { goodKey } from "./art-goods";
 import { tintForSlot } from "./remoteplayers";
 import { STATE_KEY } from "./state";
@@ -357,16 +357,17 @@ export class SocialScene extends Phaser.Scene {
     add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
   ): void {
     add(inset(this, LIST_X, y + 2, LIST_W - 10, ROW_H - 6));
-    const fig = this.add
-      .image(
-        LIST_X + 28,
-        y + ROW_H - 8,
-        paintOther(this, this.registry.get(STATE_KEY) as GameState, r.id),
-        "down-0",
-      )
-      .setOrigin(0.5, 1);
-    fig.setScale(Math.min(1, 44 / fig.height));
-    add(fig);
+    const g = this.registry.get(STATE_KEY) as GameState;
+    const figure = (key: string, frame: string) => {
+      const fig = this.add
+        .image(LIST_X + 28, y + ROW_H - 8, key, frame)
+        .setOrigin(0.5, 1);
+      add(fig.setScale(Math.min(1, 44 / fig.height)));
+      return fig;
+    };
+    figure(paintOther(this, g, r.id), "down-0");
+    const hat = otherHat(this, g, r.id);
+    if (hat) figure(hat.key, "__BASE").setTint(hat.tint);
     add(
       this.add
         .text(LIST_X + 72, y + 8, r.name, TEXT.body)

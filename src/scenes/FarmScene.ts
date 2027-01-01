@@ -21,6 +21,7 @@ import {
   resolveAction,
   type ActionContext,
   resolveUse,
+  useOpensDresser,
   type ActionIntent,
   type UseContext,
 } from "../core/interact";
@@ -459,8 +460,9 @@ import {
   nextTurn,
 } from "../core/furniture";
 import { hatById, HAT_HOW } from "../core/hats";
+import { isDresser } from "../core/furniture";
 import { wornColour } from "../core/look";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { wornHat } from "./art-hats";
 import { greenhouseHolds } from "../core/greenhouse";
 import { isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
@@ -469,6 +471,7 @@ import {
   iconKey,
   lightStillKey,
   paintPlayer,
+  otherHat,
   paintOther,
   TOOL_ICONS,
   toolTierKey,
@@ -795,7 +798,6 @@ export class FarmScene extends Phaser.Scene {
   /** What the light map texture holds, so `drawGlow` refills it only on a change. */
   private readonly lightRedraw = new LightRedraw();
   private labelView = "";
-  private hatTint = { id: "", color: 0 };
   labelTags: {
     /** Whether anything is there now; a tag over empty ground stays off (note 148). */
     there?: () => boolean;
@@ -1231,6 +1233,7 @@ export class FarmScene extends Phaser.Scene {
           (o) => this.uiCamera.ignore(o),
           () => this.map,
           (id) => paintOther(this, this.state, id),
+          (id, dir, frame) => otherHat(this, this.state, id, dir, frame),
         )
       : undefined;
     if (this.net instanceof GuestSession) {
@@ -1333,7 +1336,6 @@ export class FarmScene extends Phaser.Scene {
       () => this.action(),
       () => this.openMenu("pack"),
       () => this.openMenu("crafting"),
-      () => this.open("hats"),
       () => this.openJournal(),
       () => this.openJournal("goals"),
       () => this.select(stepRow(this.state, this.selected, 1)),
@@ -1369,7 +1371,7 @@ export class FarmScene extends Phaser.Scene {
         openSkills: () => this.openMenu("skills"),
         openCraft: () => this.openMenu("crafting"),
         openMenu: () => this.openMenu("pack"),
-        openHats: () => this.open("hats"),
+        openHats: () => this.openMenu("pack"),
         openJournal: () => this.openJournal(),
         openMap: () => this.openMenu("map"),
         endDay: () => this.askSleep(),
@@ -4030,33 +4032,26 @@ export class FarmScene extends Phaser.Scene {
     if (at >= 0) this.select(at);
   }
 
-  /** The worn hat, as a placeholder block on top of the player sprite. */
+  /** The worn hat, over the player sprite. */
   private drawHat(): void {
     const worn = this.state.wardrobe.worn;
     const def = worn ? hatById(worn) : undefined;
     this.hat.setVisible(def !== undefined);
     if (!def) return;
     const f = bodyFrame(this.facing, false, 0, false);
-    const cell = hatCell(
+    const h = wornHat(
+      this,
+      def.id,
+      wornColour(this.state.wardrobe, "hat")!,
+      playerBody(),
       f.dir,
       Number(this.bodyName.split("-")[1] ?? 0),
-      playerBody(),
     );
-    // A gift ribbon is the straw hat with its band recoloured, so it takes no tint.
-    const ribbon = isGiftRibbon(def.id);
-    const key = ribbon
-      ? ribbonHatKey(this, def.id, def.color, cell.key)
-      : cell.key;
-    if (this.hat.frame.texture.key !== key) this.hat.setTexture(key);
-    this.hat.setFlipX(cell.flip);
-    const colour = wornColour(this.state.wardrobe, "hat")!;
-    if (this.hatTint.id !== colour)
-      this.hatTint = {
-        id: colour,
-        color: Phaser.Display.Color.HexStringToColor(colour).color,
-      };
+    if (this.hat.frame.texture.key !== h.key)
+      this.hat.setTexture(h.key, "__BASE");
     this.hat
-      .setTint(ribbon ? 0xffffff : this.hatTint.color)
+      .setFlipX(h.flip)
+      .setTint(h.tint)
       .setPosition(this.player.x, this.player.y);
   }
 
@@ -4427,6 +4422,14 @@ export class FarmScene extends Phaser.Scene {
       ref = { kind: "crafting", ...base };
       scene = "crafting";
       data = { bench: { mapId: this.mapId, x: at.x, y: at.y } };
+    } else if (
+      isHouseMap(this.mapId) &&
+      isDresser(this.state.furniture.at(this.mapId, at.x, at.y))
+    ) {
+      // The host takes a guest's dresser moves only with its screen open (note 169).
+      ref = { kind: "dresser", ...base };
+      scene = "dresser";
+      data = { mapId: this.mapId, x: at.x, y: at.y };
     } else if (this.state.chests.get(this.mapId, at.x, at.y)) {
       ref = { kind: "chest", ...base };
       scene = "chest";
@@ -4758,6 +4761,12 @@ export class FarmScene extends Phaser.Scene {
       else roomAction(this, spot);
       this.mouseHeld = false;
       return this.render();
+    }
+    // Use on a dresser opens it, as Action does (note 169).
+    const faced = this.aimTile();
+    if (useOpensDresser(this.state, this.mapId, faced.x, faced.y, inHand)) {
+      this.mouseHeld = false;
+      return this.action(click);
     }
     if (isGuest()) return charm ? travelBy(this, charm) : this.guestUse();
     if (this.state.animals.mounted) {
@@ -6176,7 +6185,7 @@ export class FarmScene extends Phaser.Scene {
 
   /**
    * Keep each placeholder map label on screen and clear of the top right HUD
-   * (clock panel, Menu, Journal, Craft, Hats, DBG), which the UI camera draws
+   * (clock panel, Menu, Journal, Craft, DBG), which the UI camera draws
    * over the world. The label stays centred on its door or stall unless that
    * would clip, then it slides sideways. A frame behind a fast scroll is fine
    * for a placeholder label.

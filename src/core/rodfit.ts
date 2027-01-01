@@ -4,8 +4,9 @@ import {
   baitById,
   equipBait,
   equipLure,
-  LURE_CASTS,
   lureById,
+  lureItemId,
+  lureParts,
   removeBait,
   removeLure,
   type Rig,
@@ -15,17 +16,16 @@ import {
 /**
  * Bait and lures on a rod from the Pack (note 168, ruling 3). A held stack goes
  * on the rod and what it pushes off comes back. All or nothing: on a refusal the
- * pack and the rig stay as they were. A worn lure is thrown away when it comes
- * off (`removeLure`), so the first press asks. Pure rules, no Phaser.
+ * pack and the rig stay as they were. A used lure comes back with the casts it
+ * has left (`tackleid.ts`). Pure rules, no Phaser.
  */
 export type RigResult =
-  | { kind: "done"; said: string }
-  | { kind: "ask"; why: string }
-  | { kind: "no"; why: string };
+  { kind: "done"; said: string } | { kind: "no"; why: string };
 
-export const isTackle = (id: string) => !!(baitById(id) || lureById(id));
+export const isTackle = (id: string) => !!(baitById(id) || lureParts(id));
 
-const nameOf = (id: string) => (baitById(id) ?? lureById(id))?.name ?? id;
+const nameOf = (id: string) =>
+  (baitById(id) ?? lureById(lureParts(id)?.id))?.name ?? id;
 
 /** What a take off would move next: the last lure, then the bait. */
 export function lastOnRod(t: Tackle, rodId: string): string | undefined {
@@ -93,16 +93,12 @@ function giveBack(
 
 const NO_ROOM = "No room in the backpack for what is on the rod.";
 
-const thrown = (slot: { id: string; left: number }) =>
-  `The ${nameOf(slot.id)} is worn (${slot.left} casts left) and would be thrown away.`;
-
 /** Fit the bait or lure held in pack slot `from` to a rod. */
 export function fitFromSlot(
   t: Tackle,
   inv: Inventory,
   rod: RodDef,
   from: number,
-  confirmed = false,
 ): RigResult {
   const id = inv.slot(from)?.id;
   if (id === undefined || !isTackle(id))
@@ -113,12 +109,12 @@ export function fitFromSlot(
   if (!bait && rod.lures === 0)
     return { kind: "no", why: `The ${rod.name} has no room for a lure.` };
   const rig = t.rig(rod.id);
-  if (!bait && rig.lures.some((l) => l.id === id))
+  // A lure of the same kind changes places with it, unless they are as worn as each other.
+  const fresh = lureParts(id);
+  const same = fresh ? rig.lures.findIndex((l) => l.id === fresh.id) : -1;
+  if (same >= 0 && rig.lures[same]!.left === fresh!.left)
     return { kind: "no", why: `A ${nameOf(id)} is on that rod already.` };
-  const full = !bait && rig.lures.length >= rod.lures;
-  const off = full ? rig.lures.at(-1) : undefined;
-  if (off && off.left < LURE_CASTS && !confirmed)
-    return { kind: "ask", why: `${thrown(off)} Do it again to swap.` };
+  const full = !bait && same < 0 && rig.lures.length >= rod.lures;
   let came: string | undefined;
   const why = whole(t, inv, rod, (r) => {
     if (bait) {
@@ -130,21 +126,21 @@ export function fitFromSlot(
       came = `${nameOf(old.id)} came back.`;
       return giveBack(inv, from, old.id, old.count) ? undefined : NO_ROOM;
     }
-    const old = full ? r.lures.pop() : undefined;
+    const old = same >= 0 ? r.lures[same] : full ? r.lures.pop() : undefined;
     // The one held, not the first of its kind in the pack.
     const held = inv.slot(from)!;
     const slots = inv.save();
     slots[from] = held.count > 1 ? { id, count: held.count - 1 } : null;
-    const no = equipLure(t, inv, rod, id);
-    if (no !== undefined) return no;
+    if (same >= 0) r.lures[same] = fresh!;
+    else {
+      const no = equipLure(t, inv, rod, id);
+      if (no !== undefined) return no;
+    }
     inv.load(slots, true);
     if (!old) return undefined;
-    if (old.left < LURE_CASTS) {
-      came = `The worn ${nameOf(old.id)} was thrown away.`;
-      return undefined;
-    }
     came = `${nameOf(old.id)} came back.`;
-    return giveBack(inv, from, old.id, 1) ? undefined : NO_ROOM;
+    const item = lureItemId(old.id, old.left);
+    return giveBack(inv, from, item, 1) ? undefined : NO_ROOM;
   });
   if (why !== undefined) return { kind: "no", why };
   const sea = bait?.sea ? "It helps at sea only." : undefined;
@@ -161,23 +157,14 @@ export function takeOffRig(
   t: Tackle,
   inv: Inventory,
   rod: RodDef,
-  confirmed = false,
 ): RigResult | undefined {
   const rig = t.rig(rod.id);
   const lure = rig.lures.at(-1);
   if (!lure && !rig.bait) return undefined;
-  if (lure && lure.left < LURE_CASTS && !confirmed)
-    return { kind: "ask", why: `${thrown(lure)} Do it again to take it off.` };
   const name = nameOf(lure?.id ?? rig.bait!.id);
   const why = lure
     ? removeLure(t, inv, rod, rig.lures.length - 1)
     : removeBait(t, inv, rod);
   if (why !== undefined) return { kind: "no", why };
-  return {
-    kind: "done",
-    said:
-      lure && lure.left < LURE_CASTS
-        ? `The worn ${name} was thrown away.`
-        : `${name} came off the ${rod.name}.`,
-  };
+  return { kind: "done", said: `${name} came off the ${rod.name}.` };
 }

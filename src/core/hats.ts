@@ -23,161 +23,242 @@ export function hatById(id: string): HatDef | undefined {
   return HATS.find((h) => h.id === id);
 }
 
-/** Hats are not pack items, so whoever gets one is told where it is. True by mouse and by finger. */
+/** Where a hat the player was just given is (note 169, ruling 3). True with room in the pack and without. */
 export const HAT_HOW =
-  "To wear it, open Menu, then Pack, and pick the hat slot.";
+  "It is in your backpack, or comes by post if that is full.";
 
-/** The key a tint is saved under: `hat:id`, `shirt:id` or `pants:id`. */
-export const tintKey = (kind: "hat" | PieceKind, id: string): string =>
-  `${kind}:${id}`;
+/** What a wearable piece of this note is: a hat, a shirt or trousers. */
+export type WearKind = "hat" | PieceKind;
+export const WEAR_KINDS: readonly WearKind[] = ["hat", "shirt", "pants"];
 
-/** The hats, shirts and pants the player owns, and the one of each worn, if any. */
+export const isWearKind = (v: unknown): v is WearKind =>
+  WEAR_KINDS.includes(v as WearKind);
+
+/** The data row of a piece, by its own id (`straw-boater`, not the item id). */
+export const wearDef = (kind: WearKind, id: string) =>
+  kind === "hat" ? hatById(id) : pieceById(kind, id);
+
+/**
+ * The item id of a piece (note 169): `hat:straw-boater`, and `hat:straw-boater#210.500.800` when dyed (hue in
+ * degrees, strength and light in thousandths). The kind in front keeps it apart from every other item, and no
+ * part is an `@`, which is a good's quality. One look has one id, so equal ids are equal pieces.
+ */
+export function wearId(kind: WearKind, id: string, tint?: Tint): string {
+  const base = `${kind}:${id}`;
+  if (!tint) return base;
+  const t = clampTint(tint);
+  return `${base}#${t.h}.${Math.round(t.s * 1000)}.${Math.round(t.v * 1000)}`;
+}
+
+export interface WearParts {
+  kind: WearKind;
+  /** The piece's own id. */
+  id: string;
+  tint?: Tint;
+}
+
+const WEAR_ID = /^(hat|shirt|pants):([^#:]+)(?:#(\d+)\.(\d+)\.(\d+))?$/;
+
+/** The kind, piece and dye of a wear item id, undefined for any other id. */
+export function wearParts(item: string): WearParts | undefined {
+  const m = WEAR_ID.exec(item);
+  if (!m) return undefined;
+  const kind = m[1] as WearKind;
+  const id = m[2]!;
+  if (!wearDef(kind, id)) return undefined;
+  if (m[3] === undefined) return { kind, id };
+  const tint = { h: +m[3], s: +m[4]! / 1000, v: +m[5]! / 1000 };
+  // A dye written another way is not an id, or one look would have two.
+  return wearId(kind, id, tint) === item ? { kind, id, tint } : undefined;
+}
+
+export const isWearItem = (item: string): boolean =>
+  wearParts(item) !== undefined;
+
+/** The name of a wear item: the piece's own, or "Dyed [name]". */
+export function wearName(item: string): string | undefined {
+  const p = wearParts(item);
+  const name = p && wearDef(p.kind, p.id)!.name;
+  return p?.tint ? `Dyed ${name!.toLowerCase()}` : name;
+}
+
+/**
+ * What a player wears of hats and clothes, and every piece they have ever had (note 169). The pieces themselves are
+ * items: in the pack, a chest, a dresser, or here in one of three slots. A worn piece is in no other place.
+ */
 export class Wardrobe {
-  private owned: string[] = [];
-  worn: string | undefined = undefined;
-  private shirts: string[] = [];
-  private pants: string[] = [];
-  shirtWorn: string | undefined = undefined;
-  pantsWorn: string | undefined = undefined;
-  /** Dye colours of dyed pieces (note 96). */
-  private tints = new Map<string, Tint>();
+  private slots: Partial<Record<WearKind, string>> = {};
+  /** Undyed item ids of every piece ever had, in the order they came (ruling 6). */
+  private ever = new Set<string>();
+  /** Pieces an old save kept in its list, until `dresser.ts` puts them in the house. */
+  private old: string[] = [];
 
-  /** Owned hat ids, in the order they were got. */
-  list(): string[] {
-    return [...this.owned];
+  /** The item worn in a slot, dye included. */
+  wornItem(kind: WearKind): string | undefined {
+    return this.slots[kind];
   }
 
+  /**
+   * Put an item in a slot, or empty it with undefined. Returns what was there, which the caller must put
+   * somewhere: this moves nothing in or out of the pack (`wear.ts` does).
+   */
+  setWorn(kind: WearKind, item: string | undefined): string | undefined {
+    const was = this.slots[kind];
+    if (item === undefined) delete this.slots[kind];
+    else {
+      if (wearParts(item)?.kind !== kind) throw new Error(`not a ${kind}`);
+      this.slots[kind] = item;
+      this.note(item);
+    }
+    return was;
+  }
+
+  /** The worn piece's own id, without its dye. */
+  wornOf(kind: WearKind): string | undefined {
+    const item = this.slots[kind];
+    return item === undefined ? undefined : wearParts(item)!.id;
+  }
+
+  get worn(): string | undefined {
+    return this.wornOf("hat");
+  }
+
+  get shirtWorn(): string | undefined {
+    return this.wornOf("shirt");
+  }
+
+  get pantsWorn(): string | undefined {
+    return this.wornOf("pants");
+  }
+
+  /** The dye on the worn piece, when `id` is the one worn. */
+  tintOf(kind: WearKind, id: string): Tint | undefined {
+    const item = this.slots[kind];
+    const p = item === undefined ? undefined : wearParts(item);
+    return p?.id === id ? p.tint : undefined;
+  }
+
+  /** Dye the worn piece, or take its dye off with undefined. False with none on. */
+  dyeWorn(kind: WearKind, tint: Tint | undefined): boolean {
+    const id = this.wornOf(kind);
+    if (id === undefined) return false;
+    this.slots[kind] = wearId(kind, id, tint);
+    return true;
+  }
+
+  /** Remember that the player has had this piece. False for another item, or one already known. */
+  note(item: string): boolean {
+    const p = wearParts(item);
+    if (!p) return false;
+    const key = wearId(p.kind, p.id);
+    if (this.ever.has(key)) return false;
+    this.ever.add(key);
+    return true;
+  }
+
+  /** True when the player has ever had the hat, whatever became of it. */
   has(id: string): boolean {
-    return this.owned.includes(id);
-  }
-
-  /** Add a hat. Returns false for an unknown hat or one already owned. */
-  add(id: string): boolean {
-    if (!hatById(id) || this.has(id)) return false;
-    this.owned.push(id);
-    return true;
-  }
-
-  /** Wear an owned hat, or undefined to go bare headed. False if not owned. */
-  wear(id: string | undefined): boolean {
-    if (id !== undefined && !this.has(id)) return false;
-    this.worn = id;
-    return true;
-  }
-
-  /** Owned shirt or pants ids, in the order they were got. */
-  listPieces(kind: PieceKind): string[] {
-    return [...(kind === "shirt" ? this.shirts : this.pants)];
+    return this.ever.has(wearId("hat", id));
   }
 
   hasPiece(kind: PieceKind, id: string): boolean {
-    return (kind === "shirt" ? this.shirts : this.pants).includes(id);
+    return this.ever.has(wearId(kind, id));
   }
 
-  /** Add a shirt or pants. False for an unknown piece or one already owned. */
-  addPiece(kind: PieceKind, id: string): boolean {
-    if (!pieceById(kind, id) || this.hasPiece(kind, id)) return false;
-    (kind === "shirt" ? this.shirts : this.pants).push(id);
-    return true;
+  private everOf(kind: WearKind): string[] {
+    return [...this.ever].flatMap((item) => {
+      const p = wearParts(item)!;
+      return p.kind === kind ? [p.id] : [];
+    });
   }
 
-  /** Wear an owned piece, or undefined to take it off. False if not owned. */
-  wearPiece(kind: PieceKind, id: string | undefined): boolean {
-    if (id !== undefined && !this.hasPiece(kind, id)) return false;
-    if (kind === "shirt") this.shirtWorn = id;
-    else this.pantsWorn = id;
-    return true;
+  /** Every hat ever had, by its own id, in the order they came. */
+  list(): string[] {
+    return this.everOf("hat");
   }
 
-  /** The worn piece of a kind: the hat, the shirt or the pants. */
-  wornOf(kind: "hat" | PieceKind): string | undefined {
-    return kind === "hat"
-      ? this.worn
-      : kind === "shirt"
-        ? this.shirtWorn
-        : this.pantsWorn;
+  listPieces(kind: PieceKind): string[] {
+    return this.everOf(kind);
   }
 
-  tintOf(kind: "hat" | PieceKind, id: string): Tint | undefined {
-    return this.tints.get(tintKey(kind, id));
+  /** Forget a kind: what is worn of it and the record. Only the debug menu does this. */
+  clear(kind: WearKind): void {
+    delete this.slots[kind];
+    for (const item of this.ever)
+      if (wearParts(item)!.kind === kind) this.ever.delete(item);
   }
 
-  /** Dye a piece (or undo the dye with undefined). The caller checks ownership. */
-  setTint(kind: "hat" | PieceKind, id: string, tint: Tint | undefined): void {
-    if (tint) this.tints.set(tintKey(kind, id), clampTint(tint));
-    else this.tints.delete(tintKey(kind, id));
+  /** The pieces an old save had put away, handed over once. */
+  takeOld(): string[] {
+    return this.old.splice(0);
   }
 
   save(): WardrobeSave {
-    return {
-      owned: [...this.owned],
-      worn: this.worn,
-      ...(this.shirts.length ? { shirts: [...this.shirts] } : {}),
-      ...(this.pants.length ? { pants: [...this.pants] } : {}),
-      ...(this.shirtWorn ? { shirtWorn: this.shirtWorn } : {}),
-      ...(this.pantsWorn ? { pantsWorn: this.pantsWorn } : {}),
-      ...(this.tints.size ? { tints: Object.fromEntries(this.tints) } : {}),
-    };
+    return { on: { ...this.slots }, ever: [...this.ever] };
   }
 
-  /** Forget every piece of a kind, its dyes and what is worn of it. Only the debug menu does this. */
-  clear(kind: "hat" | PieceKind): void {
-    if (kind === "hat") this.owned = [];
-    else if (kind === "shirt") this.shirts = [];
-    else this.pants = [];
-    for (const key of this.tints.keys())
-      if (key.startsWith(`${kind}:`)) this.tints.delete(key);
-    if (kind === "hat") this.worn = undefined;
-    else this.wearPiece(kind, undefined);
-  }
-
-  /** Restore from a save, dropping unknown pieces and a worn piece not owned. */
+  /** Restore from a save, dropping unknown pieces. A save from before note 169 is read by `loadOld`. */
   load(raw: unknown): void {
-    this.owned = [];
-    this.worn = undefined;
-    this.shirts = [];
-    this.pants = [];
-    this.shirtWorn = undefined;
-    this.pantsWorn = undefined;
-    this.tints = new Map();
+    this.slots = {};
+    this.ever = new Set();
+    this.old = [];
     if (typeof raw !== "object" || raw === null) return;
     const data = raw as Partial<WardrobeSave>;
-    if (Array.isArray(data.owned))
-      for (const id of data.owned) if (typeof id === "string") this.add(id);
-    if (typeof data.worn === "string" && this.has(data.worn))
-      this.worn = data.worn;
-    for (const kind of ["shirt", "pants"] as const) {
-      const ids = kind === "shirt" ? data.shirts : data.pants;
-      if (Array.isArray(ids))
-        for (const id of ids)
-          if (typeof id === "string") this.addPiece(kind, id);
-      const w = kind === "shirt" ? data.shirtWorn : data.pantsWorn;
-      if (typeof w === "string") this.wearPiece(kind, w);
+    if (!Array.isArray(data.ever)) return this.loadOld(raw as OldWardrobeSave);
+    for (const item of data.ever) if (typeof item === "string") this.note(item);
+    const on: Record<string, unknown> =
+      typeof data.on === "object" && data.on !== null ? data.on : {};
+    for (const kind of WEAR_KINDS) {
+      const item = on[kind];
+      if (typeof item === "string" && wearParts(item)?.kind === kind)
+        this.setWorn(kind, item);
     }
-    if (typeof data.tints === "object" && data.tints !== null)
-      for (const [key, t] of Object.entries(data.tints)) {
-        const [kind, id] = key.split(":");
-        const owned =
-          kind === "hat"
-            ? this.has(id ?? "")
-            : (kind === "shirt" || kind === "pants") &&
-              this.hasPiece(kind, id ?? "");
-        const ok =
-          owned &&
-          typeof t === "object" &&
-          t !== null &&
-          [t.h, t.s, t.v].every((n) => typeof n === "number" && isFinite(n));
-        if (ok) this.tints.set(key, clampTint(t));
+  }
+
+  /** The list of notes 10 and 96: what was worn stays on, the rest waits in `old` (ruling 8). */
+  private loadOld(data: OldWardrobeSave): void {
+    const rows = [
+      ["hat", data.owned, data.worn],
+      ["shirt", data.shirts, data.shirtWorn],
+      ["pants", data.pants, data.pantsWorn],
+    ] as const;
+    for (const [kind, ids, worn] of rows) {
+      if (!Array.isArray(ids)) continue;
+      for (const id of new Set<unknown>(ids)) {
+        if (typeof id !== "string" || !wearDef(kind, id)) continue;
+        const item = wearId(kind, id, oldTint(data.tints, `${kind}:${id}`));
+        if (id === worn) this.setWorn(kind, item);
+        else {
+          this.note(item);
+          this.old.push(item);
+        }
       }
+    }
   }
 }
 
+function oldTint(tints: unknown, key: string): Tint | undefined {
+  if (typeof tints !== "object" || tints === null) return undefined;
+  const t = (tints as Record<string, Partial<Tint> | null>)[key];
+  return t && [t.h, t.s, t.v].every((n) => Number.isFinite(n))
+    ? (t as Tint)
+    : undefined;
+}
+
 export interface WardrobeSave {
-  owned: string[];
-  worn: string | undefined;
-  shirts?: string[];
-  pants?: string[];
-  shirtWorn?: string;
-  pantsWorn?: string;
-  tints?: Record<string, Tint>;
+  /** The items worn, by slot. */
+  on: Partial<Record<WearKind, string>>;
+  /** Every piece ever had, as undyed item ids. */
+  ever: string[];
+}
+
+/** How a save kept hats and clothes before note 169. */
+interface OldWardrobeSave {
+  owned?: unknown;
+  worn?: unknown;
+  shirts?: unknown;
+  pants?: unknown;
+  shirtWorn?: unknown;
+  pantsWorn?: unknown;
+  tints?: unknown;
 }

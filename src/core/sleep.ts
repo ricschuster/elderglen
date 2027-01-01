@@ -1,4 +1,5 @@
 import { layWayside } from "./wayside";
+import { noteCarried } from "./wear";
 import { DAY_END } from "./clock";
 import { litterEdge } from "./litterbunch";
 import { dateOf, type Season } from "./calendar";
@@ -406,6 +407,7 @@ export function sleep(
   const child = childMorning(g);
   const childAsk = childAskDue(g);
 
+  noteCarried(g);
   const achievements = checkAchievements(g).map((a) => a.name);
   // The summit: tonight's check arms the call; the steward comes this morning
   // unless it is a festival day (note 39, "Summit build decisions").

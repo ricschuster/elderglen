@@ -1,4 +1,5 @@
 import { POT_ITEM } from "../core/pots";
+import { lureParts } from "../core/tackleid";
 import { isKeepsake } from "../core/keepsakes";
 import { toolOfId } from "../core/toolitems";
 import { isBomb } from "../core/bombs";
@@ -48,10 +49,12 @@ import { paintPeople, PLAYER_LOOK, type PersonLook } from "./art-people";
 import type { PlayerLook } from "../core/look";
 import { parseBodyId } from "../core/body";
 import { paintBody, paintPlayerBody, paintVillagers } from "./art-body";
-import { dressedLook } from "../core/look";
+import { type DressedLook, dressedLook, wornColour } from "../core/look";
+import type { BodyDir } from "../core/body";
+import { type HatDrawn, wornHat } from "./art-hats";
 import { playerLook } from "../core/mirror";
 import type { Players } from "../core/players";
-import type { Wardrobe } from "../core/hats";
+import { isWearItem, type Wardrobe } from "../core/hats";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { ALL_CROPS } from "../core/crops";
 import { FORAGE } from "../core/forage";
@@ -595,9 +598,17 @@ export function gradedIconKey(
   return key && tool ? toolTierKey(key, toolTiers[tool] ?? 0) : key;
 }
 
+/** Makes the picture of a hat, shirt or trousers, dye included (note 169); `wear-art.ts` gives it at boot. */
+let wearIcon: ((item: string) => string | undefined) | undefined;
+export function setWearIcons(make: typeof wearIcon): void {
+  wearIcon = make;
+}
+
 /** The texture key for a backpack item, or undefined if it has no picture. */
 export function iconKey(itemId: string): string | undefined {
-  const { base } = splitQuality(itemId);
+  const { base: held } = splitQuality(itemId);
+  // A used lure looks like its kind.
+  const base = lureParts(held)?.id ?? held;
   const tool = toolOfId(base);
   if (tool) return TOOL_ICONS[tool];
   // The deluxe kind has no picture of its own yet.
@@ -619,6 +630,7 @@ export function iconKey(itemId: string): string | undefined {
   if (isLight(base)) return lightStillKey(base);
   if (isBomb(base) || base === LIGHTNING_ROD) return lightKey(base);
   if (base === "tapper" || base === "heavy-tapper") return `icon-${base}`;
+  if (isWearItem(base)) return wearIcon?.(base);
   const tailored = tailoredParts(base);
   if (tailored) return forgeKey(tailored[0]);
   if (
@@ -665,13 +677,14 @@ const TEST_BODY_PARAM =
 const TEST_BODY = parseBodyId(TEST_BODY_PARAM);
 
 /** The player's colours from a saved look (the default colours are `PLAYER_LOOK`). */
-export function personLookOf(look: PlayerLook): PersonLook {
+export function personLookOf(look: DressedLook): PersonLook {
   return {
     ...PLAYER_LOOK,
     skin: look.skin,
     hair: look.hair,
     shirt: look.shirt,
     pants: look.pants,
+    ...(look.legs ? { legs: look.legs } : {}),
     boots: look.boots,
     eyes: look.eyes,
   };
@@ -684,37 +697,33 @@ export function personLookOf(look: PlayerLook): PersonLook {
 export function paintLook(
   scene: Phaser.Scene,
   playerKey: string,
-  look: PlayerLook,
-  hatted = false,
+  look: DressedLook,
+  hat: string | boolean = false,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintPlayerBody(
-    scene,
-    playerKey,
-    body,
-    personLookOf(look),
-    look.hairStyle,
-    hatted,
-  );
+  paintPlayerBody(scene, playerKey, body, personLookOf(look), look.hairStyle, {
+    farmer: true,
+    hat,
+    ...look.cut,
+  });
 }
 
-/** A farmer's figure into a texture of its own: the mirror's preview and the other players. */
+/**
+ * A farmer's figure into a texture of its own: the mirror's preview and the other players. `hat` is the
+ * id of the hat that goes on it, so the hair is trimmed to that hat.
+ */
 export function paintFigure(
   scene: Phaser.Scene,
   key: string,
-  look: PlayerLook,
-  hatted = false,
+  look: DressedLook,
+  hat: string | boolean = false,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintBody(
-    scene,
-    key,
-    body,
-    personLookOf(look),
-    look.hairStyle,
-    undefined,
-    hatted,
-  );
+  paintBody(scene, key, body, personLookOf(look), look.hairStyle, undefined, {
+    farmer: true,
+    hat,
+    ...look.cut,
+  });
 }
 
 /** Another player's figure, with their own face and clothes (note 158). Returns its texture key. */
@@ -725,14 +734,32 @@ export function paintOther(
 ): string {
   const key = `player-other-${id}`;
   const look = playerLook(state, id);
+  const wardrobe = state.players.has(id)
+    ? state.players.get(id).wardrobe
+    : undefined;
   paintFigure(
     scene,
     key,
-    state.players.has(id)
-      ? dressedLook(look, state.players.get(id).wardrobe)
-      : look,
+    wardrobe ? dressedLook(look, wardrobe) : look,
+    wardrobe?.worn,
   );
   return key;
+}
+
+/** The hat to draw over `paintOther`'s figure, undefined when that player wears none. */
+export function otherHat(
+  scene: Phaser.Scene,
+  state: { look: PlayerLook; players: Players },
+  id: string,
+  dir: BodyDir = "down",
+  frame = 0,
+): HatDrawn | undefined {
+  if (!state.players.has(id)) return undefined;
+  const { wardrobe } = state.players.get(id);
+  const colour = wornColour(wardrobe, "hat");
+  if (!colour) return undefined;
+  const { body } = playerLook(state, id);
+  return wornHat(scene, wardrobe.worn, colour, body, dir, frame);
 }
 
 /** Paint the player of a running game, worn clothes included. Cheap when nothing changed. */
@@ -744,7 +771,7 @@ export function paintPlayer(
     scene,
     PLAYER_KEY,
     dressedLook(playerLook(state, state.players.localId), state.wardrobe),
-    state.wardrobe.worn !== undefined,
+    state.wardrobe.worn,
   );
 }
 

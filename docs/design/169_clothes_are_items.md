@@ -36,3 +36,26 @@ Stardew's ways here are from memory, not checked.
 
 Items and the save with old saves moved over, tested. Then the Pack slots and every place that gives a hat. Then the
 dresser and its screen. Then the shared game. It comes after note 168, since both change the Pack.
+
+### Built
+
+The rules (2027-01-01). Item ids are `hat:straw-boater`, and with a dye
+`hat:straw-boater#210.500.800` (`src/core/hats.ts`). Giving, wearing and losing a piece is in `src/core/wear.ts`,
+the dresser and the move from old saves in `src/core/dresser.ts`. A prize with no room in the pack comes by letter
+the next morning; a purchase, a sewn piece or a hall hat is refused with nothing spent. Cordelia also sells back
+lost hats that were never hers, at 1,000g where no price is set. The owner approved both (2027-01-01). In an old house with no room for a
+dresser, the dresser comes by letter and the hats and clothes wait in the lost and found box at the village hall.
+The save version is 5, so an older build refuses the save instead of dropping clothes.
+
+The screens, the same day:
+
+- **Pack:** the hat, shirt and trousers slots work as the ring and boots slots do: pick up and press or drag, or the Wear button. What
+  comes off is in the hand, rings and boots too. The Pack no longer opens the Hats screen. Hover words are for the mouse only.
+- **Dresser:** Action, a tap or Use opens it; an axe or pickaxe takes an empty one up. Two tabs, "In the dresser" and "Your things", beside
+  the farmer trying the piece on. Guests too. The Hats key (H) opens the Pack now and the Hats button is gone; Rings, Achievements and
+  Requests are linked from Collections.
+- **Pictures:** hats and clothes have their own pack pictures, dye included, wherever an item is drawn.
+- **Debug menu:** Enter gives the picked piece to the backpack; the Wear button stays.
+- **Cordelia:** lost hats are listed after the achievement badges on her hat page. A guest's purchase goes through the host (`hat-buy`).
+- **Guests:** a heart event a guest plays is sent as `heart-event`, checked and paid by the host, so its gift and its mark stay. Before, both
+  were lost at the host's next update.

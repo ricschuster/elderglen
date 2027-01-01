@@ -108,6 +108,30 @@
       "id": "night-trousers",
       "name": "Night Pants",
       "color": "#282c40"
+    },
+    {
+      "id": "plain-skirt",
+      "name": "Plain Skirt",
+      "color": "#3f7f6a",
+      "skirt": true
+    },
+    {
+      "id": "pleated-skirt",
+      "name": "Pleated Skirt",
+      "color": "#a83a48",
+      "skirt": true
+    },
+    {
+      "id": "long-skirt",
+      "name": "Long Skirt",
+      "color": "#4a5a98",
+      "skirt": true
+    },
+    {
+      "id": "apron-skirt",
+      "name": "Apron Skirt",
+      "color": "#b87838",
+      "skirt": true
     }
   ],
   "spool": [
@@ -215,6 +239,26 @@
       "item": "moonwool",
       "kind": "pants",
       "id": "night-trousers"
+    },
+    {
+      "item": "kale",
+      "kind": "pants",
+      "id": "plain-skirt"
+    },
+    {
+      "item": "poppy",
+      "kind": "pants",
+      "id": "pleated-skirt"
+    },
+    {
+      "item": "cornflower",
+      "kind": "pants",
+      "id": "long-skirt"
+    },
+    {
+      "item": "pumpkin",
+      "kind": "pants",
+      "id": "apron-skirt"
     },
     {
       "item": "hay",

@@ -1,6 +1,9 @@
+import { isSkirt } from "./clothes";
 import toolText from "../content/tool-text.json";
 import { chestById } from "./chestdefs";
 import { bootsById, gearLines } from "./equipment";
+import { wearParts, type WearKind } from "./hats";
+import { isUsedLure, lureParts } from "./tackleid";
 import { cropOfSeed, itemById } from "./items";
 import { splitQuality } from "./quality";
 import { seedFacts } from "./seedfacts";
@@ -14,6 +17,12 @@ export interface ItemTip {
   kind: string;
   text: string;
 }
+
+const WEAR_WORDS: Record<WearKind, string> = {
+  hat: "Hat",
+  shirt: "Shirt",
+  pants: "Trousers",
+};
 
 const TOOLS = toolText as Record<string, { name: string; text: string }>;
 
@@ -66,6 +75,14 @@ export function itemTip(
   const gear = gearLines(base);
   if (gear.length > 0)
     return tip(bootsById(base) ? "Boots" : "Ring", gear.join("\n"));
+  if (isUsedLure(base))
+    return tip("Item", `${lureParts(base)!.left} casts left. Not for sale.`);
+  const wear = wearParts(base);
+  if (wear)
+    return tip(
+      isSkirt(wear.id) ? "Skirt" : WEAR_WORDS[wear.kind],
+      "Wear it for its look. Not for sale.",
+    );
   return tip(
     "Item",
     described ??

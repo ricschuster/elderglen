@@ -3,20 +3,21 @@ import Phaser from "phaser";
 import { giveItem } from "../core/debug";
 import {
   DEBUG_WEAR,
+  clearWear,
   debugSearch,
   giveAllWear,
   takeOffWear,
+  giveWearNow,
   wearNow,
 } from "../core/debugedit";
 import { gearLines } from "../core/equipment";
-import { hatById } from "../core/hats";
 import { canHaveQuality } from "../core/hasquality";
 import { STACK_SIZE } from "../core/inventory";
 import { allItems, itemById, ITEM_GROUPS, type ItemDef } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
 import type { GameState } from "../core/save";
-import { hatCell, playerBody } from "./art-body";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { playerBody } from "./art-body";
+import { clothIconKey, wornHat } from "./art-hats";
 import { wornShape } from "./pack-worn";
 import { CellGrid, DETAIL_W, DETAIL_X, detailPanel } from "./item-grid";
 import { button, inset, INK, TEXT } from "./ui-kit";
@@ -29,7 +30,7 @@ const COLS = 6;
 type Wear = (typeof DEBUG_WEAR)[number];
 type Entry = ItemDef | Wear;
 const isWear = (e: Entry): e is Wear => "kind" in e;
-const WEAR_GROUPS = ["Hats", "Shirts", "Trousers"];
+const WEAR_GROUPS = ["Hats", "Shirts", "Trousers and skirts"];
 /** Where the hat sits in its body cell, as a share of the cell's height. */
 const HAT_AT = 0.17;
 
@@ -42,21 +43,19 @@ function wearPicture(
   at = HAT_AT,
 ) {
   const colour = Phaser.Display.Color.HexStringToColor(e.color).color;
-  if (e.kind !== "hat") return wornShape(scene, e.kind, x, y, colour);
-  const cell = hatCell("down", 0, playerBody());
-  const ribbon = isGiftRibbon(e.id);
+  if (e.kind !== "hat") {
+    const icon = clothIconKey(scene, "wear", e.id, e.color);
+    return icon
+      ? scene.add.image(x, y, icon).setScale(3)
+      : wornShape(scene, e.kind, x, y, colour);
+  }
+  const h = wornHat(scene, e.id, e.color, playerBody(), "down", 0);
   return scene.add
-    .image(
-      x,
-      y,
-      ribbon
-        ? ribbonHatKey(scene, e.id, hatById(e.id)!.color, cell.key)
-        : cell.key,
-    )
+    .image(x, y, h.key, "__BASE")
     .setOrigin(0.5, at)
-    .setFlipX(cell.flip)
+    .setFlipX(h.flip)
     .setScale(4)
-    .setTint(ribbon ? 0xffffff : colour);
+    .setTint(h.tint);
 }
 
 /** What the Items page remembers while the menu is up and between openings. */
@@ -69,7 +68,7 @@ export interface ItemsMemory {
 /**
  * The debug menu's Items page (note 146 G30): every item as an icon grid, a
  * search box over all groups, a group filter and give buttons. As the Hats page
- * it shows hats, shirts and trousers, and a tap owns one and puts it on.
+ * it shows hats, shirts and trousers, and a tap puts one in the backpack.
  */
 export class ItemsPage {
   private readonly grid: CellGrid;
@@ -275,8 +274,9 @@ export class ItemsPage {
     const item = this.items[this.grid.shown];
     if (!item) return;
     if (isWear(item)) {
-      wearNow(this.state, item.kind, item.id);
-      this.say(`You wear the ${item.name}.`);
+      const ok = giveWearNow(this.state, item.kind, item.id);
+      audio.sfx(ok ? "ui.click" : "ui.error");
+      this.say(ok ? `${item.name} given.` : "No room in the backpack.");
       return this.grid.draw();
     }
     const id = this.idOf(item);
@@ -312,7 +312,11 @@ export class ItemsPage {
         `All ${group} given.`,
       ],
       ["Take off", () => takeOffWear(this.state, item.kind), "Taken off."],
-      [`Clear all ${group}`, () => w.clear(item.kind), `All ${group} cleared.`],
+      [
+        `Clear all ${group}`,
+        () => clearWear(this.state, item.kind),
+        `All ${group} cleared.`,
+      ],
     ];
     rows.forEach(([text, run, said], i) =>
       this.detail.push(
