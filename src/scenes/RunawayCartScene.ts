@@ -78,10 +78,16 @@ const CARD_GUARD = 600;
 
 /** Picture rows the name sign takes at the top of the title. */
 const SIGN_ROWS = 62;
+/** Picture rows the top bar takes, and a little air. */
+const BAR_ROWS = 19;
 /** Picture rows the won card may take, under the top bar and over the goat in the hay. */
 const WON_ROWS = 82;
 
 const HOW_TO: { text: string; icons: string[] }[] = [
+  {
+    text: "Get the goat down and win this box for your own house.",
+    icons: ["mark-finish"],
+  },
   {
     text: "Jump with a tap, a click or a key. Hold to jump higher.",
     icons: ["goat-rise"],
@@ -95,7 +101,7 @@ const HOW_TO: { text: string; icons: string[] }[] = [
     icons: ["icon-carrot", "icon-pie"],
   },
   {
-    text: `You have ${rules.lives} lives. A crash goes back to the last signal post.`,
+    text: `You have ${rules.lives} lives, filled up again after each ride. A crash goes back to the last signal post. Lose them all and you start from ride 1.`,
     icons: ["icon-life"],
   },
 ];
@@ -130,6 +136,8 @@ export class RunawayCartScene extends Phaser.Scene {
   private k = 1;
   /** The time of day, over the ride and on the title, while the clock runs. */
   private timeTag!: Phaser.GameObjects.Text;
+  /** The time of day on the title, while it is up. */
+  private timeLine: Phaser.GameObjects.Text | undefined;
   private things: { destroy(): void }[] = [];
   private cardSize: { w: number; h: number } | undefined;
   private zoom = 0;
@@ -321,9 +329,11 @@ export class RunawayCartScene extends Phaser.Scene {
 
   private showTime(): void {
     const playing = this.page === "game" || this.page === "paused";
-    const words = playing ? boxTimeWords(this.state) : undefined;
-    this.timeTag.setVisible(!!words);
+    const words = boxTimeWords(this.state);
+    this.timeTag.setVisible(!!words && playing);
     if (!words) return;
+    if (this.timeLine && this.timeLine.text !== words)
+      this.timeLine.setText(words);
     if (this.timeTag.text !== words) this.timeTag.setText(words);
     // Under the top bar on the left, across from the pause button.
     const h = this.picture.displayHeight;
@@ -460,6 +470,9 @@ export class RunawayCartScene extends Phaser.Scene {
       this.held.delete("pad");
       if (newly(12)) this.moveFocus(-1);
       if (newly(13)) this.moveFocus(1);
+      // Left and right, for the buttons that stand side by side.
+      if (newly(14)) this.moveFocus(-1);
+      if (newly(15)) this.moveFocus(1);
       if (newly(0)) this.choose(this.focus);
     }
   }
@@ -570,6 +583,7 @@ export class RunawayCartScene extends Phaser.Scene {
     for (const t of this.things) t.destroy();
     this.things = [];
     this.buttons = [];
+    this.timeLine = undefined;
     this.cardSize = undefined;
     if (!same) {
       this.focus = 0;
@@ -685,10 +699,11 @@ export class RunawayCartScene extends Phaser.Scene {
   private titlePage(): void {
     const kept = this.kept;
     const time = boxTimeWords(this.state);
-    const status = this.firstVisit
-      ? "A goat, a mine cart and no brake."
-      : this.box.won
-        ? "The goat has made it down."
+    // A win comes first: it may be from the first visit, still going on.
+    const status = this.box.won
+      ? "The goat has made it down."
+      : this.firstVisit
+        ? "Korvi built this box. A goat, a cart and no brake."
         : "Get the goat down the mountain.";
     const rows = (kept ? 2 : 1) + 1 + 2;
     const w = 600;
@@ -698,7 +713,10 @@ export class RunawayCartScene extends Phaser.Scene {
     let row = y + Math.max(0, (room - h) / 2);
     this.board((MENU_W - w) / 2, row, w, h);
     row = this.words(status, row + 28) + 8;
-    if (time) row = this.words(time, row) + 6;
+    if (time) {
+      row = this.words(time, row) + 6;
+      this.timeLine = this.things.at(-1) as Phaser.GameObjects.Text;
+    }
     const wide = 460;
     const x = (MENU_W - wide) / 2;
     const add = (choice: Choice) => {
@@ -764,7 +782,7 @@ export class RunawayCartScene extends Phaser.Scene {
     this.board(x, y, w, h);
     this.words("How to play", y + 24, true);
     HOW_TO.forEach(({ text, icons }, i) => {
-      const mid = y + 114 + i * 88;
+      const mid = y + 104 + i * 74;
       const cart = icons[0]!.startsWith("goat");
       icons.forEach((name, n) => {
         const key = this.art.icon(
@@ -801,12 +819,12 @@ export class RunawayCartScene extends Phaser.Scene {
 
   private introCard(): void {
     const game = this.game_!;
+    if (game.isEndless) return this.lineStartCard();
     this.card(
       game.rideName,
       [
-        ...(game.isEndless
-          ? []
-          : [`Ride ${game.rideAt + 1} of ${rules.rides}`]),
+        `Ride ${game.rideAt + 1} of ${rules.rides}`,
+        ...(game.run.easy ? ["Easier setting"] : []),
         ...(game.isCellar
           ? ["All four pies! The cart turns off down a secret hatch."]
           : []),
@@ -819,7 +837,9 @@ export class RunawayCartScene extends Phaser.Scene {
   private pausedCard(): void {
     this.card(
       "Paused",
-      [],
+      !this.practice && this.game_!.leavingIsFall
+        ? ["You are in the air. Leaving now counts as a crash."]
+        : [],
       [
         { label: "Go on", act: () => this.show("game") },
         this.titleChoice,
@@ -853,26 +873,50 @@ export class RunawayCartScene extends Phaser.Scene {
     );
   }
 
+  /** Before a run on the endless line: what counts, and the scores to beat. */
+  private lineStartCard(): void {
+    const { carrotPoints, piePoints } = content.endless;
+    this.lineCard(
+      ENDLESS_NAME,
+      `One life. A point a tile, ${carrotPoints} a carrot, ${piePoints} a pie.`,
+      this.box.best,
+      [{ label: "Go", act: () => this.show("game") }, this.titleChoice],
+    );
+  }
+
   /** A run on the endless line is over: the score, the best and the villagers' board. */
   private lineOverCard(): void {
-    const game = this.game_!;
-    const { score } = game;
-    const rows = cartBoard(Math.max(this.box.best, score));
+    const { score } = this.game_!;
+    this.lineCard(
+      "End of the line",
+      score > this.bestBefore
+        ? `Score: ${score}. A new best!`
+        : `Score: ${score}. Your best: ${this.box.best}.`,
+      Math.max(this.box.best, score),
+      [
+        { label: "Run again", act: () => this.startEndless() },
+        this.titleChoice,
+      ],
+    );
+  }
+
+  /** A card of the endless line: under the top bar, so its words are not cut through. */
+  private lineCard(
+    title: string,
+    line: string,
+    best: number,
+    choices: [Choice, Choice],
+  ): void {
+    const rows = cartBoard(best);
     const half = Math.ceil(rows.length / 2);
     const step = onTouch() ? 32 : 28;
     const w = 640;
     const h = 196 + half * step;
-    const y = (MENU_H - h) / 2;
-    this.cardSize = { w, h };
+    const place = this.place(w, h, BAR_ROWS, PICTURE_H - BAR_ROWS - 2);
+    const y = place.y + Math.max(0, (place.room - h) / 2);
     this.board((MENU_W - w) / 2, y, w, h);
-    let row = this.words("End of the line", y + 24, true) + 6;
-    row =
-      this.words(
-        score > this.bestBefore
-          ? `Score: ${score}. A new best!`
-          : `Score: ${score}. Your best: ${this.box.best}.`,
-        row,
-      ) + 14;
+    let row = this.words(title, y + 24, true) + 6;
+    row = this.words(line, row, false, 600) + 14;
     rows.forEach((r, i) => {
       const x = MENU_W / 2 + (i < half ? -260 : 40);
       const at = row + (i % half) * step;
@@ -883,13 +927,8 @@ export class RunawayCartScene extends Phaser.Scene {
       );
     });
     const below = y + h - 66;
-    this.choice(
-      { label: "Run again", act: () => this.startEndless() },
-      MENU_W / 2 - 288,
-      below,
-      280,
-    );
-    this.choice(this.titleChoice, MENU_W / 2 + 8, below, 280);
+    this.choice(choices[0], MENU_W / 2 - 288, below, 280);
+    this.choice(choices[1], MENU_W / 2 + 8, below, 280);
     this.drawMarker(!onTouch());
   }
 
@@ -920,7 +959,7 @@ export class RunawayCartScene extends Phaser.Scene {
     ).length;
     const w = 700;
     const h = 212;
-    const { y } = this.place(w, h, 19, WON_ROWS);
+    const { y } = this.place(w, h, BAR_ROWS, WON_ROWS);
     this.board((MENU_W - w) / 2, y, w, h);
     let row = this.words("The goat made it down!", y + 22, true) + 6;
     row =
@@ -950,10 +989,12 @@ export class RunawayCartScene extends Phaser.Scene {
       cartState: () => {
         const game = this.game_;
         const easy = this.box.easy;
-        if (!game) return { page: this.page, easy };
+        const { focus } = this;
+        if (!game) return { page: this.page, easy, focus };
         const { cart, ride } = game;
         return {
           easy,
+          focus,
           page: this.page,
           phase: game.phase,
           ride: CART_RIDES.findIndex((r) => r.name === game.rideName),
@@ -964,6 +1005,7 @@ export class RunawayCartScene extends Phaser.Scene {
           finish: ride.finish,
           lives: game.lives,
           post: game.post,
+          message: game.message,
           distance: game.distance,
           score: game.score,
           scenery: game.scenery,

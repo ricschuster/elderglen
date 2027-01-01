@@ -94,10 +94,11 @@ describe("a ride of the cart", () => {
     let crashes = 0;
     for (let i = 0; i < 60 * 300 && g.phase !== "over"; i++) {
       for (const e of g.tick(DT)) if (e.type === "crash") crashes++;
-      shown.push(g.lives);
+      if ((g.phase as CartPhase) !== "over") shown.push(g.lives);
     }
     expect([g.phase, crashes]).toEqual(["over", tries]);
     expect(Math.min(...shown)).toBe(1);
+    expect(g.lives).toBe(0);
     expect(g.saved).toBeNull();
   });
 
@@ -121,6 +122,7 @@ describe("a ride of the cart", () => {
     expect([...seen]).toEqual([
       "Tap to hop. Hold to jump higher.",
       "200 carrots give a life.",
+      "Signal post",
       "Both pies of a ride give a life.",
     ]);
 
@@ -197,6 +199,7 @@ describe("a ride of the cart", () => {
     const g = game();
     g.tick(DT, true, true);
     expect(g.cart.grounded).toBe(false);
+    expect(g.leavingIsFall).toBe(true);
     expect(types(g.leave())).toEqual(["crash", "lost", "save"]);
     expect(g.saved!.lives).toBe(content.rules.lives - 1);
   });
@@ -208,6 +211,38 @@ describe("a ride of the cart", () => {
     h.tick(DT, true, true);
     expect(types(h.leave(false))).toEqual(["save"]);
     expect([h.saved!.lives, h.saved!.post]).toEqual([content.rules.lives, 0]);
+  });
+
+  it("names the signal post the first time in a run", () => {
+    const named = (g: CartGame) => {
+      const jumps = solve({ ride: g.ride, tuning }).jumps!;
+      let next = 0;
+      let steps = 0;
+      let release = 0;
+      g.pilot = (cart: Cart) => {
+        const j = jumps[next];
+        const pressed = !!j && cart.x >= j.x - 1e-9;
+        if (pressed) {
+          release = steps + j!.hold;
+          next++;
+        }
+        return { held: steps++ < release, pressed };
+      };
+      const posts = new Set<number>();
+      let shown = 0;
+      let last = "";
+      for (let i = 0; i < 60 * 200 && g.phase !== "done"; i++) {
+        g.tick(DT);
+        if (g.message !== last && g.message === "Signal post") shown++;
+        last = g.message;
+        if (g.cart.post >= 0) posts.add(g.cart.post);
+      }
+      // The kept post is reset at the finish; the cart's own stays, for the top bar.
+      expect([g.post, g.cart.post]).toEqual([-1, g.ride.posts.length - 1]);
+      return [shown, posts.size > 0];
+    };
+    expect(named(game())).toEqual([1, true]);
+    expect(named(game({ ride: 1 }))).toEqual([0, true]);
   });
 
   it("tells of the machines as they are used", () => {

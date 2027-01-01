@@ -4292,7 +4292,8 @@ export class FarmScene extends Phaser.Scene {
       );
     }
     this.openedFrame = this.game.loop.frame;
-    this.scene.launch(kind, data);
+    // Always data: Phaser keeps a scene's last data when it is started with none.
+    this.scene.launch(kind, data ?? {});
     this.scene.pause();
   }
 

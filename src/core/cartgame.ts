@@ -140,6 +140,8 @@ export class CartGame {
   private lineLeft = 0;
   private spare = 0;
   private pressed = false;
+  /** The run has shown what a signal post is, on this ride or an earlier one. */
+  private postNamed: boolean;
   private flight: Flight | null = null;
   private short = new Map<string, number>();
   private wheel: number | undefined;
@@ -166,6 +168,7 @@ export class CartGame {
     this.post = post;
     this.time = time;
     this.lost = [...lost];
+    this.postNamed = post >= 0 || run.ride > 0;
     this.load(post);
   }
 
@@ -184,7 +187,17 @@ export class CartGame {
 
   /** The count for the picture. The last life is still 1 while the cart tumbles. */
   get lives(): number {
-    return Math.max(1, this.run.lives);
+    return this.phase === "over" ? this.run.lives : Math.max(1, this.run.lives);
+  }
+
+  /** Leaving now would be taken as a fall (see `leave`). */
+  get leavingIsFall(): boolean {
+    return (
+      !this.isEndless &&
+      this.phase === "ride" &&
+      !this.cart.done &&
+      !this.cart.grounded
+    );
   }
 
   /** The place in the run of the ride shown, from 0. */
@@ -413,6 +426,8 @@ export class CartGame {
         this.events.push({ type: "swing", id: e.id });
     } else if (e.type === "post") {
       this.post = e.id;
+      if (!this.postNamed) this.say("Signal post");
+      this.postNamed = true;
       this.events.push(e, { type: "save" });
     } else if (e.type === "finish") this.finish();
     else if (e.type === "crash") this.wreck(e.why);
@@ -565,19 +580,12 @@ export class CartGame {
    */
   leave(byChoice = true): CartGameEvent[] {
     this.events = [];
-    const { cart } = this;
     // Leaving the endless line ends the run. The score is there to be kept.
     if (this.isEndless) {
       if (this.phase !== "over") this.events.push({ type: "over" });
       this.phase = "over";
       this.events.push({ type: "save" });
-    } else if (
-      byChoice &&
-      this.phase === "ride" &&
-      !cart.done &&
-      !cart.grounded
-    )
-      this.wreck("gap");
+    } else if (byChoice && this.leavingIsFall) this.wreck("gap");
     else this.events.push({ type: "save" });
     return this.events;
   }

@@ -155,6 +155,8 @@ crop data.
 | Finish every slayer goal | Valley's Guard | Warden's Cap | Slice 3 |
 | Light all twelve lamps at the lantern box | The Twelfth Lamp Lit | The lantern box as furniture (Token Cap when its art exists) | Built (note 157) |
 | Do it without losing a life (secret) | Never Went Out | None yet (Steady Hand Cap when its art exists) | Built (note 157) |
+| Finish the last ride of The Runaway Cart | The Goat Arrives | The box of The Runaway Cart as furniture | Built (note 171) |
+| Arrive with all twelve pies in one run, on the standard setting (secret) | Every Last Pie | None yet | Built (note 171) |
 
 Stardew's bottom-of-the-mines reward is a key that opens a later area. Ours has
 no such area, so the hat is the reward unless the mines design adds an unlock. Our arcade game is a minigame in

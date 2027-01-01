@@ -1850,7 +1850,7 @@ export class CartArt {
 
   /** The rides: lives, carrots, the two pies, and how far along the ride is. */
   private rideBar(game: CartGame): void {
-    const { ride, cart, post } = game;
+    const { ride, cart } = game;
     const { ctx } = this;
     this.put("icon-life", 4, 2);
     this.say(String(game.lives), 21, 13, 14, "#ffb0a0");
@@ -1870,7 +1870,8 @@ export class CartArt {
     ctx.fillRect(x0, 14, at(cart.x) - x0, 2);
     // The marks stand on the line, their anchors at row 14.
     for (let i = 0; i < ride.posts.length; i++) {
-      const lit = post >= i;
+      // By the cart's own post, as the signals in the picture: the kept one is reset at the finish.
+      const lit = cart.post >= i;
       const x = at(ride.posts[i]!.x) - (lit ? 4 : 3);
       this.put(lit ? "mark-post-lit" : "mark-post", x, 2);
     }

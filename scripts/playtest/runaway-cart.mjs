@@ -158,6 +158,33 @@ async function openInInn() {
   await key("KeyX", 800);
   return onPage("title");
 }
+/** Whether words that start so are on the screen. */
+const shows = async (words) => !!(await where(words));
+/** Where the cabinet in the inn is on the screen. */
+const cabinetAt = () =>
+  game((g, farm) => {
+    const i = farm.sprites.find((o) => /^cart-box-\d$/.test(o.texture?.key));
+    if (!i) return null;
+    const c = farm.cameras.main;
+    return {
+      x: (i.x - c.worldView.x) * c.zoom + c.x,
+      y: (i.y - 16 - c.worldView.y) * c.zoom + c.y,
+    };
+  });
+/** The endless line's card before the start, and back. */
+async function lineCard(name, touch = false) {
+  await press("The Endless Line", touch);
+  await onPage("intro");
+  expect(
+    (await shows("One life. A point a tile, 5 a carrot, 50 a pie.")) &&
+      (await shows("Rundahl")) &&
+      (await shows("You")),
+    "the endless card says what counts and shows the board",
+  );
+  await shot(`line-${name}`);
+  await press("Back to the title", touch);
+  await onPage("title");
+}
 const toInn = async () => {
   await game((g, farm) => {
     farm.scene.restart({ map: "inn", entry: "door", x: 16, y: 16 });
@@ -185,6 +212,8 @@ async function desktop() {
     const minutes = await game((g) => g.day.clock.minutes);
     await sleepMs(500);
     await shot("title-desktop");
+    expect(await shows("Korvi built this box."), "the first visit names Korvi");
+    await lineCard("desktop");
     await press("How to play");
     await shot("howto-desktop");
     await key("Escape");
@@ -198,6 +227,8 @@ async function desktop() {
     await shot("ride-desktop");
     await press("Go");
     await noJumpYet("the click on Go does not jump");
+    // The checks below take their time: a gap on the way must not cost the kept lives.
+    await p.evaluate(() => window.cartDrive({ cannotLose: true }));
     expect(await jumped(() => key("Space", 10)), "Space jumps");
     expect(
       await jumped(async () => {
@@ -207,6 +238,7 @@ async function desktop() {
       "a mouse press jumps",
     );
     await p.mouse.up();
+    await grounded();
     await key("Escape");
     const x = (await box()).x;
     await sleepMs(500);
@@ -215,7 +247,21 @@ async function desktop() {
       "Esc pauses and the cart stands still",
     );
     await shot("paused-desktop");
+    expect(
+      !(await shows("You are in the air.")),
+      "paused on the ground, nothing is said of a crash",
+    );
     await press("Go on");
+    await grounded();
+    await key("Space", 10);
+    await key("Escape");
+    expect(
+      !(await box()).grounded && (await shows("You are in the air.")),
+      "paused in the air, the card says leaving counts as a crash",
+    );
+    await shot("paused-air-desktop");
+    await press("Go on");
+    await grounded();
     await p.evaluate(() => window.__game.events.emit("blur"));
     await sleepMs(200);
     expect((await box()).page === "paused", "losing focus pauses");
@@ -264,12 +310,28 @@ async function desktop() {
     await p.evaluate(() => window.cartDrive({ clock: 3 }));
     await onPage("over", 90000);
     await shot("over-desktop");
+    expect((await box()).lives === 0, "no lives left shows 0");
     expect((await game((g) => g.cartBox.standard)) === null, "the run is gone");
+    await pad([15]);
+    await sleepMs(150);
+    expect((await box()).focus === 1, "a gamepad's right moves on");
+    await pad([]);
+    await sleepMs(150);
+    await pad([14]);
+    await sleepMs(150);
+    expect((await box()).focus === 0, "a gamepad's left moves back");
+    await pad([]);
     await press("Back to the title");
 
     // A ride's tally, by a run that cannot be lost.
     await press("New run");
     await press("Go");
+    await drive(3);
+    await until(
+      "the first signal post is named",
+      async () => (await box()).message === "Signal post",
+    );
+    await shot("post-desktop");
     await drive(12);
     await onPage("tally", 60000);
     await shot("tally-desktop");
@@ -297,6 +359,26 @@ async function desktop() {
     await shot("won-desktop");
     expect(await game((g) => g.cartBox.won), "the win is kept");
     await press("Leave");
+
+    // The mouse on the cabinet, after a practice run from Debug, which opens nothing again.
+    await game((g, farm) => farm.open("cart-box", { ride: 2, easy: true }));
+    await onPage("intro");
+    expect(await shows("Easier setting"), "the ride card names the setting");
+    await shot("ride-easy-desktop");
+    await press("Back to the title");
+    await press("Leave");
+    const cab = await cabinetAt();
+    if (!cab) return finding("no cabinet to click");
+    await p.mouse.click(cab.x, cab.y);
+    await onPage("title", 10000);
+    await press("New run");
+    await press("Go");
+    await key("Escape");
+    await press("Leave");
+    expect(
+      (await game((g) => g.cartBox.standard?.ride)) === 0,
+      "after a practice run the inn's box keeps a run again",
+    );
 
     // Save and load keep the box.
     const back = await p.evaluate(async () => {
@@ -368,6 +450,24 @@ async function desktop() {
     await shot("title-small");
     await press("How to play");
     await shot("howto-small");
+    await press("Back");
+    await lineCard("small");
+    await press("New run");
+    // The run left in the inn asks first.
+    // By key: the card's heading starts with the same words as the button.
+    if ((await box()).page === "confirm") {
+      await key("ArrowDown");
+      await key("Enter");
+    }
+    await press("Go");
+    await key("Escape");
+    await press("Back to the title");
+    await shot("title-kept-small");
+    await press("The Endless Line");
+    await press("Go");
+    await p.evaluate(() => window.cartDrive({ clock: 4 }));
+    await onPage("over", 90000);
+    await shot("line-over-small");
   } finally {
     for (const e of errs) finding(`page error: ${e}`);
     await b.close();
@@ -394,21 +494,14 @@ async function tablet() {
     await sleepMs(1000);
     await toInn();
     // A tap on the cabinet itself.
-    const at = await game((g, farm) => {
-      const i = farm.sprites.find((o) => /^cart-box-\d$/.test(o.texture?.key));
-      if (!i) return null;
-      const c = farm.cameras.main;
-      return {
-        x: (i.x - c.worldView.x) * c.zoom + c.x,
-        y: (i.y - 16 - c.worldView.y) * c.zoom + c.y,
-      };
-    });
+    const at = await cabinetAt();
     if (!at) return finding("no cabinet to tap");
     await p.touchscreen.tap(at.x, at.y);
     if (!(await onPage("title", 10000))) return;
     log("ok:", "a tap on the cabinet opens the box");
     await sleepMs(500);
     await shot("title-tablet");
+    await lineCard("tablet", true);
     await press("How to play", true);
     await shot("howto-tablet");
     await p.evaluate(() => window.elderBack());
@@ -440,12 +533,13 @@ async function tablet() {
     await onPage("tally", 60000);
     await shot("tally-tablet");
     await press("Back to the title", true);
-    await game((g) => {
-      g.cartBox.standard = { ...g.cartBox.standard, ride: 5, post: -1 };
+    await shot("title-kept-tablet");
+    // Still the first visit: the last ride, set in the open box.
+    await p.evaluate(() => {
+      const sc = window.__game.scene.getScene("cart-box");
+      sc.box.standard = { ...sc.box.standard, ride: 5, post: -1 };
+      sc.show("title");
     });
-    await press("Leave", true);
-    await p.touchscreen.tap(at.x, at.y);
-    await onPage("title", 10000);
     await press("Go on:", true);
     await press("Go", true);
     await drive(12);
@@ -453,6 +547,12 @@ async function tablet() {
     await p.evaluate(() => window.cartDrive({ clock: 1 }));
     await sleepMs(1500);
     await shot("won-tablet");
+    await press("Back to the title", true);
+    expect(
+      await shows("The goat has made it down."),
+      "a win on the first visit changes the title's line",
+    );
+    await shot("title-won-tablet");
     await press("Leave", true);
     expect(!(await active("cart-box")), "Leave closes it");
   } finally {
