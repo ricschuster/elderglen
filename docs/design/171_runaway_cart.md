@@ -1,7 +1,7 @@
 # 171 The Runaway Cart
 
 Status: the four rulings below are settled by the owner, 2027-01-01. Everything under "Proposed" waits for the owner's yes.
-Nothing is built. This is the second lantern box promised in note 157, and it follows the rules for small games in note 11:
+The prototype is built; stage 2 is under way. This is the second lantern box promised in note 157, and it follows the rules for small games in note 11:
 cozy, optional, short, playable by touch, and losing costs nothing.
 
 ## Settled with the owner (2027-01-01)
@@ -77,6 +77,9 @@ A standalone page with plain shapes: rides 1, 2 and 4 and a debug screen. Finish
 - no single spot takes most of the lives.
 
 If reading the hills is not fun or not understood, the rules change here, before any art.
+
+**Played by the owner, 2027-01-01: "prototype plays well."** Speeds, jump, hills and camera stay as they are from here. New rides
+are built on the same tuning. The goat, carrots and pies were in what the owner played.
 
 ### Stage 2: the finished game
 
