@@ -1,25 +1,41 @@
-import { CATEGORY_NAMES, type ArtisanCategory } from "./artisan";
-import { rewardText, HALL_ROOMS } from "./bundles";
+import { CATEGORY_NAMES, categoryOf, type ArtisanCategory } from "./artisan";
 import {
+  HALL_ROOMS,
+  type BundleDef,
+  type BundleItem,
+  type BundleReward,
+} from "./bundles";
+import { dateOf } from "./calendar";
+import { weddingMark } from "./courtship";
+import {
+  bundleWord,
+  goalById,
+  goalCount,
   HALL_SPOT,
   HALL_WAY,
   missingGoods,
   recentGoals,
+  type CardPicture,
+  type GoalDef,
   type GoalView,
+  type MissingGood,
 } from "./goals";
-import { whereFromSlot } from "./goods";
-import { dateOf } from "./calendar";
-import { weddingMark } from "./courtship";
-import { itemById } from "./items";
-import { letterOf } from "./mail";
-import { daysLeft, ready, wantText } from "./quests";
-import { VALLEY_AREAS } from "./valleymap";
+import { howFromSlot } from "./goods";
+import { deviceWords, type GuideControls } from "./guide";
+import { hatById } from "./hats";
+import { allItems, itemById } from "./items";
+import { keepsakeById } from "./keepsakes";
+import { letterOf, type Attachment } from "./mail";
+import type { Quality } from "./quality";
+import { daysLeft, ready, REQUEST_DAYS, wantText, type Quest } from "./quests";
 import type { GameState } from "./save";
+import { shownNameOf, VILLAGERS } from "./villagers";
+import { VALLEY_AREAS } from "./valleymap";
 
 /**
- * The journal's sections (notes 49 and 148): Goals, Quests, Projects and Mail. Plain
- * lines of text read from the game state, never changing it, so the scene only
- * draws them and tests can check them.
+ * The journal's sections (notes 49, 148 and 167): Goals, Quests, Projects and Mail. Each
+ * is a list of cards read from the game state, never changing it: a picture, a title, what it
+ * takes, what it pays, the place and a line of words. The scene only draws them.
  */
 export const JOURNAL_SECTIONS = [
   { key: "goals", label: "Goals" },
@@ -30,126 +46,258 @@ export const JOURNAL_SECTIONS = [
 
 export type JournalSection = (typeof JOURNAL_SECTIONS)[number]["key"];
 
-/** One open request: its title and the detail lines shown when expanded. */
-export interface QuestEntry {
-  id: string;
-  title: string;
-  details: string[];
+/** What an empty section says. */
+export const EMPTY: Record<JournalSection, string> = {
+  goals: "Nothing is asked of you. The valley is yours.",
+  quests:
+    "No open requests. Take one from the request board and it will be listed here.",
+  projects: "The hall has no project open yet.",
+  mail: "No letters yet.",
+};
+
+/** One thing a card asks for, as a slot. */
+export interface CardNeed {
+  /** The item whose picture stands for it, or "coin" for money. */
+  item: string;
+  have: number;
+  need: number;
+  /** What it is and how to get it, for hover and the key cursor. */
+  words: string;
+  /** Handed in already. */
+  given?: true;
+  /** The lowest quality that will do, when not any. */
+  quality?: Quality;
 }
 
-/** The open requests as entries: title, then progress, pay and time left. */
-export function questEntries(g: GameState): QuestEntry[] {
-  const day = g.day.clock.day;
-  return g.quests.open().map((q) => {
-    const left = daysLeft(q, day);
-    const progress =
-      q.type === "gathering"
-        ? `${Math.min(q.progress, q.want.count)} of ${q.want.count} gathered`
-        : ready(g, q)
-          ? "You have it in the pack"
-          : "Not enough in the pack yet";
+/** One thing a card pays. */
+export interface CardReward {
+  picture: CardPicture;
+  count?: number;
+  words: string;
+}
+
+export interface JournalCard {
+  id: string;
+  picture: CardPicture;
+  title: string;
+  /** One line of words, two at most on the card (`WORDS_FIT`). */
+  words: string;
+  /** What did not fit, for hover and the key cursor. */
+  more?: string;
+  needs: CardNeed[];
+  rewards: CardReward[];
+  /** The place on the valley map, and its words. */
+  place?: { area: string; words: string };
+  progress?: { have: number; need: number; words: string };
+  /** A chance that ends soon. */
+  warning?: string;
+  /** Days left of a request. */
+  days?: { left: number; total: number };
+  /** A letter stands by its own state. */
+  letter?: { unread: boolean; body: boolean };
+  /** Kept on screen by the player. */
+  kept?: true;
+  done?: true;
+  /** What the card's button does. */
+  act?: "keep" | "cancel" | "projects";
+}
+
+/** Letters that fit on the card's two lines, with some room for how they wrap. */
+export const WORDS_FIT = 142;
+
+/** As many whole sentences as fit, and the rest. The first always stands. */
+export function fitWords(
+  parts: readonly string[],
+  limit = WORDS_FIT,
+): { words: string; more?: string } {
+  const all = parts.flatMap((p) => p.split(/(?<=[.?!])\s+/)).filter(Boolean);
+  let n = 1;
+  let length = all[0]?.length ?? 0;
+  while (n < all.length && length + 1 + all[n]!.length <= limit)
+    length += 1 + all[n++]!.length;
+  const more = all.slice(n).join(" ");
+  return { words: all.slice(0, n).join(" "), ...(more ? { more } : {}) };
+}
+
+const placeOf = (
+  area: string | undefined,
+  spot?: string,
+): Pick<JournalCard, "place"> => {
+  const at = VALLEY_AREAS.find((a) => a.id === area);
+  return at ? { place: { area: at.id, words: spot ?? at.name } } : {};
+};
+
+/** The item whose picture stands for a bundle's slot: its own good, or the first one that fills it. */
+export function slotItem(slot: BundleItem): string {
+  if (itemById(slot.id)) return slot.id;
+  const first = slot.anyOf?.[0] ?? slot.id;
+  if (itemById(first)) return first;
+  return allItems().find((i) => categoryOf(i.id) === first)?.id ?? first;
+}
+
+// ---- needs -------------------------------------------------------------------
+
+/** "Copper bar", or "2000g". */
+const needName = (id: string, count: number): string =>
+  id === "coin"
+    ? `${count}g`
+    : id.startsWith("tool:")
+      ? `The ${id.slice(5)}`
+      : (itemById(id)?.name ?? id);
+
+function dataNeeds(g: GameState, d: GoalDef): CardNeed[] {
+  return (d.needs ?? []).map(([item, need]) => {
+    const have = item === "coin" ? g.money : g.inventory.count(item);
     return {
-      id: q.id,
-      title: wantText(q),
-      details: [
-        `${progress}.`,
-        `Pays ${q.reward.gold}g. ${left} ${left === 1 ? "day" : "days"} left.`,
-      ],
+      item,
+      need,
+      have: Math.min(have, need),
+      words: needName(item, need),
     };
   });
 }
 
-/** Which entries start open: only the one just added (the newest). */
-export function defaultExpanded(entries: QuestEntry[]): Set<string> {
-  const last = entries[entries.length - 1];
-  return new Set(last ? [last.id] : []);
+/** What to know about a good a bundle still misses, in words. */
+function missingWords(g: GameState, m: MissingGood): string {
+  const how = howFromSlot(g, m.slot);
+  if (m.inPack) return "You carry it.";
+  if (m.prospect.state === "growing") return "It is growing.";
+  if (m.prospect.state === "work")
+    return `First: ${m.prospect.todo.replace(/\.$/, "")}. ${how}`;
+  if (m.prospect.state === "wait") {
+    const from = dateOf(m.prospect.from!);
+    const next =
+      from.year > dateOf(g.day.clock.day).year ? " of next year" : "";
+    return `Waits for ${from.season}${next}. ${how}`;
+  }
+  return how;
 }
 
-/** Flip one entry open or shut. Returns a new set. */
-export function toggleExpanded(open: Set<string>, id: string): Set<string> {
-  const next = new Set(open);
-  if (!next.delete(id)) next.add(id);
-  return next;
+const slotName = (slot: BundleItem): string => {
+  const name =
+    slot.name ??
+    itemById(slot.id)?.name ??
+    CATEGORY_NAMES[slot.id as ArtisanCategory] ??
+    slot.id;
+  return slot.minQuality === "normal"
+    ? name
+    : `${name} (${slot.minQuality} or better)`;
+};
+
+/** A bundle's goods as slots, in the hall's order. */
+function bundleNeeds(g: GameState, b: BundleDef): CardNeed[] {
+  const missing = new Map(missingGoods(g, b).map((m) => [m.slot.id, m]));
+  return b.items.map((slot): CardNeed => {
+    const m = missing.get(slot.id);
+    const name = slotName(slot);
+    return {
+      item: slotItem(slot),
+      need: slot.count,
+      have: m
+        ? Math.min(slot.count, g.hall.have(b.id, slot.id) + m.held)
+        : slot.count,
+      words: m ? `${name}\n${missingWords(g, m)}` : `${name}\nHanded in.`,
+      ...(m ? {} : { given: true }),
+      ...(slot.minQuality === "normal" ? {} : { quality: slot.minQuality }),
+    };
+  });
 }
 
-/** A journal line, with its row id when it is a title that opens and shuts (tap target). */
-export interface JournalLine {
-  text: string;
-  row?: string;
-  /** The goal id when this line is a Show on screen button (tap target). */
-  pin?: string;
-  /** The quest id when this line is a Cancel button (tap target). */
-  cancel?: string;
-  /** Confirm-step buttons: the quest id they answer for. */
-  yes?: string;
-  no?: string;
+function bundleProgress(
+  g: GameState,
+  b: BundleDef,
+): NonNullable<JournalCard["progress"]> {
+  const have = g.hall.handedIn(b.id).length;
+  return {
+    have,
+    need: b.required,
+    words:
+      b.required < b.items.length
+        ? `Any ${b.required} of these ${b.items.length} finish it.`
+        : "All of these are needed.",
+  };
 }
 
-/** Give a request up from the journal. Costs nothing (note 50). True if it was open. */
-export function cancelQuest(g: GameState, id: string): boolean {
-  return g.quests.cancel(id);
-}
+// ---- rewards -----------------------------------------------------------------
 
-const title = (text: string, id: string, open: boolean, selected?: string) => ({
-  text: `${id === selected ? ">" : " "} ${open ? "[-]" : "[+]"} ${text}`,
-  row: id,
+const things = (n: number, id: string): CardReward => ({
+  picture: `item:${id}`,
+  ...(n > 1 ? { count: n } : {}),
+  words: itemById(id)?.name ?? id,
 });
 
-/** Quest entries as lines: a marker and title, then details if expanded. */
-export function questView(
-  entries: QuestEntry[],
-  open: Set<string>,
-  selected?: string,
-): JournalLine[] {
-  const out: JournalLine[] = [];
-  for (const e of entries) {
-    const isOpen = open.has(e.id);
-    out.push(title(e.title, e.id, isOpen, selected));
-    if (isOpen) {
-      for (const d of e.details) out.push({ text: `       ${d}` });
-      out.push({ text: "       [ Cancel request ]", cancel: e.id });
-    }
-  }
-  return out;
-}
+const coins = (n: number): CardReward => ({
+  picture: "coin:",
+  count: n,
+  words: `${n}g`,
+});
 
-/** The Quests section: the wedding, if one is near or was, then the requests. One waiting on its Cancel asks yes or no. */
-export function questLines(
-  g: GameState,
-  open: Set<string> = new Set(),
-  selected?: string,
-  confirming?: string,
-): JournalLine[] {
-  const entries = questEntries(g);
-  const wedding = weddingMark(g);
-  const head: JournalLine[] = wedding ? [{ text: wedding }] : [];
-  if (entries.length === 0)
-    return [
-      ...head,
-      { text: "No open requests." },
-      { text: "Take one from the request board and it will be listed here." },
-    ];
+export function bundleRewards(r: BundleReward): CardReward[] {
+  const keepsake = keepsakeById(r.keepsake);
   return [
-    ...head,
-    ...questView(entries, open, selected).flatMap((l): JournalLine[] =>
-      l.cancel && l.cancel === confirming
-        ? [
-            { text: "       Cancel this request?" },
-            { text: "       [ Yes, cancel it ]", yes: l.cancel },
-            { text: "       [ No, keep it ]", no: l.cancel },
-          ]
-        : [l],
-    ),
+    ...(r.money ? [coins(r.money)] : []),
+    ...(r.item ? [things(r.item.count, r.item.id)] : []),
+    ...(r.recipe
+      ? [
+          {
+            ...things(1, r.recipe),
+            words: `The ${itemById(r.recipe)?.name ?? r.recipe} recipe`,
+          },
+        ]
+      : []),
+    ...(r.hats
+      ? [
+          {
+            picture: `hat:${r.hats.from[0]}` as const,
+            count: r.hats.choose,
+            words: `${r.hats.choose} hats of your choice from ${r.hats.from.length}`,
+          },
+        ]
+      : []),
+    ...(keepsake
+      ? [
+          {
+            picture: `item:${keepsake.id}` as const,
+            words: `${keepsake.name}, a keepsake`,
+          },
+        ]
+      : []),
   ];
 }
 
-const goodName = (id: string): string =>
-  itemById(id)?.name ?? CATEGORY_NAMES[id as ArtisanCategory] ?? id;
+function letterGift(a: Attachment | undefined): CardReward[] {
+  if (!a) return [];
+  return [
+    ...(a.gold ? [coins(a.gold)] : []),
+    ...(a.items ?? []).map((i) => things(i.count, i.id)),
+    ...(a.furniture ? [things(1, a.furniture)] : []),
+    ...(a.recipe
+      ? [
+          {
+            ...things(1, a.recipe),
+            words: `The ${itemById(a.recipe)?.name ?? a.recipe} recipe`,
+          },
+        ]
+      : []),
+    ...(a.hat
+      ? [
+          {
+            picture: `hat:${a.hat}` as const,
+            words: hatById(a.hat)?.name ?? "A hat",
+          },
+        ]
+      : []),
+  ];
+}
 
-/** Most hall goals listed as rows; the rest are named in one line. */
+// ---- goals -------------------------------------------------------------------
+
+/** Most hall goals listed as rows; the rest are behind one row that leads to Projects. */
 const HALL_ROWS = 8;
+/** The id of that row. */
+export const MORE_ROW = "more";
 
-/** What the Goals section lists as rows: the open goals, and the hall's most pressing bundles. */
+/** What the Goals section lists: the open goals, and the hall's most pressing bundles. */
 export function goalRows(
   goals: readonly GoalView[],
   pinned?: string,
@@ -160,133 +308,219 @@ export function goalRows(
   );
 }
 
-/**
- * The Goals section: each open goal, the one on screen marked, with where and how under
- * it when open, then the goals met these last days.
- */
-export function goalView(
+function goalCard(g: GameState, o: GoalView): JournalCard {
+  const base = {
+    id: o.id,
+    ...placeOf(o.where, o.spot),
+    ...(o.warning ? { warning: o.warning } : {}),
+    ...(o.id === g.goals.pinned ? { kept: true as const } : {}),
+    act: "keep" as const,
+  };
+  const b = o.bundle && g.hall.bundles.find((x) => x.id === o.bundle);
+  if (b) {
+    const missing = bundleNeeds(g, b).filter((n) => !n.given);
+    // The one to go after first, whose picture is on the farm's goal line too; what is carried leads.
+    const first = b.items.find((i) => i.id === o.item);
+    const lead = first && slotItem(first);
+    const rank = (n: CardNeed): number =>
+      n.have >= n.need ? 0 : n.item === lead ? 1 : 2;
+    missing.sort((x, y) => rank(x) - rank(y));
+    return {
+      ...base,
+      title: o.name ?? o.title,
+      picture: `item:${lead ?? missing[0]?.item ?? slotItem(b.items[0]!)}`,
+      ...fitWords([o.todo ?? o.line, ...o.how]),
+      needs: missing,
+      rewards: bundleRewards(b.reward),
+      progress: bundleProgress(g, b),
+    };
+  }
+  const d = goalById(o.id);
+  const count = d && goalCount(g, d);
+  return {
+    ...base,
+    title: o.title,
+    picture: d?.picture ?? "mark:visit",
+    ...fitWords(o.how),
+    needs: d ? dataNeeds(g, d) : [],
+    rewards: [],
+    ...(count
+      ? { progress: { ...count, words: `${count.have} of ${count.need}` } }
+      : {}),
+  };
+}
+
+/** The Goals section: the open goals, a way to the hall's other bundles, and the goals just met. */
+export function goalCards(
   g: GameState,
   goals: readonly GoalView[],
-  open: Set<string>,
-  shown?: string,
-  selected?: string,
-): JournalLine[] {
-  const out: JournalLine[] = [];
+  c?: GuideControls,
+): JournalCard[] {
   const rows = goalRows(goals, g.goals.pinned);
-  for (const o of rows) {
-    const isOpen = open.has(o.id);
-    const mark = o.id === shown ? "   (on screen)" : "";
-    out.push(title(`${o.title}${mark}`, o.id, isOpen, selected));
-    if (!isOpen) continue;
-    const area = o.spot ?? VALLEY_AREAS.find((a) => a.id === o.where)?.name;
-    if (o.warning) out.push({ text: `       ${o.warning}` });
-    if (area) out.push({ text: `       Where: ${area}` });
-    for (const h of o.how) out.push({ text: `       ${h}` });
-    out.push({
-      text:
-        o.id === g.goals.pinned
-          ? "       [ Stop keeping on screen ]"
-          : "       [ Keep on screen ]",
-      pin: o.id,
-    });
-  }
   const more = goals.length - rows.length;
-  if (more > 0)
-    out.push({
-      text: `    And ${more} more ${more === 1 ? "bundle" : "bundles"} in the hall: see Projects.`,
-    });
-  if (out.length === 0)
-    out.push({ text: "Nothing is asked of you. The valley is yours." });
-  const met = recentGoals(g);
-  if (met.length)
-    out.push(
-      { text: "Done these last days:" },
-      ...met.map((t) => ({ text: `    [x] ${t}` })),
-    );
-  return out;
-}
-
-/** The hall bundles that start open in Projects: the first one still missing something. */
-export function defaultProjects(g: GameState): Set<string> {
-  const first = g.hall.openBundles.find((b) => !g.hall.complete(b.id));
-  return new Set(first ? [first.id] : []);
-}
-
-/**
- * The village hall: each open room's bundles. An open bundle lists the goods it still
- * needs, and an open good says where it comes from (`goods.ts`).
- */
-export function projectView(
-  g: GameState,
-  open: Set<string>,
-  selected?: string,
-): JournalLine[] {
-  const { hall } = g;
-  // Which house it is and where: a player looked for it half a morning (note 148, player n14).
-  const out: JournalLine[] = [
-    { text: `${HALL_SPOT}.` },
-    { text: `    ${HALL_WAY}` },
+  return [
+    ...rows.map((o) => goalCard(g, o)),
+    ...(more > 0
+      ? [
+          {
+            id: MORE_ROW,
+            title: `${more} more in the hall`,
+            picture: "building:hall" as const,
+            words: "The hall's other bundles are under Projects.",
+            needs: [],
+            rewards: [],
+            ...placeOf("hearthwell", HALL_SPOT),
+            act: "projects" as const,
+          },
+        ]
+      : []),
+    ...recentGoals(g).map((d): JournalCard => ({
+      id: d.id,
+      title: d.title,
+      picture: d.picture,
+      ...fitWords(d.how.map((l) => deviceWords(l, c))),
+      needs: [],
+      rewards: [],
+      ...placeOf(d.where),
+      done: true,
+    })),
   ];
-  for (const room of HALL_ROOMS) {
-    const status = hall.roomStatus(room.id);
-    if (status !== "ready" && status !== "done") continue;
-    out.push({ text: `${room.name}${status === "done" ? " (done)" : ""}` });
-    for (const b of hall.bundlesIn(room.id)) {
-      if (hall.complete(b.id)) {
-        out.push({ text: `      ${b.name}: done` });
-        continue;
-      }
-      const given = hall.handedIn(b.id);
-      const isOpen = open.has(b.id);
-      out.push(
-        title(
-          `${b.name}: ${given.length} of ${b.required}${isOpen && b.items.length > b.required ? `, any ${b.required} of these ${b.items.length}` : ""}`,
-          b.id,
-          isOpen,
-          selected,
-        ),
-      );
-      if (!isOpen) continue;
-      out.push({ text: `       Reward: ${rewardText(b)}` });
-      if (given.length)
-        out.push({
-          text: `       Handed in: ${given.map(goodName).join(", ")}`,
-        });
-      out.push({ text: "       Still needs:" });
-      for (const m of missingGoods(g, b)) {
-        const id = `${b.id}/${m.slot.id}`;
-        const count =
-          m.slot.count > 1
-            ? ` ${hall.have(b.id, m.slot.id)}/${m.slot.count}`
-            : "";
-        const line = title(
-          `${m.name}${count}${m.inPack ? "   (you carry it)" : ""}`,
-          id,
-          open.has(id),
-          selected,
-        );
-        out.push({ ...line, text: `     ${line.text}` });
-        if (open.has(id))
-          out.push({ text: `            ${whereFromSlot(m.slot)}` });
-      }
-    }
-  }
-  return out.length ? out : [{ text: "The hall has no project open yet." }];
 }
 
-/** Letters received, newest first, with whether a gift waits. */
-export function mailLines(g: GameState): string[] {
-  const kept = g.mail.kept();
-  if (kept.length === 0) return ["No letters yet."];
-  return kept.map((e) => {
+// ---- quests ------------------------------------------------------------------
+
+/** Give a request up from the journal. Costs nothing (note 50). True if it was open. */
+export function cancelQuest(g: GameState, id: string): boolean {
+  return g.quests.cancel(id);
+}
+
+function questCard(g: GameState, q: Quest): JournalCard {
+  const { item, count } = q.want;
+  const isReady = ready(g, q);
+  const have = isReady
+    ? count
+    : q.type === "gathering"
+      ? q.progress
+      : g.inventory.count(item);
+  const board = "the request board in Hearthwell";
+  const left = daysLeft(q, g.day.clock.day);
+  return {
+    id: q.id,
+    title: wantText(q),
+    picture: `item:${item}`,
+    words: isReady
+      ? `Ready: go to ${board} for your pay.`
+      : q.type === "gathering"
+        ? `Only what you gather after you took it counts. Then go to ${board} for your pay.`
+        : `Bring them to ${board}.`,
+    needs: [
+      {
+        item,
+        have: Math.min(have, count),
+        need: count,
+        words: itemById(item)?.name ?? item,
+      },
+    ],
+    rewards: [coins(q.reward.gold)],
+    progress: {
+      have: Math.min(have, count),
+      need: count,
+      words: q.type === "gathering" ? "Gathered" : "In your pack",
+    },
+    days: { left, total: Math.max(REQUEST_DAYS, left) },
+    ...placeOf("hearthwell"),
+    act: "cancel",
+  };
+}
+
+/** The Quests section: the wedding, if one is near or was, then the requests, newest last. */
+export function questCards(g: GameState): JournalCard[] {
+  const wedding = weddingMark(g);
+  const { spouse, married } = g.marriage;
+  const who = spouse ? (shownNameOf(spouse) ?? "your love") : "your love";
+  return [
+    ...(wedding
+      ? [
+          {
+            id: "wedding",
+            title: married ? `Married to ${who}` : `Wedding with ${who}`,
+            picture: (spouse ? `face:${spouse}` : "mark:petted") as CardPicture,
+            words: wedding,
+            needs: [],
+            rewards: [],
+          },
+        ]
+      : []),
+    ...g.quests.open().map((q) => questCard(g, q)),
+  ];
+}
+
+// ---- projects ----------------------------------------------------------------
+
+/** A bundle's picture in the hall's list: its prize, or its first good. */
+function bundlePicture(b: BundleDef): CardPicture {
+  if (b.reward.item) return `item:${b.reward.item.id}`;
+  return b.reward.money ? "coin:" : `item:${slotItem(b.items[0]!)}`;
+}
+
+/** The village hall: the bundles of each open room, with all their goods. */
+export function projectCards(g: GameState): JournalCard[] {
+  const { hall } = g;
+  return HALL_ROOMS.flatMap((room) => {
+    const status = hall.roomStatus(room.id);
+    if (status !== "ready" && status !== "done") return [];
+    return hall.bundlesIn(room.id).map((b): JournalCard => ({
+      id: b.id,
+      title: bundleWord(b),
+      picture: bundlePicture(b),
+      // Which house it is and where: a player looked for it half a morning (note 148, player n14).
+      ...fitWords([b.hint, HALL_WAY]),
+      needs: bundleNeeds(g, b),
+      rewards: bundleRewards(b.reward),
+      progress: bundleProgress(g, b),
+      ...placeOf("hearthwell", `${room.name}: ${HALL_SPOT}`),
+      ...(hall.complete(b.id) ? { done: true } : {}),
+    }));
+  });
+}
+
+// ---- mail --------------------------------------------------------------------
+
+/** Letters received, newest first: the words of the read ones, and what came with them. */
+export function mailCards(g: GameState): JournalCard[] {
+  return g.mail.kept().map((e) => {
     const l = letterOf(e);
     const { season, dayOfSeason } = dateOf(e.received ?? e.due);
-    const mark =
-      e.state === "waiting"
-        ? "unread"
-        : e.state === "opened"
-          ? "gift waiting"
-          : "read";
-    return `${l?.title ?? e.id}   ${l?.sender ?? ""}   ${season} ${dayOfSeason}   (${mark})`;
+    const unread = e.state === "waiting";
+    const from = VILLAGERS.find((v) => v.name === l?.sender);
+    const at = `${l?.sender ?? "Somebody"}, ${season} ${dayOfSeason}`;
+    return {
+      id: e.id,
+      title: l?.title ?? e.id,
+      picture: from
+        ? (`face:${from.id}` as const)
+        : unread
+          ? "mark:letter"
+          : "mark:letter-open",
+      words: unread
+        ? `From ${at}. It waits in the mailbox by your house.`
+        : (l?.body ?? ""),
+      needs: [],
+      rewards: unread ? [] : letterGift(l?.attachment),
+      ...(e.state === "opened"
+        ? { warning: "The gift still waits in the mailbox." }
+        : {}),
+      letter: { unread, body: !unread },
+      ...(unread ? placeOf("farm") : { more: `From ${at}` }),
+    };
   });
+}
+
+/** The card a section opens on: the first one still to do, or of the requests the newest. */
+export function firstCard(
+  section: JournalSection,
+  cards: readonly JournalCard[],
+): string | undefined {
+  if (section === "quests") return cards.at(-1)?.id;
+  return (cards.find((c) => !c.done) ?? cards[0])?.id;
 }

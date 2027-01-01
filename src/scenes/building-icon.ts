@@ -20,11 +20,12 @@ const SIDE = 64;
 export function buildingIcon(
   scene: Phaser.Scene,
   parts: readonly IconPart[],
+  side = SIDE,
 ): string | undefined {
   const { textures } = scene;
   const first = parts[0];
   if (!first || !textures.exists(first.key)) return undefined;
-  const made = `icon-building-${parts.map((p) => `${p.key}@${p.x},${p.y}`).join("+")}`;
+  const made = `icon-building-${side}-${parts.map((p) => `${p.key}@${p.x},${p.y}`).join("+")}`;
   if (textures.exists(made)) return made;
   const layers = parts
     .filter((p) => textures.exists(p.key))
@@ -60,7 +61,7 @@ export function buildingIcon(
         y1 = Math.max(y1, y + 1);
       }
   if (x1 <= x0) return undefined;
-  const scale = Math.min(1, SIDE / Math.max(x1 - x0, y1 - y0));
+  const scale = Math.min(1, side / Math.max(x1 - x0, y1 - y0));
   const out = textures.createCanvas(
     made,
     Math.max(1, Math.round((x1 - x0) * scale)),

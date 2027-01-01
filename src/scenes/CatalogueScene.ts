@@ -4,19 +4,29 @@ import {
   catalogueStock,
   takeCatalogueCopy,
   STYLE_NAMES,
+  type FurnitureDef,
   type FurnitureStyle,
 } from "../core/furniture";
-import { frame, Menu, type Row, hintLine } from "./panel";
+import { frame, hintLine, LIST_BOTTOM } from "./panel";
 import { STATE_KEY } from "./state";
+import { CellGrid, detailPanel, DETAIL_W, DETAIL_X } from "./item-grid";
+import { itemIcon } from "./ui-items";
+
+const TOP = 84;
+const COLS = 8;
+/** Standing pieces first, then what hangs on the wall, then rugs. */
+const group = (f: FurnitureDef) => (f.rug ? 2 : f.wall ? 1 : 0);
 
 /**
- * The placed Furniture Catalogue (note 10): every piece, free, as many copies
- * as the backpack has room for. Opened with Action on the catalogue in the house.
+ * The placed Furniture Catalogue (notes 10 and 167): every piece as a picture, free, as many
+ * copies as the backpack has room for. Opened with Action on the catalogue in the house.
  */
 export class CatalogueScene extends Phaser.Scene {
   private state!: GameState;
   private style: FurnitureStyle = "brimmer";
-  private menu!: Menu;
+  private pieces: FurnitureDef[] = [];
+  private grid!: CellGrid;
+  private detail: { destroy(): void }[] = [];
   private message!: Phaser.GameObjects.Text;
 
   constructor() {
@@ -35,30 +45,52 @@ export class CatalogueScene extends Phaser.Scene {
       () => this.close(),
     );
     this.message = message;
-    hintLine(this, "Arrows: move   Enter: take a copy   Esc: close");
-    this.menu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 912,
-      title: "Take a copy, free",
-      buttonsOnly: true,
+    this.detail = [];
+    this.pieces = catalogueStock(this.style).sort(
+      (a, b) => group(a) - group(b),
+    );
+    this.grid = new CellGrid(this, {
+      y: TOP,
+      cols: COLS,
+      bottom: LIST_BOTTOM,
+      cells: () => this.pieces.map((f) => ({ item: f.id })),
+      onShow: () => this.drawDetail(),
     });
-    this.menu.setFocus(true);
+    hintLine(this, "Arrows: move   Enter: take a copy   Esc: close");
     const kb = this.input.keyboard;
-    kb?.on("keydown-UP", () => this.menu.move(-1));
-    kb?.on("keydown-DOWN", () => this.menu.move(1));
-    kb?.on("keydown-ENTER", () => this.menu.press(0));
-    kb?.on("keydown-ESC", () => this.close());
-    const rows: Row[] = catalogueStock(this.style).map((f) => ({
-      label: f.name,
-      detail: `0g${f.rug ? "  (rug)" : ""}`,
-      buttons: [{ text: "Take", run: () => this.take(f.id) }],
-    }));
-    this.menu.setRows(rows);
+    kb?.on("keydown-LEFT", () => this.grid.move(-1, 0));
+    kb?.on("keydown-RIGHT", () => this.grid.move(1, 0));
+    kb?.on("keydown-UP", () => this.grid.move(0, -1));
+    kb?.on("keydown-DOWN", () => this.grid.move(0, 1));
+    kb?.on("keydown-ENTER", () => this.takeShown());
+    this.grid.draw();
   }
 
-  private take(id: string): void {
-    const r = takeCatalogueCopy(this.state, id, this.style);
+  private drawDetail(): void {
+    for (const o of this.detail) o.destroy();
+    this.detail = [];
+    const f = this.pieces[this.grid.shown];
+    if (!f) return;
+    this.detail = detailPanel(this, TOP, LIST_BOTTOM, {
+      item: f.id,
+      title: f.name,
+      about:
+        f.description ??
+        (f.rug
+          ? "A rug. You can walk on it."
+          : f.wall
+            ? "Hangs on a wall."
+            : "Stands on the floor."),
+      button: { text: "Take", enabled: true, run: () => this.takeShown() },
+    });
+    const big = itemIcon(this, DETAIL_X + DETAIL_W / 2, TOP + 222, f.id, 160);
+    if (big) this.detail.push(big);
+  }
+
+  private takeShown(): void {
+    const f = this.pieces[this.grid.shown];
+    if (!f) return;
+    const r = takeCatalogueCopy(this.state, f.id, this.style);
     this.message.setText(
       r.ok
         ? "Taken. Hold it in the house and press Use to place it."

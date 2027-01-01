@@ -3,9 +3,18 @@ import { daysLeft, ready, wantText, type Quest } from "../core/quests";
 import type { Intent } from "../core/protocol";
 import type { GameState } from "../core/save";
 import { afterLastSeat } from "../core/yeartwo";
-import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
+import { mark, progressBar, tipOn } from "./marks";
+import { coinNumber, daysNumber } from "./row-bits";
+import { itemCell } from "./ui-items";
 import { STATE_KEY } from "./state";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+
+const ROW_H = 64;
+
+/** What the player does for a request; the pictures say the rest. */
+const verb = (q: Quest): string =>
+  q.type === "gathering" ? "Gather" : "Hand in";
 
 /**
  * The request board at the general store (note 50), and the list of open
@@ -42,12 +51,11 @@ export class RequestsScene extends Phaser.Scene {
         : "Arrows: move   Enter: accept or hand in   Esc: close",
     );
     this.menu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 900,
-      title: this.listOnly ? "Your requests" : "Posted today",
-      rowH: TOUCH_ROW_H + 6,
-      visible: 6,
+      x: 44,
+      y: 82,
+      w: 872,
+      title: "",
+      rowH: ROW_H,
       buttonsOnly: true,
     });
     const kb = this.input.keyboard;
@@ -87,8 +95,8 @@ export class RequestsScene extends Phaser.Scene {
     if (!this.listOnly)
       for (const q of g.quests.posted(day, afterLastSeat(g)))
         rows.push({
-          label: wantText(q),
-          detail: `${q.reward.gold}g. ${daysLeft(q, day)} day${daysLeft(q, day) === 1 ? "" : "s"} left.`,
+          label: verb(q),
+          draw: (x, y, _w, h, on) => this.drawQuest(q, x, y + h / 2, false, on),
           buttons: [
             {
               text: "Accept",
@@ -100,7 +108,7 @@ export class RequestsScene extends Phaser.Scene {
             },
           ],
         });
-    for (const q of g.quests.open()) rows.push(this.openRow(q, day));
+    for (const q of g.quests.open()) rows.push(this.openRow(q));
     if (rows.length === 0)
       rows.push({
         label: this.listOnly
@@ -112,14 +120,10 @@ export class RequestsScene extends Phaser.Scene {
     this.menu.setRows(rows);
   }
 
-  private openRow(q: Quest, day: number): Row {
-    const g = this.state;
-    const counter =
-      q.type === "gathering" ? ` (${q.progress} of ${q.want.count})` : "";
-    const left = daysLeft(q, day);
+  private openRow(q: Quest): Row {
     const row: Row = {
-      label: `${wantText(q)}${counter}`,
-      detail: `${q.reward.gold}g. ${left} day${left === 1 ? "" : "s"} left.${ready(g, q) ? " Ready." : ""}`,
+      label: verb(q),
+      draw: (x, y, _w, h, on) => this.drawQuest(q, x, y + h / 2, true, on),
       buttons: [],
     };
     if (!this.listOnly)
@@ -140,6 +144,51 @@ export class RequestsScene extends Phaser.Scene {
         ),
     });
     return row;
+  }
+
+  /** A request as pictures: the thing and how many, the pay, the days, and how far it has come. */
+  private drawQuest(
+    q: Quest,
+    x: number,
+    mid: number,
+    taken: boolean,
+    on: boolean,
+  ): { destroy(): void }[] {
+    const g = this.state;
+    const left = daysLeft(q, g.day.clock.day);
+    const words = wantText(q);
+    const cell = itemCell(
+      this,
+      x + 120,
+      mid - 24,
+      { item: q.want.item, count: q.want.count },
+      3,
+    );
+    cell.hit.removeInteractive();
+    const tip = tipOn(cell.hit, words);
+    const out: { destroy(): void }[] = [
+      cell,
+      ...coinNumber(this, x + 200, mid, q.reward.gold),
+      ...daysNumber(this, x + 300, mid, left).objects,
+    ];
+    if (taken) {
+      const have =
+        q.type === "gathering" ? q.progress : g.inventory.count(q.want.item);
+      const bar = progressBar(
+        this,
+        x + 400,
+        mid - 12,
+        170,
+        Math.min(have, q.want.count),
+        q.want.count,
+        { label: true, h: 24 },
+      );
+      out.push(...bar.objects);
+      if (ready(g, q))
+        out.push(...mark(this, x + 660, mid - 16, "tick", "Ready").objects);
+    }
+    if (on) tip.focus(true);
+    return out;
   }
 
   private close(): void {

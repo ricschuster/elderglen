@@ -27,7 +27,6 @@ const SCREENS = [
   ["catalogue"],
   ["collections"],
   ["cooking"],
-  ["coop-bench"],
   ["crafting"],
   ["debug", { group: "items" }],
   ["debug", { group: "tools" }],
@@ -76,8 +75,6 @@ const SCREENS = [
   ["tailor", { mode: "dye" }],
   ["trainer"],
   ["walllist"],
-  ["barn-bench"],
-  ["greencoat"],
   ["cave-choice"],
   // A third value is the state that the screen needs.
   ["cake", undefined, { stage: "cake-day-eve", days: 1 }],
@@ -122,9 +119,17 @@ const measure = (key) => {
       b: b.bottom - trim,
     };
   };
+  // The words of a held or pointed-at piece float over the screen on purpose: they only have to stay in the window.
+  const tips = seen
+    .filter((o) => o.type === "NineSlice" && o.texture?.key === "ui-tooltip")
+    .map((o) => box(o, "tip", "tip"));
+  const within = (g, t) =>
+    g.x >= t.l && g.right <= t.r && g.y >= t.t && g.bottom <= t.b;
   const all = [];
   for (const o of seen) {
     const tex = o.texture?.key ?? "";
+    if (o.type === "Text" && tips.some((t) => within(o.getBounds(), t)))
+      continue;
     if (o.type === "Text" && o.text.trim())
       // The box of a text is taller than its letters.
       all.push(box(o, "text", o.text.replace(/\s+/g, " ").slice(0, 44), 4));
@@ -140,6 +145,9 @@ const measure = (key) => {
     if (own) b.name = `button ${own.name}`;
   }
   const out = [];
+  for (const t of tips)
+    if (!inside(t, { l: 0, r: 960, t: 0, b: 540 }))
+      out.push("a tip leaves the window");
   // Text keeps 36 units from the sides. A menu page's own rim (20 units) starts at 32, under the tabs, and at 500.
   const rim = { l: 36, r: 924, t: hosted ? 50 : 34, b: hosted ? 500 : 504 };
   for (const a of all)
@@ -154,8 +162,9 @@ const measure = (key) => {
       const x = Math.min(a.r, b.r) - Math.max(a.l, b.l);
       const y = Math.min(a.b, b.b) - Math.max(a.t, b.t);
       if (x <= 2 || y <= 2) continue;
-      // A label in its button or row, and a button in its row.
-      if (a.what !== b.what && (inside(a, b) || inside(b, a))) continue;
+      // A label in its button or row, a button in its row, and a progress bar (an inset too) in its row.
+      const nests = a.what !== b.what || a.what === "row";
+      if (nests && (inside(a, b) || inside(b, a))) continue;
       out.push(
         `${a.what} "${a.name}" and ${b.what} "${b.name}" overlap by ${Math.round(x)} x ${Math.round(y)}`,
       );

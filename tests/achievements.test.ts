@@ -5,11 +5,13 @@ import {
   buyHat,
   checkAchievements,
   hatsOnSale,
+  met,
+  progress,
 } from "../src/core/achievements";
 import { craft } from "../src/core/crafting";
 import { CROPS } from "../src/core/crops";
 import { hatById } from "../src/core/hats";
-import { reportLines } from "../src/core/report";
+import { newsCard, reportLines } from "../src/core/report";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
 
@@ -106,6 +108,15 @@ describe("achievements", () => {
     );
   });
 
+  it("names no hat for an achievement without one", () => {
+    const without = ACHIEVEMENTS.find((a) => !a.hat)!;
+    const r = { ...sleep(newGame(), [], () => 0.5) };
+    r.achievements = [without.name];
+    const line = `Achievement: ${without.name}.`;
+    expect(reportLines(r)).toContain(line);
+    expect(newsCard(line).short).toBe(`Earned: ${without.name}`);
+  });
+
   it("keeps what was earned and crafted through a save, and rechecks on load", () => {
     const g = newGame();
     g.cave.addEarnings(15000, 99);
@@ -119,5 +130,18 @@ describe("achievements", () => {
     expect(
       deserialize(JSON.stringify(raw))!.achievements.has("pocketful"),
     ).toBe(true);
+  });
+});
+
+describe("goal bars", () => {
+  it("is full exactly when the goal is met", () => {
+    const g = newGame();
+    for (const a of ACHIEVEMENTS) {
+      const { value, max } = progress(g, a);
+      expect(max, a.id).toBeGreaterThan(0);
+      expect(value >= max, a.id).toBe(met(g, a));
+    }
+    g.cave.earnings = 20000;
+    expect(progress(g, ACHIEVEMENTS[0]!)).toEqual({ value: 15000, max: 15000 });
   });
 });

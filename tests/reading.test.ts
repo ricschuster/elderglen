@@ -221,3 +221,18 @@ describe("the tip under a finger", () => {
     expect(placeTip(tile(20), tip, bounds).y).toBe(66);
   });
 });
+
+describe("a tip that keeps what is above in sight", () => {
+  const at = { x: 100, y: 232, w: 64, h: 64 };
+  const bounds = { x: 0, y: 0, w: 960, h: 540 };
+  it("stands under the thing, or beside it for a finger", () => {
+    const tip = { w: 200, h: 120 };
+    expect(placeTip(at, tip, bounds, false, true).y).toBe(302);
+    expect(placeTip(at, tip, bounds, true, true)).toEqual({ x: 228, y: 232 });
+  });
+  it("goes above when there is no room under", () => {
+    expect(
+      placeTip(at, { w: 200, h: 260 }, { ...bounds, h: 400 }, false, true).y,
+    ).toBeLessThan(at.y);
+  });
+});

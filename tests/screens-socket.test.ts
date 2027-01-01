@@ -343,35 +343,27 @@ describe("guest screens, group 3, over real sockets", () => {
       throw new Error("no bench");
     })();
     const bench = {
-      kind: "coop-bench",
+      kind: "animal-room",
       map: "coop",
       x: benchSvc.x,
       y: benchSvc.y,
     };
     await stand(ann, "coop", benchSvc.x, benchSvc.y + 1);
     await stand(bo, "coop", benchSvc.x + 1, benchSvc.y + 1);
-    expect(await ask(ann, { kind: "open", screen: bench })).toBeUndefined();
-    expect(await ask(bo, { kind: "open", screen: bench })).toBeUndefined();
-    const at = { building: "coop", animal: 1 };
-    expect(await ask(ann, { kind: "animal-pet", ...at })).toBeUndefined();
-    expect(await ask(bo, { kind: "animal-pet", ...at })).toBe(
-      "Already petted today.",
-    );
+    const stroke = { kind: "animal-stroke", id: 1, map: "coop" };
+    expect(await ask(ann, stroke)).toBeUndefined();
+    await until(() => copy.animals.animals[0]!.petted);
     g.animals.hay = 5;
     for (const w of [g, copy]) w.animals.hay = 5;
-    expect(
-      await ask(ann, { kind: "bench-feed", building: "coop" }),
-    ).toBeUndefined();
+    expect(await ask(ann, bench)).toBeUndefined();
     expect(g.animals.animals[0]!.fed).toBe(true);
     expect(g.animals.hay).toBe(4);
     await until(() => copy.animals.animals[0]!.fed);
     g.animals.animals[0]!.product = "normal";
     copy.animals.animals[0]!.product = "normal";
-    expect(await ask(bo, { kind: "animal-take", ...at })).toBeUndefined();
+    expect(await ask(bo, bench)).toBeUndefined();
     expect(g.players.get(bo.id).inventory.count("egg")).toBe(1);
     expect(g.players.get(ann.id).inventory.count("egg")).toBe(0);
-    await ask(ann, { kind: "close" });
-    await ask(bo, { kind: "close" });
 
     // A pond menu: one at a time, Empty puts the fish in the opener's pack.
     g.placed.add(FARM_STORE, {

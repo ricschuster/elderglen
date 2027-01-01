@@ -6,9 +6,10 @@
     "title": "Go to bed for the night",
     "how": [
       "The first bed is in your house. Walk onto it and say yes.",
-      "Sleep ends the day, saves the game and gives your energy back. Be in bed before 2:00."
+      "Be in bed before 2:00. Sleep ends the day, saves the game and gives your energy back."
     ],
     "where": "farm",
+    "picture": "building:house",
     "start": [["done", "water"], ["evening"]],
     "done": [["day", 2]]
   },
@@ -28,6 +29,11 @@
       }
     ],
     "where": "farm",
+    "picture": "item:parsnip-seed",
+    "needs": [
+      ["tool:hoe", 1],
+      ["parsnip-seed", 1]
+    ],
     "start": [],
     "done": [["planted"]]
   },
@@ -44,6 +50,8 @@
       "Fill the can at any water when it runs dry."
     ],
     "where": "farm",
+    "picture": "item:tool:can",
+    "needs": [["tool:can", 1]],
     "start": [["done", "plant"]],
     "done": [["watered"]]
   },
@@ -59,6 +67,7 @@
       }
     ],
     "where": "farm",
+    "picture": "item:parsnip",
     "start": [["ripe"]],
     "done": [["harvested"]]
   },
@@ -71,6 +80,7 @@
       "The road leaves your farm on the east side. Hearthwell is the village at the other end."
     ],
     "where": "hearthwell",
+    "picture": "mark:visit",
     "start": [["done", "water"]],
     "done": [["visited", "hearthwell"]]
   },
@@ -85,6 +95,7 @@
       "Its shelves show what each project wants."
     ],
     "where": "hearthwell",
+    "picture": "building:hall",
     "start": [["done", "village"]],
     "done": [["visited", "hall"], ["hall-begun"]]
   },
@@ -98,6 +109,7 @@
     ],
     "shop": "store",
     "where": "hearthwell",
+    "picture": "building:store",
     "start": [["done", "village"]],
     "done": [
       ["visited", "general-store"],
@@ -117,6 +129,7 @@
       "You are paid the next morning. Keep one of anything the hall still needs."
     ],
     "where": "farm",
+    "picture": "coin:",
     "start": [["done", "harvest"]],
     "done": [["shipped"]]
   },
@@ -132,10 +145,10 @@
       }
     ],
     "where": "hearthwell",
+    "picture": "mark:visit",
     "start": [["done", "village"]],
     "done": [["met", 5]]
   },
-
   {
     "id": "rod",
     "chain": "fishing",
@@ -146,6 +159,8 @@
     ],
     "shop": "delta-fisher",
     "where": "delta",
+    "picture": "item:reed-pole",
+    "needs": [["coin", 50]],
     "start": [["day", 9]],
     "done": [["rod"], ["fish", 1]]
   },
@@ -162,6 +177,7 @@
       "Press when a fish bites, then hold to lift the bar and let go to drop it. The river, the lakes and the sea all hold different fish."
     ],
     "where": "delta",
+    "picture": "mark:fish",
     "start": [["rod"]],
     "done": [["fish", 1]]
   },
@@ -174,21 +190,23 @@
       "Try another water, another hour, or a rainy day. The Guide keeps what you have caught."
     ],
     "where": "beach",
+    "picture": "mark:fish",
     "start": [["fish", 1]],
     "done": [["fish", 5]]
   },
-
   {
     "id": "mine",
     "chain": "mines",
     "weight": 625,
     "title": "Go up to the mines",
     "how": [
-      "Stone and metal come from the mines, and the hall and your tools both need them.",
       "The way in is in the north-east corner of the mountain, north of Hearthwell.",
-      "Take your pickaxe and something to eat."
+      "Take your pickaxe and something to eat.",
+      "Stone and metal come from the mines, and the hall and your tools both need them."
     ],
     "where": "mines",
+    "picture": "mark:mine",
+    "needs": [["tool:pickaxe", 1]],
     "start": [["day", 5]],
     "done": [
       ["visited", "mine"],
@@ -205,6 +223,7 @@
       "If she is out, help yourself from the weapon rack on the wall."
     ],
     "where": "mines",
+    "picture": "face:maren",
     "start": [["visited", "mine"]],
     "done": [["trainer"], ["weapon"]]
   },
@@ -218,6 +237,8 @@
       "The lift remembers every floor you have reached, so you can always come back to it."
     ],
     "where": "mines",
+    "picture": "mark:mine",
+    "needs": [["tool:pickaxe", 1]],
     "start": [["trainer"]],
     "done": [["floor", 5]]
   },
@@ -230,6 +251,8 @@
       "Some of the rocks on the upper floors of the mines have copper in them. It shows in the stone."
     ],
     "where": "mines",
+    "picture": "item:copper-ore",
+    "needs": [["tool:pickaxe", 1]],
     "start": [["floor", 1]],
     "done": [["held", "copper-ore"], ["copper-shown"]]
   },
@@ -244,6 +267,8 @@
     ],
     "shop": "forge",
     "where": "mountain",
+    "picture": "face:korvi",
+    "needs": [["copper-ore", 1]],
     "start": [["held", "copper-ore"]],
     "done": [["copper-shown"], ["furnace"]]
   },
@@ -257,6 +282,11 @@
       "Coal turns up in the mines too, and Korvi sells it for 50g."
     ],
     "where": "farm",
+    "picture": "item:copper-bar",
+    "needs": [
+      ["copper-ore", 5],
+      ["coal", 1]
+    ],
     "start": [["furnace"]],
     "done": [["held", "copper-bar"], ["tool-better"]]
   },
@@ -271,10 +301,14 @@
     ],
     "shop": "smithy",
     "where": "hearthwell",
+    "picture": "building:smithy",
+    "needs": [
+      ["coin", 2000],
+      ["copper-bar", 5]
+    ],
     "start": [["held", "copper-bar"]],
     "done": [["tool-better"]]
   },
-
   {
     "id": "chest",
     "chain": "crafting",
@@ -287,13 +321,14 @@
       },
       "Trees and branches on your farm give the wood. Keep things for the hall in it."
     ],
+    "picture": "item:chest",
+    "needs": [["wood", 50]],
     "start": [
       ["day", 3],
       ["held", "wood"]
     ],
     "done": [["crafted", "chest"], ["crafted", "stone-chest"], ["chest"]]
   },
-
   {
     "id": "coop",
     "chain": "animals",
@@ -305,6 +340,12 @@
     ],
     "shop": "sawmill",
     "where": "hearthwell",
+    "picture": "building:coop",
+    "needs": [
+      ["coin", 4000],
+      ["wood", 300],
+      ["stone", 100]
+    ],
     "start": [
       ["day", 14],
       ["money", 2000]
@@ -325,10 +366,11 @@
     ],
     "shop": "farmstead",
     "where": "forest",
+    "picture": "building:farmstead",
+    "needs": [["coin", 800]],
     "start": [["built"]],
     "done": [["animal"]]
   },
-
   {
     "id": "kitchen",
     "chain": "house",
@@ -339,13 +381,17 @@
     ],
     "shop": "sawmill",
     "where": "hearthwell",
+    "picture": "building:kitchen",
+    "needs": [
+      ["coin", 10000],
+      ["wood", 450]
+    ],
     "start": [
       ["day", 20],
       ["money", 4000]
     ],
     "done": [["house", 1]]
   },
-
   {
     "id": "gift",
     "chain": "friends",
@@ -360,6 +406,7 @@
       "One gift a day each, two a week."
     ],
     "where": "hearthwell",
+    "picture": "mark:petted",
     "start": [
       ["met", 5],
       ["done", "harvest"]
@@ -376,10 +423,10 @@
       "Friends send recipes, and the hall needs a few of them."
     ],
     "where": "hearthwell",
+    "picture": "mark:mood-good",
     "start": [["gifted"]],
     "done": [["hearts", 2]]
   },
-
   {
     "id": "hall-stories",
     "chain": "ending",
@@ -390,6 +437,7 @@
       "If nothing happens, come back between 9:00 and 20:00."
     ],
     "where": "hearthwell",
+    "picture": "building:hall",
     "start": [["room", "last-seat"]],
     "done": [["scene", "hall-scene-last-seat"]]
   },
@@ -402,6 +450,7 @@
       "There is work to see at the river. Walk into the village on the next sunny day that has no festival."
     ],
     "where": "hearthwell",
+    "picture": "mark:visit",
     "start": [["scene", "hall-scene-last-seat"]],
     "done": [["scene", "bridge-scene"]]
   },
@@ -412,6 +461,7 @@
     "title": "Be on your farm in the morning",
     "how": ["Someone means to call on you. Sleep, then step out of the house."],
     "where": "farm",
+    "picture": "building:house",
     "start": [["scene", "bridge-scene"]],
     "done": [["scene", "stage-3-visit"]]
   }

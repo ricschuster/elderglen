@@ -1,0 +1,338 @@
+// A guest on the picture screens (note 167), by finger: hats, rings, furnace, sewing machine, Cake Day
+// table and journal, checked in the host's own record of the guest.
+//   node scripts/playtest/visual-screens-two.mjs
+// Two real game pages in ONE browser, bridged as in `animals-two.mjs`. Exits 1 on a failed check.
+import { launch, sleepMs, waitHooks, GAME_URL } from "./lib.mjs";
+import { touchKit } from "./visual-lib.mjs";
+
+const VIEW = { width: 960, height: 540 };
+let bad = 0;
+const check = (ok, what) => {
+  console.log(ok ? "ok  " : "FAIL", what);
+  if (!ok) bad++;
+};
+
+const {
+  b,
+  p: host,
+  errs,
+} = await launch({ fresh: true, context: { viewport: VIEW } });
+const gerrs = [];
+try {
+  const ctx = await b.newContext({ viewport: VIEW, hasTouch: true });
+  const guest = await ctx.newPage();
+  guest.on("pageerror", (e) => gerrs.push(e.message));
+  await guest.addInitScript(() =>
+    localStorage.setItem(
+      "elderglen-settings",
+      JSON.stringify({ version: 1, profile: "touch", touchScheme: "tap" }),
+    ),
+  );
+  await guest.route(/\/src\/main\.ts/, async (route) => {
+    const res = await route.fetch();
+    const t = (await res.text()).replace(
+      /new Phaser\.Game\(|new [\w$]+\.Game\(/,
+      (m) => "window.__game = " + m,
+    );
+    await route.fulfill({ response: res, body: t });
+  });
+  await guest.goto(GAME_URL + "?new");
+  await guest.waitForFunction(
+    () => typeof window.farmDebug === "function",
+    null,
+    { timeout: 60000 },
+  );
+  await waitHooks(host);
+  const hostKit = await touchKit(host, check);
+  const kit = await touchKit(guest, check);
+  await hostKit.toFarm();
+  await kit.toFarm();
+  const FIND = `(name) => performance.getEntriesByType("resource").map((e) => e.name).find((n) => n.includes(name)) ?? "/src/" + name`;
+  for (const pg of [host, guest]) await pg.evaluate(`window.__mod = ${FIND}`);
+  await guest.exposeFunction("__toHost", (text) =>
+    host.evaluate((t) => window.__pipeIn(t), text),
+  );
+  await host.exposeFunction("__toGuest", (text) =>
+    guest.evaluate((t) => window.__wsIn(t), text),
+  );
+
+  // The host: Cake Day at one o'clock, with the furnace and the sewing machine open, hosting.
+  await host.evaluate(() => window.farmStage("cake-day-eve"));
+  await sleepMs(2500);
+  await host.evaluate(async () => {
+    const s = window.__game.scene.getScene("farm");
+    const g = s.state;
+    g.day.restore(g.day.clock.day + 1, g.day.energy.max, 13 * 60);
+    g.furnace.gifted = true;
+    g.flags = [...(g.flags ?? []), "tailoring-open"];
+    const events = { current: undefined };
+    window.__pipeIn = (t) => events.current.onMessage(1, t);
+    const pipe = {
+      async listen(_port, ev) {
+        events.current = ev;
+        return { port: 4242, address: "127.0.0.1" };
+      },
+      send: (_c, text) => void window.__toGuest(text),
+      close() {},
+      announce() {},
+      async stop() {},
+    };
+    const { startHostSession, setSession } = await import(
+      window.__mod("net/session.ts")
+    );
+    const session = await startHostSession(g, {
+      makePipe: () => pipe,
+      announceName: "look",
+      tickHz: 10,
+    });
+    setSession(session);
+  });
+  await sleepMs(1500);
+
+  const id = await guest.evaluate(async () => {
+    class Bridge {
+      static OPEN = 1;
+      readyState = 0;
+      constructor() {
+        window.__ws = this;
+        setTimeout(() => {
+          this.readyState = 1;
+          this.onopen?.({});
+        }, 0);
+      }
+      send(text) {
+        void window.__toHost(text);
+      }
+      close() {
+        this.readyState = 3;
+      }
+    }
+    window.WebSocket = Bridge;
+    window.__wsIn = (text) => window.__ws.onmessage?.({ data: text });
+    const { GuestClient } = await import(window.__mod("net/client.ts"));
+    const { GuestSession, setSession } = await import(
+      window.__mod("net/session.ts")
+    );
+    const client = await GuestClient.connect("ws://bridge", { name: "Ada" });
+    const session = new GuestSession(client);
+    const g = session.loadFarm();
+    window.__game.registry.set("state", g);
+    setSession(session);
+    window.__game.scene.start("farm", {
+      map: "farm",
+      entry: "start",
+      ...session.spawnTile(),
+    });
+    return client.id;
+  });
+  await sleepMs(3000);
+
+  /** The host's record of the guest, and the guest's own copy, read with the same function. */
+  const read = (page, fn) =>
+    page.evaluate(
+      ([fn, id]) =>
+        new Function("p", `return (${fn})(p)`)(
+          window.__game.registry.get("state").players.get(id),
+        ),
+      [fn.toString(), id],
+    );
+  const both = async (fn) => [await read(host, fn), await read(guest, fn)];
+  const agree = async (fn, test, what) => {
+    let h, g;
+    for (let i = 0; i < 20; i++) {
+      [h, g] = await both(fn);
+      if (test(h) && test(g)) return check(true, what);
+      await sleepMs(250);
+    }
+    check(false, `${what} (host ${h}, guest ${g})`);
+  };
+  /** Put things in the guest's record on the host and wait until the guest has them. */
+  const give = async (items, hats = []) => {
+    await host.evaluate(
+      ([id, items, hats]) => {
+        const p = window.__game.registry.get("state").players.get(id);
+        for (const [item, n] of items) p.inventory.add(item, n);
+        for (const h of hats) p.wardrobe.add(h);
+      },
+      [id, items, hats],
+    );
+    const has = () =>
+      guest.evaluate(
+        ([items, hats]) => {
+          const g = window.__game.registry.get("state");
+          return (
+            items.every(([item]) => g.inventory.count(item) > 0) &&
+            hats.every((h) => g.wardrobe.has(h))
+          );
+        },
+        [items, hats],
+      );
+    for (let i = 0; i < 40 && !(await has()); i++) await sleepMs(250);
+    if (!(await has())) check(false, `the guest was not sent ${items} ${hats}`);
+  };
+  /** Stand the guest on a tile of a map. */
+  const goto = async (map, x, y) => {
+    await kit.closeAll();
+    await guest.evaluate(
+      ([map, x, y]) => {
+        window.__game.scene
+          .getScene("farm")
+          .scene.restart({ map, entry: "start", x, y });
+      },
+      [map, x, y],
+    );
+    await sleepMs(2500);
+  };
+  /** Open a shared screen as the Action button does: the host is asked first. */
+  const shared = async (x, y, scene) => {
+    await guest.evaluate(
+      ([x, y]) =>
+        void window.__game.scene.getScene("farm").guestSharedScreen({ x, y }),
+      [x, y],
+    );
+    for (let i = 0; i < 25 && !(await kit.scene(scene)); i++)
+      await sleepMs(200);
+    await sleepMs(700);
+    if (!(await kit.scene(scene)))
+      throw new Error(
+        `${scene} did not open: ${await guest.evaluate(() => window.__game.scene.getScene("farm").message)}`,
+      );
+  };
+
+  const CASES = {
+    async hats() {
+      await give([], ["straw-boater", "clay-cap"]);
+      const hats = await read(host, (p) => p.wardrobe.list());
+      check(hats.length > 0, `hats: the guest has hats (${hats})`);
+      await kit.open("hats");
+      await kit.tap(kit.cell("hats", 1));
+      await kit.tap(kit.label("hats", "Wear"));
+      await agree(
+        (p) => p.wardrobe.worn ?? "",
+        (v) => v !== "",
+        "hats: the guest wears it, on both sides",
+      );
+    },
+
+    async equipment() {
+      await give([["small-glow-ring", 1]]);
+      await kit.open("equipment");
+      await kit.tap(
+        guest
+          .evaluate(() => {
+            const s = window.__game.scene.getScene("equipment").spots[3];
+            return s ? [s.x + 32, s.y + 32] : null;
+          })
+          .then((at) => kit.toPage("equipment", at)),
+      );
+      await sleepMs(1500);
+      await agree(
+        (p) => p.equipment.worn().filter(Boolean).length,
+        (v) => v === 1,
+        "equipment: the guest's ring is on, on both sides",
+      );
+    },
+
+    async furnace() {
+      await give([
+        ["copper-ore", 5],
+        ["coal", 1],
+      ]);
+      await goto("farm", 60, 14);
+      await shared(60, 13, "furnace");
+      await kit.tap(kit.label("furnace", "Smelt", false, 1));
+      await sleepMs(1000);
+      const job = () =>
+        window.__game.registry.get("state").furnace.job?.count ?? 0;
+      check(
+        (await host.evaluate(job)) === 1 && (await guest.evaluate(job)) === 1,
+        `furnace: the guest lights it (${await kit.message("furnace")})`,
+      );
+    },
+
+    async tailor() {
+      await give([
+        ["cloth", 1],
+        ["wool", 1],
+      ]);
+      await goto("hatter", 7, 35);
+      await shared(7, 34, "tailor");
+      await kit.tap(
+        guest
+          .evaluate(() => {
+            const s = window.__game.scene.getScene("tailor");
+            const i = s.state.inventory
+              .save()
+              .findIndex((x) => x?.id === "wool");
+            const at = s.grid.at(i);
+            return [at.x + 24, at.y + 24];
+          })
+          .then((at) => kit.toPage("tailor", at)),
+      );
+      await kit.tap(kit.label("tailor", "Sew"));
+      await agree(
+        (p) => p.wardrobe.listPieces("shirt").join(),
+        (v) => v.includes("plain-shirt"),
+        "tailor: the guest's shirt, on both sides",
+      );
+    },
+
+    async cake() {
+      await give([["fried-egg", 1]]);
+      // The festival begins once everyone is on its ground.
+      await hostKit.closeAll();
+      await host.evaluate(() => {
+        window.__game.scene
+          .getScene("farm")
+          .scene.restart({ map: "hearthwell", entry: "start", x: 21, y: 64 });
+      });
+      await goto("hearthwell", 22, 63);
+      await kit.open("cake");
+      await kit.tap(kit.label("cake", "Put on table"));
+      await sleepMs(1000);
+      const said = (await kit.scene("cake"))
+        ? await kit.message("cake")
+        : "closed";
+      await agree(
+        (p) => p.inventory.count("fried-egg"),
+        (v) => v === 0,
+        `cake: the guest's dish is on the table (${said})`,
+      );
+    },
+
+    async journal() {
+      await kit.open("journal");
+      const before = await kit.texts("journal");
+      await kit.tap(kit.label("journal", "Projects"));
+      check(
+        (await kit.texts("journal")) !== before,
+        "journal: the guest opens it and changes the tab",
+      );
+      await kit.tap(kit.label("journal", "Goals"));
+      await kit.tap(kit.label("journal", "    Keep on screen"));
+      await sleepMs(1500);
+      check(
+        await guest.evaluate(
+          () => !!window.__game.registry.get("state").goals.pinned,
+        ),
+        "journal: the guest's kept goal stays",
+      );
+    },
+  };
+
+  const only = process.env.ONLY?.split(",");
+  for (const [name, run] of Object.entries(CASES)) {
+    if (only && !only.includes(name)) continue;
+    console.log(`-- ${name}`);
+    try {
+      await run();
+    } catch (e) {
+      check(false, `${name}: ${e.message.split("\n")[0]}`);
+    }
+  }
+} finally {
+  await b.close();
+}
+for (const e of [...errs, ...gerrs]) check(false, `page: ${e}`);
+console.log(bad ? `${bad} failed` : "all ok");
+process.exit(bad ? 1 : 0);

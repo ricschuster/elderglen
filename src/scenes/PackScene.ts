@@ -1,6 +1,6 @@
 import { reasonText } from "../core/tools";
 import { isKeepsake } from "../core/keepsakes";
-import { dispatch } from "./guestlive";
+import { dispatch, followGuest } from "./guestlive";
 import Phaser from "phaser";
 import { isDrag } from "../core/dragscroll";
 import { dateText } from "../core/calendar";
@@ -12,9 +12,6 @@ import {
   moveStack,
   sortPack,
   splitStack,
-  takeOff,
-  wearFromPack,
-  wearInSlot,
 } from "../core/packmenu";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { itemTip } from "../core/itemtip";
@@ -22,6 +19,7 @@ import { MAX_SLOTS } from "../core/inventory";
 import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
+import { pointerLine } from "./marks";
 import { hallMark } from "./hall-mark";
 import { hallLine, hallWants, spareGoods } from "../core/hallwants";
 import { toolOfId } from "../core/toolitems";
@@ -85,7 +83,8 @@ export class PackScene extends Phaser.Scene {
   private flash: string | undefined;
   private splitBtn!: UiButton;
   private trashBtn!: UiButton;
-  private hint!: Phaser.GameObjects.Text;
+  private hint!: ReturnType<typeof hintLine>;
+  private pointerHelp = (): void => undefined;
   private homeBtn!: UiButton;
   private dragIcon!: Phaser.GameObjects.Image;
   /** A mouse press on a stack, not yet a drag until the pointer moves a few pixels. */
@@ -180,8 +179,22 @@ export class PackScene extends Phaser.Scene {
     this.input.on("pointermove", (p: Phaser.Input.Pointer) => this.move(p));
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => this.up(p));
     this.hint = hintLine(this, HINT);
+    this.pointerHelp = pointerLine(
+      this,
+      "Tap or drag to move. Tap a worn thing to take it off.",
+      () => this.free() > 0,
+    );
 
     this.lockedSlots();
+    // A guest's rings and boots go on at the host; the pack redraws when its answer arrives.
+    followGuest(
+      this,
+      () => this.refresh(),
+      (text) => {
+        this.flash = text;
+        this.refresh();
+      },
+    );
 
     const kb = this.input.keyboard;
     kb?.on("keydown-LEFT", () => this.moveCursor(-1, 0));
@@ -240,14 +253,7 @@ export class PackScene extends Phaser.Scene {
       this.refresh();
       return;
     }
-    const r = wearFromPack(
-      this.state.equipment,
-      this.state.inventory,
-      stack.id,
-    );
-    if (r === "none") this.flash = "That cannot be worn.";
-    else if (r === "full") this.flash = "The pack is full.";
-    else this.selected = undefined;
+    this.equip(stack.id);
     this.refresh();
   }
 
@@ -264,10 +270,14 @@ export class PackScene extends Phaser.Scene {
       this.flash = `${k === "shirt" ? "Shirts" : "Trousers"} are made at the sewing machine.`;
     } else if (this.selected !== undefined) {
       this.wearInto(this.selected, k);
-    } else if (!takeOff(this.state.equipment, this.state.inventory, k))
-      this.flash = this.worn.wornId(k)
-        ? "The pack is full."
-        : footWords("Tap a ring or boots in the pack, then this slot.");
+    } else if (!this.worn.wornId(k))
+      this.flash = footWords(
+        "Tap a ring or boots in the pack, then this slot.",
+      );
+    else {
+      const why = dispatch(this.state, { kind: "equip", slot: k });
+      if (why !== "sent" && why) this.flash = why;
+    }
     this.refresh();
   }
 
@@ -275,16 +285,23 @@ export class PackScene extends Phaser.Scene {
   private wearInto(from: number, k: WornKey): void {
     const stack = this.state.inventory.slot(from);
     if (!stack) return;
-    const r =
-      k === "boots" || typeof k === "number"
-        ? wearInSlot(this.state.equipment, this.state.inventory, stack.id, k)
-        : "none";
-    if (r === "none") this.flash = "That does not go there.";
-    else if (r === "full") this.flash = "The pack is full.";
-    else {
-      this.selected = undefined;
-      this.splitting = false;
+    if (k !== "boots" && typeof k !== "number") {
+      this.flash = "That does not go there.";
+    } else if (this.equip(stack.id, k)) this.splitting = false;
+  }
+
+  /** Put an item on, through the host in a shared game. True unless it was refused at once. */
+  private equip(id: string, slot?: number | "boots"): boolean {
+    const why = dispatch(this.state, { kind: "equip", id, slot });
+    if (why !== "sent" && why) {
+      this.flash =
+        why === "That cannot be worn." && slot !== undefined
+          ? "That does not go there."
+          : why;
+      return false;
     }
+    this.selected = undefined;
+    return true;
   }
 
   /** Leave the menu for a screen of its own over the farm. */
@@ -517,6 +534,7 @@ export class PackScene extends Phaser.Scene {
     // Room for a few stacks at one go: with the first one sent the button was gone (note 148, player n8).
     this.homeBtn.setVisible(free <= HOME_FREE);
     this.hint.setText(footWords(full ? HINT_FULL : HINT));
+    this.pointerHelp();
     this.cells.forEach((c, i) => {
       const stack = inv.slot(i);
       const picked = i === this.selected;
@@ -544,7 +562,7 @@ export class PackScene extends Phaser.Scene {
       [
         farm,
         look.name,
-        `Funds: ${this.state.money} gold`,
+        `${this.state.money}g`,
         dateText(this.state.day.clock.day),
       ].filter(Boolean),
     );

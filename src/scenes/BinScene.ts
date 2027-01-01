@@ -6,7 +6,9 @@ import { isOre } from "../core/ore";
 import { isToolId } from "../core/toolitems";
 import { sellMultiplier } from "../core/professions";
 import type { GameState } from "../core/save";
-import { footWords, frame, hintLine } from "./panel";
+import { tipOn } from "./marks";
+import { frame, hintLine } from "./panel";
+import { picture } from "./pixel-marks";
 import { pendingByPlayer, settlementSplitText } from "../core/settlementsplit";
 import {
   currentSession,
@@ -34,6 +36,8 @@ interface Entry {
   item: string;
   count: number;
   words: string;
+  /** The coin for one. */
+  unit: number;
   all: () => void;
   part: () => void;
 }
@@ -105,6 +109,10 @@ export class BinScene extends Phaser.Scene {
       () => this.back(),
     );
     this.money = money;
+    const coin = this.add
+      .image(money.x - 18, money.y + 12, picture(this, "mark-coin"))
+      .setScale(2);
+    tipOn(coin, "Your money");
     this.message = message;
     this.pays = this.add.text(48, 424, "", {
       ...TEXT.body,
@@ -291,7 +299,8 @@ export class BinScene extends Phaser.Scene {
       return {
         item: id,
         count,
-        words: `${this.name(id)}  x${count}  ${unit}g each`,
+        unit,
+        words: `${this.name(id)}  x${count}`,
         all: () => this.ship(id, count),
         part: () => this.ask({ id, have: count, n: 1 }),
       };
@@ -302,7 +311,8 @@ export class BinScene extends Phaser.Scene {
     return this.state.bin.each().map((line, index) => ({
       item: line.id,
       count: line.count,
-      words: `${this.name(line.id)}  x${line.count}  ${line.unit}g each`,
+      unit: line.unit,
+      words: `${this.name(line.id)}  x${line.count}`,
       all: () => this.take(index, line.count),
       part: () => this.take(index, 1),
     }));
@@ -310,21 +320,23 @@ export class BinScene extends Phaser.Scene {
 
   private draw(): void {
     const g = this.state;
-    this.money.setText(`Money ${g.money}g`);
-    const split = settlementSplitText(pendingByPlayer(g.bin.each()));
-    this.pays.setText(
-      `The bin pays ${g.bin.total()}g tonight.${split ? ` (${split})` : ""}`,
-    );
+    this.money.setText(`${g.money}g`);
     for (const o of this.drawn.splice(0)) o.destroy();
+    const split = settlementSplitText(pendingByPlayer(g.bin.each()));
+    this.pays.setText("Tonight");
+    this.price(48 + this.pays.width + 10, 434, g.bin.total(), "The bin pays");
+    if (split)
+      this.drawn.push(
+        this.add.text(260, 424, `(${split})`, {
+          ...TEXT.body,
+          color: INK.inkSoft,
+        }),
+      );
     this.entries = [this.packEntries(), this.binEntries()];
     this.drawGrid(0, this.oreOnly ? "No ore to ship." : "Nothing to ship.");
     this.drawGrid(1, "The bin is empty.");
     this.drawLast();
-    const at = this.entries[this.column][this.cursor[this.column]];
-    const wanted = at && hallLine(this.state, at.item);
-    this.detail.setText(
-      at ? [at.words, wanted].filter(Boolean).join("   ") : "",
-    );
+    this.drawPicked();
     this.drawn.push(
       button(
         this,
@@ -341,6 +353,40 @@ export class BinScene extends Phaser.Scene {
     );
     // An open prompt stays on top of what was just drawn.
     if (this.prompt) this.drawPrompt();
+  }
+
+  /** A sum of coin: the coin and the number, centred on `mid`, words on hover. */
+  private price(x: number, mid: number, gold: number, words: string): number {
+    const coin = this.add
+      .image(x + 11, mid, picture(this, "mark-coin"))
+      .setScale(2);
+    const number = this.add
+      .text(x + 28, mid - 1, `${gold}`, TEXT.body)
+      .setOrigin(0, 0.5);
+    tipOn(coin, `${words} ${gold}g`);
+    this.drawn.push(coin, number);
+    return x + 28 + number.width;
+  }
+
+  /** The line about the picked goods: its name and count, and what one sells for. */
+  private drawPicked(): void {
+    const at = this.entries[this.column][this.cursor[this.column]];
+    this.detail.setText(at ? at.words : "");
+    if (!at) return;
+    const end = this.price(
+      48 + this.detail.width + 16,
+      412,
+      at.unit,
+      "One sells for",
+    );
+    const wanted = hallLine(this.state, at.item);
+    if (wanted)
+      this.drawn.push(
+        this.add.text(end + 24, 402, wanted, {
+          ...TEXT.body,
+          color: INK.inkSoft,
+        }),
+      );
   }
 
   private drawGrid(side: 0 | 1, empty: string): void {
@@ -553,17 +599,10 @@ export class BinScene extends Phaser.Scene {
     key(496, 330, 92, "Ship", () => this.confirm());
     key(592, 330, 92, "Cancel", () => this.closePrompt());
     add(
-      this.add
-        .text(
-          480,
-          364,
-          footWords("Up and down: change   Enter: ship   Esc: cancel"),
-          {
-            ...TEXT.body,
-            color: INK.inkSoft,
-          },
-        )
-        .setOrigin(0.5),
+      hintLine(this, "Up and down: change   Enter: ship   Esc: cancel", {
+        y: 352,
+        centre: true,
+      }),
     );
   }
 }

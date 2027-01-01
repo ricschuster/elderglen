@@ -25,11 +25,12 @@ import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { fitIcon } from "./icon-fit";
 import { gradedIconKey } from "./art";
-import { footWords, frame } from "./panel";
+import { footWords, frame, hintLine } from "./panel";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import type { Intent } from "../core/protocol";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
+import { helpCard } from "./help-card";
 import { hallMark } from "./hall-mark";
 import { hallLine, hallWants } from "../core/hallwants";
 import {
@@ -77,6 +78,7 @@ export class ChestScene extends Phaser.Scene {
   private chest!: PlacedChest;
   private note!: Phaser.GameObjects.Text;
   private tooltip!: Tooltip;
+  private card: Phaser.GameObjects.GameObject[] = [];
   private cells: Record<Side, Cell[]> = { chest: [], pack: [] };
   private selected: { side: Side; slot: number } | undefined;
   private cursor: { side: Side; slot: number } = { side: "chest", slot: 0 };
@@ -224,15 +226,14 @@ export class ChestScene extends Phaser.Scene {
     this.layoutChest();
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => this.up(p));
 
-    // One line, short of the Close button at the right edge and above the panel border.
-    this.add.text(
-      LEFT,
-      474,
-      footWords(
-        "Tap a stack, then a slot (or drag).  Hold or right-click: send one (Shift: half).  Space: send all.  Tab: other grid.",
-      ),
-      { ...TEXT.body, color: INK.inkSoft },
-    );
+    // The keys as caps; how to drag, split and hold is on the help card.
+    hintLine(this, "Space: send all  Tab: other grid  H: help  Esc: close", {
+      x: LEFT,
+      y: 476,
+    });
+    this.card = [];
+    button(this, 692, 448, 104, 44, "Help", () => this.toggleHelp());
+    this.input.keyboard?.on("keydown-H", () => this.toggleHelp());
     const kb = this.input.keyboard;
     kb?.on("keydown-LEFT", () => this.step(-1, 0));
     kb?.on("keydown-RIGHT", () => this.step(1, 0));
@@ -336,6 +337,26 @@ export class ChestScene extends Phaser.Scene {
     run: () => void,
   ): UiButton {
     return button(this, x, y, 148, 44, label, run);
+  }
+
+  /** Open or close the card with the ways to move things. */
+  private toggleHelp(): void {
+    if (this.card.length > 0) {
+      for (const o of this.card.splice(0)) o.destroy();
+      return;
+    }
+    this.card = helpCard(
+      this,
+      [
+        "Tap a stack, then a slot. Or drag it there.",
+        "Hold a stack, or right-click it: send one.",
+        "With Shift: send half.",
+        "Space: send all. Tab: the other grid.",
+      ].map(footWords),
+      960,
+      540,
+      () => this.toggleHelp(),
+    );
   }
 
   private say(text: string): void {

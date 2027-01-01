@@ -37,8 +37,7 @@ import { LedgerScene } from "./scenes/LedgerScene";
 import { ProposalScene } from "./scenes/ProposalScene";
 import { WeddingScene } from "./scenes/WeddingScene";
 import { PlacementScene } from "./scenes/PlacementScene";
-import { BarnScene } from "./scenes/BarnScene";
-import { CoopScene } from "./scenes/CoopScene";
+import { AnimalCardScene } from "./scenes/AnimalCardScene";
 import { DebugScene } from "./scenes/DebugScene";
 import { SkillsScene } from "./scenes/SkillsScene";
 import { MenuScene } from "./scenes/MenuScene";
@@ -127,8 +126,7 @@ loadUiFont()
         ChildAskScene,
         PlacementScene,
         PondScene,
-        CoopScene,
-        BarnScene,
+        AnimalCardScene,
         CatalogueScene,
         LiftScene,
         SmithScene,

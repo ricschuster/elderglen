@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import {
-  animalRows,
   giftLogRows,
+  type GiftLogRow,
   birthdayText,
   CHILD_MAX_HEARTS,
   childRows,
@@ -19,20 +19,25 @@ import type { Taste } from "../core/friendship";
 import type { GameState } from "../core/save";
 import { currentSession, HostSession, sendWorldIntent } from "../net/session";
 import { buildRuleLabel, buildRuleOf, nextBuildRule } from "../core/buildrule";
+import type { Animal } from "../core/animals";
+import { hasHorse } from "../core/horse";
+import { ANIMAL_CARD_SMALL, animalWords, drawAnimalCard } from "./animal-card";
 import { escTaken, takeEsc } from "./escape";
+import { keyboardLast, onInputMode } from "./input-mode";
+import { CellGrid, detailPanel } from "./item-grid";
 import { frame } from "./panel";
+import { hearts as heartRow, mark, tipOn, type Tip } from "./marks";
+import { itemCell } from "./ui-items";
 import { addPortrait } from "./portrait";
-import { paintOther } from "./art";
+import { iconKey, paintOther } from "./art";
+import { goodKey } from "./art-goods";
 import { tintForSlot } from "./remoteplayers";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
-import { button, COLOR, icon, INK, inset, TEXT } from "./ui-kit";
+import { button, COLOR, icon, INK, inset, portraitWell, TEXT } from "./ui-kit";
 
 const TITLE = { ...TEXT.title, color: INK.gold };
 const BODY = { ...TEXT.body, lineSpacing: 8 };
-
-const hearts = (n: number, max: number): string =>
-  "♥".repeat(n) + "♡".repeat(Math.max(0, max - n));
 
 const TASTE_WORD: Record<Taste, string> = {
   love: "loves it",
@@ -72,6 +77,9 @@ export class SocialScene extends Phaser.Scene {
   private top = 0;
   private items: Phaser.GameObjects.GameObject[] = [];
   private detail: { destroy(): void }[] = [];
+  /** The open person's gift cells, for left and right. */
+  private giftTips: Tip[] = [];
+  private giftAt = -1;
   /** The open person's event lines, for the number keys. */
   private detailEvents: ReplayLine[] = [];
   private bar!: Phaser.GameObjects.Rectangle;
@@ -198,6 +206,15 @@ export class SocialScene extends Phaser.Scene {
       this.scrollTo(this.top + (dy > 0 ? ROW_H : -ROW_H)),
     );
     const kb = this.input.keyboard;
+    const gift = (by: number) => () => {
+      const n = this.giftTips.length;
+      if (this.detail.length === 0 || n === 0) return;
+      this.giftTips[this.giftAt]?.focus(false);
+      this.giftAt = (this.giftAt + by + n) % n;
+      this.giftTips[this.giftAt]?.focus(true);
+    };
+    kb?.on("keydown-LEFT", gift(-1));
+    kb?.on("keydown-RIGHT", gift(1));
     kb?.on("keydown-UP", () => this.scrollTo(this.top - ROW_H));
     kb?.on("keydown-DOWN", () => this.scrollTo(this.top + ROW_H));
     kb?.on("keydown-ESC", () => {
@@ -318,18 +335,9 @@ export class SocialScene extends Phaser.Scene {
     unit = 3,
     part = 0,
   ): void {
-    for (let h = 0; h < 10; h++) {
-      const key =
-        h < n ? "ui-heart-full" : h < cap ? "ui-heart-empty" : "ui-heart-grey";
-      const at = x + h * (7 * unit + unit);
-      add(icon(this, at, y, key, unit));
-      // The next heart fills from the left, past its outline at once, so a first talk or gift shows.
-      if (h === n && h < cap && part > 0) {
-        const next = icon(this, at, y, "ui-heart-full", unit);
-        const w = 1 + Math.ceil((next.frame.width - 2) * part);
-        add(next.setCrop(0, 0, w, next.frame.height));
-      }
-    }
+    for (const o of heartRow(this, x, y, n, cap, { unit, part, slots: 10 })
+      .objects)
+      add(o);
   }
 
   private box(
@@ -422,14 +430,15 @@ export class SocialScene extends Phaser.Scene {
     ))
       add(o);
     add(this.add.text(LIST_X + 160, LIST_TOP + 36, r.name, TITLE));
-    add(
+    const word = add(
       this.add.text(
         LIST_X + 160,
         LIST_TOP + 76,
-        `${relationWord(r.relationship, r.hearts)}   Birthday: ${birthdayText(r.id)}`,
+        relationWord(r.relationship, r.hearts),
         BODY,
       ),
     );
+    this.drawBirthday(r.id, word.x + word.width + 28, LIST_TOP + 72, add);
     this.drawHearts(
       r.hearts,
       r.maxHearts,
@@ -458,26 +467,80 @@ export class SocialScene extends Phaser.Scene {
           TEXT.small,
         ),
       );
-    const entries = giftLogRows(g, r.id);
-    add(
-      this.add.text(
-        LIST_X + 16,
-        LIST_TOP + 184,
-        entries.length === 0
-          ? "No gift tastes learned yet."
-          : "Gift log\n" +
-              entries
-                .map((e) => `${e.item}: ${TASTE_WORD[e.taste]}`)
-                .join("\n"),
-        { ...BODY, wordWrap: { width: 440 } },
-      ),
-    );
+    this.giftTips = [];
+    this.giftAt = -1;
+    this.drawGiftLog(giftLogRows(g, r.id), add);
     this.drawEvents(r, add);
     this.detail.push(
       button(this, LIST_X + LIST_W - 136, LIST_TOP + 8, 120, 40, "< Back", () =>
         this.closeDetail(),
       ),
     );
+  }
+
+  /** The birthday as its season's picture and the day. */
+  private drawBirthday(
+    id: string,
+    x: number,
+    y: number,
+    add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
+  ): void {
+    const date = birthdayText(id);
+    const [season = "", day = ""] = date.split(" ");
+    const pic = add(
+      this.add
+        .image(x, y + 13, `ui-season-${season.toLowerCase()}`)
+        .setOrigin(0, 0.5)
+        .setScale(3),
+    );
+    add(this.add.text(x + pic.displayWidth + 8, y + 4, day, BODY));
+    const over = add(
+      this.add.rectangle(x, y, pic.displayWidth + 36, 28, 0, 0).setOrigin(0),
+    );
+    tipOn(over, `Birthday: ${date}`);
+  }
+
+  /** The gifts whose taste is known, as cells with a face; the words on hover. */
+  private drawGiftLog(
+    entries: GiftLogRow[],
+    add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
+  ): void {
+    const top = LIST_TOP + 184;
+    add(
+      this.add.text(
+        LIST_X + 16,
+        top,
+        entries.length === 0 ? "No gift tastes learned yet." : "Gift log",
+        BODY,
+      ),
+    );
+    // Smaller cells once the big ones no longer fit beside the events.
+    const unit = entries.length > 24 ? 2 : 3;
+    const pitch = 16 * unit + 8;
+    const cols = Math.floor(464 / pitch);
+    const room = cols * Math.floor((LIST_TOP + LIST_H - top - 32) / pitch);
+    entries.slice(0, room).forEach((e, i) => {
+      const x = LIST_X + 16 + (i % cols) * pitch;
+      const y = top + 28 + Math.floor(i / cols) * pitch;
+      const short = iconKey(e.id) ? {} : { short: e.item.slice(0, 4) };
+      const cell = itemCell(this, x, y, { item: e.id, ...short }, unit);
+      this.detail.push(cell);
+      const face = x + 16 * unit - 6;
+      const low = e.taste === "dislike" || e.taste === "hate";
+      const drawn =
+        e.taste === "love"
+          ? heartRow(this, face - 10, y + 16 * unit - 16, 1, 1, { unit: 2 })
+          : mark(
+              this,
+              face - 10,
+              y + 16 * unit - 18,
+              low ? "mood-low" : e.taste === "like" ? "mood-good" : "mood-fine",
+              "",
+              24,
+            );
+      for (const o of drawn.objects) add(o);
+      this.giftTips.push(tipOn(cell.hit, `${e.item}: ${TASTE_WORD[e.taste]}`));
+    });
   }
 
   /**
@@ -532,33 +595,130 @@ export class SocialScene extends Phaser.Scene {
   }
 }
 
-/** The Animals tab (note 49): the horse and every farm animal, with hearts and petting. */
+const PER_PAGE = 6;
+const CARD_X = [60, 500];
+const CARD_Y = 104;
+const CARD_STEP = 130;
+
+/**
+ * The Animals tab (note 49, 167): a card for the horse and every farm animal, six a page. Arrows
+ * move a cursor that shows the card's words, and turn the page past its end.
+ */
 export class AnimalsScene extends Phaser.Scene {
+  private cursor = 0;
+  private drawn: { destroy(): void }[] = [];
+  private tip!: Tooltip;
+
   constructor() {
     super("animals");
+  }
+
+  init(): void {
+    this.cursor = 0;
+    this.drawn = [];
   }
 
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Animals", () => undefined);
     this.add.text(48, 62, "Animals", TITLE);
-    inset(this, 44, 106, 872, 352);
-    animalRows(g).forEach((r, i) => {
-      const y = 118 + (i % 10) * 32;
-      const x = 60 + Math.floor(i / 10) * 440;
-      this.add.text(x, y, `${r.name} (${r.kind})`, TEXT.body);
-      if (r.hearts === undefined) return;
-      this.add.text(
-        x + 240,
-        y,
-        `${hearts(r.hearts, r.maxHearts ?? 5)}  ${r.petted ? "petted" : "not petted"}`,
-        { ...TEXT.body, color: r.petted ? INK.good : INK.gold },
+    this.tip = new Tooltip(this);
+    const horse = hasHorse(g)
+      ? { name: g.animals.horse.name || "Not named yet" }
+      : undefined;
+    const cards: (Animal | { name: string })[] = [
+      ...(horse ? [horse] : []),
+      ...g.animals.animals,
+    ];
+    const kb = this.input.keyboard;
+    const move = (step: number) => {
+      const shown = this.drawn.length > 0 && keyboardLast();
+      // The first press only shows where the cursor stands.
+      const next = shown ? this.cursor + step : this.cursor;
+      if (next < 0 || next >= cards.length) return;
+      this.cursor = next;
+      this.draw(cards, true);
+    };
+    kb?.on("keydown-LEFT", () => move(-1));
+    kb?.on("keydown-RIGHT", () => move(1));
+    kb?.on("keydown-UP", () => move(-2));
+    kb?.on("keydown-DOWN", () => move(2));
+    const unhook = onInputMode(() => {
+      if (!keyboardLast()) this.draw(cards, false);
+    });
+    this.events.once("shutdown", unhook);
+    this.draw(cards, false);
+  }
+
+  private draw(
+    cards: (Animal | { name: string })[],
+    withCursor: boolean,
+  ): void {
+    for (const o of this.drawn.splice(0)) o.destroy();
+    this.tip.hide();
+    const page = Math.floor(this.cursor / PER_PAGE);
+    const pages = Math.ceil(cards.length / PER_PAGE);
+    const turn = (step: number) => {
+      this.cursor = (page + step) * PER_PAGE;
+      // The button that sent this is destroyed by the redraw.
+      this.time.delayedCall(0, () => this.draw(cards, false));
+    };
+    if (pages > 1)
+      this.drawn.push(
+        button(this, 640, 56, 96, 36, "Back", () => turn(-1), {
+          disabled: page === 0,
+        }),
+        this.add
+          .text(780, 74, `${page + 1} of ${pages}`, TEXT.body)
+          .setOrigin(0.5),
+        button(this, 820, 56, 96, 36, "More", () => turn(1), {
+          disabled: page === pages - 1,
+        }),
+      );
+    cards.slice(page * PER_PAGE, (page + 1) * PER_PAGE).forEach((card, i) => {
+      const x = CARD_X[i % 2]!;
+      const y = CARD_Y + Math.floor(i / 2) * CARD_STEP;
+      const animal = "species" in card ? card : undefined;
+      if (animal)
+        this.drawn.push(
+          ...drawAnimalCard(this, x, y, animal, undefined, ANIMAL_CARD_SMALL),
+        );
+      else this.drawHorse(x, y, card.name);
+      if (!withCursor || page * PER_PAGE + i !== this.cursor) return;
+      this.drawn.push(
+        this.add
+          .rectangle(x - 8, y - 8, 412, ANIMAL_CARD_SMALL + 16)
+          .setOrigin(0)
+          .setStrokeStyle(4, COLOR.gold),
+      );
+      this.tip.words(
+        animal ? animalWords(animal) : `${card.name}, your horse`,
+        { x, y, w: 400, h: ANIMAL_CARD_SMALL },
+        { w: 960, h: 540 },
       );
     });
+    // The box of words stands over the cards just made.
+    for (const o of this.tip.objects) this.children.bringToTop(o);
+  }
+
+  private drawHorse(x: number, y: number, name: string): void {
+    const size = ANIMAL_CARD_SMALL;
+    const { well, inner } = portraitWell(this, x, y, size);
+    const picture = this.add.image(x + size / 2, y + size / 2, "steed");
+    // Whole multiples only, so the pixels stay square.
+    picture.setScale(
+      Math.max(1, Math.floor(inner / Math.max(picture.width, picture.height))),
+    );
+    tipOn(picture, "Your horse");
+    this.drawn.push(
+      well,
+      picture,
+      this.add.text(x + size + 20, y - 6, name, TEXT.title),
+    );
   }
 }
 
-/** The Special Items tab (note 49): keepsakes and keys held, and what each does. */
+/** The Special Items tab (note 49, 167): keepsakes and keys held, as a grid with a panel. */
 export class SpecialScene extends Phaser.Scene {
   constructor() {
     super("special");
@@ -568,14 +728,44 @@ export class SpecialScene extends Phaser.Scene {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Special Items", () => undefined);
     this.add.text(48, 62, "Special Items", TITLE);
-    inset(this, 44, 106, 872, 390);
-    specialItems(g).forEach((s, i) => {
-      const y = 118 + i * 70;
-      this.add.text(60, y, s.name, { ...TEXT.body, color: INK.gold });
-      this.add.text(60, y + 28, s.text, {
-        ...TEXT.body,
-        wordWrap: { width: 840 },
-      });
+    const items = specialItems(g);
+    let parts: { destroy(): void }[] = [];
+    // The catalogue is no item, so it has no item icon: its picture is named here.
+    const own = (id: string, x: number, y: number, scale: number) =>
+      this.add.image(x, y, goodKey(id)).setScale(scale);
+    const grid = new CellGrid(this, {
+      y: 106,
+      cols: 8,
+      bottom: 496,
+      cells: () =>
+        items.map((s) =>
+          iconKey(s.id)
+            ? { item: s.id }
+            : { art: (x: number, y: number) => own(s.id, x, y, 3) },
+        ),
+      onShow: () => {
+        for (const o of parts) o.destroy();
+        const s = items[grid.shown];
+        parts = s
+          ? detailPanel(this, 106, 496, {
+              ...(iconKey(s.id)
+                ? { item: s.id }
+                : {
+                    art: (x: number, y: number) => [
+                      own(s.id, x + 32, y + 32, 4),
+                    ],
+                  }),
+              title: s.name,
+              about: s.text,
+            })
+          : [];
+      },
     });
+    const kb = this.input.keyboard;
+    kb?.on("keydown-LEFT", () => grid.move(-1, 0));
+    kb?.on("keydown-RIGHT", () => grid.move(1, 0));
+    kb?.on("keydown-UP", () => grid.move(0, -1));
+    kb?.on("keydown-DOWN", () => grid.move(0, 1));
+    grid.draw();
   }
 }

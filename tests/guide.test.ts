@@ -7,6 +7,8 @@ import {
 import { defaultBindings } from "../src/core/bindings";
 import { itemById } from "../src/core/items";
 import { toolOfId } from "../src/core/toolitems";
+import { MARKS } from "../src/core/marks";
+import { villagerById } from "../src/core/villagers";
 import howto from "../src/content/guide-howto.json";
 import places from "../src/content/guide-places.json";
 import { clockText } from "../src/core/clock";
@@ -176,6 +178,33 @@ describe("the Guide's how-to, festivals and animals (note 146 G28)", () => {
       for (const e of c.entries)
         if (!e.portrait && e.icon)
           expect(itemById(e.icon) ?? toolOfId(e.icon), e.icon).toBeDefined();
+    }
+  });
+
+  it("shows each how-to step with pictures that exist", () => {
+    for (const profile of ["desktop", "touch"] as const) {
+      const howtos = guideCategories(newGame(), {
+        profile,
+        bindings: defaultBindings(),
+      }).find((c) => c.id === "howto")!.entries;
+      for (const e of howtos) {
+        expect(e.steps!.map((s) => s.text)).toEqual(e.lines);
+        // The bench line is the coop and barn work's to picture.
+        if (e.id !== "animals")
+          for (const s of e.steps!)
+            expect(s.pics.length, s.text).toBeGreaterThan(0);
+        for (const pic of e.steps!.flatMap((s) => s.pics)) {
+          const [kind, name] = pic.split(":") as [string, string?];
+          if (kind === "mark") expect(MARKS, pic).toContain(name);
+          else if (kind === "who")
+            expect(villagerById(name!), pic).toBeDefined();
+          else if (kind === "key") {
+            expect(profile, pic).toBe("desktop");
+            expect(name, pic).not.toMatch(/[{}]/);
+          } else if (kind !== "ui" && kind !== "building")
+            expect(itemById(pic) ?? toolOfId(pic), pic).toBeDefined();
+        }
+      }
     }
   });
 

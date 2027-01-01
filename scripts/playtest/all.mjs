@@ -48,6 +48,8 @@ const RUNS = {
   "menu-fit": ["menu-fit"],
   stew: ["stew"],
   "hall-scenes": ["hall-scenes"],
+  "visual-screens": ["visual-screens"],
+  "visual-screens-two": ["visual-screens-two"],
   ending: ["ending"],
   bundles: ["bundles"],
   sweep: ["sweep", [], { WORKERS: "1", BRANCHES: "1" }],

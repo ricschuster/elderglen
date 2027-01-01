@@ -1,3 +1,4 @@
+import { roomTip } from "./animal-room";
 import { CASK, caskStatus } from "./cask";
 import { outdoorSoil } from "./blocking";
 import { placedChestTip, type ItemTip } from "./itemtip";
@@ -136,6 +137,8 @@ export function worldTip(
   x: number,
   y: number,
 ): ItemTip | undefined {
+  const thing = roomTip(g, map, mapId, x, y);
+  if (thing) return { ...thing, kind: "Farm" };
   const chest = g.chests.get(mapId, x, y);
   if (chest) return placedChestTip(chest);
   if (isIndoorMachineMap(mapId)) {

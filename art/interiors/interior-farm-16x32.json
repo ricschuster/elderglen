@@ -20,6 +20,7 @@
     "int-farm-partition-post",
     "int-farm-incubator",
     "int-farm-incubator-egg",
-    "int-farm-lantern"
+    "int-farm-lantern",
+    "int-farm-heater"
   ]
 }

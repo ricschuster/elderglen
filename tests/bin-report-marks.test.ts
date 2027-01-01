@@ -1,21 +1,50 @@
 import { describe, expect, it } from "vitest";
-import { newsIcon } from "../src/core/report";
+import { newsCard, newsRows } from "../src/core/report";
 import { Inventory } from "../src/core/inventory";
 import { ShippingBin } from "../src/core/shipping";
 
-describe("news icons", () => {
-  it("marks weather, the smithy, money and animals, and leaves plain news bare", () => {
-    expect(newsIcon("It is raining. The rain watered your crops.")).toEqual({
-      weather: "rain",
+describe("news cards", () => {
+  it("gives each line a picture and a few words with its number", () => {
+    expect(newsCard("It is raining. The rain watered your crops.")).toEqual({
+      picture: "weather:rain",
+      short: "Rain",
     });
     expect(
-      newsIcon("Your watering can is ready at the smithy in Hearthwell."),
-    ).toEqual({ item: "tool:can" });
-    expect(newsIcon("Someone helped you home and kept 50g.")).toBe("coin");
-    expect(newsIcon("The carpenter has finished your coop.")).toEqual({
-      tab: "animals",
+      newsCard("Your watering can is ready at the smithy in Hearthwell."),
+    ).toEqual({ picture: "item:tool:can", short: "Watering can ready" });
+    expect(
+      newsCard("Someone helped you home and kept 50g for their help."),
+    ).toMatchObject({ picture: "coin", short: "Help cost 50g" });
+    expect(newsCard("3 crops withered when the season ended.")).toMatchObject({
+      picture: "mark:withered",
+      short: "3 crops withered",
     });
-    expect(newsIcon("You slept well.")).toBeUndefined();
+    expect(newsCard("2 of your animals went without hay.")).toMatchObject({
+      picture: "mark:hungry",
+      short: "2 animals unfed",
+    });
+    expect(
+      newsCard('The request "Gather 4 Wild grape" ran out of time.'),
+    ).toMatchObject({
+      picture: "item:grape",
+      short: "Wild grape request over",
+    });
+    expect(newsCard("Something new.").short).toBe("Something new.");
+  });
+
+  it("puts lines of one kind in one row and keeps every line", () => {
+    const rows = newsRows([
+      "You slept well.",
+      "Achievement: Pocketful. The hatter has a new hat on sale.",
+      "There is mail.",
+      "Achievement: Angler. The hatter has a new hat on sale.",
+    ]);
+    expect(rows.map((r) => r.map((c) => c.short))).toEqual([
+      ["Slept well"],
+      ["Earned: Pocketful", "Earned: Angler"],
+      ["New mail"],
+    ]);
+    expect(rows[1]![1]!.words).toMatch(/Angler/);
   });
 });
 

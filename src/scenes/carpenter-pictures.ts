@@ -30,12 +30,18 @@ import { buildingIcon, type IconPart } from "./building-icon";
 const COOP: readonly CoopTier[] = ["coop", "big", "deluxe"];
 const BARN: readonly BarnTier[] = ["barn", "big", "deluxe"];
 
-export function carpenterPictures(scene: Phaser.Scene, g: GameState) {
+export function carpenterPictures(
+  scene: Phaser.Scene,
+  g: GameState,
+  /** The longest side of the made pictures; a row icon's when absent. */
+  side?: number,
+) {
   const now = dateOf(g.day.clock.day).season;
   const inSeason = (
     parts: (season: string) => IconPart[],
   ): string | undefined =>
-    buildingIcon(scene, parts(now)) ?? buildingIcon(scene, parts("spring"));
+    buildingIcon(scene, parts(now), side) ??
+    buildingIcon(scene, parts("spring"), side);
   const one = (key: (season: string) => string): string | undefined =>
     inSeason((s) => [{ key: key(s), x: 0, y: 0 }]);
   const clamp = (tier: number) =>

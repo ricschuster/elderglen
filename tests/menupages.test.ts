@@ -243,7 +243,7 @@ describe("guest read-only menus", () => {
     expect(guestMayOpen("bin")).toBe(true);
     for (const k of ["crafting", "cooking", "furnace"])
       expect(guestMayOpen(k)).toBe(true);
-    for (const k of ["keeper", "coop-bench", "barn-bench", "pond"])
+    for (const k of ["keeper", "animal-card", "pond"])
       expect(guestMayOpen(k)).toBe(true);
     for (const k of ["hall", "orders", "requests"])
       expect(guestMayOpen(k)).toBe(true);

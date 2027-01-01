@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { dateOf } from "../core/calendar";
+import { clockText } from "../core/clock";
 import { restartDay } from "../core/records";
 import type { GameState } from "../core/save";
 import { farmTitle } from "../core/savemanager";
@@ -8,12 +8,12 @@ import {
   allSlots,
   slotNote,
   slotStores,
-  resumeLine,
   type SlotInfo,
 } from "../core/slots";
 import { makeNativePipe } from "../net/nativepipe";
 import { setSession, startHostSession } from "../net/session";
 import { fullPanel } from "./panel";
+import { dayAndMoney, saveFigure } from "./save-card";
 import { browserKv } from "./storage";
 import { playSlot, titleBackdrop } from "./title-flow";
 import { TEXT, INK, button, inset, type UiButton } from "./ui-kit";
@@ -45,14 +45,14 @@ export class SlotsScene extends Phaser.Scene {
     this.add.text(48, 44, "Load a farm", TEXT.title);
     this.button(812, 62, "Manage saves", () => this.toSaves(), 200);
     this.note = this.add
-      .text(480, 430, "", { ...TEXT.body, color: INK.danger })
+      .text(480, 438, "", { ...TEXT.body, color: INK.danger })
       .setOrigin(0.5);
     const pages = Math.ceil(slots.length / PAGE_SIZE);
     const last = Math.floor((activeSlot(browserKv) - 1) / PAGE_SIZE);
     const page = Math.min(pages - 1, Math.max(0, this.page ?? last));
     slots
       .slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
-      .forEach((info, i) => this.card(info, 122 + i * 60));
+      .forEach((info, i) => this.card(info, 120 + i * 66));
     const go = (p: number) => {
       if (p >= 0 && p < pages) this.scene.restart({ page: p });
     };
@@ -82,7 +82,7 @@ export class SlotsScene extends Phaser.Scene {
 
   /** One slot: what it holds, with Continue and Restart, or New game when empty. */
   private card(info: SlotInfo, y: number): void {
-    inset(this, 44, y - 26, 872, 52);
+    inset(this, 44, y - 32, 872, 64);
     let label = `Slot ${info.slot}: empty`;
     let second = "";
     if (info.status === "broken")
@@ -92,18 +92,37 @@ export class SlotsScene extends Phaser.Scene {
       second = "Update the game to open it. It has not been changed.";
     }
     if (info.status === "used") {
-      const g = info.night ?? info.game;
-      const { season, dayOfSeason, year } = dateOf(g.day.clock.day);
-      label = `Slot ${info.slot}: ${farmTitle(g)}, ${season} ${dayOfSeason}, year ${year}, ${g.money}g`;
-      second = (info.resume ? resumeLine(info.resume) : "") || "";
+      // What Continue plays: the day in progress, if there is one.
+      const g = info.game;
+      label = `Slot ${info.slot}: ${farmTitle(g)}`;
+      second = info.resume
+        ? `Day in progress, ${clockText(info.resume.day.clock.minutes)}`
+        : "";
       const note = slotNote(info.note);
       if (note) second = note;
-    }
-    this.add.text(60, second ? y - 11 : y, label, TEXT.body).setOrigin(0, 0.5);
-    if (second)
+      // The farmer, the season and the coin: what the card said in words.
+      saveFigure(this, g, 80, y + 30, `load-${info.slot}`, 2);
+      const x = 112;
+      this.add.text(x, y - 13, label, TEXT.body).setOrigin(0, 0.5);
+      const end = dayAndMoney(this, x, y + 12, g.day.clock.day, g.money);
+      // The day in progress, or what went wrong, past the numbers.
+      if (second)
+        this.add
+          .text(end + 20, y + 12, second, {
+            ...TEXT.small,
+            color: INK.gold,
+            wordWrap: { width: 500 - end - 20 },
+          })
+          .setOrigin(0, 0.5);
+    } else {
       this.add
-        .text(60, y + 9, second, { ...TEXT.small, color: INK.gold })
+        .text(60, second ? y - 11 : y, label, TEXT.body)
         .setOrigin(0, 0.5);
+      if (second)
+        this.add
+          .text(60, y + 9, second, { ...TEXT.small, color: INK.gold })
+          .setOrigin(0, 0.5);
+    }
     if (info.status === "used")
       this.button(
         670,

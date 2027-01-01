@@ -11,7 +11,7 @@ import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { PLAYER_BARE_KEY, PLAYER_ORIGIN_Y } from "./art-body";
 import type { GameState } from "../core/save";
 import { currentSession, playerNameOf, sendWorldIntent } from "../net/session";
-import { footWords, fullPanel } from "./panel";
+import { fullPanel, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -51,12 +51,7 @@ export class WeddingScene extends Phaser.Scene {
         wordWrap: { width: 760 },
       })
       .setOrigin(0.5);
-    this.add
-      .text(480, 484, footWords("Enter: go on   Esc: skip"), {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      })
-      .setOrigin(0.5);
+    hintLine(this, "Enter: go on   Esc: skip", { y: 472, centre: true });
     const kb = this.input.keyboard;
     kb?.on("keydown-ENTER", () => this.next());
     kb?.on("keydown-SPACE", () => this.next());

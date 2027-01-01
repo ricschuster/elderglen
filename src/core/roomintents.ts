@@ -1,6 +1,8 @@
 // Farm intents of the RoomWorld (note 53, issue 976): till, plant, water, harvest, axe, pickaxe, buy, sell. Each runs the
 // same core function single player uses, as the sending player: their inventory, can, skills,
 // tool tiers, wallet and energy. Free of Phaser and the DOM.
+import { maps } from "../content/maps";
+import { roomBuilding, roomPress } from "./animal-room";
 import { keepLanternBox } from "./lanternbox";
 import * as actions from "./actions";
 import { useTravel } from "./travel";
@@ -9,7 +11,10 @@ import {
   BARN_MAP,
   COOP_MAP,
   gateAt,
+  coopVisibleTier,
+  barnVisibleTier,
   pet as petAnimal,
+  rename,
   SPECIES,
 } from "./animals";
 import { isFarmMap, resolveMapId } from "./farmtypes";
@@ -32,6 +37,16 @@ import { contextOf, onMap, viewOf, type MapView } from "./roommaps";
 
 /** Most items one buy or sell intent may move. */
 const MAX_COUNT = 999;
+
+/** The inside of the coop or barn as big as it is built. */
+const roomMap = (g: GameState, b: "coop" | "barn") =>
+  maps.getWith(
+    b === "coop" ? COOP_MAP : BARN_MAP,
+    new Set(),
+    b === "coop"
+      ? coopVisibleTier(g.animals.tier)
+      : barnVisibleTier(g.animals.barnTier),
+  );
 
 const isTile = (v: unknown): v is number =>
   typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4096;
@@ -279,6 +294,33 @@ function applyOn(
         const plan = useTravel(g, item, from, by);
         return "problem" in plan ? plan.problem : undefined;
       });
+    }
+    case "animal-room": {
+      // A press on a thing in the coop or barn (note 167): the bench, the hopper, the incubator, the heater, or the
+      // floor with a heater in hand. The same rule as single player, as the sender, with what they hold.
+      const { x, y, map, item } = intent;
+      if (!isTile(x) || !isTile(y) || typeof map !== "string")
+        return "bad animal-room";
+      if (item !== undefined && typeof item !== "string")
+        return "bad animal-room";
+      const building = roomBuilding(map);
+      if (!building) return "Nothing to do here.";
+      return asPlayer(g, by, () => {
+        if (item !== undefined && g.inventory.count(item) < 1)
+          return "You do not have that.";
+        const press = roomPress(g, roomMap(g, building), map, x, y, item);
+        if (!press?.run) return press?.line ?? "Nothing to do here.";
+        press.run();
+        return undefined;
+      });
+    }
+    case "animal-name": {
+      // From the animal's card (note 167). Anyone may name any animal.
+      const { id, name } = intent;
+      if (!isTile(id) || typeof name !== "string" || name.length > 60)
+        return "bad animal-name";
+      if (!g.animals.animals.some((a) => a.id === id)) return "No such animal.";
+      return rename(g, id, name) ? undefined : "bad name";
     }
     case "animal-stroke": {
       // Petting an animal where it stands (note 140 A4d): the same once-a-day pet as the bench. The

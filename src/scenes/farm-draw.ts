@@ -1,3 +1,4 @@
+import { roomBuilding } from "../core/animal-room";
 import { LANTERN_BOX } from "../core/lanternbox";
 import { CABINET_LOOP, cabinetKey } from "./lantern-art";
 import { INK, TEXT } from "./ui-kit";
@@ -25,6 +26,8 @@ import {
   coopSite,
   coopVisibleTier,
   barnVisibleTier,
+  hasHeater,
+  heaterSpot,
   waitingGoods,
 } from "../core/animals";
 import {
@@ -39,6 +42,7 @@ import {
 } from "../core/farmbuildinglooks";
 import {
   farmFixtures,
+  heaterPiece,
   INCUBATOR_PIECE,
   farmPlan,
   farmLantern,
@@ -498,6 +502,11 @@ function farmInsideState(farm: FarmScene) {
   const egg = incubator !== undefined;
   const filled = filledPlaces(animals, plan.building, places.length);
   const goods = waitingGoods(farm.state, plan.building);
+  const b = roomBuilding(farm.mapId);
+  const heater =
+    b && hasHeater(farm.state.animals, b)
+      ? heaterSpot(farm.state.animals, b)
+      : undefined;
   return {
     plan,
     places,
@@ -505,7 +514,8 @@ function farmInsideState(farm: FarmScene) {
     silo,
     egg,
     goods,
-    sig: `${farm.mapId} ${filled} ${silo} ${egg} ${goods.join()}`,
+    heater,
+    sig: `${farm.mapId} ${filled} ${silo} ${egg} ${goods.join()} ${heater?.x},${heater?.y}`,
   };
 }
 
@@ -546,7 +556,7 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
   const now = farmInsideState(farm);
   farm.farmInsideSig = now?.sig;
   if (!now || !farm.textures.exists(`${FARM_PREFIX}doorway`)) return;
-  const { plan, places, filled, silo, egg, goods } = now;
+  const { plan, places, filled, silo, egg, goods, heater } = now;
   const tier =
     plan.building === "coop"
       ? coopVisibleTier(farm.state.animals.tier)
@@ -563,7 +573,10 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
     const width = troughs.length * ts;
     keep(propShadow(farm, left + width / 2, troughs[0]!.foot - 1, width - 2));
   }
-  const fixtures = farmFixtures(plan, tier, silo, wallRow, egg);
+  const fixtures = [
+    ...farmFixtures(plan, tier, silo, wallRow, egg),
+    ...(heater ? [heaterPiece(heater)] : []),
+  ];
   for (const f of [...troughs, ...fixtures]) {
     if (!farm.textures.exists(f.key)) continue;
     const image = keep(

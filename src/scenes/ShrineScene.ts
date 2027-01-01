@@ -20,7 +20,8 @@ import {
 } from "./shrine-draw";
 import { resumeSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { footWords, fullPanel } from "./panel";
+import { pointerLine } from "./marks";
+import { fullPanel, hintLine } from "./panel";
 import { TEXT, INK } from "./ui-kit";
 
 /**
@@ -108,12 +109,8 @@ export class ShrineScene extends Phaser.Scene {
         wordWrap: { width: 720 },
       })
       .setOrigin(0.5);
-    this.add
-      .text(480, 484, footWords("Enter or tap: go on"), {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      })
-      .setOrigin(0.5);
+    hintLine(this, "Enter: go on", { y: 470, centre: true });
+    pointerLine(this, "Tap or click to go on.");
     this.input.keyboard?.on("keydown-ENTER", () => this.advance());
     this.input.on("pointerdown", () => this.advance());
     if (this.mode === "redo") {

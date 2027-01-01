@@ -25,7 +25,7 @@ const INKS: Record<string, string> = {
   w: "#fff0c4",
 };
 
-function texture(scene: Phaser.Scene): string {
+export function hallMarkKey(scene: Phaser.Scene): string {
   if (!scene.textures.exists(KEY)) {
     const tex = scene.textures.createCanvas(KEY, ROWS[0]!.length, ROWS.length)!;
     const ctx = tex.getContext();
@@ -53,7 +53,7 @@ export function hallMark(
   slot: number,
 ): Phaser.GameObjects.Image {
   return scene.add
-    .image(x + 2, y + 2, texture(scene))
+    .image(x + 2, y + 2, hallMarkKey(scene))
     .setOrigin(0)
     .setScale(markScale(slot))
     .setVisible(false);

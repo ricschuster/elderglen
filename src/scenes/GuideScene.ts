@@ -3,6 +3,7 @@ import { guideCategories } from "../core/guide";
 import type { GuideCategory, GuideEntry } from "../core/guide";
 import type { GameState } from "../core/save";
 import { iconKey } from "./art";
+import { stepList } from "./guide-steps";
 import { detailPanel, type Detail } from "./item-grid";
 import {
   closeWindow,
@@ -19,6 +20,8 @@ import { addPortrait } from "./portrait";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
 
+const LEARN_MORE = "There is more to learn once you make or grow one.";
+
 /**
  * The Guide tab (note 101): a reference of what the player has found. The list
  * shows the categories, then the entries of one, each with its picture, and a
@@ -29,7 +32,9 @@ export class GuideScene extends Phaser.Scene {
   private state!: GameState;
   private menu!: Menu;
   private detail: { destroy(): void }[] = [];
-  private hint!: Phaser.GameObjects.Text;
+  private hint!: ReturnType<typeof hintLine>;
+  /** The next page of the card's steps, when it has more than one. */
+  private more: (() => void) | undefined;
   private cats: GuideCategory[] = [];
   /** The category whose entries are open, or undefined for the category list. */
   private open: GuideCategory | undefined;
@@ -59,7 +64,10 @@ export class GuideScene extends Phaser.Scene {
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.menu.move(-1));
     kb?.on("keydown-DOWN", () => this.menu.move(1));
-    kb?.on("keydown-ENTER", () => this.menu.press(0));
+    kb?.on("keydown-ENTER", () => {
+      if (this.entry()) this.more?.();
+      else this.menu.press(0);
+    });
     kb?.on("keydown-BACKSPACE", () => this.back());
     this.menu.setFocus(true);
     this.refresh();
@@ -82,9 +90,6 @@ export class GuideScene extends Phaser.Scene {
         })),
       );
     } else {
-      this.hint.setText(
-        footWords("Arrows: move   Backspace: back to the categories"),
-      );
       const rows: Row[] = [
         {
           label: "Back to the categories",
@@ -120,15 +125,32 @@ export class GuideScene extends Phaser.Scene {
   }
 
   private showDetail(): void {
-    for (const o of this.detail.splice(0)) o.destroy();
-    const d = this.describe();
-    if (d)
-      this.detail = detailPanel(
-        this,
-        isHosted(this) ? 94 : 116,
-        LIST_BOTTOM,
-        d,
+    this.drawDetail();
+    // Enter turns the card's page only where there is one to turn.
+    if (this.open)
+      this.hint.setText(
+        footWords(
+          `Arrows: move   ${this.more ? "Enter: more   " : ""}Backspace: back to the categories`,
+        ),
       );
+  }
+
+  private drawDetail(): void {
+    for (const o of this.detail.splice(0)) o.destroy();
+    this.more = undefined;
+    const d = this.describe();
+    if (!d) return;
+    const top = isHosted(this) ? 94 : 116;
+    this.detail = detailPanel(this, top, LIST_BOTTOM, d);
+    const e = this.entry();
+    if (!e?.steps) return;
+    const steps =
+      e.state === "seen"
+        ? [...e.steps, { text: LEARN_MORE, pics: [] }]
+        : e.steps;
+    const made = stepList(this, this.state, steps, top + 88, LIST_BOTTOM);
+    this.detail.push(...made.objects);
+    this.more = made.more;
   }
 
   private describe(): Detail | undefined {
@@ -139,9 +161,9 @@ export class GuideScene extends Phaser.Scene {
         cat && { item: cat.icon, title: cat.name, about: "", body: cat.about }
       );
     }
-    const body = [...(e.blurb ? [e.blurb, ""] : []), ...e.lines];
-    if (e.state === "seen")
-      body.push("", "There is more to learn once you make or grow one.");
+    // Steps are drawn with their pictures in place of the body.
+    const body = e.steps ? [] : [...(e.blurb ? [e.blurb, ""] : []), ...e.lines];
+    if (e.state === "seen" && !e.steps) body.push("", LEARN_MORE);
     const id = e.portrait;
     return {
       title: e.name,

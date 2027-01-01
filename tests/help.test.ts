@@ -1,5 +1,5 @@
 import { withArticle } from "../src/core/itemwords";
-import { goalView } from "../src/core/journal";
+import { goalCards } from "../src/core/journal";
 import { hallGoals, HALL_SPOT, HALL_WAY } from "../src/core/goals";
 import { describe, expect, it } from "vitest";
 import { dateOf } from "../src/core/calendar";
@@ -87,8 +87,9 @@ describe("finding the hall again", () => {
     const goal = hallGoals(g).find((o) => o.line.includes("to the hall"))!;
     expect(goal.spot).toBe(HALL_SPOT);
     expect(goal.how[0]).toBe(HALL_WAY);
-    const text = goalView(g, [goal], new Set([goal.id])).map((l) => l.text);
-    expect(text.some((t) => t.includes(`Where: ${HALL_SPOT}`))).toBe(true);
+    const [card] = goalCards(g, [goal]);
+    expect(card!.place).toEqual({ area: "hearthwell", words: HALL_SPOT });
+    expect(card!.words).toContain(HALL_WAY);
   });
 });
 

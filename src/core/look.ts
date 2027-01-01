@@ -287,7 +287,7 @@ export function randomLook(look: PlayerLook, rand: () => number): PlayerLook {
   };
 }
 
-function tintHex({ h, s, v }: Tint): string {
+export function tintHex({ h, s, v }: Tint): string {
   const part = (n: number): string => {
     const k = (n + h / 60) % 6;
     const value = v - v * s * Math.max(0, Math.min(k, 4 - k, 1));

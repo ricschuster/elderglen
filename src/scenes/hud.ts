@@ -180,6 +180,10 @@ export class Hud {
   private readonly worldTip: Tooltip;
   private readonly promptBox: Phaser.GameObjects.NineSlice;
   private readonly promptText: Phaser.GameObjects.Text;
+  /** The key cap before the prompt's words, its letters, and the key it shows now. */
+  private readonly promptCap: Phaser.GameObjects.NineSlice;
+  private readonly promptKey: Phaser.GameObjects.Text;
+  private capKey = "";
   private lastState: GameState | undefined;
   private chimed = 0;
   private drag: { y: number; top: number; moved: boolean } | undefined;
@@ -244,6 +248,17 @@ export class Hud {
     this.promptBox.setDepth(998);
     this.promptText.setDepth(998);
     this.objects.push(this.promptBox, this.promptText);
+    this.promptCap = scene.add
+      .nineslice(0, 0, "key", undefined, 16, 16, 4, 4, 0, 0)
+      .setScale(2)
+      .setDepth(998)
+      .setVisible(false);
+    this.promptKey = scene.add
+      .text(0, 0, "", TEXT.body)
+      .setOrigin(0.5)
+      .setDepth(998)
+      .setVisible(false);
+    this.objects.push(this.promptCap, this.promptKey);
     this.objects.push(...this.worldTip.objects);
     this.objects.push(...this.tooltip.objects);
     for (let i = 0; i < TOOLBAR_SIZE; i++) {
@@ -735,11 +750,17 @@ export class Hud {
     text: string,
     box: { x: number; y: number; w: number; h: number },
     under: boolean,
+    key = "",
   ): void {
     const b = this.units(box);
     this.promptText.setText(text).setVisible(true);
-    const w = Math.ceil((this.promptText.width + 28) / 4) * 4;
-    const h = Math.ceil((this.promptText.height + 16) / 4) * 4;
+    if (key && key !== this.capKey) this.setCap(key);
+    this.promptCap.setVisible(!!key);
+    this.promptKey.setVisible(!!key);
+    const cap = key ? this.promptCap.width * 2 + 8 : 0;
+    const w = Math.ceil((cap + this.promptText.width + 28) / 4) * 4;
+    const h =
+      Math.ceil((Math.max(key ? 32 : 0, this.promptText.height) + 16) / 4) * 4;
     const left = this.touch ? this.colW() + 4 : 4;
     let x = Math.round(
       Math.max(left, Math.min(this.uw - w - 4, b.x + b.w / 2 - w / 2)),
@@ -773,10 +794,14 @@ export class Hud {
     if (l && hits(l)) y = Math.round(l.bottom + 4);
     resizeBox(this.promptBox, w, h);
     this.promptBox.setPosition(x, y).setVisible(true);
+    const at = x + Math.round((w - cap - this.promptText.width) / 2);
     this.promptText.setPosition(
-      x + Math.round((w - this.promptText.width) / 2),
+      at + cap,
       y + Math.round((h - this.promptText.height) / 2),
     );
+    const mid = y + Math.round(h / 2);
+    this.promptCap.setPosition(at + this.promptCap.width, mid);
+    this.promptKey.setPosition(at + this.promptCap.width, mid - 2);
   }
 
   /** True on the prompt bubble: by touch it says "Tap: ..." and looks like a button, so it is one (note 148). */
@@ -790,6 +815,27 @@ export class Hud {
   hidePrompt(): void {
     this.promptBox.setVisible(false);
     this.promptText.setVisible(false);
+    this.promptCap.setVisible(false);
+    this.promptKey.setVisible(false);
+  }
+
+  /** A letter on a blank cap; Space, Enter and Esc have their own. */
+  private setCap(key: string): void {
+    this.capKey = key;
+    const own = ["Space", "Enter", "Esc"].includes(key);
+    const label = own ? "" : key;
+    this.promptKey.setText(label);
+    const mark = own
+      ? `key-${key.toLowerCase()}`
+      : label.length > 1
+        ? "key-wide"
+        : "key";
+    // In whole art pixels, two units each.
+    const wide =
+      mark === "key-wide"
+        ? Math.max(32, Math.ceil((this.promptKey.width + 20) / 4) * 2)
+        : 16;
+    this.promptCap.setTexture(mark).setSize(wide, 16);
   }
 
   /** True if a screen point falls on the toolbar, which owns its touches. */

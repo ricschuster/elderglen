@@ -5,7 +5,11 @@ import { ringProgress, valleyPercent } from "../core/completion";
 import { BRIDGE_SCENE, scenePlayed } from "../core/storyscenes";
 import type { CategoryProgress } from "../core/completion";
 import type { GameState } from "../core/save";
-import { CellGrid, detailPanel } from "./item-grid";
+import { CARD_KINDS, type CollectionCard } from "./collection-cards";
+import { iconKey } from "./art";
+import { hallMarkKey } from "./hall-mark";
+import { CellGrid, detailPanel, DETAIL_W, DETAIL_X, GRID_X } from "./item-grid";
+import { hearts, progressBar, tipOn } from "./marks";
 import {
   closeWindow,
   frame,
@@ -21,9 +25,24 @@ import { button, TEXT, INK } from "./ui-kit";
 import type { CellLook } from "./ui-items";
 
 const COLS = 8;
+/** A grid cell's side. */
+const CELL = 64;
 /** The guide's line about an item says what it does. */
 const ABOUT: Record<string, string> = guideText.items;
 /** What is left to do with an item not yet collected, by category. */
+/** A picture for each category's row. */
+const CATEGORY_PIC: Record<string, (s: Phaser.Scene) => string> = {
+  shipped: () => iconKey("parsnip") ?? "",
+  bundles: (s) => hallMarkKey(s),
+  gallery: () => iconKey("gem-mid-a") ?? "",
+  slayer: () => "damage",
+  friends: () => "ui-heart-full",
+  skills: () => "skill-farming",
+  elderfruit: () => iconKey("elderfruit") ?? "",
+  cooking: () => iconKey("fried-egg") ?? "",
+  crafting: () => iconKey("chest") ?? "",
+  fish: () => "fish",
+};
 const NOT_YET: Record<string, string> = {
   shipped: "Not shipped yet.",
   crafting: "Not made yet.",
@@ -33,11 +52,10 @@ const NOT_YET: Record<string, string> = {
 };
 
 /**
- * The collections page (note 39): the completion total at the top, a row per
- * category with its progress. Opening a category of items shows them as cells
- * (found in colour, the rest dark, note 146 G4); the others list what is still
- * missing. Categories whose systems are not built show as locked. The farm is
- * paused behind it.
+ * The collections page (note 39): the completion total as a bar at the top, a row per
+ * category with its bar. Opening a category shows cells (note 167): items found in colour
+ * and the rest dark (note 146 G4), bundles by their mark, creatures, faces and skills.
+ * The farm is paused behind it.
  */
 export class CollectionsScene extends Phaser.Scene {
   private state!: GameState;
@@ -47,8 +65,8 @@ export class CollectionsScene extends Phaser.Scene {
   private heading: { destroy(): void }[] = [];
   private detail: { destroy(): void }[] = [];
   private listY = 0;
-  private top!: Phaser.GameObjects.Text;
-  private note!: Phaser.GameObjects.Text;
+  private top!: ReturnType<typeof progressBar>;
+  private note!: ReturnType<typeof hintLine>;
   /** The category whose missing list is open, or undefined for the overview. */
   private open: CategoryProgress | undefined;
 
@@ -69,9 +87,16 @@ export class CollectionsScene extends Phaser.Scene {
     frame(this, "Collections", () => this.close());
     // On its own the screen has a title first; as a menu tab it has none.
     const top = isHosted(this) ? 58 : 80;
-    this.top = this.add.text(48, top, "", {
+    const name = this.add.text(48, top, ringProgress(this.state)[0]!.name, {
       ...TEXT.body,
       color: INK.gold,
+    });
+    this.top = progressBar(this, 64 + name.width, top, 360, 0, 100, {
+      label: "100%",
+    });
+    tipOn(this.top.objects[0]!, () => {
+      const rings = ringProgress(this.state);
+      return `${rings[0]!.percent} of 100. Valley total ${valleyPercent(rings)}%`;
     });
     this.note = hintLine(this, "");
     this.listY = top + 32;
@@ -93,8 +118,10 @@ export class CollectionsScene extends Phaser.Scene {
   private refresh(): void {
     const rings = ringProgress(this.state);
     const ring = rings[0]!;
-    this.top.setText(
-      `${ring.name} ${ring.percent}%   Valley total ${valleyPercent(rings)}%`,
+    this.top.set(ring.percent, 100);
+    // The label was made for "100%": say the number itself.
+    (this.top.objects[2] as Phaser.GameObjects.Text).setText(
+      `${ring.percent}%`,
     );
     this.note.setText(
       // Once the bridge scene has played, the tracker says so (note 63). Not in the percent.
@@ -102,7 +129,7 @@ export class CollectionsScene extends Phaser.Scene {
         ? "The road to Evenglade is open."
         : footWords("Arrows: move   Enter: open   Esc: close"),
     );
-    if (this.open?.entries) return this.showGrid(this.open);
+    if (this.open) return this.showGrid(this.open);
     this.grid?.destroy();
     this.grid = undefined;
     for (const o of [...this.heading.splice(0), ...this.detail.splice(0)])
@@ -111,64 +138,66 @@ export class CollectionsScene extends Phaser.Scene {
       this.menu = new Menu(this, {
         x: 24,
         y: this.listY,
-        w: 600,
+        w: 912,
         title: "Categories",
         visible: 6,
       });
       this.menu.setFocus(true);
     }
-    if (this.open) {
-      const c = this.open;
-      const rows: Row[] = [
-        {
-          label: `Back to the categories`,
-          buttons: [{ text: "Back", run: () => this.show(undefined) }],
-        },
-        ...c.missing.map((m) => ({
-          label: m,
-          dim: true,
-          buttons: [],
-        })),
-      ];
-      if (c.missing.length === 0)
-        rows.push({
-          label: c.locked ? "Not available yet." : "Nothing missing.",
-          dim: true,
-          buttons: [],
-        });
-      this.menu.setRows(rows);
-      return;
-    }
     this.menu.setRows(
-      ring.categories.map((c) => ({
-        label: `${c.name} (${c.weight})`,
-        detail: c.locked
-          ? "Locked"
-          : `${c.done}/${c.total}  ${Math.floor(c.progress * 100)}%`,
-        dim: c.locked,
-        buttons: [
-          {
-            text: c.entries ? "Show" : "Missing",
-            // After this event: a grid destroys the list that sent it.
-            run: () => this.time.delayedCall(0, () => this.show(c)),
-          },
-          ...(c.id === "gallery"
-            ? [{ text: "Shelf", run: () => this.openGallery() }]
-            : []),
-        ],
-      })),
+      ring.categories.map((c): Row => {
+        // Friends do not count yet, but their faces can be looked at.
+        const shut = c.locked && !CARD_KINDS[c.id];
+        return {
+          label: c.name,
+          ...(CATEGORY_PIC[c.id] ? { icon: CATEGORY_PIC[c.id]!(this) } : {}),
+          dim: shut,
+          faded: c.locked,
+          draw: (x, y, _w, h) => this.rowBar(c, x + 300, y + h / 2),
+          buttons: [
+            {
+              text: "Show",
+              // After this event: a grid destroys the list that sent it.
+              run: () => this.time.delayedCall(0, () => this.show(c)),
+            },
+            ...(c.id === "gallery"
+              ? [{ text: "Shelf", run: () => this.openGallery() }]
+              : []),
+          ],
+        };
+      }),
     );
   }
 
-  /** A category of items as cells, with the picked one beside them. */
+  /** A category's bar in its row, with done of total. */
+  private rowBar(
+    c: CategoryProgress,
+    x: number,
+    mid: number,
+  ): { destroy(): void }[] {
+    const bar = progressBar(this, x, mid - 10, 320, c.done, c.total || 1, {
+      label: c.locked ? "Locked" : `${c.done} / ${c.total}`,
+    });
+    tipOn(
+      bar.objects[0]!,
+      c.locked
+        ? "Does not count toward the total yet."
+        : `${Math.floor(c.progress * 100)}%, worth ${c.weight} of 100`,
+    );
+    return bar.objects;
+  }
+
+  /** A category as cells, with the picked one beside them. */
   private showGrid(c: CategoryProgress): void {
-    const entries = c.entries ?? [];
+    const entries = c.entries;
+    const cards = entries ? [] : (CARD_KINDS[c.id]?.(this, this.state) ?? []);
     this.menu?.destroy();
     this.menu = undefined;
     this.note.setText(footWords("Arrows: move   Enter: back   Esc: close"));
     const y = this.listY + 36;
+    const count = c.locked ? "" : `  ${c.done}/${c.total}`;
     this.heading = [
-      this.add.text(48, this.listY + 6, `${c.name}  ${c.done}/${c.total}`, {
+      this.add.text(48, this.listY + 6, `${c.name}${count}`, {
         ...TEXT.body,
         color: INK.ink,
       }),
@@ -177,31 +206,84 @@ export class CollectionsScene extends Phaser.Scene {
         this.time.delayedCall(0, () => this.show(undefined)),
       ),
     ];
+    // The skills and the elderfruit are few: a small bar under each cell too.
+    if (c.id === "skills" || c.id === "elderfruit")
+      cards.forEach((card, i) => {
+        if (card.bar)
+          this.heading.push(
+            ...progressBar(
+              this,
+              GRID_X + i * CELL + 4,
+              y + CELL + 4,
+              CELL - 8,
+              card.bar.value,
+              card.bar.max,
+              { h: 16 },
+            ).objects,
+          );
+      });
     this.grid = new CellGrid(this, {
       y,
       cols: COLS,
       bottom: LIST_BOTTOM,
       cells: (): CellLook[] =>
-        entries.map((e) => ({
-          item: e.item,
-          hidden: !e.done,
-          short: e.done ? e.name : "?",
-        })),
+        entries
+          ? entries.map((e) => ({
+              item: e.item,
+              hidden: !e.done,
+              short: e.done ? e.name : "?",
+            }))
+          : cards.map((card) => ({
+              dimmed: card.faded === true,
+              art: (x, at) => card.art(x, at, 48),
+            })),
       onShow: () => {
         for (const o of this.detail.splice(0)) o.destroy();
-        const e = entries[this.grid?.shown ?? 0];
-        if (!e) return;
-        this.detail = detailPanel(this, y, LIST_BOTTOM, {
-          item: e.item,
-          title: e.name,
-          hidden: !e.done,
-          about: e.done
-            ? (ABOUT[e.item] ?? itemTip(e.item).text)
-            : (NOT_YET[c.id] ?? "Not found yet."),
-        });
+        const at = this.grid?.shown ?? 0;
+        const e = entries?.[at];
+        if (e)
+          this.detail = detailPanel(this, y, LIST_BOTTOM, {
+            item: e.item,
+            title: e.name,
+            hidden: !e.done,
+            about: e.done
+              ? (ABOUT[e.item] ?? itemTip(e.item).text)
+              : (NOT_YET[c.id] ?? "Not found yet."),
+          });
+        const card = cards[at];
+        if (card) this.detail = this.cardDetail(y, card);
       },
     });
     this.grid.draw();
+  }
+
+  /** The panel about a card: its picture big, one line, and a bar or hearts. */
+  private cardDetail(y: number, card: CollectionCard): { destroy(): void }[] {
+    const parts = detailPanel(this, y, LIST_BOTTOM, {
+      title: card.name,
+      about: card.about,
+      art: (x, at) => [card.art(x + 32, at + 32, 56)],
+    });
+    const x = DETAIL_X + 16;
+    if (card.bar)
+      parts.push(
+        ...progressBar(
+          this,
+          x,
+          y + 128,
+          DETAIL_W - 32,
+          card.bar.value,
+          card.bar.max,
+        ).objects,
+      );
+    if (card.hearts)
+      parts.push(
+        ...hearts(this, x, y + 124, card.hearts.filled, card.hearts.total, {
+          unit: 3,
+          slots: 10,
+        }).objects,
+      );
+    return parts;
   }
 
   /** The gallery shelf, read only, so missing pieces can be checked away from the library. */

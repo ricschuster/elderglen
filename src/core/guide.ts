@@ -123,10 +123,21 @@ export interface GuideEntry {
   blurb?: string;
   /** The facts the player has earned, one per line. */
   lines: string[];
+  /** The same lines, each with the pictures it talks about, where the card has them. */
+  steps?: GuideStep[];
   /** The item pictured beside the entry. */
   icon?: string;
   /** The villager pictured beside the entry, in place of an item. */
   portrait?: string;
+}
+
+/**
+ * One line of a card and its pictures. A picture is an item or tool id, or `mark:` (the marks
+ * sheet), `ui:` (a kit picture), `key:` (a key cap), `who:` (a villager) or `building:house-1`.
+ */
+export interface GuideStep {
+  text: string;
+  pics: string[];
 }
 
 export interface GuideCategory {
@@ -340,25 +351,31 @@ function recipeEntries(g: GameState): GuideEntry[] {
     id: string,
     resultId: string,
     made: boolean,
-    ingredients: string,
+    ingredients: GuideStep[],
     source: string,
   ) => {
     const name = itemById(resultId)?.name ?? id;
-    const lines = [`Needs: ${ingredients}`];
-    if (made) lines.push(source);
+    const lines = [`Needs: ${ingredients.map((i) => i.text).join(", ")}`];
+    const steps = [...ingredients];
+    if (made) {
+      lines.push(source);
+      steps.push({ text: source, pics: [] });
+    }
     out.push({
       id,
       name,
       state: made ? "known" : "seen",
       lines,
+      steps: [{ text: "Needs:", pics: [] }, ...steps],
       icon: resultId,
     });
   };
   for (const r of RECIPES) {
     if (!buildable(r) || !recipeKnown(g, r)) continue;
-    const ing = r.ingredients
-      .map((i) => `${i.count} ${itemLabel(i.item)}`)
-      .join(", ");
+    const ing = r.ingredients.map((i) => ({
+      text: `${i.count} ${itemLabel(i.item)}`,
+      pics: itemById(i.item) ? [i.item] : [],
+    }));
     add(
       `craft-${r.id}`,
       r.result.item,
@@ -373,7 +390,10 @@ function recipeEntries(g: GameState): GuideEntry[] {
       `dish-${d.id}`,
       d.id,
       g.achievements.hasCooked(d.id),
-      dishIngredientText(d),
+      d.ingredients.map((i) => ({
+        text: dishIngredientText({ ...d, ingredients: [i] }),
+        pics: itemById(i.item) ? [i.item] : [],
+      })),
       dishSourceText(d),
     );
   }
@@ -389,21 +409,35 @@ function bundleEntries(g: GameState): GuideEntry[] {
     const room = HALL_ROOMS.find((r) => r.id === b.room);
     const done = hall.complete(b.id);
     const lines = [`Room: ${room?.name ?? b.room}`, b.hint];
+    const steps: GuideStep[] = lines.map((text) => ({ text, pics: [] }));
+    const say = (text: string) => {
+      lines.push(text);
+      steps.push({ text, pics: [] });
+    };
     for (const it of b.items) {
       const have = hall.have(b.id, it.id);
       const label = it.name ?? itemById(it.id)?.name ?? it.id;
-      lines.push(
-        `${have >= it.count ? "[x]" : "[ ]"} ${label}${it.count > 1 ? ` x${it.count}` : ""}`,
-      );
+      const words = `${label}${it.count > 1 ? ` x${it.count}` : ""}`;
+      const full = have >= it.count;
+      lines.push(`${full ? "[x]" : "[ ]"} ${words}`);
+      // The tick says what "[x]" did.
+      steps.push({
+        text: words,
+        pics: [
+          ...(itemById(it.id) ? [it.id] : []),
+          ...(full ? ["mark:tick"] : []),
+        ],
+      });
     }
     if (b.required < b.items.length)
-      lines.push(`Fill ${b.required} of ${b.items.length}.`);
-    if (done) lines.push(`Reward: ${rewardText(b)}`);
+      say(`Fill ${b.required} of ${b.items.length}.`);
+    if (done) say(`Reward: ${rewardText(b)}`);
     out.push({
       id: b.id,
       name: b.name,
       state: done ? "known" : "seen",
       lines,
+      steps,
       icon: b.items[0]?.id,
     });
   }
@@ -446,33 +480,59 @@ function placeEntries(g: GameState): GuideEntry[] {
   ];
 }
 
+interface HowtoLine {
+  /** The words for both devices, or one each in `desktop` and `touch`. */
+  text?: string;
+  desktop?: string;
+  touch?: string;
+  pics?: string[];
+  /** In place of `pics` on a touch screen, which has no keys. */
+  touchPics?: string[];
+}
+
 interface HowtoRow {
   id: string;
   name: string;
   icon: string;
-  lines: (string | Record<Profile, string>)[];
+  lines: (string | HowtoLine)[];
 }
 
 /** A line of help in the words of this device: `{use}` and the like become the player's own keys. */
 export function deviceWords(
-  line: string | Record<Profile, string>,
+  line: string | HowtoLine,
   c: GuideControls = DEFAULT_CONTROLS,
 ): string {
-  return (typeof line === "string" ? line : line[c.profile]).replace(
-    /\{(\w+)\}/g,
-    (_, id: string) => keyLabel(c.bindings[id] ?? id),
+  const words =
+    typeof line === "string" ? line : (line.text ?? line[c.profile] ?? "");
+  return words.replace(/\{(\w+)\}/g, (_, id: string) =>
+    keyLabel(c.bindings[id] ?? id),
   );
+}
+
+function howtoStep(line: string | HowtoLine, c: GuideControls): GuideStep {
+  const l = typeof line === "string" ? { text: line } : line;
+  const pics = (c.profile === "touch" && l.touchPics) || l.pics || [];
+  return {
+    text: deviceWords(line, c),
+    pics: pics.map((p) =>
+      p.startsWith("key:") ? deviceWords(p, c) : String(p),
+    ),
+  };
 }
 
 /** The how-to pages, worded for this device and its own keys. They are open from the first day. */
 function howtoEntries(c: GuideControls): GuideEntry[] {
-  return (guideHowto as HowtoRow[]).map((h) => ({
-    id: h.id,
-    name: h.name,
-    state: "known",
-    icon: h.icon,
-    lines: h.lines.map((l) => deviceWords(l, c)),
-  }));
+  return (guideHowto as HowtoRow[]).map((h) => {
+    const steps = h.lines.map((l) => howtoStep(l, c));
+    return {
+      id: h.id,
+      name: h.name,
+      state: "known",
+      icon: h.icon,
+      lines: steps.map((s) => s.text),
+      steps,
+    };
+  });
 }
 
 /** Festivals of the seasons the player has reached: a season's dates are known as it starts. */

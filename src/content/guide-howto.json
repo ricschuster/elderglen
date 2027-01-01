@@ -6,15 +6,21 @@
     "lines": [
       {
         "desktop": "{use} or a click uses the tool in hand.",
-        "touch": "Tap the spot to use the tool in hand."
+        "touch": "Tap the spot to use the tool in hand.",
+        "pics": ["key:{use}", "tool:hoe"],
+        "touchPics": ["tool:hoe"]
       },
       {
         "desktop": "Number keys or the mouse wheel pick a toolbar slot.",
-        "touch": "Tap a toolbar slot to hold it."
+        "touch": "Tap a toolbar slot to hold it.",
+        "pics": ["key:1", "tool:can"],
+        "touchPics": ["tool:can"]
       },
       {
         "desktop": "{nextRow} brings up the next pack row. Shift with {nextRow} goes back.",
-        "touch": "The row button beside the toolbar brings up the next pack row."
+        "touch": "The row button beside the toolbar brings up the next pack row.",
+        "pics": ["key:{nextRow}", "ui:ui-tabicon-pack"],
+        "touchPics": ["ui:ui-tabicon-pack"]
       }
     ]
   },
@@ -23,13 +29,23 @@
     "name": "Farming",
     "icon": "parsnip-seed",
     "lines": [
-      "Hoe the ground, sow a seed, then water it each day.",
-      "Rain waters the fields for you.",
+      {
+        "text": "Hoe the ground, sow a seed, then water it each day.",
+        "pics": ["tool:hoe", "parsnip-seed", "tool:can"]
+      },
+      {
+        "text": "Rain waters the fields for you.",
+        "pics": ["ui:ui-weather-rain"]
+      },
       {
         "desktop": "Point at a crop to see how long it still needs.",
-        "touch": "Hold a finger on a crop to see how long it still needs."
+        "touch": "Hold a finger on a crop to see how long it still needs.",
+        "pics": ["mark:clock"]
       },
-      "A crop only grows in its own seasons."
+      {
+        "text": "A crop only grows in its own seasons.",
+        "pics": ["ui:ui-season-spring", "ui:ui-season-fall"]
+      }
     ]
   },
   {
@@ -37,9 +53,18 @@
     "name": "Things on the ground",
     "icon": "wood",
     "lines": [
-      "Wood, stone and other goods fall to the ground.",
-      "Walk near and they come to you, if your pack has room.",
-      "Stones and logs on the farm are in the way. Weeds you can walk over."
+      {
+        "text": "Wood, stone and other goods fall to the ground.",
+        "pics": ["wood", "stone"]
+      },
+      {
+        "text": "Walk near and they come to you, if your pack has room.",
+        "pics": ["ui:ui-tabicon-pack"]
+      },
+      {
+        "text": "Stones and logs on the farm are in the way. Weeds you can walk over.",
+        "pics": ["stone", "fiber"]
+      }
     ]
   },
   {
@@ -47,9 +72,18 @@
     "name": "Crafting",
     "icon": "wood",
     "lines": [
-      "The Crafting page of the menu shows what you can make and what it takes.",
-      "It uses what is in your pack. A workbench also uses the chests beside it.",
-      "New recipes come with skill levels, bundles, orders and friends."
+      {
+        "text": "The Crafting page shows what you can make and what it takes.",
+        "pics": ["ui:ui-tabicon-crafting"]
+      },
+      {
+        "text": "It uses your pack. A workbench also uses the chests beside it.",
+        "pics": ["ui:ui-tabicon-pack", "workbench", "chest"]
+      },
+      {
+        "text": "New recipes come with skill levels, bundles, orders and friends.",
+        "pics": ["mark:skill-farming", "ui:ui-heart-full"]
+      }
     ]
   },
   {
@@ -57,8 +91,14 @@
     "name": "Machines",
     "icon": "copper-bar",
     "lines": [
-      "Set a machine down, hold what goes in, and use it on the machine.",
-      "Each takes its own time, day and night. Come back when it shows what it made."
+      {
+        "text": "Set a machine down. Hold what goes in and use it on the machine.",
+        "pics": ["furnace", "copper-ore"]
+      },
+      {
+        "text": "Each takes its own time, day and night. It shows when it is done.",
+        "pics": ["mark:clock", "copper-bar"]
+      }
     ]
   },
   {
@@ -66,9 +106,18 @@
     "name": "Cooking",
     "icon": "bread",
     "lines": [
-      "The first bigger house has a kitchen with a stove.",
-      "Pick a dish to see what it takes. Eating it gives back energy.",
-      "You learn dishes from skill levels, friends and the weather glass."
+      {
+        "text": "The first bigger house has a kitchen with a stove.",
+        "pics": ["building:house-1"]
+      },
+      {
+        "text": "Pick a dish to see what it takes. Eating it gives back energy.",
+        "pics": ["bread"]
+      },
+      {
+        "text": "You learn dishes from skill levels, friends and the weather glass.",
+        "pics": ["mark:skill-foraging", "ui:ui-heart-full", "quartz-crystal"]
+      }
     ]
   },
   {
@@ -76,10 +125,22 @@
     "name": "Selling and sleep",
     "icon": "gold-bar",
     "lines": [
-      "Put goods in the shipping bin by the house. You are paid in the morning.",
-      "Go to bed to end the day. Sleep gives back energy and health.",
-      "The day ends at 2:00 whether you are in bed or not.",
-      "The game saves by itself."
+      {
+        "text": "Put goods in the shipping bin by the house. You are paid in the morning.",
+        "pics": ["ui:ui-coin"]
+      },
+      {
+        "text": "Go to bed to end the day. Sleep gives back energy and health.",
+        "pics": ["grown-bed"]
+      },
+      {
+        "text": "The day ends at 2:00 whether you are in bed or not.",
+        "pics": ["mark:clock"]
+      },
+      {
+        "text": "The game saves by itself.",
+        "pics": ["mark:tick"]
+      }
     ]
   },
   {
@@ -89,9 +150,14 @@
     "lines": [
       {
         "desktop": "Open the menu with {menu} and look at the Pack page.",
-        "touch": "Open the menu and look at the Pack page."
+        "touch": "Open the menu and look at the Pack page.",
+        "pics": ["key:{menu}", "ui:ui-tabicon-pack"],
+        "touchPics": ["ui:ui-tabicon-pack"]
       },
-      "Your farmer stands in the middle, with spaces around them for a hat, shirt, pants, boots and two rings."
+      {
+        "text": "Your farmer has spaces for a hat, shirt, pants, boots and two rings.",
+        "pics": ["cloth", "defense-ring"]
+      }
     ]
   },
   {
@@ -99,8 +165,14 @@
     "name": "A bigger pack",
     "icon": "fiber",
     "lines": [
-      "A bigger backpack is on display in the general store, in its own spot.",
-      "Use it to see the next size and its price."
+      {
+        "text": "The general store shows a bigger backpack in its own spot.",
+        "pics": ["ui:ui-tabicon-pack"]
+      },
+      {
+        "text": "Use it to see the next size and its price.",
+        "pics": ["ui:ui-coin"]
+      }
     ]
   },
   {
@@ -108,10 +180,22 @@
     "name": "The weather glass",
     "icon": "quartz-crystal",
     "lines": [
-      "The glass in your house tells tomorrow's weather and the day's luck.",
-      "Some days it has a tip.",
-      "On Sundays a neighbor shares a recipe. It comes back on Wednesday.",
-      "Read the recipe and you have learned it."
+      {
+        "text": "The glass in your house tells tomorrow's weather and the day's luck.",
+        "pics": ["ui:ui-weather-sun", "ui:ui-weather-rain"]
+      },
+      {
+        "text": "Some days it has a tip.",
+        "pics": ["quartz-crystal"]
+      },
+      {
+        "text": "On Sundays a neighbor shares a recipe. It comes back on Wednesday.",
+        "pics": ["mushroom-stew"]
+      },
+      {
+        "text": "Read the recipe and you have learned it.",
+        "pics": ["mark:tick"]
+      }
     ]
   },
   {
@@ -121,11 +205,22 @@
     "lines": [
       {
         "desktop": "Stand by someone and press {action} to talk. Hold an item to give it.",
-        "touch": "Tap someone to talk. Hold an item to give it."
+        "touch": "Tap someone to talk. Hold an item to give it.",
+        "pics": ["key:{action}", "who:alder"],
+        "touchPics": ["who:alder"]
       },
-      "You can give each person one gift a day and two a week.",
-      "The Social page shows how close you are.",
-      "A closed door to a private room opens once you have two hearts with the one who sleeps there."
+      {
+        "text": "You can give each person one gift a day and two a week.",
+        "pics": ["tulip"]
+      },
+      {
+        "text": "The Social page shows how close you are.",
+        "pics": ["ui:ui-tabicon-social"]
+      },
+      {
+        "text": "Two hearts with someone opens the door to their private room.",
+        "pics": ["ui:ui-heart-full"]
+      }
     ]
   },
   {
@@ -133,9 +228,18 @@
     "name": "Courting and marriage",
     "icon": "tulip",
     "lines": [
-      "Some people can be courted. A bouquet from the general store asks them, at eight hearts.",
-      "At ten hearts, a promise token asks for their hand. A peddler sells it on rainy days.",
-      "You need the first bigger house before you can marry."
+      {
+        "text": "Some people can be courted. Give a bouquet from the general store at eight hearts.",
+        "pics": ["bouquet", "ui:ui-heart-full"]
+      },
+      {
+        "text": "At ten hearts, give a promise token. A peddler sells it on rainy days.",
+        "pics": ["promise-token", "ui:ui-weather-rain"]
+      },
+      {
+        "text": "You need the first bigger house before you can marry.",
+        "pics": ["building:house-1"]
+      }
     ]
   },
   {
@@ -143,8 +247,14 @@
     "name": "The village hall",
     "icon": "field-mushroom",
     "lines": [
-      "Hand goods in at the hall to fill bundles.",
-      "Filled bundles bring rewards and open new things in the valley."
+      {
+        "text": "Hand goods in at the hall to fill bundles.",
+        "pics": ["parsnip", "field-mushroom"]
+      },
+      {
+        "text": "Filled bundles bring rewards and open new things in the valley.",
+        "pics": ["mark:tick"]
+      }
     ]
   },
   {
@@ -152,8 +262,14 @@
     "name": "The farm cave",
     "icon": "cave-mushroom",
     "lines": [
-      "The cave on your farm is open from the first day. Walk right in.",
-      "It is empty to start with."
+      {
+        "text": "Your farm cave is open from the first day. Walk right in.",
+        "pics": ["cave-mushroom"]
+      },
+      {
+        "text": "It is empty to start with.",
+        "pics": ["mark:visit"]
+      }
     ]
   },
   {
@@ -161,10 +277,24 @@
     "name": "Fishing",
     "icon": "reedling",
     "lines": [
-      "Hold Space, or press and hold, to draw back. Let go to cast.",
-      "Press when a fish bites.",
-      "Hold to lift the bar and let go to drop it. Keep the fish inside until the meter fills.",
-      "What bites depends on the water, season, time and weather."
+      {
+        "text": "Hold Space, or press and hold, to draw back. Let go to cast.",
+        "pics": ["key:Space", "reed-pole"],
+        "touchPics": ["reed-pole"]
+      },
+      {
+        "text": "Press when a fish bites.",
+        "pics": ["key:Space", "mark:fish"],
+        "touchPics": ["mark:fish"]
+      },
+      {
+        "text": "Hold to lift the bar and let go to drop it. Keep the fish inside until the meter fills.",
+        "pics": ["mark:fish"]
+      },
+      {
+        "text": "What bites depends on the water, season, time and weather.",
+        "pics": ["ui:ui-weather-rain", "mark:clock"]
+      }
     ]
   },
   {
@@ -172,9 +302,18 @@
     "name": "The mines",
     "icon": "copper-ore",
     "lines": [
-      "Break rocks to find ore and the ladder down.",
-      "The lift stops at every floor you have reached.",
-      "Creatures live below. Take a weapon and some food."
+      {
+        "text": "Break rocks to find ore and the ladder down.",
+        "pics": ["tool:pickaxe", "copper-ore"]
+      },
+      {
+        "text": "The lift stops at every floor you have reached.",
+        "pics": ["mark:mine"]
+      },
+      {
+        "text": "Creatures live below. Take a weapon and some food.",
+        "pics": ["hazel-switch", "bread"]
+      }
     ]
   },
   {
@@ -196,9 +335,18 @@
     "name": "Your pet",
     "icon": "egg",
     "lines": [
-      "A pet finds its way to your farm in the first days, on a dry morning.",
-      "Pet it once a day and keep its bowl filled with water.",
-      "A pet that loves you brings a small gift now and then."
+      {
+        "text": "A pet finds its way to your farm in the first days, on a dry morning.",
+        "pics": ["mark:visit"]
+      },
+      {
+        "text": "Pet it once a day and keep its bowl filled with water.",
+        "pics": ["mark:petted"]
+      },
+      {
+        "text": "A pet that loves you brings a small gift now and then.",
+        "pics": ["ui:ui-heart-full"]
+      }
     ]
   },
   {
@@ -206,9 +354,18 @@
     "name": "Your saves",
     "icon": "quartz-crystal",
     "lines": [
-      "Saves is on the title screen and in Options.",
-      "Each card can be played, copied, saved to a file or deleted.",
-      "Backups lets you restore an earlier day. You can also load a save from a file."
+      {
+        "text": "Saves is on the title screen and in Options.",
+        "pics": ["ui:ui-tabicon-options"]
+      },
+      {
+        "text": "Play, copy, delete or save a card to a file.",
+        "pics": ["mark:game"]
+      },
+      {
+        "text": "Backups restores an earlier day. You can also load a save from a file.",
+        "pics": ["mark:day-full"]
+      }
     ]
   },
   {
@@ -216,14 +373,20 @@
     "name": "Controls",
     "icon": "tool:scythe",
     "lines": [
-      "Options has a page called Controls for this device.",
+      {
+        "text": "Options has a page called Controls for this device.",
+        "pics": ["ui:ui-tabicon-options", "mark:controls"]
+      },
       {
         "desktop": "Keys can be changed there.",
-        "touch": "Choose how touch works there."
+        "touch": "Choose how touch works there.",
+        "pics": ["mark:controls"]
       },
       {
         "desktop": "{menu} opens the menu. {action} is Action. {use} uses a tool.",
-        "touch": "The menu button opens this menu."
+        "touch": "The menu button opens this menu.",
+        "pics": ["key:{menu}", "key:{action}", "key:{use}"],
+        "touchPics": ["ui:ui-tabicon-pack"]
       }
     ]
   }

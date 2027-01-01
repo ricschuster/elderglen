@@ -4,7 +4,7 @@ import { dateOf } from "../core/calendar";
 import { newGame, type GameState } from "../core/save";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { footWords, fullPanel } from "./panel";
+import { fullPanel, hintLine } from "./panel";
 import type { FarmScene } from "./FarmScene";
 import { button, TEXT, INK } from "./ui-kit";
 
@@ -58,12 +58,7 @@ export class EndScene extends Phaser.Scene {
     button(this, 510, 414, 220, 52, "Start over", () => this.startOver(), {
       danger: true,
     });
-    this.add
-      .text(480, 480, footWords("Enter: keep playing"), {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      })
-      .setOrigin(0.5);
+    hintLine(this, "Enter: keep playing", { y: 468, centre: true });
     this.input.keyboard?.on("keydown-ENTER", () => this.resume());
   }
 

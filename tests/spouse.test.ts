@@ -16,7 +16,7 @@ import {
 } from "../src/core/heartevents";
 import { SPOUSE_PERK_HEARTS } from "../src/core/marriage";
 import { weddingMark } from "../src/core/courtship";
-import { questLines } from "../src/core/journal";
+import { questCards } from "../src/core/journal";
 import { ELDERFRUIT } from "../src/core/items";
 import { SOURCE_FLAGS } from "../src/core/elderfruit";
 import { MAX_ENERGY } from "../src/core/energy";
@@ -520,7 +520,7 @@ describe("the spouse room and the wedding mark", () => {
     expect(weddingMark(g)).toBe("");
     g.marriage.engage("bramwell", 99999, g.day.clock.day);
     expect(weddingMark(g)).toMatch(/Bramwell.*in 3 days/);
-    expect(questLines(g)[0]!.text).toMatch(/Wedding/);
+    expect(questCards(g)[0]!.title).toMatch(/Wedding/);
   });
 
   it("keeps a married-since line in the journal after the wedding", () => {
@@ -532,7 +532,7 @@ describe("the spouse room and the wedding mark", () => {
     g.day.clock.day += 3;
     expect(g.marriage.marry(g.day.clock.day)).toBe(true);
     expect(weddingMark(g)).toMatch(/Married to Bramwell since .* year 1\./);
-    expect(questLines(g)[0]!.text).toMatch(/Married to/);
+    expect(questCards(g)[0]!.title).toMatch(/Married to/);
   });
 });
 

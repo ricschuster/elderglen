@@ -78,18 +78,9 @@ export class Tooltip {
           4) /
           4,
       ) * 4;
-    resizeBox(this.bg, WIDTH, h);
-    // A menu page is shifted down under the tabs, which are drawn over it.
-    const hosted = isHosted(this.scene);
-    const top = hosted ? STRIP_H - HOST_SHIFT : 0;
-    const bottom = bounds.h - (hosted ? HOST_SHIFT : 0);
-    const { x, y } = placeTip(
-      anchor,
-      { w: WIDTH, h },
-      { x: 0, y: top, w: bounds.w, h: bottom - top },
-      finger,
-    );
-    this.bg.setPosition(x, y);
+    this.place(WIDTH, h, anchor, bounds, finger);
+    this.bg.setPosition(this.at.x, this.at.y);
+    const { x, y } = this.at;
     this.name.setPosition(x + PAD, y + PAD_Y);
     this.kind.setPosition(x + PAD, y + PAD_Y + this.name.height);
     this.body.setPosition(
@@ -98,6 +89,50 @@ export class Tooltip {
     );
     for (const o of this.objects)
       (o as Phaser.GameObjects.Text).setVisible(true);
+  }
+
+  /** A small box with only a few words, above (or below) the anchor box. */
+  words(
+    text: string,
+    anchor: { x: number; y: number; w: number; h: number },
+    bounds: { w: number; h: number },
+    finger = false,
+    below = false,
+  ): void {
+    this.hide();
+    this.body.setText(text);
+    const up = (n: number) => Math.ceil(n / 4) * 4;
+    const w = up(this.body.width + 2 * PAD);
+    const h = up(this.body.height + 2 * PAD_Y - 4);
+    this.place(w, h, anchor, bounds, finger, below);
+    this.bg.setPosition(this.at.x, this.at.y).setVisible(true);
+    this.body
+      .setPosition(this.at.x + PAD, this.at.y + PAD_Y - 2)
+      .setVisible(true);
+  }
+
+  private at = { x: 0, y: 0 };
+
+  private place(
+    w: number,
+    h: number,
+    anchor: { x: number; y: number; w: number; h: number },
+    bounds: { w: number; h: number },
+    finger: boolean,
+    below = false,
+  ): void {
+    resizeBox(this.bg, w, h);
+    // A menu page is shifted down under the tabs, which are drawn over it.
+    const hosted = isHosted(this.scene);
+    const top = hosted ? STRIP_H - HOST_SHIFT : 0;
+    const bottom = bounds.h - (hosted ? HOST_SHIFT : 0);
+    this.at = placeTip(
+      anchor,
+      { w, h },
+      { x: 0, y: top, w: bounds.w, h: bottom - top },
+      finger,
+      below,
+    );
   }
 
   /**

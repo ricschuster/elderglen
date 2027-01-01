@@ -452,6 +452,7 @@ describe("saves", () => {
       build: undefined,
       incubator: undefined,
       heaters: { coop: false, barn: false },
+      heaterSpots: {},
       gates: { coop: false, barn: false },
       animals: [],
       hay: 0,

@@ -537,8 +537,8 @@ export function removeProblem(
 }
 
 /**
- * Hay leaves a silo only when animals are fed (`feedAll`): there is no taking
- * it out by hand. So a silo with hay stays, and nothing is lost (note 23).
+ * Hay leaves a silo only for the animals: fed from it, or taken from the hopper
+ * for the hungry ones (note 167). So a silo with hay stays, and nothing is lost (note 23).
  */
 function siloRemoveProblem(g: GameState): string | undefined {
   if (!g.animals.silo)

@@ -38,8 +38,16 @@ export function ask(
   const objs: { destroy(): void }[] = [
     scene.add.rectangle(480, 270, 960, 540, 0x000000, 0).setInteractive(),
     panel(scene, X, y, W, h, "dialogue"),
-    scene.add.text(X + 44, y + 44, question, TEXT.body),
   ];
+  const words = scene.add.text(X + 44, y + 44, question, {
+    ...TEXT.body,
+    wordWrap: { width: 620 },
+    lineSpacing: -4,
+    maxLines: 2,
+  });
+  // Two lines rise a little, to stay clear of the first answer.
+  if (words.height > 30) words.setY(y + 34);
+  objs.push(words);
   const right = X + W - 48;
   if (who.portrait)
     objs.push(

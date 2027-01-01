@@ -1,3 +1,4 @@
+import type { MarkName } from "./marks";
 import achievementData from "../content/achievements.json";
 import { CROPS } from "./crops";
 import { hatById } from "./hats";
@@ -41,6 +42,30 @@ export type AchievementKind =
   | "lampsAll"
   /** Any player has lit them on the standard setting without losing a life. */
   | "lampsClean";
+
+/** The picture of each kind of goal on the achievements page: a mark, an item, or the coin when neither. */
+export const GOAL_PICTURE: Record<
+  AchievementKind,
+  { mark?: MarkName; item?: string }
+> = {
+  money: {},
+  craft: { item: "workbench" },
+  craftAll: { item: "workbench" },
+  shipEach: { item: "parsnip" },
+  shipOne: { item: "pumpkin" },
+  skill: { mark: "skill-farming" },
+  house: { mark: "visit" },
+  requests: { mark: "pin" },
+  fishKinds: { mark: "fish" },
+  fishTotal: { mark: "fish" },
+  fishAll: { mark: "fish" },
+  elderfruitAll: { item: "elderfruit" },
+  donate: { item: "geode" },
+  donateAll: { item: "geode" },
+  summit: { mark: "tick" },
+  lampsAll: { item: "lantern-box" },
+  lampsClean: { item: "lantern-box" },
+};
 
 export interface AchievementDef {
   id: string;
@@ -196,6 +221,62 @@ export function met(g: GameState, a: AchievementDef): boolean {
       return (
         FISH.length >= a.threshold && FISH.every((f) => g.fishing.has(f.id))
       );
+  }
+}
+
+/**
+ * How far a goal is, for its bar (note 167). `value` reaches `max` when the goal is met; `met`
+ * alone decides what is awarded.
+ */
+export function progress(
+  g: GameState,
+  a: AchievementDef,
+): { value: number; max: number } {
+  const to = (value: number, max: number = a.threshold) => ({
+    value: Math.min(value, max),
+    max,
+  });
+  switch (a.kind) {
+    case "money":
+      return to(g.cave.earnings);
+    case "craft":
+      return to(g.achievements.craftedCount);
+    case "craftAll": {
+      const all = RECIPES.filter(buildable);
+      return to(
+        all.filter((r) => g.achievements.hasCrafted(r.id)).length,
+        all.length,
+      );
+    }
+    case "shipEach":
+      return to(
+        CROPS.filter((c) => shippedOf(g, c.id) >= a.threshold).length,
+        CROPS.length,
+      );
+    case "shipOne":
+      return to(Math.max(...CROPS.map((c) => shippedOf(g, c.id))));
+    case "skill":
+      return to(Math.max(...SKILLS.map((s) => g.skills.level(s))));
+    case "house":
+      return to(g.houseTier);
+    case "requests":
+      return to(g.quests.completed);
+    case "fishKinds":
+    case "fishAll":
+      return to(g.fishing.kinds);
+    case "fishTotal":
+      return to(g.fishing.total);
+    case "elderfruitAll":
+      return to(g.elderfruit);
+    case "donate":
+      return to(donatedCount(g));
+    case "donateAll":
+      return to(donatedCount(g), GALLERY_TOTAL);
+    case "summit":
+      return to(ringProgress(g).find((r) => r.id === "ring1")?.percent ?? 0);
+    case "lampsAll":
+    case "lampsClean":
+      return to(met(g, a) ? 1 : 0, 1);
   }
 }
 

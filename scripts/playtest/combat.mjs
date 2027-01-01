@@ -177,7 +177,7 @@ const other = d.creatures[0];
       .join(" | "),
   );
   log("report:", text.slice(0, 300));
-  if (!/knocked out/.test(text))
+  if (!/knocked out/i.test(text))
     finding("the report does not mention the knock out");
   await shot("report");
   await p.keyboard.press("Enter");

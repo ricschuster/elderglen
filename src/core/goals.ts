@@ -59,6 +59,13 @@ export const newGoals = (): GoalsState => ({
 /** A test's name and its number or word, as written in the data. */
 export type GoalTest = [name: string, arg?: string | number];
 
+/**
+ * A picture as written in the data: `item:<id>`, `hat:<id>`, `building:<id>`, `face:<villager>`, `mark:<name>`
+ * (`marks.ts`), or `coin:`.
+ */
+export type CardPicture =
+  `${"item" | "hat" | "building" | "face" | "mark" | "coin"}:${string}`;
+
 type Line = string | { desktop: string; touch: string };
 
 export interface GoalDef {
@@ -72,6 +79,10 @@ export interface GoalDef {
   where?: string;
   /** The shop it sends the player to, whose hours are added to `how`. */
   shop?: string;
+  /** Its picture on the journal's card (`journal.ts`). */
+  picture: CardPicture;
+  /** What it takes: item ids (or "coin") and how many. */
+  needs?: [id: string, count: number][];
   /** It starts when all of these hold (always, when empty). */
   start: GoalTest[];
   /** It is done when any of these holds. */
@@ -84,7 +95,7 @@ export const FIRST_CHAIN = "first";
 /** Most goals open at once beside the hall's. */
 export const MAX_OPEN = 4;
 
-const goalById = (id: string): GoalDef | undefined =>
+export const goalById = (id: string): GoalDef | undefined =>
   GOALS.find((d) => d.id === id);
 
 // ---- the tests ---------------------------------------------------------------
@@ -270,8 +281,10 @@ export interface GoalView {
   where?: string;
   /** The spot in that place, where its name alone does not find it (`HALL_SPOT`). */
   spot?: string;
-  /** The hall bundle it is made from. */
+  /** The hall bundle it is made from, its name, and what to do for it as a sentence. */
   bundle?: string;
+  name?: string;
+  todo?: string;
   /** The goal line inside the hall, where "the hall" says nothing: it names the room. */
   inHall?: string;
   /** The id of that shelf's room, while the goal is to hand goods in there. */
@@ -304,12 +317,29 @@ const greeted = (g: GameState): number =>
   VILLAGERS.filter((v) => g.friendship.met(v.id) || hasFlag(g, servedBy(v.id)))
     .length;
 
+/** The tests that count up to a number, with what they count. */
+const COUNTS: Record<string, (g: GameState) => number> = {
+  met: greeted,
+  fish: (g) => g.fishing.kinds,
+  floor: (g) => g.mines.deepest,
+  hearts: (g) => Math.max(...VILLAGERS.map((v) => g.friendship.hearts(v.id))),
+};
+
+/** How far a goal that counts to more than one has come. */
+export function goalCount(
+  g: GameState,
+  d: GoalDef,
+): { have: number; need: number } | undefined {
+  const test = d.done.find(([name, n]) => name in COUNTS && Number(n) > 1);
+  if (!test) return undefined;
+  const need = Number(test[1]);
+  return { have: Math.min(COUNTS[test[0]]!(g), need), need };
+}
+
 /** " (2 of 5)" after a goal that counts people met, so the player sees each hello land. */
 function countOf(g: GameState, d: GoalDef): string {
-  const met = d.done.find(([name]) => name === "met");
-  if (!met) return "";
-  const n = greeted(g);
-  return ` (${Math.min(n, Number(met[1]))} of ${met[1]})`;
+  const n = d.done.some(([name]) => name === "met") && goalCount(g, d);
+  return n ? ` (${n.have} of ${n.need})` : "";
 }
 
 function viewOf(g: GameState, d: GoalDef, c?: GuideControls): GoalView {
@@ -355,11 +385,15 @@ export interface MissingGood {
   name: string;
   /** How many are still wanted. */
   want: number;
+  /** How many of them the backpack holds. */
+  held: number;
   /** The backpack holds all that is wanted. */
   inPack: boolean;
   /** What can be done about it today. */
   prospect: Prospect;
 }
+
+const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 const RANK = { now: 0, work: 1, growing: 2, wait: 3 } as const;
 
@@ -388,6 +422,7 @@ export function missingGoods(g: GameState, def: BundleDef): MissingGood[] {
         slot,
         name: slot.name ?? itemById(slot.id)?.name ?? goodWord(slot.id),
         want,
+        held: have,
         inPack: have >= want,
         prospect: qualityTodo(slot, want, p),
       };
@@ -526,53 +561,21 @@ function planOf(
   };
 }
 
-/** The bundle's lines: what is near, what waits, and how to get the first of them. */
-function hallHow(
+/** How to get the good that comes first: the plan's own, else the nearest at hand. Nothing while there is one to give. */
+function leadHow(
   g: GameState,
-  def: BundleDef,
   missing: readonly MissingGood[],
-  need: number,
-  today: number,
+  item?: string,
 ): string[] {
-  const names = (list: readonly MissingGood[]): string =>
-    list
-      .map(
-        (m) =>
-          `${m.name.charAt(0).toUpperCase()}${m.name.slice(1)}${m.want > 1 ? ` x${m.want}` : ""}`,
-      )
-      .join(", ");
-  const pack = missing.filter((m) => m.inPack);
-  const rest = missing.filter((m) => !m.inPack);
-  const by = (state: Prospect["state"]): MissingGood[] =>
-    rest.filter((m) => m.prospect.state === state);
-  const waits = new Map<string, MissingGood[]>();
-  for (const m of by("wait")) {
-    const { season, year } = dateOf(m.prospect.from!);
-    // "Waits for fall" in the fall itself reads as a mistake: it is the next one (note 148).
-    const s = `${season}${year > dateOf(today).year ? " of next year" : ""}`;
-    waits.set(s, [...(waits.get(s) ?? []), m]);
-  }
-  const row = (label: string, list: readonly MissingGood[]): string[] =>
-    list.length ? [`${label}: ${names(list)}`] : [];
-  const near = [...by("now")].sort((a, b) => dayOrLate(a) - dayOrLate(b));
-  const lead = near[0] ?? by("work")[0] ?? by("growing")[0] ?? by("wait")[0];
-  return [
-    need >= missing.length
-      ? "Everything below is needed."
-      : `Any ${need}${need < def.required ? " more" : ""} of the goods below ${need === 1 ? "finishes" : "finish"} it.`,
-    ...row("You carry", pack),
-    ...row("You can get now", near),
-    ...row("Growing", by("growing")),
-    ...by("work").map(
-      (m) => `Needs something first: ${names([m])} (${m.prospect.todo})`,
-    ),
-    ...[...waits].flatMap(([s, list]) => row(`Waits for ${s}`, list)),
-    ...(lead && !pack.length
-      ? [
-          `${lead.name.charAt(0).toUpperCase()}${lead.name.slice(1)}: ${howFromSlot(g, lead.slot)}`,
-        ]
-      : []),
-  ];
+  if (missing.some((m) => m.inPack)) return [];
+  const lead =
+    missing.find((m) => m.slot.id === item) ??
+    [...missing].sort(
+      (a, b) =>
+        RANK[a.prospect.state] - RANK[b.prospect.state] ||
+        dayOrLate(a) - dayOrLate(b),
+    )[0];
+  return lead ? [`${capital(lead.name)}: ${howFromSlot(g, lead.slot)}`] : [];
 }
 
 /** True once the player knows of the hall's lists. */
@@ -580,7 +583,7 @@ const hallKnown = (g: GameState): boolean =>
   !firstDays(g) || "hall" in g.goals.done;
 
 /** "Weaver's bundle", and "Spring Crops" as it is. */
-const bundleWord = (b: BundleDef): string =>
+export const bundleWord = (b: BundleDef): string =>
   b.name.endsWith("'s") ? `${b.name} bundle` : b.name;
 
 /** Which shelf of the hall takes a bundle: there are six, and walking round them all is no fun (note 148). */
@@ -612,18 +615,14 @@ export function hallGoals(g: GameState): GoalView[] {
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
           ...(shop ? [`${shopHoursLines(shop).join(". ")}.`] : []),
-          ...hallHow(
-            g,
-            b,
-            missing,
-            b.required - g.hall.handedIn(b.id).length,
-            g.day.clock.day,
-          ),
+          ...leadHow(g, missing, plan.item),
         ],
         where: plan.where,
         ...(plan.shop ? { shop: plan.shop } : {}),
         ...(plan.atHall ? { spot: HALL_SPOT } : {}),
         bundle: b.id,
+        name: bundleWord(b),
+        todo: `${capital(plan.todo)}.`,
         score: plan.score,
         ...(plan.item ? { item: plan.item } : {}),
         ...(plan.warning ? { warning: plan.warning } : {}),
@@ -663,12 +662,10 @@ export function pinGoal(g: GameState, id: string): void {
 }
 
 /** Goals met on this day or the two before, newest first, for the ticks in the journal. */
-export function recentGoals(g: GameState, days = 3): string[] {
+export function recentGoals(g: GameState, days = 3): GoalDef[] {
   const today = g.day.clock.day;
   return GOALS.filter((d) => {
     const on = g.goals.done[d.id];
     return on !== undefined && on > 0 && today - on < days;
-  })
-    .sort((a, b) => g.goals.done[b.id]! - g.goals.done[a.id]!)
-    .map((d) => d.title);
+  }).sort((a, b) => g.goals.done[b.id]! - g.goals.done[a.id]!);
 }

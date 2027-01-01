@@ -1,7 +1,7 @@
 {
   "odette": {
     "giftsDraft": true,
-    "text": "Keeps the general store in Hearthwell, where seeds and everyday goods are sold. Lives at the store with Dorrie and Fitch."
+    "text": "Runs the Hearthwell general store, selling seeds and everyday goods. Lives there with Dorrie and Fitch."
   },
   "dorrie": {
     "giftsDraft": true,
@@ -53,7 +53,7 @@
   },
   "cuthbert": {
     "giftsDraft": true,
-    "text": "The reeve, who is also steward of the village hall and keeper of the post. Tracks the hall's community projects."
+    "text": "The reeve, village hall steward and post keeper. Tracks the hall's projects."
   },
   "cordelia": {
     "giftsDraft": true,
@@ -73,7 +73,7 @@
   },
   "hester": {
     "giftsDraft": true,
-    "text": "A retired villager who has seen many seasons come and go in the valley, and lives with Walter and their grandchild Toby."
+    "text": "Retired, and has seen many seasons in the valley. Lives with Walter and their grandchild Toby."
   },
   "walter": {
     "giftsDraft": true,

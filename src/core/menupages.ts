@@ -160,6 +160,8 @@ export const unmetCount = (g: GameState): number =>
   VILLAGERS.filter((v) => !g.friendship.met(v.id)).length;
 
 export interface GiftLogRow {
+  id: string;
+  /** The item's name. */
   item: string;
   taste: Taste;
 }
@@ -167,7 +169,7 @@ export interface GiftLogRow {
 /** The gift tastes learned for one person, by item name. */
 export function giftLogRows(g: GameState, id: string): GiftLogRow[] {
   return Object.entries(g.friendship.giftLog(id))
-    .map(([item, taste]) => ({ item: itemById(item)?.name ?? item, taste }))
+    .map(([id, taste]) => ({ id, item: itemById(id)?.name ?? id, taste }))
     .sort((a, b) => a.item.localeCompare(b.item));
 }
 
@@ -323,11 +325,11 @@ export const GUEST_SCREENS = [
   "crafting",
   "cooking",
   "furnace",
-  // The keeper's counter, the coop and barn benches and the fish pond send animal and pond intents (note 108 group 3); the pond takes a lock.
+  // The keeper's counter and the fish pond send animal and pond intents (note 108 group 3); the pond takes a lock.
   "keeper",
-  "coop-bench",
-  "barn-bench",
   "pond",
+  // An animal's card sends its new name (note 167).
+  "animal-card",
   // The hall's scrolls and the two boards send bundle, order and request intents (note 108 group 4).
   "hall",
   "orders",

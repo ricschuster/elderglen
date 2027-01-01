@@ -688,9 +688,46 @@ def build():
     t["window-night"] = window_night(t["face-window"])
     t["nest-boxes"], t["perch"] = nest_boxes(), perch()
     t["incubator"], t["incubator-egg"] = incubator(False), incubator(True)
-    t["lantern"] = lantern()
+    t["lantern"], t["heater"] = lantern(), heater()
     check_footing(t)
     return t
+
+
+def heater():
+    """The heater set down on the floor (note 167): a squat iron stove on feet, a short pipe with a cap at its back,
+    a brass knob and three slots with the fire behind them. 16x32, lit from the top left like its icon."""
+    a = seed.empty(32, 16)
+    key = {"o": O, "k": H(1), "b": I("gold", 2), "B": I("gold", 4)}
+    key.update({str(n): I("silver", n) for n in range(6)})
+    key.update({"r": H(4), "y": I("gold", 3), "w": I("gold", 4)})
+    sprite(a, 0, 8, HEATER, key)
+    return a
+
+
+HEATER = [".......oooooo...",
+          "......o443221o..",
+          "......oooooooo..",
+          "........o31o....",
+          "........o31o....",
+          "........o31o....",
+          "........o31o....",
+          "..oooooooooooo..",
+          ".o544444333221o.",
+          "o54443333322221o",
+          "oooooooooooooooo",
+          ".o433333322211o.",
+          ".o43oooooooo21o.",
+          ".o4oywwwwyyro1o.",
+          ".o3oooooooooo1o.",
+          ".o3orywwwyyro1o.",
+          ".o3oooooooooo1o.",
+          ".o3orryywyrro1o.",
+          ".o32ooooooo211o.",
+          ".o3222bBb21110o.",
+          ".oooooooooooooo.",
+          "..o21o....o10o..",
+          "..o21o....o10o..",
+          "..oooo....oooo.."]
 
 
 def lantern():

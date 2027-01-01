@@ -1,6 +1,6 @@
 import type Phaser from "phaser";
 
-/** Tiny pictures drawn in code, as the hall mark is: a coin, a quality star and a tick. */
+/** Tiny pictures drawn in code, as the hall mark is: a coin, a show token, a quality star and a tick. */
 const INKS: Record<string, string> = {
   o: "#2b1a12",
   g: "#f2b32e",
@@ -9,6 +9,8 @@ const INKS: Record<string, string> = {
   w: "#ffffff",
   k: "#265434",
   n: "#9fe06a",
+  b: "#3b62ae",
+  c: "#7fa6e6",
 };
 
 const PICTURES = {
@@ -24,6 +26,20 @@ const PICTURES = {
     ".oggggdddo.",
     "..odddddo..",
     "...ooooo...",
+  ],
+  /** A blue rosette. */
+  "mark-token": [
+    "...ooooo...",
+    "..occcbbo..",
+    ".occlllbbo.",
+    ".oclggglbo.",
+    ".oclggglbo.",
+    ".obbllbbbo.",
+    "..obbbbbo..",
+    "..obooobo..",
+    ".occo.obbo.",
+    ".oco...obo.",
+    "..o.....o..",
   ],
   /** White, so the quality's tint colours it. */
   "mark-star": [

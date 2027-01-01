@@ -7,8 +7,6 @@ import {
 } from "../core/backups";
 import { dateOf } from "../core/calendar";
 import { clockText } from "../core/clock";
-import { dressedLook, wornColour } from "../core/look";
-import { hatById } from "../core/hats";
 import { deserialize, type GameState } from "../core/save";
 import {
   copySlot,
@@ -36,13 +34,13 @@ import {
   type SlotInfo,
 } from "../core/slots";
 import { isGuest } from "../net/session";
-import { paintPlayer, personLookOf } from "./art";
-import { hatCell, paintBody, PLAYER_ORIGIN_Y } from "./art-body";
-import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { paintPlayer } from "./art";
 import { takeEsc } from "./escape";
+import { mark } from "./marks";
 import { fullPanel } from "./panel";
 import { playSlot } from "./title-flow";
 import { STATE_KEY } from "./state";
+import { dayAndMoney, saveFigure } from "./save-card";
 import { appSave, inApp } from "./savefile-app";
 import { browserKv, rawKv, tabGuard } from "./storage";
 import { button, COLOR, INK, inset, TEXT, type UiButton } from "./ui-kit";
@@ -98,8 +96,6 @@ function gameDate(day: number): string {
   const { season, dayOfSeason, year } = dateOf(day);
   return `${season} ${dayOfSeason}, year ${year}`;
 }
-
-const gold = (n: number): string => `${n.toLocaleString("en-US")}g`;
 
 const BACKUP_NAMES: Record<BackupEntry["kind"], string> = {
   morning: "Morning",
@@ -312,11 +308,10 @@ export class SavesScene extends Phaser.Scene {
     if (info.status === "used") {
       const g = info.play;
       const d = describeSave(g);
-      this.face(g, 90, y + 102, `${slot}`, 2.75);
+      saveFigure(this, g, 90, y + 104, `${slot}`, 3);
       this.text(x, y + 8, `${d.farmer}, ${d.farm}`);
-      this.text(x, y + 30, `${d.date}, ${gold(d.money)}`);
-      if (d.played)
-        this.text(x + 300, y + 8, `Played ${d.played}`, INK.inkSoft);
+      dayAndMoney(this, x, y + 42, g.day.clock.day, d.money);
+      if (d.played) this.played(x + 300, y + 8, d.played);
       const at = when(lastSaved(slotStores(browserKv, slot)));
       this.text(
         x + 300,
@@ -379,46 +374,10 @@ export class SavesScene extends Phaser.Scene {
       });
   }
 
-  /** The farmer as that save has him, hat and all. */
-  private face(
-    g: GameState,
-    x: number,
-    footY: number,
-    id: string,
-    scale: number,
-  ): void {
-    const look = dressedLook(g.look, g.wardrobe);
-    const key = `save-face-${id}`;
-    paintBody(
-      this,
-      `save-body-${id}`,
-      look.body,
-      personLookOf(look),
-      look.hairStyle,
-      key,
-      g.wardrobe.worn !== undefined,
-    );
-    this.add
-      .image(x, footY, key)
-      .setOrigin(0.5, PLAYER_ORIGIN_Y)
-      .setScale(scale);
-    const hat = g.wardrobe.worn ? hatById(g.wardrobe.worn) : undefined;
-    if (!hat) return;
-    const cell = hatCell("down", 0, look.body);
-    const ribbon = isGiftRibbon(hat.id);
-    const tint = Phaser.Display.Color.HexStringToColor(
-      wornColour(g.wardrobe, "hat") ?? "#ffffff",
-    ).color;
-    this.add
-      .image(
-        x,
-        footY,
-        ribbon ? ribbonHatKey(this, hat.id, hat.color, cell.key) : cell.key,
-      )
-      .setOrigin(0.5, PLAYER_ORIGIN_Y)
-      .setScale(scale)
-      .setFlipX(cell.flip)
-      .setTint(ribbon ? 0xffffff : tint);
+  /** How long it has been played: a clock and the time. */
+  private played(x: number, y: number, time: string): void {
+    mark(this, x, y - 6, "clock", "Played");
+    this.text(x + 38, y, time, INK.inkSoft);
   }
 
   /** Another tab owns the saves: nothing may be written. */
@@ -548,11 +507,14 @@ export class SavesScene extends Phaser.Scene {
     list.forEach((e, i) => {
       const y = 112 + i * 46;
       inset(this, 44, y, 872, 44);
-      this.text(
+      const name = this.text(
         56,
         y + 10,
-        `${BACKUP_NAMES[e.kind]}: ${e.farm ? `${e.farm} farm, ` : ""}${gameDate(e.day)}, ${gold(e.money)}`,
+        `${BACKUP_NAMES[e.kind]}${e.farm ? `: ${e.farm} farm` : ""}`,
       );
+      // In a column, or further right past a long farm name.
+      const at = Math.max(300, name.x + name.width + 16);
+      dayAndMoney(this, at, y + 22, e.day, e.money);
       this.text(588, y + 10, when(e.at), INK.inkSoft);
       this.press(800, y + 2, 112, "Restore", () => this.askRestore(slot, e), {
         disabled: busy,
@@ -635,10 +597,10 @@ export class SavesScene extends Phaser.Scene {
     const d = describeSave(game);
     this.text(48, 88, file, INK.inkSoft);
     inset(this, 44, 120, 872, 112);
-    this.face(game, 90, 222, "file", 2.75);
+    saveFigure(this, game, 90, 224, "file", 3);
     this.text(148, 140, `${d.farmer}, ${d.farm}`);
-    this.text(148, 170, `${d.date}, ${gold(d.money)}`);
-    if (d.played) this.text(448, 140, `Played ${d.played}`, INK.inkSoft);
+    dayAndMoney(this, 148, 182, game.day.clock.day, d.money);
+    if (d.played) this.played(448, 140, d.played);
     if (parsed.droppedResume)
       this.text(
         148,
