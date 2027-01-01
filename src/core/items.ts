@@ -717,7 +717,7 @@ const GROUPS: [string, string[]][] = [
   ["Boots", BOOTS.map((b) => b.id)],
   ["Hats", HATS.map((h) => wearId("hat", h.id))],
   ["Shirts", SHIRTS.map((p) => wearId("shirt", p.id))],
-  ["Trousers", PANTS.map((p) => wearId("pants", p.id))],
+  ["Trousers and skirts", PANTS.map((p) => wearId("pants", p.id))],
   [
     "Wood and fiber",
     [

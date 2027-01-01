@@ -31,7 +31,7 @@ export function saveFigure(
     personLookOf(look),
     look.hairStyle,
     key,
-    { hat: g.wardrobe.worn, ...look.cut },
+    { farmer: true, hat: g.wardrobe.worn, ...look.cut },
   );
   scene.add
     .image(x, footY, key)

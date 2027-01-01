@@ -376,8 +376,12 @@ export class PackScene extends Phaser.Scene {
     if (!isWearKind(k))
       return footWords("Tap a ring or boots in the pack, then this slot.");
     if (k !== "hat" && wearInReach(this.state, k).length === 0)
-      return `${k === "shirt" ? "Shirts" : "Trousers"} are made at the sewing machine.`;
-    const what = { hat: "a hat", shirt: "a shirt", pants: "trousers" }[k];
+      return `${k === "shirt" ? "Shirts" : "Trousers and skirts"} are made at the sewing machine.`;
+    const what = {
+      hat: "a hat",
+      shirt: "a shirt",
+      pants: "trousers or a skirt",
+    }[k];
     return footWords(`Tap ${what} in the pack, then this slot.`);
   }
 

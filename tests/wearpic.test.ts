@@ -127,8 +127,10 @@ describe("which picture a piece has (note 170)", () => {
     );
   });
 
-  it("loads a piece's sheet on demand, never at boot, with its ramp", async () => {
-    expect(artSheets().filter((s) => s.name.includes("-wear-"))).toEqual([]);
+  it("loads a piece's sheet on demand, only the base cuts at boot, with its ramp", async () => {
+    expect(artSheets().filter((s) => /-wear-(?!base-)/.test(s.name))).toEqual(
+      [],
+    );
     const ramps: Record<string, string> = {};
     for (const body of BODY_IDS)
       for (const id of ["stripe-shirt", "rose-vest", "cream-breeches"]) {

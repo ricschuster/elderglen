@@ -27,9 +27,9 @@ import { setFlag } from "../src/core/worldflags";
 const tint = { h: 120, s: 0.5, v: 0.8 };
 
 describe("tailoring content", () => {
-  it("has 13 shirts (the plain shirt and 12), 8 pants and about 30 spool rows", () => {
+  it("has 13 shirts (the plain shirt and 12), 12 pants and skirts and about 30 spool rows", () => {
     expect(SHIRTS).toHaveLength(13);
-    expect(PANTS).toHaveLength(8);
+    expect(PANTS).toHaveLength(12);
     expect(SPOOL.length).toBeGreaterThanOrEqual(29);
   });
 

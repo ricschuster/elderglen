@@ -58,7 +58,12 @@ import { maps } from "../content/maps";
 import type { FarmMap } from "./map";
 import { openOldWoods, relayoutSave } from "./relayout";
 import { DEFAULT_FARM_TYPE, farmMapOf, farmTypeById } from "./farmtypes";
-import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
+import {
+  DEFAULT_LOOK,
+  giveStartSkirt,
+  parseLook,
+  type PlayerLook,
+} from "./look";
 import { ForageField, type ForageSave } from "./forage";
 import { ARTIFACT_AREAS, ArtifactSpots } from "./artifacts";
 import { homeWorld, newAreas, type World } from "./areas";
@@ -450,6 +455,7 @@ export function newGame(
     world,
     Object.getOwnPropertyDescriptors(localView(players)),
   );
+  giveStartSkirt(world.look, players.get(LOCAL_PLAYER).wardrobe);
   // The cottage starts furnished in the player's people's style, plus Oriel's keepsake (note 130, ruling 9; note 133, ruling 4).
   giveStartFurniture(
     world as unknown as GameState,
@@ -466,7 +472,8 @@ export function newGame(
  * 3 added marriage (note 12). 4 added the player list and wallet mode (notes 52
  * and 53). Version 2 and 3 saves load with the defaults: the flat fields are
  * player "p1", shared wallet. 5 made hats and clothes items (note 169): an older
- * game would drop them and what the dressers hold, so it must not open the save.
+ * game would drop them and what the dressers hold, so it must not open the save. Skirts became pieces in the same
+ * step (note 170).
  */
 export const SAVE_VERSION = 5;
 const OLDEST_SAVE_VERSION = 2;
@@ -1606,6 +1613,9 @@ export function deserialize(text: string): GameState | undefined {
   // Every home has a dresser (note 169); an older save gets it here, once, and its hats and clothes go in.
   giveDressers(g);
   moveOldWardrobes(g);
+  // A farmer drawn with a skirt before skirts were pieces keeps it on, as a piece (note 170).
+  if (raw.version < 5)
+    for (const p of g.players.each()) giveStartSkirt(g.look, p.wardrobe);
   // Every home has a mirror (note 158); an older save gets it here, once.
   giveMirrors(g);
   return g;

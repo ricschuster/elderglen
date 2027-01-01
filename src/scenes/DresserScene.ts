@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { pieceById, type PieceKind } from "../core/clothes";
+import { isSkirt, pieceById, type PieceKind } from "../core/clothes";
 import {
   dresserAt,
   dresserCells,
@@ -238,7 +238,9 @@ export class DresserScene extends Phaser.Scene {
         : kind === "shirt"
           ? "A shirt."
           : kind === "pants"
-            ? "Trousers."
+            ? isSkirt(wearParts(e.item)?.id)
+              ? "A skirt."
+              : "Trousers."
             : undefined;
     return [
       ...(e.slot === undefined ? [] : ["You are wearing this."]),

@@ -220,7 +220,7 @@ export class MapScene extends Phaser.Scene {
       personLookOf(look),
       look.hairStyle,
       key,
-      look.cut,
+      { farmer: true, ...look.cut },
     );
     const source = this.textures.get(key).getSourceImage() as CanvasImageSource;
     const probe = document.createElement("canvas");

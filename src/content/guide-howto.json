@@ -155,7 +155,7 @@
         "touchPics": ["ui:ui-tabicon-pack"]
       },
       {
-        "text": "Your farmer has spaces for a hat, shirt, pants, boots and two rings.",
+        "text": "Your farmer has spaces for a hat, shirt, pants or a skirt, boots and two rings.",
         "pics": ["cloth", "defense-ring"]
       },
       {

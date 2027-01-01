@@ -113,7 +113,7 @@ export const DEBUG_WEAR = (
   [
     ["hat", "Hats", HATS],
     ["shirt", "Shirts", SHIRTS],
-    ["pants", "Trousers", PANTS],
+    ["pants", "Trousers and skirts", PANTS],
   ] as const
 ).flatMap(([kind, group, list]) =>
   list.map(({ id, name, color }) => ({ id, name, color, kind, group })),

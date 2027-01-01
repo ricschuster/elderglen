@@ -43,6 +43,12 @@ const pngs = {
       eager: true,
     },
   ),
+  // The waist-length shirt and whole trousers every farmer may need (note 170).
+  ...import.meta.glob<string>("/art/people/*/*-wear-base-*.png", {
+    query: "?url",
+    import: "default",
+    eager: true,
+  }),
   ...import.meta.glob<string>("/art/people/*/*-hair-short-*.png", {
     query: "?url",
     import: "default",
@@ -63,6 +69,10 @@ const names = {
       eager: true,
     },
   ),
+  ...import.meta.glob<unknown>("/art/people/*/*-wear-base-*.json", {
+    import: "default",
+    eager: true,
+  }),
   ...import.meta.glob<unknown>("/art/people/*/*-hair-short-*.json", {
     import: "default",
     eager: true,
