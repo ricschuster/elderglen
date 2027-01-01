@@ -62,14 +62,43 @@ Six rides of about 60 to 75 seconds, so a clean run takes 6 to 8 minutes. Each h
   remembered for each player, the clock rules, and a guest can play on their own.
 - **Sound.** Recorded sounds and a tune of its own, no synthesised sounds.
 
-## Build outline
+## The goal (set by the owner, 2027-01-01)
 
-1. **Prototype** with plain shapes, as a standalone page: rides 1, 2 and 4 and the debug screen. The owner plays it for feel.
-   It answers one question: is reading the hills fun with one button?
-2. The other rides, the hidden one and the endless line. A test bot has to finish every ride and reach every pie.
-3. Art, cabinet, sounds and tune.
-4. Into the game: code that both boxes can use (board, letter, saving) is shared behind the scenes first, then the inn, prize,
-   achievements, wiki and guide.
-5. Fresh players who have read nothing, an independent look at the art, full checks, one pull request.
+**The goal is reached when this game is as polished as The Lamplighter.** Two stages, at most three sub-agents at a time. The
+owner can play the prototype as soon as it is ready. Stage 2 does not wait for that; the owner's comments are worked in as they come.
 
-"Done means" is the table of note 157, applied to this box.
+### Stage 1: the prototype
+
+A standalone page with plain shapes: rides 1, 2 and 4 and a debug screen. Finished when:
+
+- a test bot finishes each ride, with and without the bells and on both settings, and can catch every pie;
+- keys, mouse and touch work in the page, checked in a browser;
+- a fresh tester who has read nothing can say after one run that speed makes the jump longer, and what carrots and pies do;
+- no single spot takes most of the lives.
+
+If reading the hills is not fun or not understood, the rules change here, before any art.
+
+### Stage 2: the finished game
+
+Order: the other rides, the hidden one and the endless line; art, cabinet, sounds and tune; then into the game (the code both boxes
+can use is shared first, then the inn, prize, achievements, wiki and guide). Each line needs proof, not a feeling.
+
+| Area | Finished when |
+| --- | --- |
+| Found | The box stands in the inn, blocks no route or seat, and the use hint names it |
+| Played | Keys, mouse and touch work in the game itself; Esc and the back button leave; the farm carries on where it was |
+| Understood | Two fresh testers, one after the other, can explain the rules after one run; what confused the first is fixed for the second |
+| Fair | Every ride, pie and endless piece can be done at the shipped speed; difficulty rises without a spike |
+| Kind | The easier setting wins the same prize; nothing in the main game asks for it; losing costs nothing |
+| Remembered | Ride, lives, carrots, pies and best score are saved for each player; old saves load |
+| Rewarded | The box comes by letter the next day, once, can be placed and played at home; both achievements work |
+| Together | A guest can play while the host carries on, and gets their own prize |
+| Looks | Own art in full colour, every picture hand finished, passed by a reviewer who did not draw it |
+| Moves | The goat reacts to jumps, landings, crashes and pies; wheels, sparks and scenery move |
+| Sounds | Own recorded sounds and tune, under the game's volume settings |
+| Reads | Plain, clear text in the game's style and lettering; wiki and guide pages updated |
+| Its own | Played side by side, nobody would call it The Lamplighter on wheels |
+| Level with the first box | An independent reviewer compares both boxes line by line on this table and finds this one no weaker on any |
+| Safe | All checks pass, The Lamplighter still passes its own, and a playtest script covers the new box |
+
+What only the owner can confirm: how it feels under the thumb, and whether it is fun. That is asked for at the end of each stage.
