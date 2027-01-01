@@ -1,0 +1,471 @@
+// The Runaway Cart's box (note 171): open it in the inn by key and by click, every menu, a real
+// jump by key, mouse and touch, pause, leave on the ground and go on, crash to the end, win by
+// Debug's short cut, save and load, the letter next morning, play the box at home, and a tablet.
+// `desktop` or `tablet` runs one part; with neither, both run side by side. Runs its own server unless BASE_URL is given, so that file writes by
+// others do not reload the page. Shots go to art-source/build/review/cart-menu-*.png.
+//   node scripts/playtest/runaway-cart.mjs
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { createServer } from "vite";
+
+// With no part named, the desktop and the tablet run side by side, one browser each.
+const PART = process.argv[2];
+if (!PART) {
+  const me = fileURLToPath(import.meta.url);
+  const codes = await Promise.all(
+    ["desktop", "tablet"].map(
+      (part) =>
+        new Promise((done) =>
+          spawn(process.execPath, [me, part], { stdio: "inherit" }).on(
+            "exit",
+            done,
+          ),
+        ),
+    ),
+  );
+  process.exit(codes.every((c) => c === 0) ? 0 : 1);
+}
+
+const server = process.env.BASE_URL
+  ? null
+  : await createServer({
+      server: { port: 5188, hmr: false, watch: null },
+      logLevel: "error",
+    });
+if (server) {
+  await server.listen();
+  process.env.BASE_URL = server.resolvedUrls.local[0];
+}
+const { TABLET, finding, findings, launch, log, sleepMs, toStage, waitHooks } =
+  await import("./lib.mjs");
+
+const REVIEW = new URL("../../art-source/build/review/", import.meta.url)
+  .pathname;
+fs.mkdirSync(REVIEW, { recursive: true });
+let p;
+
+const shot = (name) => p.screenshot({ path: `${REVIEW}cart-menu-${name}.png` });
+const box = () => p.evaluate(() => window.cartState?.());
+const active = (key) => p.evaluate((k) => window.__game.scene.isActive(k), key);
+const game = (fn, arg) =>
+  p.evaluate(
+    ([src, a]) =>
+      new Function("g", "farm", "a", `return (${src})(g, farm, a)`)(
+        window.__game.registry.get("state"),
+        window.__game.scene.getScene("farm"),
+        a,
+      ),
+    [fn.toString(), arg],
+  );
+const expect = (ok, what) => {
+  if (ok) log("ok:", what);
+  else finding(what);
+};
+async function until(what, test, ms = 30000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    if (await test()) return true;
+    await sleepMs(100);
+  }
+  finding(`timed out: ${what} (${JSON.stringify(await box())})`);
+  return false;
+}
+const onPage = (page, ms) =>
+  until(`page ${page}`, async () => (await box())?.page === page, ms);
+const grounded = () =>
+  until("on the ground", async () => (await box()).grounded, 8000);
+
+/** Where the button whose words start so is on the screen. */
+const where = (words) =>
+  p.evaluate((words) => {
+    const sc = window.__game.scene.getScene("cart-box");
+    const c = sc.cameras.main;
+    const o = sc.children.list.find(
+      (o) => o.type === "Text" && o.visible && o.text.startsWith(words),
+    );
+    if (!o) return null;
+    const m = o.getCenter();
+    return {
+      x: c.x + c.width / 2 + (m.x - c.scrollX - c.width / 2) * c.zoom,
+      y: c.y + c.height / 2 + (m.y - c.scrollY - c.height / 2) * c.zoom,
+    };
+  }, words);
+async function press(words, touch = false) {
+  await sleepMs(700); // a card takes no press at once
+  const at = await where(words);
+  if (!at) return finding(`no "${words}" on the screen`);
+  if (touch) await p.touchscreen.tap(at.x, at.y);
+  else await p.mouse.click(at.x, at.y);
+  await sleepMs(350);
+}
+const key = async (code, wait = 350) => {
+  await p.keyboard.press(code);
+  await sleepMs(wait);
+};
+/** Whether the cart leaves the ground within a short moment. */
+async function jumped(act) {
+  await grounded();
+  await act();
+  for (let i = 0; i < 6; i++) {
+    if (!(await box()).grounded) return true;
+    await sleepMs(30);
+  }
+  return false;
+}
+const noJumpYet = async (what) => {
+  await sleepMs(60);
+  const s = await box();
+  expect(s.page === "game" && s.grounded, what);
+};
+
+/** The test player of the other cart playtest presses, and the clock runs fast. */
+const drive = (clock) =>
+  p.evaluate(async (clock) => {
+    const { solve } = await import("/tests/runawayCartBot.ts");
+    const content = (await import("/src/content/runaway-cart.json")).default;
+    const { ride } = window.cartDrive({});
+    let jumps = null;
+    let next = 0;
+    let release = 0;
+    let steps = 0;
+    let last = -1;
+    const pilot = (cart) => {
+      if (!jumps || cart.time < last) {
+        const post = cart.post;
+        const world = { ride, tuning: content.tuning, easy: false, post };
+        jumps =
+          solve({ ...world, bells: "ring" }).jumps ?? solve(world).jumps ?? [];
+        next = 0;
+        release = 0;
+      }
+      last = cart.time;
+      const j = jumps[next];
+      const down = !!j && cart.x >= j.x - 1e-9;
+      if (down) {
+        release = steps + j.hold;
+        next++;
+      }
+      return { held: steps++ < release, pressed: down };
+    };
+    window.cartDrive({ pilot, clock, cannotLose: true });
+  }, clock);
+
+async function openInInn() {
+  await key("KeyW", 300);
+  const words = await game((g, farm) => farm.actionPrompt()?.words);
+  expect(words === "Play The Runaway Cart", `the prompt names it (${words})`);
+  await key("KeyX", 800);
+  return onPage("title");
+}
+const toInn = async () => {
+  await game((g, farm) => {
+    farm.scene.restart({ map: "inn", entry: "door", x: 16, y: 16 });
+  });
+  await sleepMs(1200);
+};
+
+async function desktop() {
+  const {
+    b,
+    p: page,
+    errs,
+  } = await launch({
+    fresh: true,
+    context: { viewport: { width: 1280, height: 720 } },
+  });
+  p = page;
+  try {
+    await waitHooks(p);
+    await toStage(p, "lantern-box");
+    await waitHooks(p);
+    await sleepMs(1000);
+    await toInn();
+    expect(await openInInn(), "Action by key in the inn opens the box");
+    const minutes = await game((g) => g.day.clock.minutes);
+    await sleepMs(500);
+    await shot("title-desktop");
+    await press("How to play");
+    await shot("howto-desktop");
+    await key("Escape");
+    expect((await box()).page === "title", "Esc goes back to the title");
+    await press("Easier setting");
+    expect((await box()).easy, "the easier setting goes on");
+    await press("Easier setting");
+
+    await press("New run");
+    await onPage("intro");
+    await shot("ride-desktop");
+    await press("Go");
+    await noJumpYet("the click on Go does not jump");
+    expect(await jumped(() => key("Space", 10)), "Space jumps");
+    expect(
+      await jumped(async () => {
+        await p.mouse.move(400, 400);
+        await p.mouse.down();
+      }),
+      "a mouse press jumps",
+    );
+    await p.mouse.up();
+    await key("Escape");
+    const x = (await box()).x;
+    await sleepMs(500);
+    expect(
+      (await box()).page === "paused" && (await box()).x === x,
+      "Esc pauses and the cart stands still",
+    );
+    await shot("paused-desktop");
+    await press("Go on");
+    await p.evaluate(() => window.__game.events.emit("blur"));
+    await sleepMs(200);
+    expect((await box()).page === "paused", "losing focus pauses");
+    await press("Go on");
+
+    // A gamepad jumps and its B goes back.
+    await p.evaluate(() => {
+      window.__pad = [];
+      navigator.getGamepads = () => [
+        {
+          buttons: Array.from({ length: 17 }, (_, i) => ({
+            pressed: window.__pad.includes(i),
+          })),
+        },
+      ];
+    });
+    const pad = (i) => p.evaluate((v) => (window.__pad = v), i);
+    expect(await jumped(() => pad([0])), "a gamepad's A jumps");
+    await pad([]);
+    await grounded();
+    await pad([1]);
+    await onPage("paused");
+    await pad([]);
+
+    // Leave on the ground and come back to the same ride and lives.
+    await press("Leave");
+    expect(!(await active("cart-box")), "Leave closes the box");
+    expect(
+      (await game((g) => g.day.clock.minutes)) === minutes,
+      "the clock stood still while playing alone",
+    );
+    const kept = await game((g) => g.cartBox.standard);
+    expect(kept?.ride === 0 && kept.lives === 3, "the run is kept");
+    await key("KeyX", 800);
+    await onPage("title");
+    await shot("title-kept-desktop");
+    await press("New run");
+    await shot("confirm-desktop");
+    await press("Keep my run");
+    await press("Go on:");
+    await onPage("intro");
+    await press("Go");
+    expect((await box()).lives === 3, "the same ride and lives");
+
+    // Nobody presses: three crashes end the run.
+    await p.evaluate(() => window.cartDrive({ clock: 3 }));
+    await onPage("over", 90000);
+    await shot("over-desktop");
+    expect((await game((g) => g.cartBox.standard)) === null, "the run is gone");
+    await press("Back to the title");
+
+    // A ride's tally, by a run that cannot be lost.
+    await press("New run");
+    await press("Go");
+    await drive(12);
+    await onPage("tally", 60000);
+    await shot("tally-desktop");
+    await press("Next ride");
+    await onPage("intro");
+    await press("Back to the title");
+    expect(
+      (await game((g) => g.cartBox.standard?.ride)) === 1,
+      "the next ride is the kept one",
+    );
+
+    // The last ride from Debug's setter, to the hay.
+    await game((g) => {
+      g.cartBox.standard = { ...g.cartBox.standard, ride: 5, post: -1 };
+    });
+    await press("Leave");
+    await key("KeyX", 800);
+    await onPage("title");
+    await press("Go on:");
+    await press("Go");
+    await drive(12);
+    await onPage("won", 60000);
+    await p.evaluate(() => window.cartDrive({ clock: 1 }));
+    await sleepMs(1500);
+    await shot("won-desktop");
+    expect(await game((g) => g.cartBox.won), "the win is kept");
+    await press("Leave");
+
+    // Save and load keep the box.
+    const back = await p.evaluate(async () => {
+      const s = await import("/src/core/save.ts");
+      const g = window.__game.registry.get("state");
+      return s.deserialize(s.serialize(g))?.cartBox;
+    });
+    expect(back?.won === true && back.seen, "save and load keep the box");
+
+    // The night: the letter is in the mailbox in the morning.
+    const day = await game((g) => g.day.clock.day);
+    await game((g, farm) => {
+      farm.scene.restart({ map: "house", entry: "door", x: 34, y: 27 });
+    });
+    await sleepMs(1200);
+    await key("KeyZ", 800);
+    await key("Enter", 1500);
+    await until(
+      "the next morning",
+      async () => {
+        if ((await game((g) => g.day.clock.day)) === day) return false;
+        const busy = await p.evaluate(() =>
+          window.__game.scene
+            .getScenes(true)
+            .some((s) => s.scene.key !== "farm"),
+        );
+        if (busy) await key("Enter", 600);
+        return !busy;
+      },
+      40000,
+    );
+    expect(
+      await game((g) => g.mail.entry("cart-box-letter")?.state === "waiting"),
+      "Korvi's letter waits the next morning",
+    );
+
+    // The box at home, won, is played and not lifted.
+    let stood = false;
+    for (let y = 28; y >= 25 && !stood; y--)
+      for (let at = 32; at <= 40 && !stood; at++) {
+        await game(
+          (g, farm, a) => {
+            farm.scene.restart({
+              map: "house",
+              entry: "door",
+              x: a[0],
+              y: a[1],
+            });
+          },
+          [at, y],
+        );
+        await sleepMs(900);
+        await key("KeyW", 150);
+        stood = await game((g, farm) => {
+          const { x, y } = farm.aimTile();
+          return g.furniture.add("house", x, y, "cart-box");
+        });
+      }
+    expect(stood, "the box stands in the farm house");
+    await sleepMs(300);
+    await key("KeyX", 800);
+    expect(await onPage("title"), "Action at home opens the box");
+    await key("Escape");
+    expect(!(await active("cart-box")), "Esc on the title leaves");
+    await p.setViewportSize({ width: 800, height: 450 });
+    await sleepMs(800);
+    await key("KeyX", 800);
+    await onPage("title");
+    await shot("title-small");
+    await press("How to play");
+    await shot("howto-small");
+  } finally {
+    for (const e of errs) finding(`page error: ${e}`);
+    await b.close();
+  }
+}
+
+async function tablet() {
+  const {
+    b,
+    p: page,
+    errs,
+  } = await launch({
+    fresh: true,
+    profile: "touch",
+    scheme: "tapAuto",
+    context: { ...TABLET },
+  });
+  p = page;
+  const { width, height } = TABLET.viewport;
+  try {
+    await waitHooks(p);
+    await toStage(p, "lantern-box");
+    await waitHooks(p);
+    await sleepMs(1000);
+    await toInn();
+    // A tap on the cabinet itself.
+    const at = await game((g, farm) => {
+      const i = farm.sprites.find((o) => /^cart-box-\d$/.test(o.texture?.key));
+      if (!i) return null;
+      const c = farm.cameras.main;
+      return {
+        x: (i.x - c.worldView.x) * c.zoom + c.x,
+        y: (i.y - 16 - c.worldView.y) * c.zoom + c.y,
+      };
+    });
+    if (!at) return finding("no cabinet to tap");
+    await p.touchscreen.tap(at.x, at.y);
+    if (!(await onPage("title", 10000))) return;
+    log("ok:", "a tap on the cabinet opens the box");
+    await sleepMs(500);
+    await shot("title-tablet");
+    await press("How to play", true);
+    await shot("howto-tablet");
+    await p.evaluate(() => window.elderBack());
+    await sleepMs(300);
+    expect((await box()).page === "title", "back goes back to the title");
+    await press("New run", true);
+    await shot("ride-tablet");
+    await press("Go", true);
+    await noJumpYet("the tap on Go does not jump");
+    expect(
+      await jumped(() => p.touchscreen.tap(width / 2, height / 2)),
+      "a tap jumps",
+    );
+    await grounded();
+    await press("Pause", true);
+    await shot("paused-tablet");
+    await press("Go on", true);
+    await p.setViewportSize({ width: height, height: width });
+    await sleepMs(600);
+    await shot("portrait-tablet");
+    await p.setViewportSize({ width, height });
+    await sleepMs(600);
+    await p.evaluate(() => window.cartDrive({ clock: 3 }));
+    await onPage("over", 90000);
+    await shot("over-tablet");
+    await press("Start again", true);
+    await press("Go", true);
+    await drive(12);
+    await onPage("tally", 60000);
+    await shot("tally-tablet");
+    await press("Back to the title", true);
+    await game((g) => {
+      g.cartBox.standard = { ...g.cartBox.standard, ride: 5, post: -1 };
+    });
+    await press("Leave", true);
+    await p.touchscreen.tap(at.x, at.y);
+    await onPage("title", 10000);
+    await press("Go on:", true);
+    await press("Go", true);
+    await drive(12);
+    await onPage("won", 60000);
+    await p.evaluate(() => window.cartDrive({ clock: 1 }));
+    await sleepMs(1500);
+    await shot("won-tablet");
+    await press("Leave", true);
+    expect(!(await active("cart-box")), "Leave closes it");
+  } finally {
+    for (const e of errs) finding(`page error: ${e}`);
+    await b.close();
+  }
+}
+
+try {
+  await (PART === "tablet" ? tablet() : desktop());
+} finally {
+  await server?.close();
+}
+log(findings.length ? `${findings.length} findings` : "no findings");
+for (const f of findings) log("  -", f);
+process.exit(findings.length ? 1 : 0);

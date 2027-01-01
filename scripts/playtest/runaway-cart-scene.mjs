@@ -50,7 +50,7 @@ async function open(ride, post = -1) {
   await p.evaluate(
     (data) => {
       delete window.cartState;
-      window.__game.scene.getScene("runaway-cart").scene.restart(data);
+      window.__game.scene.getScene("cart-box").scene.restart(data);
     },
     { ride, post },
   );
@@ -160,13 +160,13 @@ try {
   if ((await state()).page !== "paused") finding("Esc does not pause");
   await card("Leave");
   const back = await p.evaluate(() => ({
-    cart: window.__game.scene.isActive("runaway-cart"),
+    cart: window.__game.scene.isActive("cart-box"),
     farm: window.__game.scene.isActive("farm"),
   }));
   if (back.cart || !back.farm) finding("Leave does not go back to the farm");
   // Blocks, so that no scene object is handed back to the script.
   await p.evaluate(() => {
-    window.__game.scene.getScene("farm").scene.launch("runaway-cart", {});
+    window.__game.scene.getScene("farm").scene.launch("cart-box", { ride: 0 });
     window.__game.scene.pause("farm");
   });
   await until("open again", async () => (await state())?.page === "intro");
