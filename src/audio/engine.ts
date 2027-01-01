@@ -37,6 +37,14 @@ interface Playing {
 }
 
 const LOG_LIMIT = 400;
+/** The time constant of a loop's level and pitch: about 60 ms to fade out, too slow to click. */
+const LOOP_TAU = 0.02;
+
+/** A loop one caller drives by hand: `level` times its manifest gain, and its pitch. */
+export interface LoopHandle {
+  set(level: number, rate?: number): void;
+  stop(): void;
+}
 
 function xhrBytes(url: string): Promise<ArrayBuffer> {
   return new Promise((resolve, reject) => {
@@ -102,6 +110,8 @@ export class AudioEngine {
   private master: GainNode | undefined;
   private buses: Record<"music" | "sfx" | "ambient", GainNode> | undefined;
   private duckNode: GainNode | undefined;
+  private hushNode: GainNode | undefined;
+  private wantHush = 1;
   private buffers = new Map<string, Promise<AudioBuffer | undefined>>();
   private gate = new VoiceGate();
   private lastSfxAt = -1e9;
@@ -185,13 +195,16 @@ export class AudioEngine {
           sfx: ctx.createGain(),
           ambient: ctx.createGain(),
         };
-        buses.music.connect(duck).connect(master);
+        const hush = ctx.createGain();
+        buses.music.connect(hush).connect(duck).connect(master);
         buses.sfx.connect(master);
         buses.ambient.connect(master);
         master.connect(ctx.destination);
         this.ctx = ctx;
         this.master = master;
         this.duckNode = duck;
+        this.hushNode = hush;
+        hush.gain.value = this.wantHush;
         this.buses = buses;
         this.applySettings(this.settings, true);
       }
@@ -255,8 +268,8 @@ export class AudioEngine {
     setTimeout(next, 500);
   }
 
-  /** Play an effect by id. Unknown ids are recorded and ignored. `level` plays it softer. */
-  sfx(id: string, level = 1): void {
+  /** Play an effect by id. Unknown ids are recorded and ignored. `level` plays it softer, `rate` higher. */
+  sfx(id: string, level = 1, rate = 1): void {
     const def = SFX[id];
     this.log("sfx", id);
     if (!def) {
@@ -279,7 +292,7 @@ export class AudioEngine {
       const j = jitterOf(def, this.rng);
       const src = ctx.createBufferSource();
       src.buffer = buf;
-      src.playbackRate.value = j.rate;
+      src.playbackRate.value = j.rate * rate;
       const g = ctx.createGain();
       g.gain.value = def.gain * j.gain * level;
       src.connect(g).connect(this.buses.sfx);
@@ -306,6 +319,77 @@ export class AudioEngine {
     p.cancelScheduledValues(t);
     p.setTargetAtTime(low, t, 0.05);
     p.setTargetAtTime(1, t + AUDIO_TIMING.duckMs / 1000, 0.4);
+  }
+
+  /** Holds the music at a share of its level (a paused game), until set back to 1. */
+  hushMusic(level: number): void {
+    if (level === this.wantHush) return;
+    this.wantHush = level;
+    if (this.ctx)
+      this.hushNode?.gain.setTargetAtTime(level, this.ctx.currentTime, 0.1);
+  }
+
+  /**
+   * An ambient loop of the manifest on a source of its own, whose level and pitch follow the caller
+   * (`setAmbient` cannot change pitch). It starts at the first `set` that can be heard, so it also
+   * works when the first touch comes later.
+   */
+  loop(id: string): LoopHandle {
+    const def = AMBIENT[id];
+    let level = 0;
+    let rate = 1;
+    let voice: Playing | undefined;
+    let loading = false;
+    let stopped = false;
+    let logged = false;
+    if (!def) this.errors.push(`unknown loop ${id}`);
+    const start = () => {
+      if (!def || loading || voice || stopped) return;
+      if (!this.ctx || !this.unlocked) return;
+      loading = true;
+      void this.buffer(def.file).then((buf) => {
+        loading = false;
+        const ctx = this.ctx;
+        if (!buf || !ctx || !this.buses || stopped) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.loopStart = def.loopStart;
+        src.loopEnd = def.loopEnd;
+        src.playbackRate.value = rate;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, ctx.currentTime);
+        g.gain.setTargetAtTime(def.gain * level, ctx.currentTime, LOOP_TAU);
+        src.connect(g).connect(this.buses.ambient);
+        src.start(ctx.currentTime, def.loopStart);
+        voice = { id, src, gain: g };
+      });
+    };
+    return {
+      set: (toLevel, toRate = 1) => {
+        if (stopped) return;
+        level = toLevel;
+        rate = toRate;
+        if (level > 0 && !logged) {
+          logged = true;
+          this.log("ambient", id);
+        }
+        if (voice && this.ctx) {
+          const t = this.ctx.currentTime;
+          voice.gain.gain.setTargetAtTime(
+            (def?.gain ?? 0) * level,
+            t,
+            LOOP_TAU,
+          );
+          voice.src.playbackRate.setTargetAtTime(rate, t, LOOP_TAU);
+        } else if (level > 0) start();
+      },
+      stop: () => {
+        stopped = true;
+        this.fadeOut(voice, 0.06);
+        voice = undefined;
+      },
+    };
   }
 
   /** Play a music slot (undefined stops it), cross fading from the current one. */

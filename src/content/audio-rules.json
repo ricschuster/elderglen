@@ -18,6 +18,9 @@
       "lantern.lamp",
       "lantern.life",
       "lantern.all-lamps",
+      "cart.life",
+      "cart.win",
+      "cart.cellar",
       "festival.start",
       "wedding.bells"
     ]
@@ -33,7 +36,8 @@
     "wedding": "wedding",
     "fishing": "fishing",
     "end": "bundle",
-    "lantern-box": "lantern-box"
+    "lantern-box": "lantern-box",
+    "cart-box": "runaway-cart"
   },
   "classes": {
     "farm": {

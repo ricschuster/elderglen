@@ -2,6 +2,7 @@
  * Placeholder names for doors and counters, drawn over them until the art pass
  * (#58). Plain data, so the scene stays thin and a test can check the table.
  */
+import { isBox } from "./boxes";
 
 const EXITS: Record<string, string> = {
   house: "House",
@@ -59,6 +60,7 @@ const SERVICES: Record<string, string> = {
   mailbox: "Mailbox",
   bed: "Bed",
   "lantern-box": "Lantern box",
+  "cart-box": "The Runaway Cart",
   cooking: "Stove",
   "weather-glass": "Weather Glass",
   carpenter: "Carpenter",
@@ -156,7 +158,7 @@ export function serviceLabel(kind: string, id: string): string | undefined {
   // the label shows once (an empty label draws no tag).
   if (kind === "shrine" && id !== "shrine-stone") return "";
   // Two tiles wide, one name.
-  if (kind === "lantern-box" && id !== "lantern-box") return "";
+  if (isBox(kind) && id !== kind) return "";
   return SERVICES[kind];
 }
 

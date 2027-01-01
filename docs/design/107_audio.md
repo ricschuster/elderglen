@@ -18,6 +18,7 @@ Every recording and track is CC0 or CC-BY with a row in `docs/audio/LICENCES.md`
 | Short tunes (level up, bundle, hearts, morning, evening) | Our own notes played with sampled harp, marimba, glockenspiel and recorder (same recipes) | Warm, and in one family |
 | Music | Downloaded CC0 and CC-BY tracks in 18 slots | Owner preference |
 | The lantern box tune (note 157) | Our own notes (`scripts/audio/music/lantern.mjs`) on the sampled harp and glockenspiel, made by `ingest-recorded.mjs` | The tune is a small machine's own |
+| The Runaway Cart tune (note 171) | Our own notes (`scripts/audio/music/cart.mjs`) on the sampled alto recorder and marimba and recorded wood, made by `ingest-recorded.mjs` | A goat's jig, unlike the first box |
 
 The feel is short, soft, warm and natural: wood, soil, water, cloth, leaves. No beeps. Menus are quiet wood and
 paper, footsteps stay under the tools. The old synthesised recipes stay in `scripts/audio/sfx/` and
@@ -86,9 +87,20 @@ Ids are the event names used in code (`audio.sfx("tool.hoe")`). Group, then ids.
   or a full flask) `lantern.lamp` `lantern.flame-out` `lantern.out-of-lives` `lantern.all-lamps` `lantern.wind`
   `lantern.crack` `lantern.lever` (the box opens). Levels: land -36, jump -34, up to lamp -19 and all lamps -18.
   Pitched sounds are in D major, the tune's key. `lamp`, `life` and `all-lamps` duck the music.
+- Runaway Cart (note 171), recordings and sampled marimba and recorder, pitched notes in G major:
+  `cart.hop` -33, `cart.land` -31, `cart.land-smooth` -27, `cart.land-hard` -26, `cart.carrot` -33, `cart.pie` -26,
+  `cart.life` -21, `cart.bell` -23, `cart.track-swing` -27, `cart.wheel-water` -28, `cart.chain` -30,
+  `cart.chain-snap` -24, `cart.post` -26, `cart.crash` -19, `cart.goat` -24, `cart.goat-offended` -23,
+  `cart.over` -23, `cart.win` -19, `cart.cellar` -21. `life`, `win` and `cellar` duck the music.
+  `src/scenes/cart-sound.ts` plays them: a run of carrots rises a little in pitch, at most one each 50 ms; a landing
+  of impact 17 or more is the hard one; a big jump draws a bleat at most every 12 s; the offended goat follows the
+  crash; a finished ride is the post's bell and a bleat. The rolling wheels are the ambient loop `cart.roll` (9 s,
+  -31 LUFS, gain 1.4, about 11 dB under the tune; longer than asked because the verifier wants loops of 8 s or
+  more) on a source of its own (`audio.loop`): pitch 0.8 to 1.3 and level by speed, low for a moment after a
+  landing, silent in the air, in a wheel's bucket and on pause. A pause also holds the music at 0.4.
 - Festival and weather: `festival.start` `festival.cheer` `weather.thunder` `achievement`
 
-Ambient loops (`ambient.<id>`): `birds` `crickets` `rain` `wind` `waves` `drip` `hearth`.
+Ambient loops (`ambient.<id>`): `birds` `crickets` `rain` `wind` `waves` `drip` `hearth` `cart.roll`.
 
 ## Hook points
 
@@ -119,7 +131,7 @@ hooked either.
 
 Slots (ids): `title`, `spring`, `summer`, `fall`, `winter` (farm by day), `night`, `rain`, `village`,
 `mines`, `beach`, `woods`, `interior`, `festival`, `night-market`, `heart-event`, `wedding`, `bundle`
-(a stinger, no loop), `fishing`, `lantern-box` (80 s, 120 bpm, -19 LUFS, sampled harp and glockenspiel). Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
+(a stinger, no loop), `fishing`, `lantern-box` (80 s, 120 bpm, -19 LUFS, sampled harp and glockenspiel), `runaway-cart` (97 s, a jig in 6/8 at 138, -19 LUFS, sampled alto recorder, marimba and wood). Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
 beach, interior, and the bundle stinger); six are synthesised placeholders (mines, festival, night-market,
 heart-event, wedding, fishing). Which is which is in
 `docs/audio/LICENCES.md` and `scripts/audio/external.json`.
@@ -127,7 +139,7 @@ heart-event, wedding, fishing). Which is which is in
 Priority, first match wins (`chooseMusic`):
 
 1. Scene overrides: title, options, lobby and farm choice play `title`; heart event scene plays
-   `heart-event` (or the event data's `music` id, mapped through the aliases); wedding scene `wedding`; the lantern box `lantern-box`;
+   `heart-event` (or the event data's `music` id, mapped through the aliases); wedding scene `wedding`; the lantern box `lantern-box`; the cart box `runaway-cart`;
    the end scene and a completed hall `bundle`; the fishing scene `fishing`.
 2. Festival: on a festival map on a festival day `festival`; the Night Market after its opening time
    (and outdoors in the village) `night-market`.

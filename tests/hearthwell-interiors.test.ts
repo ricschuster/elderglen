@@ -109,8 +109,8 @@ describe("the Hearthwell interiors", () => {
         id === "hatter" ? ["sewing-machine", "dye-pots"] : stand ? [stand] : [];
       // The store also shows the bigger backpack on its own stand (note 146 G10).
       if (id === "general-store") extra.push("pack-stand");
-      // The inn also has the lantern box (note 157).
-      if (id === "inn") extra.push("lantern-box");
+      // The inn also has the two game boxes (notes 157, 171).
+      if (id === "inn") extra.push("lantern-box", "cart-box");
       expect([...new Set(m.services.map((s) => s.kind))], id).toEqual([
         kind,
         ...extra,

@@ -1354,5 +1354,16 @@
     "kind": "keepsake",
     "size": [2, 1],
     "light": 2
+  },
+  {
+    "id": "cart-box",
+    "name": "The Runaway Cart",
+    "description": "Korvi built it. Play The Runaway Cart on it.",
+    "price": 0,
+    "color": "#3a5c8c",
+    "keepsake": true,
+    "kind": "keepsake",
+    "size": [2, 1],
+    "light": 2
   }
 ]

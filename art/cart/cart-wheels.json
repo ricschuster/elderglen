@@ -1,0 +1,19 @@
+{
+  "cell": [181, 181],
+  "names": [
+    "rc-wheel-rim-54",
+    "rc-wheel-rim-59",
+    "rc-wheel-rim-65",
+    "rc-wheel-rim-76",
+    "rc-wheel-rim-81",
+    "rc-wheel-rim-86"
+  ],
+  "sizes": {
+    "rc-wheel-rim-54": [117, 117],
+    "rc-wheel-rim-59": [127, 127],
+    "rc-wheel-rim-65": [139, 139],
+    "rc-wheel-rim-76": [161, 161],
+    "rc-wheel-rim-81": [171, 171],
+    "rc-wheel-rim-86": [181, 181]
+  }
+}

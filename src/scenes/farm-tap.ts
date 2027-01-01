@@ -1,4 +1,4 @@
-import { LANTERN_BOX } from "../core/lanternbox";
+import { isBox } from "../core/boxes";
 import { reasonText } from "../core/tools";
 import { PAINTED_FLOWER } from "../core/goods";
 import { paintedFlowerAt } from "./art-terrain";
@@ -242,12 +242,11 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
     !farm.walkBlocked(tile.x, tile.y)
   )
     return { x: tile.x, y: tile.y - 1 };
-  // A lantern box at home stands two tiles over its foot: a tap on its screen means the box, not the floor behind.
-  for (const dy of [1, 2])
-    if (
-      farm.state.furniture.at(farm.mapId, tile.x, tile.y + dy) === LANTERN_BOX
-    )
-      return { x: tile.x, y: tile.y + dy };
+  // A game box at home stands two tiles over its foot: a tap on its screen means the box, not the floor behind.
+  for (const dy of [1, 2]) {
+    const piece = farm.state.furniture.at(farm.mapId, tile.x, tile.y + dy);
+    if (piece && isBox(piece)) return { x: tile.x, y: tile.y + dy };
+  }
   // The coop and the barn are not in the map's own walls, but their doors stand as tall as any.
   const wall =
     coopBlocks(farm.state, farm.mapId, tile.x, tile.y) ||

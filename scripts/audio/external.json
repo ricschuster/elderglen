@@ -150,6 +150,14 @@
       "loopStart": 0.5,
       "loopEnd": 80.5,
       "source": "sampled"
+    },
+    "runaway-cart": {
+      "file": "music/runaway-cart.ogg",
+      "gain": 1,
+      "loop": true,
+      "loopStart": 0.5,
+      "loopEnd": 97.8913,
+      "source": "sampled"
     }
   },
   "sfx": {
@@ -1021,6 +1029,152 @@
       "pitch": 0,
       "gainJitter": 0,
       "cooldownMs": 300
+    },
+    "cart.hop": {
+      "files": ["sfx/cart.hop_1.ogg", "sfx/cart.hop_2.ogg"],
+      "gain": 0.21,
+      "pitch": 0.06,
+      "gainJitter": 0.1,
+      "cooldownMs": 60
+    },
+    "cart.land": {
+      "files": [
+        "sfx/cart.land_1.ogg",
+        "sfx/cart.land_2.ogg",
+        "sfx/cart.land_3.ogg"
+      ],
+      "gain": 0.18,
+      "pitch": 0.06,
+      "gainJitter": 0.1,
+      "cooldownMs": 60
+    },
+    "cart.land-smooth": {
+      "files": ["sfx/cart.land-smooth.ogg"],
+      "gain": 0.22,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 120
+    },
+    "cart.land-hard": {
+      "files": ["sfx/cart.land-hard.ogg"],
+      "gain": 0.35,
+      "pitch": 0.05,
+      "gainJitter": 0,
+      "cooldownMs": 200
+    },
+    "cart.carrot": {
+      "files": [
+        "sfx/cart.carrot_1.ogg",
+        "sfx/cart.carrot_2.ogg",
+        "sfx/cart.carrot_3.ogg",
+        "sfx/cart.carrot_4.ogg"
+      ],
+      "gain": 0.35,
+      "pitch": 0.08,
+      "gainJitter": 0.12,
+      "cooldownMs": 40
+    },
+    "cart.pie": {
+      "files": ["sfx/cart.pie.ogg"],
+      "gain": 0.35,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 200
+    },
+    "cart.life": {
+      "files": ["sfx/cart.life.ogg"],
+      "gain": 0.63,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 500
+    },
+    "cart.bell": {
+      "files": ["sfx/cart.bell.ogg"],
+      "gain": 0.5,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 300
+    },
+    "cart.track-swing": {
+      "files": ["sfx/cart.track-swing.ogg"],
+      "gain": 0.62,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 300
+    },
+    "cart.wheel-water": {
+      "files": ["sfx/cart.wheel-water_1.ogg", "sfx/cart.wheel-water_2.ogg"],
+      "gain": 0.31,
+      "pitch": 0.05,
+      "gainJitter": 0,
+      "cooldownMs": 250
+    },
+    "cart.chain": {
+      "files": ["sfx/cart.chain_1.ogg", "sfx/cart.chain_2.ogg"],
+      "gain": 0.25,
+      "pitch": 0.05,
+      "gainJitter": 0,
+      "cooldownMs": 250
+    },
+    "cart.chain-snap": {
+      "files": ["sfx/cart.chain-snap.ogg"],
+      "gain": 0.54,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 400
+    },
+    "cart.post": {
+      "files": ["sfx/cart.post.ogg"],
+      "gain": 0.4,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 300
+    },
+    "cart.crash": {
+      "files": ["sfx/cart.crash.ogg"],
+      "gain": 0.79,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 600
+    },
+    "cart.goat": {
+      "files": [
+        "sfx/cart.goat_1.ogg",
+        "sfx/cart.goat_2.ogg",
+        "sfx/cart.goat_3.ogg"
+      ],
+      "gain": 0.45,
+      "pitch": 0.05,
+      "gainJitter": 0,
+      "cooldownMs": 400
+    },
+    "cart.goat-offended": {
+      "files": ["sfx/cart.goat-offended.ogg"],
+      "gain": 0.5,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 800
+    },
+    "cart.over": {
+      "files": ["sfx/cart.over.ogg"],
+      "gain": 0.5,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 1500
+    },
+    "cart.win": {
+      "files": ["sfx/cart.win.ogg"],
+      "gain": 0.79,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 2000
+    },
+    "cart.cellar": {
+      "files": ["sfx/cart.cellar.ogg"],
+      "gain": 0.63,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 2000
     }
   },
   "ambient": {
@@ -1065,6 +1219,12 @@
       "gain": 0.5,
       "loopStart": 0.5,
       "loopEnd": 16.1
+    },
+    "cart.roll": {
+      "file": "ambient/cart.roll.ogg",
+      "gain": 0.6,
+      "loopStart": 0.5,
+      "loopEnd": 9.5
     }
   }
 }

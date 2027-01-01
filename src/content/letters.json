@@ -184,5 +184,17 @@
     "attachment": {
       "furniture": "lantern-box"
     }
+  },
+  {
+    "id": "cart-box-letter",
+    "sender": "Korvi",
+    "title": "A cart of your own",
+    "body": "You got the goat all the way down! I built a second cart box, and it is yours. Put it in your house and play whenever you like. Please do not feed the goat. It has had a brake rope already.",
+    "trigger": {
+      "kind": "cart-box"
+    },
+    "attachment": {
+      "furniture": "cart-box"
+    }
   }
 ]

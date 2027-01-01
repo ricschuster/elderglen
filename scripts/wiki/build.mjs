@@ -176,13 +176,35 @@ export function load() {
           ...h,
           lines: h.lines.map((l) => l.text ?? l),
         })),
-        ...howtoText.extra,
+        // The box of The Runaway Cart: its names and numbers come from the data.
+        ...howtoText.extra.map((h) => ({
+          ...h,
+          lines: h.lines.map((l) =>
+            typeof l === "string" ? fillCart(l, content("runaway-cart")) : l,
+          ),
+        })),
       ],
     },
     guidePlaces: content("guide-places"),
     text,
     images,
   };
+}
+
+/** Puts The Runaway Cart's names and numbers into a How to play line. */
+function fillCart(line, cart) {
+  const values = {
+    cartLives: cart.rules.lives,
+    cartEasyLives: cart.rules.easyLives,
+    cartCarrots: cart.rules.carrotsForLife,
+    cartCarrotPoints: cart.endless.carrotPoints,
+    cartPiePoints: cart.endless.piePoints,
+    cartBoard: cart.board.map((b) => `${b.name} ${b.score}`).join(", "),
+    cellar: cart.cellar.name,
+    ...Object.fromEntries(cart.rides.map((r, i) => [`ride${i + 1}`, r.name])),
+  };
+  // Other braces are key names, filled in later.
+  return line.replace(/\{(\w+)\}/g, (all, id) => values[id] ?? all);
 }
 
 /** The ids a bundle slot accepts. */

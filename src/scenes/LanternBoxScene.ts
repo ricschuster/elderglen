@@ -34,6 +34,8 @@ import {
   type Word,
 } from "./lantern-art";
 import { centreView, WINDOW_FILL } from "./panel";
+import { cardZoom, pictureScale, type BoxCard } from "../core/boxscreen";
+import { keepBlended } from "./box-picture";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
 import {
@@ -110,7 +112,7 @@ export class LanternBoxScene extends Phaser.Scene {
   private timeTag!: Phaser.GameObjects.Text;
   private timeLine: Phaser.GameObjects.Text | undefined;
   private things: { destroy(): void }[] = [];
-  private cardSize: { w: number; h: number } | undefined;
+  private cardSize: BoxCard | undefined;
   private zoom = 0;
   /** What moves on the card that is up, given the milliseconds it has been up. */
   private flourish: ((ms: number) => void) | undefined;
@@ -151,6 +153,7 @@ export class LanternBoxScene extends Phaser.Scene {
     this.picture = this.add
       .image(MENU_W / 2, MENU_H / 2, this.art.key)
       .setDepth(-0.8);
+    keepBlended(this, this.picture);
     this.marker = this.add.graphics().setDepth(10);
     this.timeTag = this.add
       .text(0, 0, "", {
@@ -255,21 +258,8 @@ export class LanternBoxScene extends Phaser.Scene {
     else this.toMenu();
   }
 
-  /**
-   * Alone, the clock stands still at the box. A guest's runs on with the host's (note 157), and
-   * nothing else on this screen would tell them: undefined when it stands still.
-   */
-  private timeWords(): string | undefined {
-    const net = currentSession();
-    if (!(net instanceof GuestSession)) return undefined;
-    // The farm under the box is paused, so the host's time is read from the session itself.
-    const minutes = net.client.minutes ?? this.state.day.clock.minutes;
-    const late = minutes >= MIDNIGHT ? " It is late: time for bed." : "";
-    return late ? `${clockText(minutes)}.${late}` : clockText(minutes);
-  }
-
   private showTime(): void {
-    const words = this.timeWords();
+    const words = boxTimeWords(this.state);
     const playing = this.page === "game" || this.page === "paused";
     this.timeTag.setVisible(!!words && playing);
     if (!words) return;
@@ -439,25 +429,26 @@ export class LanternBoxScene extends Phaser.Scene {
 
   // ---- the screen
 
-  /** The picture at a whole number of screen pixels, in its cabinet. */
+  /** The picture as large as the window takes cleanly, in its cabinet. */
   private layout(): void {
     centreView(this);
     const { width, height } = this.scale.gameSize;
     let zoom = this.cameras.main.zoom;
-    const room = Math.min((width - 16) / PICTURE_W, (height - 16) / PICTURE_H);
-    const k = room >= 1 ? Math.floor(room) : room;
+    const { k, smooth } = pictureScale(width, height, PICTURE_W, PICTURE_H);
     this.k = k;
-    // A card larger than the box's frame (a small tablet) is seen from further off. The picture
-    // is sized from the zoom, so it stays as it is on the screen.
-    const card = this.cardSize;
-    const fit = card
-      ? Math.min(
-          1,
-          (PICTURE_W * k - 8) / (card.w * zoom),
-          (PICTURE_H * k - 8) / (card.h * zoom),
-        )
-      : 1;
-    zoom *= fit;
+    const { texture } = this.picture;
+    texture.setSmoothPixelArt(smooth);
+    if (!smooth) texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    // A card may need another zoom. The picture is sized from the zoom, so it stays as it is on
+    // the screen.
+    if (this.cardSize)
+      zoom = cardZoom(
+        this.cardSize,
+        zoom,
+        onTouch(),
+        { w: width, h: height },
+        { w: PICTURE_W * k, h: PICTURE_H * k },
+      );
     this.cameras.main.setZoom(zoom);
     this.zoom = zoom;
     const scale = k / zoom;
@@ -541,7 +532,7 @@ export class LanternBoxScene extends Phaser.Scene {
       MENU_W / 2 + w / 2 - 112,
       MENU_H / 2 - h / 2 + 8,
       104,
-      52,
+      onTouch() ? 56 : 52,
       "Pause",
       () => this.pause(),
     );
@@ -577,7 +568,8 @@ export class LanternBoxScene extends Phaser.Scene {
         (MENU_W - w) / 2,
         y + i * step,
         w,
-        48,
+        // Taller by touch, where a large card has a zoom under 1.
+        onTouch() ? 56 : 48,
         choice.label,
         () => {
           this.focus = i;
@@ -601,7 +593,7 @@ export class LanternBoxScene extends Phaser.Scene {
         : "Carry the flame and light twelve lamps.";
     let y = this.words(line, top + 72, false, 580);
     if (this.box.won) this.wonMark(MENU_W / 2 + 230, top + 30);
-    const time = this.timeWords();
+    const time = boxTimeWords(this.state);
     if (time) {
       y = this.words(time, y);
       this.timeLine = this.things.at(-1) as Phaser.GameObjects.Text;
@@ -816,13 +808,27 @@ export class LanternBoxScene extends Phaser.Scene {
   }
 }
 
-const onTouch = (): boolean => loadDeviceSettings().profile === "touch";
+/**
+ * Alone, the clock stands still at a box. A guest's runs on with the host's (note 157), and
+ * nothing else on the box's screen would tell them: undefined when it stands still.
+ */
+export function boxTimeWords(state: GameState): string | undefined {
+  const net = currentSession();
+  if (!(net instanceof GuestSession)) return undefined;
+  // The farm under the box is paused, so the host's time is read from the session itself.
+  const minutes = net.client.minutes ?? state.day.clock.minutes;
+  const late = minutes >= MIDNIGHT ? " It is late: time for bed." : "";
+  return late ? `${clockText(minutes)}.${late}` : clockText(minutes);
+}
+
+export const onTouch = (): boolean => loadDeviceSettings().profile === "touch";
 
 /** The cards' body text: a step larger on touch, where the screen is small in the hand. */
-const bodyText = () => (onTouch() ? { ...TEXT.body, ...fontPx(3) } : TEXT.body);
+export const bodyText = () =>
+  onTouch() ? { ...TEXT.body, ...fontPx(3) } : TEXT.body;
 
 /** The buttons down on any gamepad, by their standard numbers. */
-function heldOnPads(): Set<number> {
+export function heldOnPads(): Set<number> {
   const down = new Set<number>();
   for (const pad of navigator.getGamepads?.() ?? [])
     pad?.buttons.forEach((b, i) => b.pressed && down.add(i));

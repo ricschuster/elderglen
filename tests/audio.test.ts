@@ -94,6 +94,7 @@ describe("manifest and files", () => {
       "bundle",
       "fishing",
       "lantern-box",
+      "runaway-cart",
     ];
     for (const s of slots) expect(MUSIC[s], s).toBeDefined();
   });
@@ -734,6 +735,83 @@ describe("engine applies settings live", () => {
       expect(sfx!.set.at(-1)).toBeCloseTo(volumeGain(20));
     } finally {
       g.window = had;
+    }
+  });
+});
+
+describe("engine loop driven by hand", () => {
+  it("takes the manifest's loop points, follows level and pitch, and stops", async () => {
+    const param = () => ({
+      value: 1,
+      to: [] as number[],
+      setValueAtTime() {},
+      setTargetAtTime(v: number) {
+        this.to.push(v);
+      },
+      cancelScheduledValues() {},
+      linearRampToValueAtTime() {},
+    });
+    const gains: ReturnType<typeof param>[] = [];
+    const sources: {
+      loop?: boolean;
+      loopStart?: number;
+      loopEnd?: number;
+      playbackRate: ReturnType<typeof param>;
+      stopped: boolean;
+    }[] = [];
+    const node = () => ({ connect: (n: unknown) => n, disconnect: () => {} });
+    class FakeCtx {
+      state = "running";
+      currentTime = 0;
+      destination = node();
+      createGain() {
+        const gain = param();
+        gains.push(gain);
+        return { ...node(), gain };
+      }
+      createBufferSource() {
+        const src = {
+          ...node(),
+          playbackRate: param(),
+          stopped: false,
+          start() {},
+          stop() {
+            src.stopped = true;
+          },
+        };
+        sources.push(src);
+        return src;
+      }
+      decodeAudioData() {
+        return Promise.resolve({});
+      }
+      resume() {
+        return Promise.resolve();
+      }
+    }
+    const g = globalThis as Record<string, unknown>;
+    const had = [g.window, g.document, g.elderAudio];
+    g.window = { AudioContext: FakeCtx };
+    g.document = { baseURI: "http://test/" };
+    g.elderAudio = { read: () => Promise.resolve(new ArrayBuffer(1)) };
+    try {
+      const { AudioEngine } = await import("../src/audio/engine");
+      const e = new AudioEngine();
+      const early = e.loop("cart.roll");
+      early.set(1, 1); // before the first touch: nothing yet
+      expect(sources).toHaveLength(0);
+      e.unlock();
+      early.set(1, 1.2);
+      await new Promise((r) => setTimeout(r, 0));
+      const src = sources[0]!;
+      expect(src).toMatchObject({ loop: true, loopStart: 0.5, loopEnd: 9.5 });
+      early.set(0, 0.9);
+      expect(src.playbackRate.to.at(-1)).toBe(0.9);
+      expect(gains.at(-1)!.to.at(-1)).toBe(0);
+      early.stop();
+      expect(src.stopped).toBe(true);
+    } finally {
+      [g.window, g.document, g.elderAudio] = had;
     }
   });
 });

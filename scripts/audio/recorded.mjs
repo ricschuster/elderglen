@@ -25,6 +25,8 @@ export const INSTRUMENTS = {
   marimba: { 59: 373577, 65: 373583, 72: 373580, 79: 373586, },
   glock: { 84: 373364, 91: 373368, 96: 373365, },
   recorder: { 83: 242024, 86: 242027 },
+  // The same alto recorder an octave down, for the cart.
+  alto: { 67: 242035, 72: 242030, 83: 242024, 86: 242027 },
 };
 
 const swish = (src, o = {}) => [src, 0, 0.45, { hp: 110, lp: 5000, ...o }];
@@ -161,6 +163,28 @@ export const SFX = {
   "lantern.wind": { db: -30, pitch: 0.04, cooldownMs: 800, v: [0.9, 6.2].map((at) => [[424740, at, 1.8, { hp: 120, lp: 3000, fi: 600, fo: 900 }]]) },
   "lantern.crack": { db: -26, pitch: 0.05, cooldownMs: 200, v: [[1, 0.9], [0.86, 1.05]].map(([r, r2]) => [[164472, 0.06, 0.24, { hp: 120, lp: 5500, r }], [164472, 0.06, 0.2, { hp: 120, lp: 4500, r: r2, g: -5, t: 0.16 }], [381156, 0.14, 0.5, { lp: 2500, r: 0.7, g: -6, t: 0.2, fo: 250 }]]) },
   "lantern.lever": { db: -24, cooldownMs: 300, v: [[[406270, 0, 0.16, { lp: 2000, r: 0.7, g: -3 }], [162807, 0.06, 0.26, { hp: 200, lp: 3500, r: 0.8, g: -10, t: 0.12 }], [369710, 0, 0.3, { lp: 1500, r: 0.65, t: 0.42 }], [340567, 0.02, 0.24, { lp: 1200, hp: 60, g: -4, t: 0.43 }]]] },
+  // The Runaway Cart (note 171): light and wooden, its pitched notes in G major.
+  "cart.hop": { db: -33, pitch: 0.06, gainJitter: 0.1, cooldownMs: 60, v: [[1.35, 0.5], [1.5, 1.3]].map(([r, leaf]) => [[369710, 0, 0.14, { hp: 200, lp: 2800, r, fo: 60 }], [411148, leaf, 0.12, { hp: 400, lp: 3500, g: -11, t: 0.01, fi: 10, fo: 70 }]]) },
+  "cart.land": { db: -31, pitch: 0.06, gainJitter: 0.1, cooldownMs: 60, v: [0.85, 0.95, 1.05].map((r) => [[369710, 0, 0.16, { lp: 1600, r, fo: 80 }], thud({ g: -6 })]) },
+  "cart.land-smooth": { db: -27, cooldownMs: 120, v: [[[369710, 0, 0.16, { lp: 1600, g: -4, fo: 80 }], n("marimba", 79, 0.03, 0, 0.6), n("marimba", 83, 0.11, -2, 0.7)]] },
+  "cart.land-hard": { db: -26, pitch: 0.05, cooldownMs: 200, v: [[[349268, 0.29, 0.6, { hp: 90, lp: 4500, fo: 200 }], thud({ g: -2 })]] },
+  "cart.carrot": { db: -33, pitch: 0.08, gainJitter: 0.12, cooldownMs: 40, v: [[0.08, 0.13], [1.18, 0.11], [1.96, 0.1], [3.62, 0.08]].map(([at, len]) => [[379343, at, len, { hp: 350, lp: 5500, fi: 3, fo: 40 }]]) },
+  "cart.pie": { db: -26, cooldownMs: 200, v: [[thud({ g: -10 }), ...run("marimba", [67, 71, 74], 0.07, { d: 0.7 }), n("marimba", 79, 0.24, -1, 0.9)]] },
+  "cart.life": { db: -21, cooldownMs: 500, v: [[...run("marimba", [67, 71, 74, 79], 0.09, { g: -3, d: 1 }), ...run("alto", [74, 79], 0.16, { t: 0.36, d: 0.22 }), n("alto", 83, 0.68, 0, 0.8), n("marimba", 67, 0.68, -3, 1.6)]] },
+  "cart.bell": { db: -23, cooldownMs: 300, v: [[[396420, 0.34, 1.3, { hp: 300, lp: 6500, r: 0.972, fo: 800 }]]] },
+  "cart.track-swing": { db: -27, cooldownMs: 300, v: [[[162807, 0.06, 0.28, { hp: 200, lp: 3500, r: 0.75, g: -6 }], [381865, 1.3, 0.5, { hp: 150, lp: 3000, g: -8, t: 0.08, fi: 40, fo: 180 }], [369710, 0, 0.3, { lp: 1800, r: 0.75, t: 0.5 }], [340567, 1.72, 0.22, { hp: 60, lp: 1200, g: -6, t: 0.5 }]]] },
+  "cart.wheel-water": { db: -28, pitch: 0.05, cooldownMs: 250, v: [[398038, 0.02, 390005], [390005, 0.22, 398038]].map(([a, at, b]) => [[a, at, 0.55, { hp: 200, lp: 4500, fo: 250 }], [369710, 0, 0.2, { lp: 1200, r: 0.8, g: -7 }], [b, 0.25, 0.3, { hp: 500, lp: 4000, g: -12, t: 0.18, fi: 30, fo: 150 }]]) },
+  "cart.chain": { db: -30, pitch: 0.05, cooldownMs: 250, v: [0.9, 0.8].map((r) => [[386173, 0.04, 0.46, { hp: 200, lp: 4500, r, fo: 160 }], [340567, 1.26, 0.18, { lp: 900, g: -9 }]]) },
+  "cart.chain-snap": { db: -24, cooldownMs: 400, v: [[[164472, 0.06, 0.16, { hp: 150, lp: 5000 }], [340534, 0.12, 0.3, { hp: 250, lp: 5000, g: -3, t: 0.05, fo: 140 }], [386213, 0, 0.5, { hp: 200, lp: 4500, r: 0.85, g: -9, t: 0.14, fo: 200 }]]] },
+  "cart.post": { db: -26, cooldownMs: 300, v: [[[162807, 0.06, 0.18, { hp: 300, lp: 3500, r: 1.1, g: -6 }], [406270, 0, 0.14, { lp: 3000, t: 0.16 }], n("marimba", 74, 0.2, -8, 0.6)]] },
+  "cart.crash": { db: -19, cooldownMs: 600, v: [[[389999, 0.85, 0.3, { lp: 900 }], [349273, 0.44, 0.75, { hp: 80, lp: 5000, fo: 250 }], [349268, 0.29, 0.6, { hp: 100, lp: 4500, g: -5, t: 0.28, fo: 200 }], [340567, 0.42, 0.24, { lp: 1500, g: -6, t: 0.62 }], [369710, 0, 0.3, { lp: 2000, r: 1.2, g: -11, t: 0.86 }]]] },
+  "cart.goat": { db: -24, pitch: 0.05, cooldownMs: 400, v: [[103413, 0, 0.62, 1.05], [103414, 0, 0.6, 1.1], [103410, 0, 0.5, 1.08]].map(([src, at, len, r]) => [[src, at, len, { hp: 220, lp: 5500, r, fi: 15, fo: 120 }]]) },
+  // After a crash: one long, sliding complaint.
+  "cart.goat-offended": { db: -23, cooldownMs: 800, v: [[[343025, 0.08, 0.92, { hp: 180, lp: 5000, r: 0.9, fi: 15, fo: 150 }]]] },
+  "cart.over": { db: -23, cooldownMs: 1500, v: [[...run("alto", [74, 71], 0.34, { d: 0.32 }), n("alto", 67, 0.68, 0, 1), ...run("marimba", [62, 59], 0.34, { g: -4, d: 1 }), n("marimba", 55, 0.68, -2, 1.8), n("marimba", 59, 0.68, -6, 1.8)]] },
+  // Into the hay: a soft rustle, then home on the key's own chord.
+  "cart.win": { db: -19, cooldownMs: 2000, v: [[[235754, 0.06, 0.8, { hp: 300, lp: 4500, g: -8, fi: 20, fo: 300 }], thud({ g: -8 }), ...run("marimba", [67, 71, 74, 79, 74, 79], 0.11, { t: 0.18, g: -3, d: 1 }), ...run("alto", [79, 81, 83], 0.14, { t: 0.86, g: -2, d: 0.2 }), n("alto", 86, 1.3, 0, 1.1), ...run("marimba", [[55, 67, 71, 74]], 1, { t: 1.3, g: -4, d: 2 })]] },
+  "cart.cellar": { db: -21, cooldownMs: 2000, v: [[[381865, 1.26, 0.86, { hp: 120, lp: 3500, g: -6, fi: 40, fo: 250 }], ...run("marimba", [62, 67, 69, 71, 74, 78], 0.12, { t: 0.55, g: -2, d: 1.1 }), n("alto", 79, 1.3, -2, 1.3), n("marimba", 55, 1.3, -5, 2), n("marimba", 83, 1.46, -6, 1)]] },
   achievement: { db: -19, v: [[...run("harp", [67, 71, 74], 0.1, { d: 2 }), n("harp", 79, 0.36, 0, 2.2), n("harp", 67, 0.36, -4, 2.2), n("glock", 91, 0.38, -13, 1.8)]] },
 };
 
@@ -174,4 +198,6 @@ export const AMBIENT = {
   waves: { src: 276535, at: 0.5, len: 27.5, hp: 80, lp: 6000, level: -30, gain: 0.6 },
   drip: { tame: true, src: 392668, at: 0.3, len: 19.2, hp: 200, lp: 6000, level: -34, gain: 0.55 },
   hearth: { tame: true, src: 418274, at: 0.2, len: 17.6, hp: 80, lp: 6000, level: -32, gain: 0.5 },
+  // The cart's wheels (note 171): the scene plays it and sets pitch and volume by the cart's speed.
+  "cart.roll": { tame: true, src: 403159, at: 3, len: 11, hp: 70, lp: 3500, level: -31, gain: 1.4 },
 };

@@ -26,7 +26,9 @@ import {
 } from "../core/debug";
 import {
   clearFarmLitter,
+  grantCartWin,
   grantLanternWin,
+  setCartRide,
   setLanternStretch,
   finishBundle,
   growPack,
@@ -36,6 +38,7 @@ import {
   setToolTier,
 } from "../core/debugedit";
 import { SPECIES, SPECIES_ORDER, type Building } from "../core/animals";
+import { CART_BOX } from "../core/cartbox";
 import { CABIN_STYLES, CABIN_STYLE_NAMES, freeCabins } from "../core/cabins";
 import { dateOf } from "../core/calendar";
 import { canWaterLine, fillCan } from "../core/canwater";
@@ -58,6 +61,7 @@ import { shownName, VILLAGERS } from "../core/villagers";
 import { maps } from "../content/maps";
 import { gradedIconKey, iconKey } from "./art";
 import { artSources, glimpseArtOff, setGlimpseArtOff } from "./art-sheets";
+import { cartRideNames } from "./RunawayCartScene";
 import type { Row, RowButton } from "./panel";
 import { addPortrait } from "./portrait";
 
@@ -742,6 +746,46 @@ function artSummary(counts: { source: string; count: number }[]): string {
   return `${sheets.length} sheets, ${keys} sheet keys, painter ${painter}`;
 }
 
+/**
+ * The Runaway Cart (note 171): set the kept run to a ride, practise any ride (nothing is
+ * saved), or count the goat as arrived.
+ */
+function cartRows(h: DebugHost): Row[] {
+  const g = h.state;
+  const rides: Page = {
+    title: "Runaway Cart: rides",
+    rows: () =>
+      cartRideNames().map((name, ride) => {
+        // The hidden ride cannot be a kept run's ride: the pies open it.
+        const set = ride < cartRideNames().length - 1;
+        return {
+          label: `${ride + 1}. ${name}`,
+          detail: set ? "set the run, or practise" : "practise",
+          buttons: [
+            ...(set ? [edit(h, "Set", () => setCartRide(g, ride))] : []),
+            {
+              text: "Play",
+              // The farm stays paused under the box, as under this menu.
+              run: () => h.scene.scene.start(CART_BOX, { ride }),
+            },
+          ],
+        };
+      }),
+  };
+  return [
+    {
+      label: "Runaway Cart",
+      detail: g.cartBox.won
+        ? "won: the letter comes the next morning"
+        : "not won yet",
+      buttons: [
+        opener(h, "Rides", () => rides),
+        edit(h, "Win", () => grantCartWin(g), !g.cartBox.won),
+      ],
+    },
+  ];
+}
+
 /** The lantern box (note 157): start the twelve lamps at any stretch, or count them as lit. */
 function lanternRows(h: DebugHost): Row[] {
   const g = h.state;
@@ -851,7 +895,11 @@ export function groupPage(h: DebugHost, id: RowsGroupId): Page {
     world: worldRows,
     farm: farmRows,
     people: peopleRows,
-    story: (host: DebugHost) => [...lanternRows(host), ...storyRows(host)],
+    story: (host: DebugHost) => [
+      ...lanternRows(host),
+      ...cartRows(host),
+      ...storyRows(host),
+    ],
     mine: mineRows,
     art: artRows,
   };

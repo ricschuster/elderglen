@@ -14,8 +14,8 @@ import {
   type Level,
 } from "../core/lamplighter";
 import type { LanternEvent, LanternGame } from "../core/lanterngame";
-import { LAMPS } from "../core/lanternbox";
-import type { MachineLoop } from "../core/machineloop";
+import { LAMPS, LANTERN_BOX } from "../core/lanternbox";
+import { boxFrameKey } from "./box-art";
 import { FONT } from "./ui-kit";
 
 export const PICTURE_W = 384;
@@ -122,15 +122,8 @@ const FAR: { name: string; x: number; foot: number }[][] = [
 /** The far shapes come round again after this many pixels. */
 const FAR_PERIOD = 520;
 
-/** The cabinet in the world: its frames are the furniture piece's own (`lantern-box-0` first). */
-export const CABINET_LOOP: MachineLoop = {
-  order: [0, 1, 2, 3, 4, 5],
-  durs: [180, 180, 180, 180, 180, 180],
-  frames: 6,
-  cellWidth: 32,
-  particles: null,
-};
-export const cabinetKey = (frame: number) => `lantern-box-${frame}`;
+/** The lantern box's cabinet, as its own screen draws it. */
+export const cabinetKey = (frame: number) => boxFrameKey(LANTERN_BOX, frame);
 
 type Rgb = [number, number, number];
 interface Look {

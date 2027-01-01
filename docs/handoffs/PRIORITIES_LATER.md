@@ -10,7 +10,7 @@ show it when the build list is done. Checked against the code and the notes on 2
 2. **The hats' own pictures:** now on the build list (note 170).
 3. **The library gallery** (note 104): the reward at 60 donations, a key to a new hidden area, says "not built yet". It needs
    its own note. The librarian's lines are open too.
-4. **The mine cart ride** and other minigames (note 11). The first festival games are built (ice fishing, seed hunt, hedge maze).
+4. **Other small games** (note 11; ideas in #1234). Built: the festival games (ice fishing, seed hunt, hedge maze), The Lamplighter and The Runaway Cart.
 5. **The ancestors' shrine** (note 83): the old tree is not drawn on the farm. The owner still has to confirm the placeholders
    listed there under "Built status".
 6. **Mine light on floors 71 to 79** (note 129): the colour is a placeholder, never compared with Stardew.
