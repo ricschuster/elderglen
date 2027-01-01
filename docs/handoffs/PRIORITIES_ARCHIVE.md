@@ -868,3 +868,9 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Visual screens, first part** (note 167): the Journal, coop, barn, animal card, hat picking, collections, skills, and rings and boots
   approved in play, 2027-01-01. Comments built the same day: hay one at a time with the whole bench to fill, the hat on the head in the
   Pack, the Shelf in front, effect words on rings and boots, a new Farming icon.
+
+## Done 2027-01-01 (second session)
+
+- Hats and clothes as backpack items with a dresser (note 169), the art of all shirts, trousers, four skirts and the first four hats
+  (note 170), used lures kept (note 168), and the two playtest failures (`ways`, `new-player-3s`: both scripts were out of date).
+- From the later list: the travel cart at the inn and on both farms, and the Animal Catalog's picture.

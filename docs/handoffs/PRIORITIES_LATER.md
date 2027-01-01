@@ -7,14 +7,14 @@ show it when the build list is done. Checked against the code and the notes on 2
 
 1. **Villagers' own garments** (note 121, ruling 20): dress, apron, vest and overalls. The data holds each villager's
    `outfit`; all still wear the shirt and trousers.
-2. **The hats' own pictures** (note 10): the 88 hats share one shape in different colours, in the hat box and on the farmer.
+2. **The hats' own pictures:** now on the build list (note 170).
 3. **The library gallery** (note 104): the reward at 60 donations, a key to a new hidden area, says "not built yet". It needs
    its own note. The librarian's lines are open too.
 4. **The mine cart ride** and other minigames (note 11). The first festival games are built (ice fishing, seed hunt, hedge maze).
 5. **The ancestors' shrine** (note 83): the old tree is not drawn on the farm. The owner still has to confirm the placeholders
    listed there under "Built status".
 6. **Mine light on floors 71 to 79** (note 129): the colour is a placeholder, never compared with Stardew.
-7. **Small art:** the cart is not drawn at Hearthwell's inn and on both farms, where a label shows; the Woodland farm's road
+7. **Small art:** the village hall's cart stop has a label and no cart (the ending walks over it); the Woodland farm's road
    and field look the same in spring and summer (note 147, R7).
 8. **Tablet follow-ups** (#523) and the wiki's hosting and licence line (#910).
 9. **Rings 2 and 3** (note 149, #5, #20, #176, #177). Settled in outline; left is that note's open list, starting with the
@@ -26,7 +26,8 @@ show it when the build list is done. Checked against the code and the notes on 2
    Social page and guide all draw from `src/scenes/portrait.ts`, so one change there reaches them all.
 
 11. **Multiplayer, to settle:** should the world keep running while the host has a window open (note 53)?
-12. **Two small pictures:** the Animal Catalog has none, and the deluxe speed fertilizer borrows the speed fertilizer's.
+12. **Guests, found by reading the code, not tested:** the ending's "seen" mark (`HallScene.ts`), a lore page's "read" mark (`LoreScene.ts`)
+    and perhaps the first shrine scene (`ReportScene.ts`) change only the guest's own copy. For when M4 resumes.
 
 ## Layout track leftovers (note 81)
 
