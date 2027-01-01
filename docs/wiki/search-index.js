@@ -833,7 +833,7 @@ window.WIKI_INDEX = [
     name: "Clothes and rings",
     cat: "How to play",
     path: "howto.html#pack-page",
-    kw: "Open the menu with menu and look at the Pack page. Open the menu and look at the Pack page. Your farmer has spaces for a hat, shirt, pants, boots and two rings.",
+    kw: "Open the menu with menu and look at the Pack page. Open the menu and look at the Pack page. Your farmer has spaces for a hat, shirt, pants or a skirt, boots and two rings. The dresser in your house holds spare hats, clothes, rings and boots.",
   },
   {
     name: "Friends and gifts",
