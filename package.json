@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "proto:lamplighter": "node scripts/prototypes/lamplighter/build.mjs",
+    "proto:runaway-cart": "node scripts/prototypes/runaway-cart/build.mjs",
     "items:export": "UPDATE_ITEM_TABLE=1 vitest run tests/itemtable.test.ts",
     "guide:text": "node scripts/guide/text.mjs",
     "guide:text:check": "node scripts/guide/text.mjs --check",
