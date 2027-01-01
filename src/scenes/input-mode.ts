@@ -17,6 +17,20 @@ export function onInputMode(fn: () => void): () => void {
   return () => listeners.delete(fn);
 }
 
+/** What is held down now and the last press of all, also those a paused scene never sees (note 168). */
+const down = new Set<string>();
+let lastCode: string | undefined;
+
+/** True while this key is held, whatever scene took the press. */
+export function keyIsDown(code: string): boolean {
+  return down.has(code);
+}
+
+/** The key of the last press, or undefined when that was a pointer. */
+export function lastKey(): string | undefined {
+  return lastCode;
+}
+
 function set(next: "keys" | "pointer"): void {
   if (last === next) return;
   last = next;
@@ -25,8 +39,25 @@ function set(next: "keys" | "pointer"): void {
 
 if (typeof window !== "undefined") {
   let at = "";
-  window.addEventListener("keydown", () => set("keys"), true);
-  window.addEventListener("pointerdown", () => set("pointer"), true);
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      down.add(e.code);
+      if (!e.repeat) lastCode = e.code;
+      set("keys");
+    },
+    true,
+  );
+  window.addEventListener("keyup", (e) => void down.delete(e.code), true);
+  window.addEventListener("blur", () => down.clear());
+  window.addEventListener(
+    "pointerdown",
+    () => {
+      lastCode = undefined;
+      set("pointer");
+    },
+    true,
+  );
   window.addEventListener(
     "pointermove",
     (e) => {

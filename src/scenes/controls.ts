@@ -15,7 +15,8 @@ const AIM_TINT = 0xe09243;
 
 /** What a profile can ask the scene to do (note 45, "One input seam"). */
 export interface Intents {
-  use?: () => void;
+  /** `again`: the key is held and repeats. */
+  use?: (again?: boolean) => void;
   action?: () => void;
   eat?: () => void;
   rotate?: () => void;
@@ -80,11 +81,11 @@ class DesktopControls implements Controls {
     // Phaser can deliver one key press twice (seen after walking, in headless
     // Chromium), which used a tool twice. Run each press once per event.
     const seen = new Map<string, number>();
-    const run = (action: string): void => {
+    const run = (action: string, again: boolean): void => {
       const slot = /^slot(\d+)$/.exec(action);
       if (slot) return intents.selectSlot?.(Number(slot[1]) - 1);
       const by: Record<string, (() => void) | undefined> = {
-        use: intents.use,
+        use: () => intents.use?.(again),
         action: intents.action,
         eat: intents.eat,
         rotate: intents.rotate,
@@ -112,7 +113,7 @@ class DesktopControls implements Controls {
       if (seen.get(e.code) === e.timeStamp) return;
       seen.set(e.code, e.timeStamp);
       // Shift with the row key steps back.
-      run(action === "nextRow" && e.shiftKey ? "prevRow" : action);
+      run(action === "nextRow" && e.shiftKey ? "prevRow" : action, e.repeat);
     };
     const onUp = (e: KeyboardEvent): void => void this.down.delete(e.code);
     const onBlur = (): void => this.down.clear();

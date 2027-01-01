@@ -109,6 +109,9 @@ export function situation(
 }
 
 let prevOverlays = new Set<string>();
+/** When the line was last in the water. Each cast is a round of its own, and the tune runs on between two (note 168). */
+let lastFished = -Infinity;
+const FISHING_TUNE_MS = 12000;
 let prevPulse: WorldPulse | undefined;
 
 function tick(game: Phaser.Game): void {
@@ -117,6 +120,10 @@ function tick(game: Phaser.Game): void {
   // The lantern box keeps its tune while a menu over it has it paused.
   if (manager.isPaused("lantern-box")) active.push("lantern-box");
   const farm = manager.getScene("farm");
+  const now = performance.now();
+  if (active.includes("fishing")) lastFished = now;
+  else if (now - lastFished < FISHING_TUNE_MS && active.join() === "farm")
+    active.push("fishing");
   const farmAlive =
     !!farm &&
     (manager.isActive("farm") ||
