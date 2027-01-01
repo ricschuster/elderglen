@@ -47,7 +47,8 @@ const SCREENS = [
   ["hall", { room: "hearth" }],
   ["hall", { room: "guests-board" }],
   ["hall", { room: "last-seat" }],
-  ["hats"],
+  // The farm house dresser, full: its tile is read from the game below.
+  ["dresser"],
   ["journal"],
   ["keeper"],
   ["keeper", undefined, undefined, "1"],
@@ -200,6 +201,8 @@ for (const [size, width, height, touch] of SIZES) {
       });
     g.mail.deliver(g.day.clock.day);
     g.catalogue = true;
+    const { homeDresser } = await import("/src/core/dresser.ts");
+    homeDresser(g, g.players.localId).holds = HATS.map((h) => `hat:${h.id}`);
     const { setBuildingTier } = await import("/src/core/debug.ts");
     const { buyAnimal } = await import("/src/core/animals.ts");
     for (const [b, kind] of [
@@ -286,11 +289,18 @@ for (const [size, width, height, touch] of SIZES) {
     await sleepMs(60);
   }
   let stage = "late-game-100";
-  for (const [key, data, need, answer] of SCREENS) {
+  for (let [key, data, need, answer] of SCREENS) {
     const name =
       (data ? `${key} ${Object.values(data).join(" ")}` : key) +
       (answer ? ` answer ${answer}` : "");
     if (!wanted(name)) continue;
+    if (key === "dresser")
+      data = await p.evaluate(async () => {
+        const { homeDresser } = await import("/src/core/dresser.ts");
+        const g = window.__game.registry.get("state");
+        const d = homeDresser(g, g.players.localId);
+        return { mapId: "house", x: d.x, y: d.y };
+      });
     const known = await p.evaluate(
       (k) => !!window.__game.scene.getScene(k),
       key,
