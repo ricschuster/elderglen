@@ -140,21 +140,26 @@ export function walkAmongCreatures(
   const push = pushOf(farm);
   const start = { ...farm.pos };
   const pass = push.passing();
-  let inWay: number | undefined;
-  const blocked = (x: number, y: number): boolean => {
-    if (farm.tileBlocked(x, y)) return true;
+  /** What refuses a tile: a wall (`null`), a creature (its id), or nothing. A look only, no push. */
+  const holder = (x: number, y: number): number | null | undefined => {
+    if (farm.tileBlocked(x, y)) return null;
     // A player already on a door's tile (an old save) can still walk off it.
     if (farm.walkBlocked(x, y) && !boxOverlaps(start, PLAYER, ts, x, y))
-      return true;
+      return null;
     const id = held.get(key(x, y));
     if (
       id === undefined ||
       pass.has(id) ||
       boxOverlaps(start, PLAYER, ts, x, y)
     )
-      return false;
-    inWay = id;
-    return true;
+      return undefined;
+    return id;
+  };
+  let inWay: number | undefined;
+  const blocked = (x: number, y: number): boolean => {
+    const h = holder(x, y);
+    if (typeof h === "number") inWay = h;
+    return h !== undefined;
   };
   let pos = farm.pos;
   for (let i = 0; i < DEV_SPEED; i++) {
@@ -162,7 +167,15 @@ export function walkAmongCreatures(
     pos = roundCorner(pos, to, delta, PLAYER, ts, blocked);
   }
   if (inWay === undefined)
-    pos = stepRound(farm, dtMs, start, pos, delta, blocked);
+    // It looks lanes ahead: a creature seen there is not one the farmer pushes at.
+    pos = stepRound(
+      farm,
+      dtMs,
+      start,
+      pos,
+      delta,
+      (x, y) => holder(x, y) !== undefined,
+    );
   else round.ms = 0;
   const overlapping = new Set<number>();
   for (const [k, id] of held)

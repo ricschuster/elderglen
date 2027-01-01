@@ -1,3 +1,4 @@
+import { joinLine } from "./join-line";
 import { LANTERN_BOX } from "../core/lanternbox";
 import { itemWords } from "../core/itemwords";
 import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
@@ -1258,8 +1259,9 @@ export class FarmScene extends Phaser.Scene {
       };
     } else if (this.net instanceof HostSession) {
       // The typed-address fallback (a router that blocks broadcasts) needs the real port.
-      const { address, port } = this.net.host;
-      if (address) this.tell(`Others can join at ${address}:${port}`);
+      const line = joinLine(this.net);
+      if (line?.first) this.tell(line.text);
+      else if (line) this.news.post(line.text);
     }
     this.swingFx = this.add.graphics().setDepth(900);
     world.push(this.swingFx);
