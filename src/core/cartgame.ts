@@ -369,15 +369,16 @@ export class CartGame {
     }
     this.pressed ||= pressed;
     this.spare += dt * this.pace;
-    // The last ride ends in the hay wagon.
-    if (this.lastRide && this.cart.x >= this.ride.finish + 2) {
+    // The last ride ends in front of the hay wagon, however long a frame was.
+    const wagon = this.lastRide ? this.ride.finish + 2 : Infinity;
+    if (this.cart.x >= wagon) {
       this.spare = 0;
       this.cart.vx = 0;
     }
     while (
       this.spare >= STEP &&
       this.phase === "ride" &&
-      this.cart.x < this.stopAt
+      this.cart.x < Math.min(this.stopAt, wagon)
     ) {
       this.spare -= STEP;
       this.step(held);

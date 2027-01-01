@@ -803,7 +803,7 @@ export class CartArt {
     ];
     const drop: Layer[] = [
       { sky: "drop-sky" },
-      spots({ s: 0, y: 14, first: 296, w: 64, draw: put("drop-moon") }),
+      spots({ s: 0, y: 20, first: 270, w: 64, draw: put("drop-moon") }),
       { strip: "drop-far", s: 0.08, row: 52, fill: "#323e5c" },
       spots({
         s: 0.08,
@@ -1161,8 +1161,8 @@ export class CartArt {
 
   // ---- the picture
 
-  /** Draws the picture and says what words go on it. */
-  render(game: CartGame): Word[] {
+  /** Draws the picture and says what words go on it; `card` is a card lying over it. */
+  render(game: CartGame, card = false): Word[] {
     this.words.length = 0;
     this.sync(game);
     this.layers = this.themes[this.theme]!;
@@ -1204,7 +1204,7 @@ export class CartArt {
     if (!this.wreck && speed > 9.5) this.wind(speed);
     ctx.restore();
 
-    this.topBar(game);
+    this.topBar(game, card);
     this.tex.refresh();
     return this.words;
   }
@@ -1744,8 +1744,15 @@ export class CartArt {
 
   /** Repeats a picture under the water's length, the last one moved back to fit. */
   private along(name: string, hx: number, r: number, y: number): void {
+    // The last one is cut off, not moved back: its waves and nails stay in step.
+    const { ctx } = this;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(hx - r - 10, 0, 2 * r + 20, H);
+    ctx.clip();
     for (let x = hx - r - 10; x < hx + r + 10; x += TROUGH_WIDE)
-      this.put(name, Math.min(x, hx + r + 10 - TROUGH_WIDE), y);
+      this.put(name, x, y);
+    ctx.restore();
   }
 
   /** The mill trough that holds the water up, on its legs. */
@@ -1824,7 +1831,7 @@ export class CartArt {
   }
 
   /** The bar along the top, and the lines over the picture. */
-  private topBar(game: CartGame): void {
+  private topBar(game: CartGame, card: boolean): void {
     const { lifeChange } = game;
     const { ctx } = this;
     ctx.fillStyle = "rgba(11,15,31,0.72)";
@@ -1844,7 +1851,7 @@ export class CartArt {
         "center",
       );
     if (game.phase === "ride" || game.phase === "crash")
-      if (game.message)
+      if (game.message && !card)
         this.say(game.message, W / 2, 34, 14, "#ffe9a8", "center");
   }
 
@@ -1861,7 +1868,7 @@ export class CartArt {
       this.put(got ? "icon-pie" : "icon-pie-empty", 112 + i * 18, 5);
     }
     const x0 = 220;
-    const len = 156;
+    const len = 152;
     const at = (x: number) =>
       x0 + Math.round(len * clamp(x / ride.finish, 0, 1));
     ctx.fillStyle = "#53787a";

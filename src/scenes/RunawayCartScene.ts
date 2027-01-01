@@ -384,7 +384,7 @@ export class RunawayCartScene extends Phaser.Scene {
     } else if (this.page === "won") this.art.advance(game, dt);
     // The cost of the picture alone: drawing it and its words.
     const began = performance.now();
-    this.letter(this.art.render(game));
+    this.letter(this.art.render(game, this.page !== "game"));
     const ms = performance.now() - began;
     this.cost.frames++;
     this.cost.ms += ms;

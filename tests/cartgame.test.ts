@@ -281,4 +281,16 @@ describe("a ride of the cart", () => {
     ridden(easy, { pies: true, easy: true });
     expect([easy.won, easy.feast]).toEqual([true, false]);
   }, 60_000);
+
+  it("stops in front of the hay wagon after a long frame too", () => {
+    const g = game({ ride: 5 });
+    const wagon = g.ride.finish + 2;
+    const tick = g.tick.bind(g);
+    // The last stretch in one frame of a second.
+    g.tick = (dt, held, pressed) =>
+      tick(g.cart.x >= g.ride.finish - 1 ? 1 : dt, held, pressed);
+    ridden(g);
+    expect(g.cart.x).toBeGreaterThanOrEqual(wagon);
+    expect(g.cart.x).toBeLessThan(wagon + 0.5);
+  }, 60_000);
 });
