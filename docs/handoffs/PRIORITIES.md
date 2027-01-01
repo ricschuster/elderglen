@@ -14,7 +14,9 @@ session log here; the handoffs hold that.
 2. **Art for hats, shirts and trousers** (note 170): seven of 79 drawn, style approved. First a look at hat sizes with the owner, then two
    fixes, the independent review, the rest, and putting them in the game. Skirts become pieces for the trousers slot.
 3. **Used lures are kept** with their casts left (note 168). Small.
-4. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
+4. **Two playtest failures, also on older code:** an empty goal line in the hall and village (`ways`), and a tap on the store keeper's head that
+   does not open the shop (`new-player-3s`). Find out whether it is the game or the script.
+5. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
