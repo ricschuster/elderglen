@@ -9,8 +9,7 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-1. **The other 54 hats and the ribbon shape** (note 170): wait for the owner's choice of hat size (first item below). Draw in batches, then
-   the independent review. Putting one in the game needs only its picture.
+1. **The other 54 hats and the ribbon shape** (note 170): size B, settled. HATS_LINE
 2. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
@@ -19,8 +18,7 @@ What is not built yet is in `PRIORITIES_LATER.md`.
 
 In this order. Nothing here blocks the build work above.
 
-1. **Hat size** (note 170): pick A, B, C or D for each hat, or one for all. Sheet: `art-source/build/review/hat-sizes.png`. C is as now.
-   Then, in the game: **clothes as items** (note 169): wear from the Pack, the dresser in the house, Cordelia's lost hats. Art: the shirts,
+1. **Clothes as items** (notes 169, 170), in the game: wear from the Pack, the dresser in the house, Cordelia's lost hats. Art: the shirts,
    trousers and skirts (`clothes-shirts.png`, `clothes-skirts-trousers.png`, `skirts-in-game.png`, `clothes-walk.gif`), the travel cart
    (`travel-cart.png`).
 2. **Fishing without a panel** (note 168, built 2027-01-01): one cast per round, bait and lures on the rod in the Pack. Judge: is it

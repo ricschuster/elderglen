@@ -54,4 +54,7 @@ Wiring, anchors and the work estimate: `art-source/README.md`, `art-source/peopl
   the dresser and tool swings (`src/core/wearpic.ts`, `src/scenes/art-hats.ts`). A hat without one keeps the shared shape. A dye shows
   the same colour everywhere. A new piece needs only its picture: `python3 scripts/art/export_glimpse.py wear`.
 - **Hat size, settled by the owner 2027-01-01: B, "a little smaller", for all hats** (`hat-sizes.png`). The first four are in the game at B.
+- **Skirts** are sewn from kale (plain), poppy (pleated), cornflower (long) and pumpkin (apron). A new farmer on a skirt body starts in a
+  Plain Skirt in the shirt colour; old saves and saved guests get one once. The legs under a skirt keep the creator's trousers colour.
+  Villagers are drawn as before.
 - **Left:** a tool swing in the Rose Vest shows rose sleeves; villagers' parade hats and the summit story's hats are still the shared shape.
