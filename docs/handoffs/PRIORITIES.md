@@ -13,7 +13,7 @@ session log here; the handoffs hold that.
    Then design the next build work with the owner.
 2. **Art for hats, shirts and trousers**, on the farmer and as icons (owner, 2027-01-01). Today 88 hats share one drawn shape, 13 shirts one
    and 8 trousers one, and each differs only in colour. The names already ask for shapes (smock, tunic, vest, stripes, breeches). 30 of the hats
-   are villagers' ribbons and ties. Waits for the owner's Stardew screenshots and the answer on how many shapes. Then a few pieces for a look
+   are villagers' ribbons and ties. Settled 2027-01-01: the 58 proper hats, every shirt and every pair of trousers get their own shape or pattern; the 30 ribbons share one ribbon shape. Waits for Stardew reference pictures. Then a few pieces for a look
    before the rest. Icons are what the backpack and dresser of note 169 show.
 3. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
