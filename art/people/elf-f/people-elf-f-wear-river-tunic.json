@@ -1,0 +1,19 @@
+{
+  "cell": [16, 36],
+  "names": [
+    "people-elf-f-wear-river-tunic-down-0",
+    "people-elf-f-wear-river-tunic-down-1",
+    "people-elf-f-wear-river-tunic-down-2",
+    "people-elf-f-wear-river-tunic-down-3",
+    "people-elf-f-wear-river-tunic-right-0",
+    "people-elf-f-wear-river-tunic-right-1",
+    "people-elf-f-wear-river-tunic-right-2",
+    "people-elf-f-wear-river-tunic-right-3",
+    "people-elf-f-wear-river-tunic-up-0",
+    "people-elf-f-wear-river-tunic-up-1",
+    "people-elf-f-wear-river-tunic-up-2",
+    "people-elf-f-wear-river-tunic-up-3"
+  ],
+  "ramp": "c",
+  "tones": ["#470a27", "#6b0f2b", "#941b2f", "#bd2d32", "#e0604c", "#f7a17c"]
+}

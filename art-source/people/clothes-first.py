@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""clothes-first: the Stripe Shirt, Rose Vest and Cream Breeches of note 170.
+"""clothes-first: the thirteen shirts and the Cream Breeches of note 170.
 
 Each is a full sheet in the 64 by 108 layout of the base shirt or trousers, for the adult
 bodies, made from that body's own sheet: the cut, shading and arm swing stay, and the pattern is
@@ -30,6 +30,16 @@ LINEN = [I[("cream", s)] for s in (0, 1, 2, 3, 4, 4)]
 WOOL = [I[("wool", s)] for s in range(6)]
 SOCK = [I[("silver", s)] for s in (0, 1, 1, 2, 3, 4)]
 GOLD = I[("gold", 3)]
+BROWN = [I[("timber", s)] for s in (0, 0, 0, 1, 1, 2)]
+FLAME = [I[("gold", s)] for s in (0, 1, 2, 3, 3, 4)]
+ICE = [I[("azure", s)] for s in (0, 2, 2, 3, 3, 4)]
+FOAM = [I[("azure", s)] for s in (0, 3, 3, 4, 4, 4)]
+STAR = [I[("silver", s)] for s in (0, 3, 3, 4, 5, 5)]
+GLOW = I[("bloom", 2)]
+DARK = I[("timber", 0)]
+hf.KEY.update({"G": ("timber", 0), "H": ("timber", 1), "N": ("timber", 2), "J": ("azure", 2), "K": ("azure", 3),
+               "L": ("azure", 4), "M": ("bloom", 2)})
+ALL = range(16)
 
 
 def runs(row):
@@ -84,6 +94,190 @@ def vest(c, view, frame, _short):
                 swap(r, s, LINEN)
 
 
+class Cut:
+    """Where the parts of a shirt are in one cell. Rows count from the collar: row(0) is the collar.
+
+    `lo` and `hi` are the chest's columns from the front and back (7 and 8 are its middle on every
+    body); what lies outside them is sleeve. `low` is the last row of the chest,
+    not counting the one that dips over a belly."""
+
+    def __init__(self, c, view):
+        self.c, self.side = c, view == 1
+        self.top = int(np.nonzero(c.any(1))[0][0])
+        ys = np.nonzero(np.isin(c[:, 5:11], CLOTH[1:]).sum(1) >= (2 if self.side else 4))[0]
+        self.low = int(ys[-1])
+        chest = max(runs(c[self.top + 2]), key=len)
+        self.lo, self.hi = chest[0], chest[-1]
+        self.belly = False  # the shirt dips over a halfling's belly
+        if view == 0:
+            above, wide = (len(max(runs(c[y]), key=len)) for y in (self.low - 1, self.low))
+            self.belly = wide < above - 2
+        self.low -= self.belly
+
+    def put(self, k, xs, to):
+        """Trim in place of the cloth, shade for shade, in row k."""
+        if self.top + k <= self.low:
+            swap(self.c[self.top + k], xs, to)
+
+    def dot(self, k, xs, colour):
+        for x in xs:
+            if self.top + k <= self.low and self.c[self.top + k, x] in CLOTH[1:]:
+                self.c[self.top + k, x] = colour
+
+    def cuffs(self, to):
+        """The darkest cloth shade is only used for the end of a sleeve."""
+        self.c[self.c == CLOTH[1]] = to[3]
+
+    def sleeves(self, to, skip):
+        """Front and back: the sleeves from `skip` rows below the shoulder down to the hand."""
+        for y in range(self.top + 2 + skip, 36):
+            swap(self.c[y], [x for x in ALL if x < self.lo or x > self.hi], to)
+
+    @property
+    def last(self):
+        return self.low - self.top
+
+
+def plain(_c, _view, _frame, _short):
+    """The base shape as it is."""
+
+
+def smock(c, view, _frame, _short):
+    """Wide linen collar, a gathered row under it, loose hem over the waistband."""
+    s = Cut(c, view)
+    s.cuffs(LINEN)
+    s.put(0, ALL, LINEN)
+    if view != 1:
+        s.put(1, range(s.lo, s.hi + 1), LINEN)
+        s.dot(2, range(s.lo, 8, 2), CLOTH[1])
+        s.dot(2, range(s.hi, 7, -2), CLOTH[1])
+
+
+def river(c, view, _frame, _short):
+    """A pale wave along a long hem, and a pale neck."""
+    s = Cut(c, view)
+    s.cuffs(FOAM)
+    for x in ALL:
+        s.put(s.last - (x % 4 in (1, 2)), [x], FOAM)
+    if view == 0:
+        s.put(0, (6, 9), FOAM)
+        s.put(1, (7, 8), FOAM)
+
+
+def barley(c, view, _frame, _short):
+    """Brown braces, meeting in a Y behind, and short sleeves over linen ones."""
+    s = Cut(c, view)
+    if view == 1:
+        s.put(0, (7, 8), BROWN)
+        return
+    s.sleeves(LINEN, 1)
+    left = 5 if max(runs(c[s.low]), key=len)[0] < 5 else 6  # one in from the edge at the waist
+    for k in range(s.last + 1):
+        x = min(left + max(k - 1, 0), 7) if view == 2 else left
+        s.put(k, (x, 15 - x), BROWN)
+
+
+def embergrain(c, view, _frame, _short):
+    """Flames rising from the hem, and a gold collar."""
+    s = Cut(c, view)
+    s.put(0, ALL, FLAME)
+    s.put(s.last, ALL, FLAME)
+    if s.belly:
+        swap(c[s.low + 1], ALL, FLAME)
+    if view == 1:
+        return
+    s.put(s.last - 1, (s.lo, 7, 8, s.hi), FLAME)
+    if s.last > 3:
+        s.put(s.last - 2, (7, 8), FLAME)
+
+
+def blouse(c, view, _frame, _short):
+    """Puffed sleeves, linen ruffle down the front, drawn in at the waist."""
+    s = Cut(c, view)
+    s.cuffs(LINEN)
+    s.put(0, ALL, LINEN)
+    s.dot(s.last, ALL, CLOTH[1])
+    if view == 1:
+        return
+    if view == 0:
+        s.put(1, range(6, 10), LINEN)
+        s.put(2, (7, 8), LINEN)
+    for y in (s.top + 1, s.top + 2):  # one pixel wider than the arm, where the cell has room
+        xs = np.nonzero(c[y])[0]
+        for x, out, shade in ((xs[0], -1, CLOTH[5]), (xs[-1], 1, CLOTH[3])):
+            if 0 <= x + out < 16:
+                c[y, x + out], c[y, x] = CLOTH[0], shade
+            elif c[y, x - out] in CLOTH[1:]:
+                c[y, x - out] = shade
+
+
+def jerkin(c, view, frame, _short):
+    """An open jerkin laced over a pale shirt, with a belt."""
+    s = Cut(c, view)
+    if view == 1:
+        vest(c, view, frame, _short)
+    else:
+        s.sleeves(LINEN, 0)
+    if view == 0:
+        for k in range(s.last):
+            s.put(k, (7, 8), BROWN if k == 2 or k == 4 else LINEN)
+            if k:
+                s.dot(k, (6, 9), CLOTH[1])
+    s.put(s.last, ALL, BROWN)
+    if view == 0:
+        c[s.low, 7:9] = GOLD
+
+
+def snowdrift(c, view, _frame, _short):
+    """A high collar and a knitted ice-blue yoke."""
+    s = Cut(c, view)
+    s.cuffs(ICE)
+    if view == 0:
+        c[s.top, [x for x in range(5, 11) if not c[s.top, x]]] = CLOTH[3]
+    s.put(1, ALL if view == 1 else range(s.lo, s.hi + 1), ICE)
+    if view != 1:
+        s.put(2, [x for x in range(s.lo, s.hi + 1) if min(x, 15 - x) % 2], ICE)
+
+
+def lantern(c, view, _frame, _short):
+    """A lit lantern on the chest."""
+    s = Cut(c, view)
+    s.cuffs(BROWN)
+    s.put(0, ALL, BROWN)
+    if view == 0:
+        s.dot(1, (7, 8), DARK)
+        for k in (2, 3):
+            s.dot(k, (6, 9), DARK)
+            s.dot(k, (7, 8), GLOW)
+        s.dot(4, range(6, 10), DARK)  # on the shortest shirts the waistband is its foot
+
+
+def night(c, view, _frame, _short):
+    """A few stars, a silver belt and a long hem."""
+    s = Cut(c, view)
+    s.cuffs(STAR)
+    s.put(s.last - 1, ALL, SOCK)
+    if view == 1:
+        return
+    if view == 0:
+        s.put(0, ALL, STAR)
+        s.dot(s.last - 1, (7, 8), GOLD)
+    stars = ((1, s.lo + 1), (2, s.hi - 1), (3, 6)) if view == 0 else ((1, s.hi - 1), (2, s.lo + 1), (3, 9))
+    for k, x in stars:
+        if k < s.last - 1:
+            s.dot(k, (x,), STAR[5])
+
+
+def honey(c, view, _frame, _short):
+    """Honeycomb all over the chest, brown collar and cuffs."""
+    s = Cut(c, view)
+    s.cuffs(BROWN)
+    s.put(0, ALL, BROWN)
+    if view != 1:
+        for k in range(1, s.last + 1):
+            s.dot(k, [x for x in range(s.lo, s.hi + 1) if (x + 2 * (k % 2)) % 4 == 1], CLOTH[1])
+
+
 def breeches(c, _view, _frame, short):
     cuff = 31 if short else 29  # short legs show more cream and less stocking
     for y in range(cuff + 1, 33):
@@ -94,7 +288,13 @@ def breeches(c, _view, _frame, short):
 
 
 PIECES = {"stripe-shirt": ("shirt", stripe), "rose-vest": ("shirt", vest),
-          "cream-breeches": ("trousers", breeches)}
+          "cream-breeches": ("trousers", breeches),
+          "plain-shirt": ("shirt", plain), "field-smock": ("shirt", smock), "river-tunic": ("shirt", river),
+          "barley-shirt": ("shirt", barley), "embergrain-shirt": ("shirt", embergrain),
+          "plum-blouse": ("shirt", blouse), "moss-jerkin": ("shirt", jerkin),
+          "snowdrift-shirt": ("shirt", snowdrift), "lantern-shirt": ("shirt", lantern),
+          "night-tunic": ("shirt", night), "honey-shirt": ("shirt", honey)}
+LONG = {"field-smock", "river-tunic", "night-tunic"}  # one row longer, over the waistband
 ICONS = {
     "stripe-shirt": """
 ....000..000....
@@ -152,6 +352,89 @@ ICONS = {
 """}
 
 
+SHIRT = """
+....000..000....
+..004430033300..
+.04444300333320.
+0444433333333220
+0444333333333220
+0440433333330220
+0440433333330220
+0440433333330220
+0440433333330220
+0110433333320110
+.00043333332000.
+...0433333320...
+...0433333320...
+...0433333220...
+...0222222220...
+....00000000....
+"""
+
+
+def on_shirt(rows):
+    """The plain shirt's icon with some rows drawn anew."""
+    grid = SHIRT.strip().split("\n")
+    for y, row in rows.items():
+        grid[y] = row
+    return "\n".join(grid)
+
+
+ICONS.update({
+    "plain-shirt": SHIRT,
+    "field-smock": on_shirt({
+        1: "..00tts00stt00..", 2: ".04ttts00sstt20.", 3: "0444rssrrssr3220",
+        5: "0440515151510220", 6: "0440151515150220", 9: "0ss0433333320rr0",
+        13: "..043333333220..", 14: "..022222222220..", 15: "...0000000000..."}),
+    "river-tunic": on_shirt({
+        1: "..00LLK00KLL00..", 2: ".04444L00L33320.", 9: "0LL0433333320KK0",
+        11: "...04LL33LL20...", 12: "...0L33LL33L0..."}),
+    "barley-shirt": on_shirt({
+        1: "..004H3003H300..", 2: ".0444H3003H3320.", 3: "04444H3333H33220", 4: "04443H3333H33220",
+        5: "01104H3333H20110", 6: "0ss04H3333H20rr0", 7: "0ss04H3333H20rr0", 8: "0ss04H3333H20rr0",
+        9: "0qq04H3333H20qq0", 10: ".0004H3333H2000.", 11: "...04H3333H20...", 12: "...04H3333H20...",
+        13: "...04d3333d20..."}),
+    "embergrain-shirt": on_shirt({
+        1: "..00ddc00cdd00..", 9: "0110433dd3320110", 10: ".000d33dd33d000.", 11: "...0dd3dd3dd0...",
+        12: "...0dddeeddd0...", 13: "...0ddeeeedc0...", 14: "...0cccccccc0..."}),
+    "plum-blouse": on_shirt({
+        1: ".000tts00stt000.", 2: "04555ss00sr43320", 3: "045554tttts33220", 4: "0455443ts3333220",
+        5: "0444043ts3202220", 6: ".04404333320220.", 7: ".0ss04333320rr0.", 8: ".00004333320000.",
+        9: "....01111110....", 10: "...0433333320..."}),
+    "moss-jerkin": on_shirt({
+        2: ".04444100133320.", 3: "0444431ts1333220", 4: "0444331HH1333220", 5: "0tt0431ts1320ss0",
+        6: "0tt0431ts1320ss0", 7: "0tt0431HH1320ss0", 8: "0tt0431ts1320ss0", 9: "0qq0431ts1320qq0",
+        10: ".000431ts132000.", 11: "...0HHHddHHH0...", 12: "...0431ts1320...", 13: "...0431ts1320...",
+        14: "...0221sr1220..."}),
+    "snowdrift-shirt": on_shirt({
+        0: "....00000000....", 1: "..000555544000..", 2: ".04444111133320.", 4: "0KKKKKKKKKKKKJJ0",
+        5: "0440K3K33K3K0220", 6: "04404K3KK3K20220", 9: "0KK0433333320JJ0"}),
+    "lantern-shirt": on_shirt({
+        1: "..00HHH00HHH00..", 2: ".0444HH00HH3320.", 4: "0444333GG3333220", 5: "044043GGGG320220",
+        6: "044043GMMG320220", 7: "044043GMMG320220", 8: "044043GMMG320220", 9: "0HH043GGGG320HH0"}),
+    "night-tunic": on_shirt({
+        1: "..00EED00DEE00..", 3: "04444F3333333220", 5: "044043333F320220", 7: "04404F3333320220",
+        9: "0EE0433F33320DD0", 10: ".000DEEddEED000."}),
+    "honey-shirt": on_shirt({
+        1: "..00NNH00HNN00..", 2: ".0444NH00HN3320.", 5: "0440331333130220", 6: "0440331333130220",
+        7: "0440313131310220", 8: "0440133313330220", 9: "0HH0133313330HH0", 10: ".00031313131000.",
+        11: "...0331333130...", 12: "...0331333130...", 13: "...0313131310..."}),
+})
+
+
+def longer(c, body, view, frame):
+    """One more row of cloth, over the waistband; the hands stay in front."""
+    y, x0, x1 = cb.band(body, view, frame)
+    if view == 0 and c[y, 7:9].all():  # the belly is there already
+        return
+    row = np.full(16, CLOTH[3], np.uint8)
+    row[[x0, x0 + 1, x1 - 1, x1]] = CLOTH[0], CLOTH[4], CLOTH[2], CLOTH[0]
+    free = (c[y] == 0) & ~cb.hands(body, view, frame)[y]
+    for x in range(x0, x1 + 1):
+        if free[x]:
+            c[y, x] = row[x]
+
+
 def main():
     for body in cb.BODIES:
         out = os.path.join(HERE, "clothes", body)
@@ -162,6 +445,8 @@ def main():
         for name, (layer, draw) in PIECES.items():
             a = cb.base(body, layer)
             for view, frame, c in cb.cells(a):
+                if name in LONG:
+                    longer(c, body, view, frame)
                 draw(c, view, frame, body.startswith(("dwarf", "halfling")))
             px.write_indexed(a, os.path.join(out, f"{name}.png"))
     for name, text in ICONS.items():

@@ -181,7 +181,7 @@ try {
           const g = window.__game.registry.get("state");
           return (
             items.every(([item]) => g.inventory.count(item) > 0) &&
-            hats.every((h) => g.wardrobe.has(h))
+            hats.every((h) => g.inventory.count(`hat:${h}`) > 0)
           );
         },
         [items, hats],
@@ -225,15 +225,38 @@ try {
   const CASES = {
     async hats() {
       await give([], ["straw-boater", "clay-cap"]);
-      const hats = await read(host, (p) => p.wardrobe.list());
-      check(hats.length > 0, `hats: the guest has hats (${hats})`);
-      await kit.open("hats");
-      await kit.tap(kit.cell("hats", 1));
-      await kit.tap(kit.label("hats", "Wear"));
+      // The farm house dresser, opened from the tile below: the guest's moves are intents.
+      const at = await host.evaluate(async () => {
+        const { homeDresser } = await import("/src/core/dresser.ts");
+        const g = window.__game.registry.get("state");
+        const d = homeDresser(g, g.players.localId);
+        return { mapId: "house", x: d.x, y: d.y };
+      });
+      await goto("house", at.x, at.y + 1);
+      await shared(at.x, at.y, "dresser");
+      await kit.tap(kit.label("dresser", "Your things"));
+      await kit.tap(kit.cell("dresser", 0));
+      await kit.tap(kit.label("dresser", "Put away"));
+      const held = () =>
+        guest.evaluate(
+          (a) =>
+            window.__game.registry
+              .get("state")
+              .furniture.pieceAt(a.mapId, a.x, a.y)?.holds?.length ?? 0,
+          at,
+        );
+      for (let i = 0; i < 40 && !(await held()); i++) await sleepMs(250);
+      check(
+        (await held()) > 0,
+        "hats: the guest's Put away reaches the dresser",
+      );
+      await kit.tap(kit.label("dresser", "In the dresser"));
+      await kit.tap(kit.cell("dresser", 0));
+      await kit.tap(kit.label("dresser", "Wear"));
       await agree(
         (p) => p.wardrobe.worn ?? "",
         (v) => v !== "",
-        "hats: the guest wears it, on both sides",
+        "hats: the guest wears it from the dresser, on both sides",
       );
     },
 

@@ -70,11 +70,8 @@ else {
   await closeIt("shop");
 }
 
-// The hat picker and the tailor.
-for (const [kind, scene] of [
-  ["hats", "hats"],
-  ["tailor", "tailor"],
-]) {
+// The tailor.
+for (const [kind, scene] of [["tailor", "tailor"]]) {
   await bot.dismissModals();
   await open(kind);
   await sleepMs(500);

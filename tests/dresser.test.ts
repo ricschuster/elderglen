@@ -2,13 +2,21 @@ import { describe, expect, it } from "vitest";
 import {
   DRESSER,
   DRESSER_SPOT,
+  dresserCells,
   dresserItems,
   giveDressers,
   homeDresser,
+  ownPieces,
 } from "../src/core/dresser";
 import { canStand, pickUpFurniture } from "../src/core/furniture";
 import { HATS, WEAR_KINDS, wearParts } from "../src/core/hats";
 import { homeMapOf } from "../src/core/homeplace";
+import {
+  actionWords,
+  resolveAction,
+  useOpensDresser,
+  type ActionContext,
+} from "../src/core/interact";
 import { applyScreenIntent } from "../src/core/screenintents";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import type { GameState } from "../src/core/save";
@@ -241,5 +249,67 @@ describe("old saves (ruling 8)", () => {
     expect(dressers(g)).toHaveLength(1);
     expect(everywhere(g)).toEqual([]);
     steady(g);
+  });
+});
+
+describe("the dresser's screen", () => {
+  it("shows the dresser by kind, two alike as two cells", () => {
+    const g = newGame();
+    const p = dressers(g)[0]!;
+    const items = ["defense-ring", "shirt:plain-shirt", HAT, HAT];
+    p.holds = [...items];
+    expect(dresserCells(p)).toEqual([
+      HAT,
+      HAT,
+      "shirt:plain-shirt",
+      "defense-ring",
+    ]);
+    expect(p.holds).toEqual(items);
+  });
+
+  it("lists what is worn first, then the pack, and each put away leaves the list", () => {
+    const g = newGame();
+    g.wardrobe.setWorn("hat", HAT);
+    g.equipment.setWorn(1, "defense-ring");
+    g.inventory.add("shirt:plain-shirt");
+    g.inventory.add("wood", 3);
+    expect(ownPieces(g)).toEqual([
+      { item: HAT, slot: "hat" },
+      { item: "defense-ring", slot: 1 },
+      { item: "shirt:plain-shirt" },
+    ]);
+    expect(send(g, "p1", "dresser-put", { slot: 1 })).toBeUndefined();
+    expect(send(g, "p1", "dresser-put", { slot: "hat" })).toBeUndefined();
+    expect(ownPieces(g)).toEqual([{ item: "shirt:plain-shirt" }]);
+  });
+
+  it("opens by Action, and by Use unless the hand takes it up", () => {
+    const g = newGame();
+    const map = homeMapOf(g, "house")!;
+    const c: ActionContext = {
+      mapId: "house",
+      map,
+      facing: "up",
+      rockAt: () => false,
+      litBombAt: () => false,
+      personAt: () => false,
+      ladderAt: () => false,
+    };
+    const empty = { kind: "empty" } as const;
+    expect(actionWords(g, "p1", c, empty, DRESSER_SPOT)).toBe(
+      "Open the dresser",
+    );
+    expect(resolveAction(g, "p1", c, empty, DRESSER_SPOT)).toMatchObject({
+      kind: "open",
+      scene: "dresser",
+    });
+    const opens = (held: Parameters<typeof useOpensDresser>[4]) =>
+      useOpensDresser(g, "house", DRESSER_SPOT.x, DRESSER_SPOT.y, held);
+    expect(opens(empty)).toBe(true);
+    expect(opens({ kind: "item", id: HAT, count: 1 })).toBe(true);
+    expect(opens({ kind: "tool", tool: "hoe" })).toBe(true);
+    expect(opens({ kind: "tool", tool: "axe" })).toBe(false);
+    expect(opens({ kind: "item", id: DRESSER, count: 1 })).toBe(false);
+    expect(useOpensDresser(g, "house", 0, 0, empty)).toBe(false);
   });
 });

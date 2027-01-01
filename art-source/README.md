@@ -331,10 +331,12 @@ every body, placed by `hats.json`) from the grids in `people/hats-first.py`, and
 icons in `icons-wear/icon-hat-*` and `icon-wear-*`. `people/clothes_base.py` gives every piece its base: a shirt that
 ends at the waist and trousers whole to the boots, on all ten bodies (`base-shirt.png`, `base-trousers.png`
 where they differ from `people/walk/`). The four skirts and seven other trousers are
-`people/clothes-skirts-trousers.py`, review `scripts/art/review_clothes_skirts.py`. The scripts are the source: change a pixel there and run
-them again. `python3 scripts/art/export_glimpse.py wear` (part of `npm run art:export`) lists the files that exist
-and writes them for the game, so a new piece is only its pictures, named after its id in the content. A hat PNG
-with a fourth cell has its own left view, else left is the side mirrored. Review sheet: `scripts/art/review_clothes_first.py`.
+`people/clothes-skirts-trousers.py`, review `scripts/art/review_clothes_skirts.py`. The thirteen shirts are all in
+`people/clothes-first.py` (`Cut` finds the chest, sleeves and hem of a cell); review `scripts/art/review_clothes_shirts.py`. The scripts
+are the source: change a pixel there and run them again. `python3 scripts/art/export_glimpse.py wear` (part of
+`npm run art:export`) lists the files that exist and writes them for the game, so a new piece is only its pictures, named after
+its id in the content. A hat PNG with a fourth cell has its own left view, else left is the side mirrored. Review sheet:
+`scripts/art/review_clothes_first.py`.
 `people/hats/sizes/` (from `people/hats-sizes.py`) holds the same hats in three more sizes, for the owner's choice
 only and never exported; `scripts/art/review_hat_sizes.py` shows them, and all seven pieces on the ten bodies.
 `tuck` in `hats.json` names the hoods that take all the hair inside: none beside the hood or below its hem.

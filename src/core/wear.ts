@@ -122,7 +122,7 @@ export function takeOffItem(g: GameState, kind: WearKind): string | undefined {
   return undefined;
 }
 
-/** The pieces of a kind worn or in the pack, by their own ids, once each: what the Hats screen lists. */
+/** The pieces of a kind worn or in the pack, by their own ids, once each: what the Pack's empty slots ask for. */
 export function wearInReach(g: GameState, kind: WearKind): string[] {
   const out = new Set<string>();
   const worn = g.wardrobe.wornOf(kind);

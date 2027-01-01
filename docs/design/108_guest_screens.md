@@ -284,7 +284,7 @@ the setting, the loader for the per-guest save fields), `shrineAct` and `shrineS
   upgrade row. Also refused, because their state is one world record with no per player design yet: the trainer and the wall
   list (combat, kills and lost goods are one record; mines for guests are design item 2), the Hearth cart (travel is design
   item 2), the mailbox, the hat box and equipment screen (the wardrobe and worn gear are not per player), and the events and
-  host moments (heart events, festivals, the profession choice, the cave choice, the Greencoat, the lift, the first shrine
+  host moments (festivals, the profession choice, the cave choice, the Greencoat, the lift, the first shrine
   scene, the ending, the debug screen).
 - **Left for later.** The host's own shrine Action and statue use are still direct changes, so a guest's copy learns the
   statue was used on a refused try. A sewn piece or dye changes the one wardrobe the host also wears.

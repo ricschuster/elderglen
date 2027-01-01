@@ -8,6 +8,7 @@ import type { GameState } from "../core/save";
 import { CARD_KINDS, type CollectionCard } from "./collection-cards";
 import { iconKey } from "./art";
 import { hallMarkKey } from "./hall-mark";
+import { linkRow, type LinkRow } from "./link-row";
 import { CellGrid, detailPanel, DETAIL_W, DETAIL_X, GRID_X } from "./item-grid";
 import { hearts, progressBar, tipOn } from "./marks";
 import {
@@ -65,6 +66,8 @@ export class CollectionsScene extends Phaser.Scene {
   private heading: { destroy(): void }[] = [];
   private detail: { destroy(): void }[] = [];
   private listY = 0;
+  /** The screens with no tab of their own, beside the total. */
+  private links!: LinkRow;
   private top!: ReturnType<typeof progressBar>;
   private note!: ReturnType<typeof hintLine>;
   /** The category whose missing list is open, or undefined for the overview. */
@@ -91,27 +94,51 @@ export class CollectionsScene extends Phaser.Scene {
       ...TEXT.body,
       color: INK.gold,
     });
-    this.top = progressBar(this, 64 + name.width, top, 360, 0, 100, {
+    this.top = progressBar(this, 64 + name.width, top, 200, 0, 100, {
       label: "100%",
     });
     tipOn(this.top.objects[0]!, () => {
       const rings = ringProgress(this.state);
       return `${rings[0]!.percent} of 100. Valley total ${valleyPercent(rings)}%`;
     });
+    this.links = linkRow(
+      this,
+      // Left of the list's scroll arrows below.
+      430,
+      top - 8,
+      394,
+      [
+        { text: "Rings", run: () => this.go("equipment") },
+        { text: "Achievements", run: () => this.go("achievements") },
+        { text: "Requests", run: () => this.go("requests", { list: true }) },
+      ],
+      36,
+    );
     this.note = hintLine(this, "");
     this.listY = top + 32;
     const kb = this.input.keyboard;
-    kb?.on("keydown-LEFT", () => this.grid?.move(-1, 0));
-    kb?.on("keydown-RIGHT", () => this.grid?.move(1, 0));
-    kb?.on("keydown-UP", () =>
-      this.grid ? this.grid.move(0, -1) : this.menu?.move(-1),
+    // Up off the first category reaches the links; down leaves them.
+    kb?.on("keydown-LEFT", () =>
+      this.links.active ? this.links.move(-1) : this.grid?.move(-1, 0),
     );
-    kb?.on("keydown-DOWN", () =>
-      this.grid ? this.grid.move(0, 1) : this.menu?.move(1),
+    kb?.on("keydown-RIGHT", () =>
+      this.links.active ? this.links.move(1) : this.grid?.move(1, 0),
     );
-    kb?.on("keydown-ENTER", () =>
-      this.grid ? this.show(undefined) : this.menu?.press(0),
-    );
+    kb?.on("keydown-UP", () => {
+      if (this.grid) this.grid.move(0, -1);
+      else if (this.menu?.cursor === 0) this.links.enter();
+      else this.menu?.move(-1);
+    });
+    kb?.on("keydown-DOWN", () => {
+      if (this.links.active) this.links.leave();
+      else if (this.grid) this.grid.move(0, 1);
+      else this.menu?.move(1);
+    });
+    kb?.on("keydown-ENTER", () => {
+      if (this.links.active) this.links.press();
+      else if (this.grid) this.show(undefined);
+      else this.menu?.press(0);
+    });
     this.refresh();
   }
 
@@ -294,7 +321,15 @@ export class CollectionsScene extends Phaser.Scene {
     this.scene.bringToTop("gallery");
   }
 
+  /** Leave the menu for another screen; the farm stays paused behind it. */
+  private go(key: string, data?: object): void {
+    if (isHosted(this)) this.scene.stop("menu");
+    this.scene.stop();
+    this.scene.launch(key, data);
+  }
+
   private show(c: CategoryProgress | undefined): void {
+    this.links.leave();
     this.open = c;
     if (this.menu) this.menu.cursor = 0;
     this.refresh();

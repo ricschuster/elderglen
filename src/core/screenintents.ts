@@ -46,6 +46,7 @@ import {
 } from "./restintents";
 import { eat } from "./actions";
 import { buyHat } from "./achievements";
+import { finishGuestEvent } from "./heartevents";
 
 const isIndex = (v: unknown): v is number =>
   typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4096;
@@ -184,6 +185,9 @@ export function applyScreenIntent(
       // From the hatter's page, which opens anywhere, so no screen is asked of a guest.
       return asPlayer(g, by, () => buyHat(g, hat));
     }
+    case "heart-event":
+      // Sent when the scene ends, so no screen is open. Only the id is taken from the guest.
+      return asPlayer(g, by, () => finishGuestEvent(g, intent.id));
     case "mirror-face":
       return setFace(g, by, intent);
     case "glass-read":
