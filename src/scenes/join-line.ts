@@ -6,7 +6,7 @@ const told = new WeakSet<object>();
 
 /** How to show the address on the map just entered; undefined when there is none. */
 export function joinLine(session: {
-  host: { address: string; port: number };
+  host: { address?: string; port: number };
 }): { text: string; first: boolean } | undefined {
   const { address, port } = session.host;
   if (!address) return undefined;
