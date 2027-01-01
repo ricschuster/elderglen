@@ -255,21 +255,8 @@ export class LanternBoxScene extends Phaser.Scene {
     else this.toMenu();
   }
 
-  /**
-   * Alone, the clock stands still at the box. A guest's runs on with the host's (note 157), and
-   * nothing else on this screen would tell them: undefined when it stands still.
-   */
-  private timeWords(): string | undefined {
-    const net = currentSession();
-    if (!(net instanceof GuestSession)) return undefined;
-    // The farm under the box is paused, so the host's time is read from the session itself.
-    const minutes = net.client.minutes ?? this.state.day.clock.minutes;
-    const late = minutes >= MIDNIGHT ? " It is late: time for bed." : "";
-    return late ? `${clockText(minutes)}.${late}` : clockText(minutes);
-  }
-
   private showTime(): void {
-    const words = this.timeWords();
+    const words = boxTimeWords(this.state);
     const playing = this.page === "game" || this.page === "paused";
     this.timeTag.setVisible(!!words && playing);
     if (!words) return;
@@ -601,7 +588,7 @@ export class LanternBoxScene extends Phaser.Scene {
         : "Carry the flame and light twelve lamps.";
     let y = this.words(line, top + 72, false, 580);
     if (this.box.won) this.wonMark(MENU_W / 2 + 230, top + 30);
-    const time = this.timeWords();
+    const time = boxTimeWords(this.state);
     if (time) {
       y = this.words(time, y);
       this.timeLine = this.things.at(-1) as Phaser.GameObjects.Text;
@@ -814,6 +801,19 @@ export class LanternBoxScene extends Phaser.Scene {
       lanternSkip: () => this.game_?.skipToLamp(),
     });
   }
+}
+
+/**
+ * Alone, the clock stands still at a box. A guest's runs on with the host's (note 157), and
+ * nothing else on the box's screen would tell them: undefined when it stands still.
+ */
+export function boxTimeWords(state: GameState): string | undefined {
+  const net = currentSession();
+  if (!(net instanceof GuestSession)) return undefined;
+  // The farm under the box is paused, so the host's time is read from the session itself.
+  const minutes = net.client.minutes ?? state.day.clock.minutes;
+  const late = minutes >= MIDNIGHT ? " It is late: time for bed." : "";
+  return late ? `${clockText(minutes)}.${late}` : clockText(minutes);
 }
 
 export const onTouch = (): boolean => loadDeviceSettings().profile === "touch";

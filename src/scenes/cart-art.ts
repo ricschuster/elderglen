@@ -24,6 +24,7 @@ import {
   wheelHeight,
   type Piece,
   type Ride,
+  type Wheel,
 } from "../core/runawaycart";
 
 export const PICTURE_W = 384;
@@ -32,9 +33,8 @@ const W = PICTURE_W;
 const H = PICTURE_H;
 const TILE = 18;
 const VIEW_H = H / TILE;
-
-/** The scene's key. */
-export const RUNAWAY_CART = "runaway-cart";
+/** Tiles a second under the title. */
+const DRIFT = 1.2;
 
 // ---- the sheets
 
@@ -171,7 +171,65 @@ type Layer =
     }
   | { spots: Spots };
 
-/** Wheel sizes, worked out once a ride. */
+/** What of a wheel's trough can stand: legs and ends that hit nothing. */
+export interface Trough {
+  /** Each leg's middle, in pixels from the hub. */
+  legs: number[];
+  brace: boolean;
+  left: boolean;
+  right: boolean;
+}
+
+/**
+ * The trough's legs and ends stand below and beside a wheel. One that would cross track,
+ * a post or a pie's rock is left out. `r` is the rim's radius in pixels.
+ */
+export function troughParts(ride: Ride, w: Wheel, r: number): Trough {
+  const hx = ((w.x0 + w.x1) / 2) * TILE;
+  // The water line, in pixels of height.
+  const water = (w.y0 + w.rise / 2) * TILE - (r - 2);
+  /** Whether any track between two columns has its line between two heights. */
+  const track = (a: number, b: number, low: number, high: number) =>
+    ride.track.some((p) => {
+      if (p.wheel !== undefined) return false;
+      const x0 = Math.max(p.x0, (hx + a) / TILE);
+      const x1 = Math.min(p.x1, (hx + b) / TILE);
+      if (x0 > x1) return false;
+      const y0 = lineY(p, x0) * TILE - water;
+      const y1 = lineY(p, x1) * TILE - water;
+      return Math.max(y0, y1) >= low && Math.min(y0, y1) <= high;
+    });
+  const held = (a: number, b: number) =>
+    ride.pies.some((o) => {
+      const x = o.x * TILE - hx;
+      return x + 23 > a && x - 23 < b && o.y * TILE - water < 40;
+    }) ||
+    ride.bells.some((o) => {
+      const x = o.x * TILE - hx;
+      return x + 27 > a && x + 20 < b && o.y * TILE - water < 20;
+    });
+  const legs = (r >= RIMS[3]! ? [-81, -27, 27, 81] : [-27, 27]).filter(
+    (at) => !track(at - 5, at + 5, -Infinity, 6) && !held(at - 5, at + 5),
+  );
+  const end = (a: number) => !track(a, a + 9, -24, 10) && !held(a, a + 9);
+  return {
+    legs,
+    brace:
+      legs.includes(-27) && legs.includes(27) && !track(-23, 23, -Infinity, 6),
+    left: end(-r - 15),
+    right: end(r + 6),
+  };
+}
+
+/** The rim a wheel of the rules is drawn with. */
+export function rimOf(w: Wheel): number {
+  const radius = Math.max(Math.abs(w.rise) / 2 + 1, (w.x1 - w.x0) * 0.3) * TILE;
+  return RIMS.reduce((a, b) =>
+    Math.abs(b - radius) < Math.abs(a - radius) ? b : a,
+  );
+}
+
+/** Wheel sizes, worked out once a wheel. */
 interface WheelLook {
   rim: string;
   r: number;
@@ -179,6 +237,17 @@ interface WheelLook {
   travel: number;
   /** Length of the fixed landing at each end of the span. */
   stage: number;
+  trough: Trough;
+  /** The eighth of a turn last seen, for the splashes. */
+  step: number;
+}
+
+/** The single pieces of one layer: where they stand, the first of them being `base`. */
+interface Standing {
+  xs: number[];
+  base: number;
+  /** Where the layer was when the scenery came in, on the endless line. */
+  from: number;
 }
 
 interface Wreck {
@@ -212,6 +281,27 @@ const MILE_FILL = {
 /** Rides under the mountain, by their place in `CART_RIDES`: other holders for bells and pies. */
 const INSIDE = new Set([3, 4, 6]);
 
+/** The endless line's names for the sceneries, as places in `CART_RIDES`. */
+const SCENERY: Record<string, number> = {
+  pit: 0,
+  drop: 1,
+  wheel: 2,
+  bell: 3,
+  hang: 4,
+  mile: 5,
+  cellar: 6,
+};
+/** Seconds one backdrop takes to give way to the next. */
+const CROSSFADE = 3;
+/** Pixels of road a second at which the wheels blur, and below which they are sharp. */
+const BLUR_FROM = 180;
+const BLUR_TO = 162;
+const CRAG = LIGHTS.map((l) => `pie-crag-${l}`);
+const CRAG_DOWN = LIGHTS.map((l) => `pie-crag-down-${l}`);
+const BLURRED = numbered("wheel-fast", 2);
+const FLAG = numbered("finish-flag", 2);
+const TROUGH_WIDE = 36;
+
 const SCREEN_KEY = "cart-screen";
 const clamp = (v: number, lo: number, hi: number) =>
   Math.min(hi, Math.max(lo, v));
@@ -220,7 +310,9 @@ const mod = (v: number, n: number) => ((v % n) + n) % n;
 export class CartArt {
   readonly key = SCREEN_KEY;
   private readonly tex: Phaser.Textures.CanvasTexture;
-  private readonly ctx: CanvasRenderingContext2D;
+  private ctx: CanvasRenderingContext2D;
+  /** The backdrop that is coming in is drawn here first. */
+  private readonly back: CanvasRenderingContext2D;
   private readonly pics: Map<string, Pic>;
   /** The spoke and arm strips turned, for lines steeper than 45 degrees. */
   private readonly turned = new Map<string, HTMLCanvasElement>();
@@ -262,10 +354,9 @@ export class CartArt {
   private ride: Ride | null = null;
   private theme = 0;
   private layers: Layer[] = [];
-  private spots = new Map<Spots, number[]>();
-  private wheels: WheelLook[] = [];
-  private wheelStep: number[] = [];
-  private chains: { first: Piece; last: Piece }[] = [];
+  private spots = new Map<Spots, Standing>();
+  private wheels = new Map<Wheel, WheelLook>();
+  private readonly chains = new Map<number, { first: Piece; last: Piece }>();
   private hinges = new Set<Piece>();
   /** The light of The Last Mile: which picture, and how far into the next. */
   private light = 0;
@@ -273,16 +364,32 @@ export class CartArt {
   private sunY = 14;
   private camX = 0;
   private camY = 0;
+  private endless = false;
+  /** The ends of the road last seen, to tell when the line has grown or shrunk. */
+  private head: Piece | undefined;
+  private tail: Piece | undefined;
+  /** The height the strips are measured from. */
+  private ground = 0;
+  /** The scenery going out on the endless line, and the seconds of it left. */
+  private old = { theme: 0, ground: 0, left: 0 };
+  private blurred = false;
+  /** The best score on the endless line, for the top bar. */
+  best = 0;
 
   private readonly words: Word[] = [];
   private readonly pool: Word[] = [];
   private readonly themes: Layer[][];
 
-  constructor(scene: Phaser.Scene) {
+  constructor(private readonly scene: Phaser.Scene) {
     if (scene.textures.exists(SCREEN_KEY)) scene.textures.remove(SCREEN_KEY);
     this.tex = scene.textures.createCanvas(SCREEN_KEY, W, H)!;
     this.ctx = this.tex.getContext();
     this.ctx.imageSmoothingEnabled = false;
+    const back = document.createElement("canvas");
+    back.width = W;
+    back.height = H;
+    this.back = back.getContext("2d")!;
+    this.back.imageSmoothingEnabled = false;
     this.pics = pictures(scene);
     for (const name of ["wheel-spoke", "wheel-arm"]) {
       const p = this.pics.get(name)!;
@@ -303,6 +410,9 @@ export class CartArt {
   reset(game: CartGame): void {
     const { cart } = game;
     if (game.ride !== this.ride) this.prepare(game);
+    else this.sync(game);
+    this.old.left = 0;
+    this.blurred = false;
     this.time = 0;
     this.left = cart.x - (W * 0.3) / TILE;
     this.bottom = cart.y - 4.2;
@@ -315,7 +425,7 @@ export class CartArt {
     this.flipped.clear();
     this.snapped.clear();
     for (const f of this.fx) f.live = false;
-    this.wheelStep.fill(NaN);
+    for (const look of this.wheels.values()) look.step = NaN;
   }
 
   happened(e: CartGameEvent, game: CartGame): void {
@@ -336,13 +446,14 @@ export class CartArt {
         this.spawn("star", cart.x + 1, cart.y + 0.9);
       }
     } else if (e.type === "carrot") {
-      const o = ride.carrots[e.id]!;
-      this.spawn("carrot", o.x, o.y);
+      // By id: the endless line drops what is behind.
+      const o = ride.carrots.find((c) => c.id === e.id);
+      if (o) this.spawn("carrot", o.x, o.y);
       if (this.eating > 0.5 || this.eatPie) this.eating = 0;
       this.eatPie = false;
     } else if (e.type === "pie") {
-      const o = ride.pies[e.id]!;
-      this.spawn("pie", o.x, o.y);
+      const o = ride.pies.find((p) => p.id === e.id);
+      if (o) this.spawn("pie", o.x, o.y);
       this.cheer = 1;
       this.eating = 0;
       this.eatPie = true;
@@ -371,6 +482,8 @@ export class CartArt {
 
   /** Passes `dt` seconds of the picture: the prototype's tick and animate. */
   advance(game: CartGame, dt: number): void {
+    this.sync(game);
+    this.old.left = Math.max(0, this.old.left - dt);
     const w = this.wreck;
     if (w) this.tumble(game, w, dt);
     const { cart, ride } = game;
@@ -464,6 +577,11 @@ export class CartArt {
       if (a < cart.x + 9) high = Math.max(high, lineY(p, a), lineY(p, b));
     }
     let want = cart.y - 4.2;
+    // In the hay the picture looks up, so the card over the goat has room.
+    if (this.hay >= 0) {
+      this.bottom += (cart.y - 2.4 - this.bottom) * ease(3.5);
+      return;
+    }
     if (high > -Infinity) want = Math.max(want, high + 2.5 - VIEW_H);
     // What lies below counts for more than what lies above.
     if (low < Infinity) want = Math.min(want, low - 1.8);
@@ -502,27 +620,66 @@ export class CartArt {
 
   private prepare(game: CartGame): void {
     const ride = (this.ride = game.ride);
-    this.theme = CART_RIDES.findIndex((r) => r.name === game.rideName);
+    this.endless = game.isEndless;
+    this.theme = this.endless
+      ? SCENERY[game.scenery!]!
+      : CART_RIDES.findIndex((r) => r.name === game.rideName);
     this.layers = this.themes[this.theme]!;
-    this.wheels = ride.wheels.map((w) => {
+    this.ground = this.endless ? game.cart.y : 0;
+    this.spots.clear();
+    this.wheels.clear();
+    this.head = this.tail = undefined;
+    this.sync(game);
+    this.stand(this.theme, ride, 0);
+  }
+
+  /**
+   * Takes in what the road has gained and lost, and the scenery it has come to. Costs
+   * nothing while neither has changed.
+   */
+  private sync(game: CartGame): void {
+    const { ride } = game;
+    if (this.endless) {
+      const theme = SCENERY[game.scenery!]!;
+      if (theme !== this.theme) {
+        this.old = { theme: this.theme, ground: this.ground, left: CROSSFADE };
+        this.theme = theme;
+        this.ground = this.bottom + 4.2;
+        this.stand(theme, ride, this.left * TILE);
+      }
+    }
+    const head = ride.track[0];
+    const tail = ride.track.at(-1);
+    if (head === this.head && tail === this.tail) return;
+    this.head = head;
+    this.tail = tail;
+
+    const wheels = new Map<Wheel, WheelLook>();
+    for (const w of ride.wheels) {
       const span = (w.x1 - w.x0) * TILE;
-      const radius =
-        Math.max(Math.abs(w.rise) / 2 + 1, (w.x1 - w.x0) * 0.3) * TILE;
-      const r = RIMS.reduce((a, b) =>
-        Math.abs(b - radius) < Math.abs(a - radius) ? b : a,
-      );
+      const r = rimOf(w);
       const travel = Math.round(Math.min(span / 2 - 20, r - 8));
       const stage = Math.max(0, Math.round(span / 2 - travel - 24));
-      return { rim: `wheel-rim-${r}`, r, travel, stage };
-    });
-    this.wheelStep = ride.wheels.map(() => NaN);
-    this.chains = [];
+      wheels.set(w, {
+        rim: `wheel-rim-${r}`,
+        r,
+        travel,
+        stage,
+        trough: troughParts(ride, w, r),
+        step: this.wheels.get(w)?.step ?? NaN,
+      });
+    }
+    this.wheels = wheels;
+    this.chains.clear();
     const hinge = new Map<number, Piece>();
     for (const p of ride.track) {
       if (p.chain !== undefined) {
-        const c = (this.chains[p.chain] ??= { first: p, last: p });
-        if (p.x0 < c.first.x0) c.first = p;
-        if (p.x1 > c.last.x1) c.last = p;
+        const c = this.chains.get(p.chain);
+        if (!c) this.chains.set(p.chain, { first: p, last: p });
+        else {
+          if (p.x0 < c.first.x0) c.first = p;
+          if (p.x1 > c.last.x1) c.last = p;
+        }
       }
       if (p.bell !== undefined) {
         const h = hinge.get(p.bell);
@@ -530,40 +687,74 @@ export class CartArt {
       }
     }
     this.hinges = new Set(hinge.values());
-    this.place(ride);
+    // What hangs behind the cart is forgotten with the road it was on.
+    const firstBell = ride.bells[0]?.id ?? Infinity;
+    for (const id of this.rung.keys()) if (id < firstBell) this.rung.delete(id);
+    for (const id of this.snapped.keys())
+      if (!this.chains.has(id)) this.snapped.delete(id);
   }
 
-  /** Where the single pieces stand: the same every time, clear of what is to be caught. */
-  private place(ride: Ride): void {
-    const things = [...ride.carrots, ...ride.pies, ...ride.bells].map(
-      (o) => o.x * TILE,
-    );
-    const rnd = seeded(171 + this.theme);
-    this.spots = new Map();
-    for (const layer of this.layers) {
+  /** Where the single pieces of a scenery start out. */
+  private stand(theme: number, ride: Ride, left: number): void {
+    const rnd = seeded(171 + theme);
+    for (const layer of this.themes[theme]!) {
       if (!("spots" in layer)) continue;
-      const { s, first, every, w, max = 99 } = layer.spots;
-      const list: number[] = [];
-      this.spots.set(layer.spots, list);
-      if (!every) {
-        list.push(first);
-        continue;
+      const o = layer.spots;
+      const from = Math.round(left * o.s);
+      const at: Standing = { xs: [], base: 0, from };
+      this.spots.set(o, at);
+      if (!o.every) at.xs.push(from + o.first);
+      // On the endless line they come as the road does.
+      else if (this.endless)
+        at.from -= o.every * Math.ceil((o.first + o.w) / o.every);
+      else {
+        const span = ride.finish * TILE * o.s + W;
+        for (
+          let u = o.first;
+          u < span && at.xs.length < (o.max ?? 99);
+          u += o.every
+        )
+          at.xs.push(this.spot(o, ride, u, rnd()));
       }
-      const span = ride.finish * TILE * s + W;
-      // How many things pass behind the piece while it is in the middle of the picture.
-      const busy = (u: number) => {
-        const mid = (u + w / 2 - W / 2) / s + W / 2;
-        return things.filter((x) => Math.abs(x - mid) < w / 2 + 12).length;
-      };
-      for (let at = first; at < span && list.length < max; at += every) {
-        const u = at + (rnd() - 0.5) * every * 0.3;
-        let best = u;
-        for (const d of [0.15, -0.15, 0.3, -0.3]) {
-          const other = u + d * every;
-          if (busy(other) < busy(best)) best = other;
-        }
-        list.push(Math.round(best));
-      }
+    }
+  }
+
+  /** A piece near `u`, the same every time, clear of what is to be caught. */
+  private spot(o: Spots, ride: Ride, u: number, random: number): number {
+    const every = o.every!;
+    // How many things pass behind the piece while it is in the middle of the picture.
+    const busy = (v: number) => {
+      const mid = (v + o.w / 2 - W / 2) / o.s + W / 2;
+      let n = 0;
+      for (const list of [ride.carrots, ride.pies, ride.bells])
+        for (const t of list)
+          if (Math.abs(t.x * TILE - mid) < o.w / 2 + 12) n++;
+      return n;
+    };
+    const v = u + (random - 0.5) * every * 0.3;
+    let best = v;
+    for (const d of [0.15, -0.15, 0.3, -0.3]) {
+      const other = v + d * every;
+      if (busy(other) < busy(best)) best = other;
+    }
+    return Math.round(best);
+  }
+
+  /** On the endless line: pieces come in ahead and go behind. */
+  private roll(o: Spots, at: Standing, shift: number): void {
+    const every = o.every!;
+    const next = () => at.from + o.first + (at.base + at.xs.length) * every;
+    // Far behind, after a long stretch away: skip to the picture.
+    while (next() - shift < -o.w - 120 - every && at.xs.length === 0) at.base++;
+    while (next() - shift < W + 120) {
+      const k = at.base + at.xs.length;
+      at.xs.push(
+        this.spot(o, this.ride!, next(), seeded(this.theme + k * 7)()),
+      );
+    }
+    while (at.xs.length && at.xs[0]! - shift < -o.w - 120) {
+      at.xs.shift();
+      at.base++;
     }
   }
 
@@ -678,11 +869,11 @@ export class CartArt {
         w: 0,
         draw: () => {
           const y = 168 + this.off(0.1);
-          const list = this.spots.get(falls)!;
-          for (let i = 0; i < list.length; i++)
+          const { xs, base } = this.spots.get(falls)!;
+          for (let i = 0; i < xs.length; i++)
             this.put(
-              FOAM[(step(140, 3) + i) % 3]!,
-              list[i]! - Math.round(this.camX * 0.1) - 14,
+              FOAM[(step(140, 3) + base + i) % 3]!,
+              xs[i]! - Math.round(this.camX * 0.1) - 14,
               y - 10,
             );
         },
@@ -832,7 +1023,8 @@ export class CartArt {
 
   /** How far a layer has moved up or down with the camera. */
   private off(s: number): number {
-    return clamp(Math.round((this.bottom + 4.2) * TILE * s), -30, 30);
+    const height = this.bottom + 4.2 - this.ground;
+    return clamp(Math.round(height * TILE * s), -30, 30);
   }
 
   /** A picture of The Last Mile in its light, the next one fading in over it. */
@@ -864,16 +1056,37 @@ export class CartArt {
         else this.repeat(layer.strip, layer.fill, s, y, layer.roof);
       } else {
         const o = layer.spots;
-        const list = this.spots.get(o)!;
+        const at = this.spots.get(o)!;
         const shift = Math.round(this.camX * o.s);
         const y = o.y + this.off(o.s);
-        for (let i = 0; i < list.length; i++) {
-          const x = list[i]! - shift;
+        if (this.endless && o.every) this.roll(o, at, shift);
+        for (let i = 0; i < at.xs.length; i++) {
+          const x = at.xs[i]! - shift;
           // Drifting clouds and glows reach a little past their own width.
-          if (x > -o.w - 120 && x < W + 70) o.draw(x, y, i);
+          if (x > -o.w - 120 && x < W + 70) o.draw(x, y, at.base + i);
         }
       }
     }
+  }
+
+  /** The backdrop; on the endless line the next one fades in over the last. */
+  private backdrop(): void {
+    const { old, theme, ground } = this;
+    if (old.left <= 0) return this.background();
+    const screen = this.ctx;
+    this.layers = this.themes[old.theme]!;
+    this.ground = old.ground;
+    this.theme = old.theme;
+    this.background();
+    this.layers = this.themes[theme]!;
+    this.ground = ground;
+    this.theme = theme;
+    this.ctx = this.back;
+    this.background();
+    this.ctx = screen;
+    screen.globalAlpha = 1 - old.left / CROSSFADE;
+    screen.drawImage(this.back.canvas, 0, 0);
+    screen.globalAlpha = 1;
   }
 
   private band(names: string[], fills: string[], s: number, y: number): void {
@@ -900,11 +1113,59 @@ export class CartArt {
       this.draw(p, x, y);
   }
 
+  // ---- the title and How to play
+
+  /**
+   * The title's picture: a slow, quiet stretch of the ride shown by `reset`, with the name
+   * sign and no cart. The road drifts by and starts over before the finish.
+   */
+  drift(game: CartGame, dt: number, sign = true): void {
+    const { ride } = game;
+    this.time += dt;
+    const span = ride.finish - (2 * W) / TILE;
+    const x = 2 + ((this.time * DRIFT) % span);
+    this.left = x;
+    const here = ride.track.find(
+      (p) => !p.shelf && p.x0 <= x + 12 && p.x1 > x + 12,
+    );
+    if (here) {
+      const want = lineY(here, x + 12) - 3;
+      // The first frame and the start over are cuts, the rest eases.
+      if (dt === 0 || x < 2 + dt * DRIFT * 2) this.bottom = want;
+      else this.bottom += (want - this.bottom) * (1 - Math.exp(-dt));
+    }
+    this.camX = Math.round(this.left * TILE);
+    this.camY = Math.round(this.bottom * TILE);
+    this.light = this.fade = 0;
+    this.background();
+    this.holders(game);
+    this.trestles(ride);
+    this.track(game, false);
+    if (sign) this.put("sign", (W - 200) / 2, 4);
+    this.tex.refresh();
+  }
+
+  /** A texture of pictures of the sheets laid on each other, for How to play. */
+  icon(layers: [name: string, x: number, y: number][]): string {
+    const key = `rc-icon:${layers.map((l) => l.join(",")).join("+")}`;
+    if (this.scene.textures.exists(key)) return key;
+    const first = this.pics.get(layers[0]![0])!;
+    const tex = this.scene.textures.createCanvas(key, first.w, first.h)!;
+    for (const [name, x, y] of layers) {
+      const p = this.pics.get(name)!;
+      tex.getContext().drawImage(p.img, p.x, p.y, p.w, p.h, x, y, p.w, p.h);
+    }
+    tex.refresh();
+    return key;
+  }
+
   // ---- the picture
 
   /** Draws the picture and says what words go on it. */
   render(game: CartGame): Word[] {
     this.words.length = 0;
+    this.sync(game);
+    this.layers = this.themes[this.theme]!;
     const { ctx } = this;
     const { cart, ride } = game;
     this.camX = Math.round(this.left * TILE);
@@ -918,7 +1179,7 @@ export class CartArt {
       this.fade = dusk > 0 ? dusk : gold;
       this.sunY = Math.round(14 + 30 * gold + 30 * dusk);
     }
-    this.background();
+    this.backdrop();
 
     ctx.save();
     if (this.shake > 0)
@@ -926,9 +1187,9 @@ export class CartArt {
         Math.round(Math.sin(this.time * 90) * 4 * this.shake),
         Math.round(Math.cos(this.time * 70) * 3 * this.shake),
       );
-    this.holders(ride);
+    this.holders(game);
     this.trestles(ride);
-    for (let i = 0; i < ride.wheels.length; i++) this.wheel(game, i);
+    for (const w of ride.wheels) this.wheel(game, w);
     this.track(game, false);
     this.track(game, true);
     this.hanging(game);
@@ -936,9 +1197,11 @@ export class CartArt {
     this.signals(game);
     this.things(game);
     this.cartAndGoat(game);
-    for (let i = 0; i < ride.wheels.length; i++) this.wheelFront(game, i);
+    this.gate(game);
+    for (const w of ride.wheels) this.wheelFront(game, w);
     this.effects();
-    if (!this.wreck && cart.vx > 9.5) this.wind(cart.vx);
+    const speed = cart.vx * game.pace;
+    if (!this.wreck && speed > 9.5) this.wind(speed);
     ctx.restore();
 
     this.topBar(game);
@@ -974,10 +1237,14 @@ export class CartArt {
   }
 
   /** The posts, beams, crags and lit windows that hold the bells and pies. */
-  private holders(ride: Ride): void {
-    const inside = INSIDE.has(this.theme);
+  private holders(game: CartGame): void {
+    const { ride } = game;
+    // On the endless line each stands in the scenery of its own place.
+    const theme = (x: number) =>
+      this.endless ? SCENERY[game.sceneryAt(x)!]! : this.theme;
     for (const b of ride.bells) {
       if (!this.seen(b.x, b.x)) continue;
+      const inside = INSIDE.has(theme(b.x));
       const x = this.sx(b.x);
       const y = this.sy(b.y) - 19;
       if (inside) {
@@ -994,10 +1261,14 @@ export class CartArt {
       if (!this.seen(o.x, o.x)) continue;
       const x = this.sx(o.x);
       const y = this.sy(o.y);
-      if (inside) {
+      const here = theme(o.x);
+      if (INSIDE.has(here)) {
         for (let r = y + 18; r < H; r += 16)
           this.put("pie-nook-down", x - 23, r);
         this.put("pie-nook", x - 23, y - 34);
+      } else if (here === SCENERY.mile) {
+        for (let r = y + 28; r < H; r += 32) this.lit(CRAG_DOWN, x - 23, r);
+        this.lit(CRAG, x - 23, y - 12);
       } else {
         for (let r = y + 28; r < H; r += 32)
           this.put("pie-crag-down", x - 23, r);
@@ -1197,8 +1468,7 @@ export class CartArt {
   /** A chain at each end of a hanging piece, where it is now; it strains, then snaps. */
   private hanging(game: CartGame): void {
     const { cart } = game;
-    for (let i = 0; i < this.chains.length; i++) {
-      const c = this.chains[i]!;
+    for (const [i, c] of this.chains) {
       if (!this.seen(c.first.x0, c.last.x1)) continue;
       const there = present(c.first, cart);
       const age = this.snapped.get(i);
@@ -1238,19 +1508,23 @@ export class CartArt {
     return Math.round((ride.finish + 2) * TILE) + 66;
   }
 
-  /** The finish line, and on the last ride the hay wagon with the goat in it. */
+  /** The finish gate's near post and flag, in front of the cart. */
+  private gate(game: CartGame): void {
+    const { ride } = game;
+    if (game.lastRide || !this.seen(ride.finish, ride.finish, 10)) return;
+    const x = this.sx(ride.finish);
+    const y = this.sy(lineY(ride.track.at(-1)!, ride.finish));
+    this.put("finish-front", x - 36, y - 76);
+    this.put(FLAG[Math.floor(this.time / 0.22) % 2]!, x - 24, y - 92);
+  }
+
+  /** The gate's far side, and on the last ride the hay wagon with the goat in it. */
   private finish(game: CartGame): void {
     const { ride } = game;
     if (!this.seen(ride.finish, ride.finish, 10)) return;
     const y = this.sy(lineY(ride.track.at(-1)!, ride.finish));
     if (!game.lastRide) {
-      const x = this.sx(ride.finish);
-      this.ctx.fillStyle = "#b9bfd6";
-      this.ctx.fillRect(x, y - 52, 2, 52);
-      for (let i = 0; i < 12; i++) {
-        this.ctx.fillStyle = (i + (i >> 2)) % 2 ? "#14144c" : "#f6e3ae";
-        this.ctx.fillRect(x + 2 + (i % 4) * 5, y - 52 + (i >> 2) * 5, 5, 5);
-      }
+      this.put("finish-back", this.sx(ride.finish) - 36, y - 76);
       return;
     }
     const x = this.wagonX(ride) - this.camX;
@@ -1337,7 +1611,7 @@ export class CartArt {
     if (this.landed < 0.4 && !this.landedHard && this.cheer > 0)
       return "goat-land-smooth";
     if (!this.eatPie && this.eating < 0.5) return this.mouthful(EAT);
-    return cart.vx > 9.5 ? FAST[beat(160)]! : RIDE[beat(240)]!;
+    return cart.vx * game.pace > 9.5 ? FAST[beat(160)]! : RIDE[beat(240)]!;
   }
 
   private mouthful(names: string[]): string {
@@ -1370,8 +1644,12 @@ export class CartArt {
     this.put2("cart-back", -32, -52);
     if (this.hay < 0) this.put2(this.goat(game), -32, -52);
     this.put2("cart-front", -32, -52);
-    // One step of the wheels for every two pixels of road.
-    const turn = TURNS[mod(Math.floor((cart.x * TILE) / 2), 4)]!;
+    // One step of the wheels for every two pixels of road; blurred when fast.
+    const pixels = cart.vx * game.pace * TILE;
+    this.blurred = pixels >= (this.blurred ? BLUR_TO : BLUR_FROM);
+    const turn = this.blurred
+      ? BLURRED[Math.floor(this.time / 0.05) % 2]!
+      : TURNS[mod(Math.floor((cart.x * TILE) / 2), 4)]!;
     this.put2(turn, 19 - 32, 41 - 52);
     this.put2(turn, 35 - 32, 41 - 52);
     ctx.restore();
@@ -1393,10 +1671,9 @@ export class CartArt {
   }
 
   /** The wheel behind the track: spokes, rim, buckets, arm, hub, the big bucket's back. */
-  private wheel(game: CartGame, i: number): void {
-    const w = game.ride.wheels[i]!;
+  private wheel(game: CartGame, w: Wheel): void {
     if (!this.seen(w.x0, w.x1, 6)) return;
-    const look = this.wheels[i]!;
+    const look = this.wheels.get(w)!;
     const at = game.cart.x;
     const f = clamp((at - w.x0) / (w.x1 - w.x0), 0, 1);
     const angle = f * (w.over ? 2 : 1) * Math.PI;
@@ -1414,7 +1691,7 @@ export class CartArt {
       this.put("bucket-small", ex(k) - 7, ey(k) + 2);
       this.put("wheel-clasp", ex(k) - 3, ey(k) - 3);
     }
-    const bx = this.bucketX(game, i);
+    const bx = this.bucketX(game, w);
     const by = this.sy(wheelHeight(w, at));
     this.spoke("wheel-arm", hx, hy, bx, by - 55, 2);
     this.put("wheel-hub", hx - 9, hy - 9);
@@ -1435,8 +1712,8 @@ export class CartArt {
 
     // Each bucket that meets the water at the bottom makes a splash.
     const step = Math.floor((angle - Math.PI / 2) / (Math.PI / 4));
-    const before = this.wheelStep[i]!;
-    this.wheelStep[i] = step;
+    const before = look.step;
+    look.step = step;
     if (step !== before && !Number.isNaN(before))
       this.spawn(
         "splash",
@@ -1446,25 +1723,41 @@ export class CartArt {
   }
 
   /** The big bucket goes with the cart, but never past the rim. */
-  private bucketX(game: CartGame, i: number): number {
-    const w = game.ride.wheels[i]!;
+  private bucketX(game: CartGame, w: Wheel): number {
     const hx = this.sx((w.x0 + w.x1) / 2);
-    const { travel } = this.wheels[i]!;
+    const { travel } = this.wheels.get(w)!;
     return clamp(this.sx(game.cart.x), hx - travel, hx + travel);
   }
 
   /** What is in front of the cart: the big bucket's tub and the water. */
-  private wheelFront(game: CartGame, i: number): void {
-    const w = game.ride.wheels[i]!;
+  private wheelFront(game: CartGame, w: Wheel): void {
     if (!this.seen(w.x0, w.x1, 6)) return;
-    const { r } = this.wheels[i]!;
+    const { r, trough } = this.wheels.get(w)!;
     const y = this.sy(wheelHeight(w, game.cart.x));
-    this.put("bucket-big-front", this.bucketX(game, i) - 26, y);
+    this.put("bucket-big-front", this.bucketX(game, w) - 26, y);
     const water = this.sy(w.y0 + w.rise / 2) + r - 2;
     const name = WATER[Math.floor(this.time / 0.16) % 3]!;
     const hx = this.sx((w.x0 + w.x1) / 2);
-    for (let x = hx - r - 10; x < hx + r + 10; x += 36)
-      this.put(name, Math.min(x, hx + r - 26), water - 2);
+    this.along(name, hx, r, water - 2);
+    this.trough(trough, hx, r, water);
+  }
+
+  /** Repeats a picture under the water's length, the last one moved back to fit. */
+  private along(name: string, hx: number, r: number, y: number): void {
+    for (let x = hx - r - 10; x < hx + r + 10; x += TROUGH_WIDE)
+      this.put(name, Math.min(x, hx + r + 10 - TROUGH_WIDE), y);
+  }
+
+  /** The mill trough that holds the water up, on its legs. */
+  private trough(t: Trough, hx: number, r: number, w: number): void {
+    if (t.brace) this.put("trestle-brace", hx - 23, w + 24);
+    for (const at of t.legs)
+      for (let y = w + 23; y < H; y += 16)
+        this.put("trough-leg", hx + at - 3, y);
+    this.along("trough-mid", hx, r, w + 4);
+    for (const at of t.legs) this.put("trough-leg-top", hx + at - 5, w + 3);
+    if (t.left) this.put("trough-left", hx - r - 15, w - 5);
+    if (t.right) this.put("trough-right", hx + r + 6, w - 5);
   }
 
   private effects(): void {
@@ -1530,12 +1823,35 @@ export class CartArt {
     this.words.push(word);
   }
 
-  /** Lives, carrots, the two pies, and how far along the ride is. */
+  /** The bar along the top, and the lines over the picture. */
   private topBar(game: CartGame): void {
-    const { ride, cart, post, lifeChange } = game;
+    const { lifeChange } = game;
     const { ctx } = this;
     ctx.fillStyle = "rgba(11,15,31,0.72)";
     ctx.fillRect(0, 0, W, 18);
+    if (game.isEndless) this.lineBar(game);
+    else this.rideBar(game);
+    const { delta, age } = lifeChange;
+    // Below the ride's line, so neither hides the other.
+    // Not over the card that ends a run, which would cut it in half.
+    if (age < 1.5 && delta && game.phase !== "over" && !game.isEndless)
+      this.say(
+        `${delta > 0 ? "+" : ""}${delta} ${Math.abs(delta) === 1 ? "life" : "lives"}`,
+        W / 2,
+        76 - age * 10,
+        24,
+        delta > 0 ? "#7dff9a" : "#ff9b8b",
+        "center",
+      );
+    if (game.phase === "ride" || game.phase === "crash")
+      if (game.message)
+        this.say(game.message, W / 2, 34, 14, "#ffe9a8", "center");
+  }
+
+  /** The rides: lives, carrots, the two pies, and how far along the ride is. */
+  private rideBar(game: CartGame): void {
+    const { ride, cart, post } = game;
+    const { ctx } = this;
     this.put("icon-life", 4, 2);
     this.say(String(game.lives), 21, 13, 14, "#ffb0a0");
     this.put("icon-carrot", 46, 2);
@@ -1560,19 +1876,16 @@ export class CartArt {
     }
     this.put("mark-finish", x0 + len - 1, 2);
     this.put("mark-cart", at(cart.x) - 5, 2);
-    const { delta, age } = lifeChange;
-    // Below the ride's line, so neither hides the other.
-    if (age < 1.5 && delta)
-      this.say(
-        `${delta > 0 ? "+" : ""}${delta} ${Math.abs(delta) === 1 ? "life" : "lives"}`,
-        W / 2,
-        76 - age * 10,
-        24,
-        delta > 0 ? "#7dff9a" : "#ff9b8b",
-        "center",
-      );
-    if (game.phase === "ride" || game.phase === "crash")
-      if (game.message)
-        this.say(game.message, W / 2, 34, 14, "#ffe9a8", "center");
+  }
+
+  /** The endless line: score, distance, carrots, pies and the best score. */
+  private lineBar(game: CartGame): void {
+    this.say(`Score ${game.score}`, 5, 13, 14, "#ffe9a8");
+    this.say(`Distance ${game.distance}`, 88, 13);
+    this.put("icon-carrot", 188, 2);
+    this.say(String(game.carrotsCaught), 200, 13);
+    this.put("icon-pie", 230, 5);
+    this.say(String(game.piesCaught), 249, 13);
+    this.say(`Best ${Math.max(this.best, game.score)}`, 300, 13);
   }
 }

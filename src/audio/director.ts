@@ -55,6 +55,7 @@ const QUIET_SCENES = new Set([
   "debug",
   // The lantern box opens with its own lever (`lantern.lever`), not the menu sound.
   "lantern-box",
+  "cart-box",
 ]);
 
 /** Scenes that may show while no farm exists (the title flow). */
@@ -76,6 +77,7 @@ const STORY_SCENES = new Set([
   "fishing",
   "end",
   "lantern-box",
+  "cart-box",
 ]);
 
 /** Work out the audio situation from the running scene keys and the farm probe. Pure given its inputs. */
@@ -117,8 +119,9 @@ let prevPulse: WorldPulse | undefined;
 function tick(game: Phaser.Game): void {
   const manager = game.scene;
   const active = manager.getScenes(true).map((s) => s.scene.key);
-  // The lantern box keeps its tune while a menu over it has it paused.
-  if (manager.isPaused("lantern-box")) active.push("lantern-box");
+  // A game box keeps its tune while a menu over it has it paused.
+  for (const box of ["lantern-box", "cart-box"])
+    if (manager.isPaused(box)) active.push(box);
   const farm = manager.getScene("farm");
   const now = performance.now();
   if (active.includes("fishing")) lastFished = now;

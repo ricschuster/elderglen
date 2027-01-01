@@ -37,7 +37,7 @@
     "fishing": "fishing",
     "end": "bundle",
     "lantern-box": "lantern-box",
-    "runaway-cart": "runaway-cart"
+    "cart-box": "runaway-cart"
   },
   "classes": {
     "farm": {

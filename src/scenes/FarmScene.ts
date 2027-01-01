@@ -1,6 +1,5 @@
 import { joinLine } from "./join-line";
-import { LANTERN_BOX } from "../core/lanternbox";
-import { RUNAWAY_CART } from "./cart-art";
+import { BOXES, isBox } from "../core/boxes";
 import { itemWords } from "../core/itemwords";
 import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
 import { deckLift } from "../core/decklift";
@@ -1243,9 +1242,8 @@ export class FarmScene extends Phaser.Scene {
       this.net.onChange = () => this.render();
       this.net.onNight = (n) => {
         this.inBed = false;
-        // A guest at the lantern box puts it down for the night's report (note 157).
-        this.scene.stop(LANTERN_BOX);
-        this.scene.stop(RUNAWAY_CART);
+        // A guest at a game box puts it down for the night's report (note 157).
+        for (const box of BOXES) this.scene.stop(box.id);
         this.open("report", { lines: n.lines, day: n.day });
       };
       const guest = this.net;
@@ -5045,12 +5043,9 @@ export class FarmScene extends Phaser.Scene {
         return;
       }
       if (this.guestSharedScreen(at)) return;
-      // The box won from Korvi is played, not lifted, like the one in the inn (note 157).
-      if (
-        isHouseMap(this.mapId) &&
-        this.state.furniture.at(this.mapId, at.x, at.y) === LANTERN_BOX
-      )
-        return this.open(LANTERN_BOX);
+      // A box won is played, not lifted, like the one in the inn (note 157).
+      const won = this.state.furniture.at(this.mapId, at.x, at.y);
+      if (isHouseMap(this.mapId) && won && isBox(won)) return this.open(won);
       if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
       if (this.bedFaced(at)) return this.askOnBed(at);
