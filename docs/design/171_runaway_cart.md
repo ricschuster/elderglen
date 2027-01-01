@@ -1,7 +1,7 @@
 # 171 The Runaway Cart
 
-Status: the rulings below are settled by the owner, 2027-01-01. The rest was Claude's proposal; the owner made it the goal
-(below) and played the prototype the same day. Their comments still change it. Stage 2 is under way. This is the second lantern box promised in note 157, and it follows the rules for small games in note 11:
+Status: built, 2027-01-01. The rulings below are settled by the owner. The rest was Claude's proposal; the owner made it the goal
+(below) and played the prototype the same day. Their comments still change it. This is the second lantern box promised in note 157, and it follows the rules for small games in note 11:
 cozy, optional, short, playable by touch, and losing costs nothing.
 
 ## Settled with the owner (2027-01-01)
@@ -42,7 +42,7 @@ Six rides of about 60 to 75 seconds, so a clean run takes 6 to 8 minutes. Each h
 
 - **Carrots.** 200 give one more life. With a hundred, a clean run of six rides without pies ended with nine lives; with 200 it ends with six (2027-01-01).
 - **Signal posts.** Two on each ride. A crash goes back to the last one passed.
-- **Lives.** 3 to start, and three lives are three tries: the count never shows 0, and the third crash ends the run. Filled up to at least 3 after each ride. The easier setting has 5, a slower cart and wider
+- **Lives.** 3 to start, and three lives are three tries: 0 shows only on the card that ends the run, after the third crash. Filled up to at least 3 after each ride. The easier setting has 5, a slower cart and wider
   landings, and wins the same prize.
 - **The endless line.** One life, no easier setting, speed rising slowly. Score is distance plus carrots and pies, with the
   villagers' best scores to beat.
@@ -53,6 +53,17 @@ Six rides of about 60 to 75 seconds, so a clean run takes 6 to 8 minutes. Each h
   lost life each show one line, one at a time. Falling just short twice at the same gap gives a tip.
 - **Leaving.** On the ground it is free and the run waits at the last post. In the air it counts as the fall, as in the first box.
 - **No enemies.** Only the track, the hills and the machinery.
+
+## The machinery, as built
+
+- **Shelves.** A second stretch of track hung above the first, reached by a good jump.
+- **Water wheels.** A level bucket carries the cart up or down while it rolls across, and the wheel always turns the same way. Where
+  the cart leaves the bucket decides how high it gets.
+- **Bells.** Hopping into a bell swings a better road into place. Ringing is never harder than missing, and always gives more
+  carrots; tests hold both for every ride and endless piece with a bell. This was wrong at first: on The Bell Line the road after a rung bell was
+  much harder than the one after a missed bell, because only the missed road was tested.
+- **Hanging track.** It starts to sink when the cart first touches it, faster and faster, and drops away once it has sunk too far.
+- **Quiet stretches.** No more than about 4 seconds without something to do, on either road.
 
 ## In the world
 
@@ -126,3 +137,22 @@ An AI player that had read nothing. It pressed the button through a script, so i
 | Gap marks and carrots are close in colour | To check with the finished art |
 | Long and much alike in ride 1, same backdrop in ride 2 | Scenery of its own for each ride; more variety in the rides |
 | Losing all lives means ride 1 again | Stays: the owner's ruling (Stardew) |
+
+## Second fresh player and the comparison (2027-01-01, the real game)
+
+An AI player that had read nothing started at the inn door. It played from pictures alone and with exact timing, so it says nothing about
+feel or difficulty. It finished ride 1 and tried the endless line. Its scores: fun 8, fairness 8, clarity 7, tablet 8, phone 3 of 10. A reviewer who had built none of it compared both boxes line by line.
+
+| Found | What we did |
+| --- | --- |
+| On a phone the picture fills about half the width, and the text is too small to read | One size rule for both boxes (`src/core/boxscreen.ts`) |
+| The prize is not named before it is won | How to play names it first |
+| Scoring and the villagers' scores of the endless line are shown only after the run | On the card before the start |
+| How to play does not say that lives are filled up after a ride, or what losing them all means | Said there |
+| Leaving in the air costs a life without a word | The pause card says it, only while it is true |
+| "No lives left" with a 1 in the top bar | Shows 0 |
+| The name "signal post" is used only in How to play | The first post passed says it |
+| A guest's clock stands still on the title | Moves |
+| Passed posts turned red in the top bar at the finish; the newcomer's line stayed after a win; a practice ride from the debug page stuck to the box in the inn | Fixed |
+| No picture of the prize on the win card, no mark for a win on the title | Added |
+| Nobody had played it as a guest | `BOX=cart-box` with `scripts/playtest/lantern-box-two.mjs` |
