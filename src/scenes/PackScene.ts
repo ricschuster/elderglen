@@ -20,6 +20,7 @@ import { currentSession, GuestSession } from "../net/session";
 import {
   dropOnTrash,
   dropStack,
+  handSlot,
   moveStack,
   sortPack,
   splitStack,
@@ -41,6 +42,8 @@ import { footWords, frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { WornPanel } from "./pack-worn";
 import { wornStep, type WornKey } from "../core/wornslots";
+import { isWearKind, type WearKind } from "../core/hats";
+import { wearInReach } from "../core/wear";
 import { button, slot, TEXT, type UiButton, type UiSlot } from "./ui-kit";
 
 const COLS = 12;
@@ -224,7 +227,8 @@ export class PackScene extends Phaser.Scene {
     });
     // Said once on opening: the first slot's name stands on this line otherwise.
     if (this.worn.hatWaiting)
-      this.flash = "You have a hat to wear. Pick the hat slot by your farmer.";
+      this.flash =
+        "You have a hat to wear. Pick it up, then the hat slot by your farmer.";
     this.refresh();
   }
 
@@ -353,50 +357,61 @@ export class PackScene extends Phaser.Scene {
         ? undefined
         : this.state.inventory.slot(this.selected);
     if (!stack) {
-      this.flash = footWords("Tap a ring or boots first, then Wear.");
+      this.flash = footWords("Tap something to wear first, then Wear.");
       this.refresh();
       return;
     }
-    this.equip(stack.id);
+    this.equip(stack.id, undefined, this.selected);
     this.refresh();
   }
 
   /**
-   * A tap on a slot round the farmer. Rings and boots: the selected stack goes on,
-   * else what is worn comes off. Hats, shirts and trousers are not pack items, so
-   * their slots open the hat box, where they are worn (note 146 G32).
+   * A tap on a slot round the farmer (note 169, ruling 2): the selected stack
+   * goes on, else what is worn comes off. What leaves the slot is then in the hand.
    */
   private tapWorn(k: WornKey): void {
-    if (k === "hat") return this.leaveFor("hats");
-    if (k === "shirt" || k === "pants") {
-      if (this.state.wardrobe.listPieces(k).length > 0)
-        return this.leaveFor("hats");
-      this.flash = `${k === "shirt" ? "Shirts" : "Trousers"} are made at the sewing machine.`;
-    } else if (this.selected !== undefined) {
-      this.wearInto(this.selected, k);
-    } else if (!this.worn.wornId(k))
-      this.flash = footWords(
-        "Tap a ring or boots in the pack, then this slot.",
-      );
+    const inv = this.state.inventory;
+    const worn = this.worn.wornId(k);
+    const before = inv.save().map((s) => s?.id);
+    const from = this.selected;
+    this.trashAsked = false;
+    if (from !== undefined) {
+      if (this.wearInto(from, k) && worn)
+        this.selected = handSlot(inv, before, worn, from);
+    } else if (!worn) this.flash = this.emptySaid(k);
     else {
       const why = dispatch(this.state, { kind: "equip", slot: k });
       if (why !== "sent" && why) this.flash = why;
+      else this.selected = handSlot(inv, before, worn);
     }
     this.refresh();
   }
 
-  /** Put the stack in pack slot `from` on in a ring or boots slot. */
-  private wearInto(from: number, k: WornKey): void {
+  /** What to do about an empty slot pressed with an empty hand. */
+  private emptySaid(k: WornKey): string {
+    if (!isWearKind(k))
+      return footWords("Tap a ring or boots in the pack, then this slot.");
+    if (k !== "hat" && wearInReach(this.state, k).length === 0)
+      return `${k === "shirt" ? "Shirts" : "Trousers"} are made at the sewing machine.`;
+    const what = { hat: "a hat", shirt: "a shirt", pants: "trousers" }[k];
+    return footWords(`Tap ${what} in the pack, then this slot.`);
+  }
+
+  /** Put the stack in pack slot `from` on in a slot round the farmer. */
+  private wearInto(from: number, k: WornKey): boolean {
     const stack = this.state.inventory.slot(from);
-    if (!stack) return;
-    if (k !== "boots" && typeof k !== "number") {
-      this.flash = "That does not go there.";
-    } else if (this.equip(stack.id, k)) this.splitting = false;
+    if (!stack || !this.equip(stack.id, k, from)) return false;
+    this.splitting = false;
+    return true;
   }
 
   /** Put an item on, through the host in a shared game. True unless it was refused at once. */
-  private equip(id: string, slot?: number | "boots"): boolean {
-    const why = dispatch(this.state, { kind: "equip", id, slot });
+  private equip(
+    id: string,
+    slot?: number | "boots" | WearKind,
+    from?: number,
+  ): boolean {
+    const why = dispatch(this.state, { kind: "equip", id, slot, from });
     if (why !== "sent" && why) {
       this.flash =
         why === "That cannot be worn." && slot !== undefined
@@ -409,12 +424,9 @@ export class PackScene extends Phaser.Scene {
   }
 
   /** Leave the menu for a screen of its own over the farm. */
-  private leaveFor(key: "hats" | "journal"): void {
+  private leaveFor(key: "journal"): void {
     this.scene.stop("menu");
-    this.scene.launch(
-      key,
-      key === "journal" ? { section: "projects" } : { from: "pack" },
-    );
+    this.scene.launch(key, { section: "projects" });
   }
 
   private button(
