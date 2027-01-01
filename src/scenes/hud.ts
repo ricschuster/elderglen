@@ -195,7 +195,6 @@ export class Hud {
     onAction: () => void,
     onSkills: () => void,
     onCraft: () => void,
-    onHats: () => void,
     onJournal: () => void,
     onGoal: () => void,
     onRow: () => void,
@@ -379,24 +378,23 @@ export class Hud {
       "Craft",
       onCraft,
     );
-    const hats = this.hudButton(scene, craft.hit.x - 96, 16, "Hats", onHats);
     const journal = this.hudButton(
       scene,
-      hats.hit.x - 96,
+      craft.hit.x - 96,
       16,
       "Journal",
       onJournal,
     );
     if (this.touch) {
-      // Menu and Journal stack under the clock panel. Craft and Hats stood beside it, where a finger taps to walk
-      // north, and six players opened them by mistake (note 148): by touch they are in the Menu, as a tab and the hat slot.
+      // Menu and Journal stack under the clock panel. Craft stood beside it, where a finger taps to walk north, and
+      // six players opened it by mistake (note 148): by touch it is in the Menu, as a tab.
       const colX = PANEL_LEFT_BASE + (PANEL_W - 92) / 2;
       skills.move(colX, PANEL_BOTTOM + 52);
       journal.move(colX, PANEL_BOTTOM + 8);
     }
-    const topRight = [skills, craft, hats, journal].flatMap(parts);
+    const topRight = [skills, craft, journal].flatMap(parts);
     this.objects.push(...parts(use), ...parts(eat), ...topRight);
-    for (const b of [use, eat, skills, craft, hats, journal])
+    for (const b of [use, eat, skills, craft, journal])
       this.buttons.push(b.hit);
     if (this.touch) {
       // The column is placed from the top in `update`; only these ride the foot.
@@ -409,8 +407,7 @@ export class Hud {
     // the held item (note 27). Tap-to-move has none: a tap uses the held tool
     // and every Action job has a tap target.
     if (this.touch)
-      for (const o of [...parts(craft), ...parts(hats)])
-        o.setVisible(false).disableInteractive();
+      for (const o of parts(craft)) o.setVisible(false).disableInteractive();
     this.useParts = parts(use);
     this.actionParts = parts(eat);
     this.useLabel = use.label;

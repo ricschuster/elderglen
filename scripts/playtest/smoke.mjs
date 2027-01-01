@@ -307,22 +307,17 @@ await step("requests", async () => {
   await close();
 });
 
-await step("hat-box-collections", async () => {
-  // Down off the hat grid reaches Rings, Achievements, Collections, Requests.
-  await overlay("hats");
-  for (const key of [
-    ...Array(8).fill("ArrowDown"),
-    "ArrowRight",
-    "ArrowRight",
-  ]) {
+await step("collections-links", async () => {
+  // Up off the first category reaches Rings, Achievements and Requests.
+  await overlay("collections");
+  for (const key of ["ArrowUp", "ArrowRight", "Enter"]) {
     await p.keyboard.press(key);
     await sleepMs(40);
   }
-  await p.keyboard.press("Enter");
   await sleepMs(300);
-  if (!(await active()).includes("collections"))
-    throw new Error("the hat box did not open collections");
-  await shot("collections-from-hats");
+  if (!(await active()).includes("achievements"))
+    throw new Error("the collections links did not open the achievements");
+  await shot("achievements-from-collections");
   await close();
 });
 

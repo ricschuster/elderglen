@@ -59,7 +59,7 @@ import { LostFoundScene } from "./scenes/LostFoundScene";
 import { CraftingScene } from "./scenes/CraftingScene";
 import { CookingScene } from "./scenes/CookingScene";
 import { EquipmentScene } from "./scenes/EquipmentScene";
-import { HatsScene } from "./scenes/HatsScene";
+import { DresserScene } from "./scenes/DresserScene";
 import { CakeScene } from "./scenes/CakeScene";
 import { CaveChoiceScene } from "./scenes/CaveChoiceScene";
 import { CartScene } from "./scenes/CartScene";
@@ -146,7 +146,7 @@ loadUiFont()
         RequestsScene,
         CraftingScene,
         CookingScene,
-        HatsScene,
+        DresserScene,
         EquipmentScene,
         CakeScene,
         CaveChoiceScene,

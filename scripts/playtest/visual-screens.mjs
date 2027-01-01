@@ -127,27 +127,29 @@ const CASES = {
     check((await owned()) === n + 1, "catalogue: a tap on Take takes a copy");
   },
 
-  async hats() {
-    await ev(async () => {
+  async dresser() {
+    const at = await ev(async () => {
       const g = window.__game.registry.get("state");
       const { HATS } = await import("/src/core/hats.ts");
-      for (const h of HATS.slice(0, 5)) g.inventory.add(`hat:${h.id}`);
-      g.inventory.add("shirt:plain-shirt");
+      const { homeDresser } = await import("/src/core/dresser.ts");
+      const d = homeDresser(g, g.players.localId);
+      d.holds = HATS.slice(0, 5).map((h) => `hat:${h.id}`);
       g.inventory.add("shirt:field-smock");
+      return { mapId: "house", x: d.x, y: d.y };
     });
-    await open("hats");
+    await open("dresser", at);
     const worn = () =>
       get((g) => [g.wardrobe.worn ?? "", g.wardrobe.shirtWorn ?? ""]);
     const was = String(await worn());
-    const before = await kit.texts("hats");
-    await kit.hold(await kit.cell("hats", 2), null);
+    const before = await kit.texts("dresser");
+    await kit.hold(await kit.cell("dresser", 2), null);
     check(
-      (await kit.texts("hats")) !== before && String(await worn()) === was,
-      "hats: a held finger on a hat shows its name and wears nothing",
+      (await kit.texts("dresser")) !== before && String(await worn()) === was,
+      "dresser: a held finger on a hat shows its name and wears nothing",
     );
-    await tap(label("hats", "Wear"));
-    check((await worn())[0] !== "", "hats: a tap on Wear puts the hat on");
-    // The hat screen adds a cropped frame to the hat's picture; the Pack must still draw the whole cell.
+    await tap(label("dresser", "Wear"));
+    check((await worn())[0] !== "", "dresser: a tap on Wear puts the hat on");
+    // The dresser adds a cropped frame to the hat's picture; the Pack must still draw the whole cell.
     await kit.closeAll();
     await open("menu", { tab: "pack" });
     const size = await ev(() => {
@@ -156,13 +158,30 @@ const CASES = {
     });
     check(
       size === "true,16,36",
-      `hats: the Pack draws the new hat on the head (${size})`,
+      `dresser: the Pack draws the new hat on the head (${size})`,
     );
-    await open("hats");
-    await tap(label("hats", "Clothes"));
-    await tap(kit.cell("hats", 0));
-    await tap(label("hats", "Wear"));
-    check((await worn())[1] !== "", "hats: clothes tab, a shirt is worn");
+    await open("dresser", at);
+    await tap(label("dresser", "Your things"));
+    // Worn hat, worn shirt and trousers if any, then the pack: the smock is the last cell.
+    const cells = await ev(
+      () => window.__game.scene.getScene("dresser").entries.length,
+    );
+    const held = () =>
+      ev(
+        (a) =>
+          window.__game.registry
+            .get("state")
+            .furniture.pieceAt(a.mapId, a.x, a.y).holds?.length ?? 0,
+        at,
+      );
+    const n = await held();
+    await tap(kit.cell("dresser", cells - 1));
+    await tap(label("dresser", "Put away"));
+    check((await held()) === n + 1, "dresser: a tap on Put away stores it");
+    await tap(label("dresser", "In the dresser"));
+    await tap(kit.cell("dresser", 0));
+    await tap(label("dresser", "Take out"));
+    check((await held()) === n, "dresser: a tap on Take out takes it");
   },
 
   async achievements() {
