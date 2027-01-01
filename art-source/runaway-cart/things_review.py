@@ -64,7 +64,7 @@ class Scene:
         im = rgba(strip(canvas(384, 216), read(name), x0, y0, x1, y1))
         self.im.alpha_composite(im)
 
-    def track(self, x0, y0, x1, y1, rail="rail", tie="sleeper", ends="", posts=()):
+    def track(self, x0, y0, x1, y1, rail="rail", tie="sleeper", ends="", posts=(), hung=False):
         s = -(y1 - y0) / (x1 - x0)
         for x in posts:
             y = round(y0 - s * (x - x0))
@@ -72,15 +72,18 @@ class Scene:
             for yy in range(y + 15, 216, 16):
                 self.put("trestle-post", x, yy, 3, 0)
         step = ("down-2", "down-1", "level", "up-1", "up-2")[round(max(-0.5, min(0.5, s)) * 4) + 2]
-        x = x0 + 6
+        x, n = x0 + 6, 0
         while x < x1 - 3:
-            self.put(f"{tie}-{step}", x, y0 - s * (x - x0), 5, 0)
-            x += 11
-        self.lay(rail, x0, y0, x1, y1)
+            name = ("hang-plank", "hang-plank-broken", "")[n % 3] if hung else tie
+            if name:
+                self.put(f"{name}-{step}", x, y0 - s * (x - x0), 5, 0)
+            x, n = x + 11, n + 1
+        self.lay("hang-rail" if hung else rail, x0, y0, x1, y1)
+        end = "hang-end" if hung else "track-end"
         if "l" in ends:
-            self.put("track-end-left", x0, y0, 1, 4)
+            self.put(f"{end}-left", x0, y0, 1, 4)
         if "r" in ends:
-            self.put("track-end-right", x1, y1, 5, 4)
+            self.put(f"{end}-right", x1, y1, 5, 4)
 
     def cart(self, goat, x, y, tilt=0.0):
         self.put(pic(goat).rotate(tilt, Image.NEAREST, center=(32, 52)), x, y, 32, 52)
@@ -120,7 +123,7 @@ def scene():
         for y in range(-4, 140, 12):
             a.put("chain", x, y, 3, 0)
         a.put("chain-hook", x, 140, 5, 0)
-    a.track(318, 150, 378, 150, tie="plank", ends="lr")
+    a.track(318, 150, 378, 150, ends="lr", hung=True)
     b = Scene(SUNSET)
     b.track(-4, 84, 70, 120, posts=(20, 50))
     b.track(70, 120, 118, 120, ends="r", posts=(90,))

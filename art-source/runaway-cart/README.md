@@ -48,7 +48,9 @@ hollow in the heap behind the head are part of all three `goat-hay-` pictures, s
 
 Made the same way: `things_seed.py` drew the drafts (frozen), `things_hand.py` is the hand pass,
 `things_kit.py` holds the shared helpers. The PNGs are the source and both scripts refuse to
-overwrite them without `--force`. `python3 art-source/runaway-cart/things_review.py` writes
+overwrite them without `--force`. Never force them: a later review changed the PNGs themselves (dust,
+steam, `signal-passed`, `chain-hook`, `hay-wagon-front`), and the `hang-` and `chain-strain-` pictures
+exist only as PNGs. `python3 art-source/runaway-cart/things_review.py` writes
 `cart-things-sheet.png` and `cart-things-scene.png` to `art-source/build/review/`; its `Scene` class
 shows how every picture is placed.
 
@@ -61,7 +63,7 @@ rail's y: the first row below the cart. All light comes from the upper left, so 
 | --- | --- | --- | --- |
 | `rail`, `rail-bell` | 16 x 4 | row 0 on the line | a strip, repeats along x; the bell track's is golden |
 | `sleeper-*` | 11 x 7 | (5, 0) on the line | `down-2`, `down-1`, `level`, `up-1`, `up-2`, one every 11 pixels |
-| `plank-*` | 11 x 7 | (5, 0) on the line | the same five, paler, for hanging track |
+| `plank-*` | 11 x 7 | (5, 0) on the line | the same five, paler, for the water wheel's landings; not for hanging track |
 | `track-end-left` | 6 x 12 | (1, 4) on the track's first point | the light edge faces the gap |
 | `track-end-right` | 6 x 12 | (5, 4) on the track's last point | the light edge faces the gap |
 | `trestle-top` | 15 x 9 | (7, -6): 6 below the line | |
@@ -80,11 +82,30 @@ Draw order: trestles, sleepers, rail, ends. Bell track that is not there yet: th
 
 ### Hanging track
 
+It sinks under the cart, so it looks worn from afar: rusty iron ends where safe track has gold, grey
+cracked planks with holes between them, a duller rail on a rusty foot. Use the `hang-` pictures for
+every piece that hangs on chains, and only there.
+
 | Files | Size | Anchor | Use |
 | --- | --- | --- | --- |
+| `hang-rail` | 16 x 4 | row 0 on the line | a strip, laid like `rail` |
+| `hang-plank-*` | 11 x 9 | (5, 0) on the line | the five slopes of `sleeper-*`, split down the middle |
+| `hang-plank-broken-*` | 11 x 9 | the same | the same five, half of the plank gone |
+| `hang-end-left` | 6 x 12 | (1, 4) on the track's first point | in place of `track-end-left` |
+| `hang-end-right` | 6 x 12 | (5, 4) on the track's last point | in place of `track-end-right` |
 | `chain` | 6 x 12 | (3, 0) | repeats upwards from the hook to the top of the picture |
-| `chain-hook` | 10 x 12 | (5, 10) on the line at the piece's end | |
-| `chain-snap-0`, `-1` | 17 x 20 | (8, 10) on the chain, above the hook | once, 80 ms and 120 ms; then no chain |
+| `chain-hook` | 10 x 12 | (5, 10) on the line at the piece's end | its clamp is rusty too |
+| `chain-strain-0`, `-1` | 17 x 20 | (8, 10) on the chain | loop, 100 ms each, the last 500 ms before the snap |
+| `chain-snap-0`, `-1` | 17 x 20 | (8, 10) on the chain | once, 80 ms and 120 ms |
+
+**Planks:** the places stay 11 pixels apart. Of every three, the first gets `hang-plank-`, the second
+`hang-plank-broken-`, the third stays empty. Count by the place in the world, so nothing changes as the
+picture moves.
+
+**The chain breaks:** `chain-strain-` stands in place of one `chain` picture, so leave that one out. Its
+top left corner is 5 left of and 4 above the corner of the one left out. Take the one whose top row is 58 above the
+line: there the goat does not cover it. `chain-snap-` follows at the very same spot; the chain above it stays
+for those 200 ms, the chain below it goes. Both chains of a piece do this together.
 
 ### Water wheel
 
@@ -119,12 +140,12 @@ always: the bucket goes over from left to right, also on a wheel that lowers it.
 | `bell-swing-0` to `-2` | 35 x 42 | the same | after the hit 0, 1, 2, 1 and round, 110 ms each, for about 2 s |
 | `signal-wait` | 33 x 52 | (9, 51): the row above the line | still, red lamp, arm down |
 | `signal-turn-0`, `-1` | 33 x 52 | the same | once, 80 ms each |
-| `signal-passed` | 33 x 52 | the same | still, green lamp, arm up |
+| `signal-passed` | 33 x 52 | the same | still, green lamp, green arm up |
 | `carrot-0`, `-1` | 11 x 18 | (5, 9) on its place | loop, 350 ms each |
 | `carrot-pop-0` to `-2` | 23 x 15 | (11, 7) on its place | once, 60 ms each |
 | `pie` | 24 x 12 | (12, 5) on its place | still |
 | `pie-ledge` | 30 x 12 | (15, -6): 6 below the pie's place | still, stays when the pie is gone; draw it first |
-| `pie-steam-0` to `-2` | 14 x 7 | (7, 13): above the pie's place | loop, 250 ms each, half clear |
+| `pie-steam-0` to `-2` | 14 x 7 | (7, 13): above the pie's place | one curl, off the middle; loop, 250 ms each, half clear |
 | `pie-pop-0` to `-2` | 31 x 17 | (15, 8) on its place | once, 80 ms each |
 
 The signal post and the wagon stand on the line: their last row is the one just above it.
@@ -133,14 +154,14 @@ The signal post and the wagon stand on the line: their last row is the one just 
 
 | Files | Size | Anchor | Order, duration |
 | --- | --- | --- | --- |
-| `dust-0` to `-2` | 21 x 12 | (10, 11) on the row above the line | once, 80 ms each |
+| `dust-0` to `-2` | 21 x 12 | (10, 11) on the row above the line | once, 80 ms each, alpha 0.85, 0.65 and 0.4 |
 | `spark-0`, `-1` | 7 x 7 | (3, 3) | once, 60 ms each |
 | `star-0`, `-1` | 13 x 13 | (6, 6) | a smooth landing: 0 for 120 ms, 1 for 80 ms |
 | `hay-wagon-back`, `-front` | 96 x 62 | (48, 62): ground centre on the line | still; the goat goes between them |
 | `straw-0` to `-2` | 49 x 32 | (24, 31) | once, 90 ms each, from the wagon's (74, 22) |
 
 In the wagon the goat's anchor, (32, 52) in its own frame, goes on the wagon's pixel (44, 43). The front
-heap then hides the lower end of the mouthful in `goat-hay-0`; the head stays clear of it.
+heap stays below the mouthful in all three `goat-hay-` pictures.
 
 ## The scenery (`scenery/`)
 
