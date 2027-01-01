@@ -708,10 +708,19 @@ async function tillPlantWater(forgetWater = false) {
       await bot.useAt(w.x, w.y, { x: w.x, y: 12 });
       const after = await bot.snap();
       const plot = after.plots.find((p) => p.x === w.x && p.y === w.y);
-      if (!plot?.crop || plot.crop.id !== crop)
+      // One press sows one bed: a second seed spent is a bed nobody aimed at.
+      const used =
+        bot.count(before, `${crop}-seed`) - bot.count(after, `${crop}-seed`);
+      if (used > 1)
+        finding(`planting ${crop} at ${w.x},${w.y} used ${used} seeds`);
+      if (!plot?.crop || plot.crop.id !== crop) {
+        const d = await bot.dbg();
         finding(
-          `planting ${crop} at ${w.x},${w.y} failed; message "${(await bot.dbg()).message}"`,
+          `planting ${crop} at ${w.x},${w.y} failed; message "${d.message}"; ` +
+            `plot before ${JSON.stringify(before.plots.find((p) => p.x === w.x && p.y === w.y) ?? null)} after ${JSON.stringify(plot ?? null)}; ` +
+            `held ${JSON.stringify(after.inv[after.selected] ?? null)}; tile ${d.tile.x},${d.tile.y} facing ${d.facing} target ${d.target?.x},${d.target?.y}; energy ${after.energy}`,
         );
+      }
     }
   }
   s = await bot.snap();
