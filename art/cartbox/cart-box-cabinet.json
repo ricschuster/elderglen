@@ -1,0 +1,19 @@
+{
+  "cell": [32, 48],
+  "names": [
+    "cart-box-0",
+    "cart-box-1",
+    "cart-box-2",
+    "cart-box-3",
+    "cart-box-4",
+    "cart-box-5"
+  ],
+  "anchors": {
+    "cart-box-0": [16, 47],
+    "cart-box-1": [16, 47],
+    "cart-box-2": [16, 47],
+    "cart-box-3": [16, 47],
+    "cart-box-4": [16, 47],
+    "cart-box-5": [16, 47]
+  }
+}

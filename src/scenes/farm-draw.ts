@@ -1,6 +1,5 @@
 import { roomBuilding } from "../core/animal-room";
-import { LANTERN_BOX } from "../core/lanternbox";
-import { CABINET_LOOP, cabinetKey } from "./lantern-art";
+import { BOX_CABINETS, boxCabinet, type BoxCabinet } from "./box-art";
 import { INK, TEXT } from "./ui-kit";
 import {
   keepsakeById,
@@ -872,10 +871,8 @@ export function drawGround(farm: FarmScene): void {
       farm.sprites.push(image);
       if (keepsake) standKeepsake(farm, image, keepsake, p);
       else if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
-      if (p.id === LANTERN_BOX) {
-        playLoop(farm, image, p.id, CABINET_LOOP, p, cabinetKey);
-        boxGlow(farm, image);
-      }
+      const cab = boxCabinet(p.id);
+      if (cab) liveCabinet(farm, image, cab, p);
       if (p.lit && def.light && !frame.lit) drawHearthFlame(farm, p, w, d);
       drawTableItem(farm, p, w, d);
       continue;
@@ -908,13 +905,13 @@ export function drawGround(farm: FarmScene): void {
       put(s.x, s.y, LADDER_KEY).setTint(
         farm.state.mines.dangerous ? 0xff5a4a : 0x9aa0a8,
       );
-  // The lantern box in the inn's common room (note 157): two tiles, drawn once from the left one.
-  const box = farm.map.services.find((s) => s.kind === LANTERN_BOX);
-  if (box && farm.textures.exists(cabinetKey(0))) {
-    const image = put(box.x, box.y, cabinetKey(0)).setX((box.x + 1) * ts);
+  // The game boxes in the inn's common room (notes 157 and 171): two tiles each, drawn once from the left one.
+  for (const cab of BOX_CABINETS) {
+    const box = farm.map.services.find((s) => s.kind === cab.id);
+    if (!box || !farm.textures.exists(cab.key(0))) continue;
+    const image = put(box.x, box.y, cab.key(0)).setX((box.x + 1) * ts);
     standing(farm, image, 30);
-    playLoop(farm, image, LANTERN_BOX, CABINET_LOOP, box, cabinetKey);
-    boxGlow(farm, image);
+    liveCabinet(farm, image, cab, box);
   }
   for (const s of farm.map.services)
     if (s.kind === "camp-chest")
@@ -1776,16 +1773,31 @@ export function drawShrine(farm: FarmScene): void {
   });
 }
 
-const BOX_GLOW = "lantern-box-glow";
+/** A cabinet's frames and the glow of its screen, in the inn and at home. */
+function liveCabinet(
+  farm: FarmScene,
+  image: Phaser.GameObjects.Image,
+  cab: BoxCabinet,
+  at: { x: number; y: number },
+): void {
+  playLoop(farm, image, cab.id, cab.loop, at, cab.key);
+  boxGlow(farm, image, cab);
+}
+
 /** The screen's middle, above the cabinet's foot. */
 const BOX_SCREEN = 21;
 
-/** The warm light round the lantern box's screen, by day too, so it is seen past who stands at it (note 157). */
-function boxGlow(farm: FarmScene, box: Phaser.GameObjects.Image): void {
-  if (!farm.textures.exists(BOX_GLOW)) {
-    const tex = farm.textures.createCanvas(BOX_GLOW, 56, 48)!;
+/** The light round a box's screen, by day too, so it is seen past who stands at it (note 157). */
+function boxGlow(
+  farm: FarmScene,
+  box: Phaser.GameObjects.Image,
+  cab: BoxCabinet,
+): void {
+  const key = `${cab.id}-glow`;
+  if (!farm.textures.exists(key)) {
+    const tex = farm.textures.createCanvas(key, 56, 48)!;
     const c = tex.getContext();
-    c.fillStyle = "rgba(255,176,56,0.11)";
+    c.fillStyle = cab.glow;
     // Rings laid over one another, in whole pixels: brightest at the screen.
     for (const r of [24, 20, 16, 12, 9])
       for (let dy = -r; dy <= r; dy++) {
@@ -1795,7 +1807,7 @@ function boxGlow(farm: FarmScene, box: Phaser.GameObjects.Image): void {
     tex.refresh();
   }
   const glow = farm.add
-    .image(box.x, box.y - BOX_SCREEN, BOX_GLOW)
+    .image(box.x, box.y - BOX_SCREEN, key)
     .setBlendMode(Phaser.BlendModes.ADD)
     .setDepth(box.depth + 0.01);
   farm.uiCamera.ignore(glow);

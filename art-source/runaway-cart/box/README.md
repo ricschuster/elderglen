@@ -1,7 +1,8 @@
 # The pictures around The Runaway Cart (note 171)
 
 The cabinet, its item icon, the icons of the top bar and the title's name board. Drawn on the shared
-palette, not wired into the game yet. The PNGs here are the source: `box_seed.py` made the drafts
+palette. The cabinet and its icon are in the game (`art/cartbox/`, from
+`scripts/art/export_lantern.py`, drawn by `src/scenes/box-art.ts`). The PNGs here are the source: `box_seed.py` made the drafts
 (frozen) and `box_hand.py` is the hand pass over them. Both refuse to overwrite a picture without
 `--force`; `box_kit.py` holds the shared helpers.
 
@@ -23,9 +24,8 @@ pillars and the brass gear: the maker is the same. Its own are the walnut and bl
 wheel on a piece of track and the daylight behind the glass. The glass is 17 x 13 at (7, 21), its middle
 21 above the foot, so a glow can sit where the first box has its own; make it pale blue, not amber. The goat eats a carrot between frames 1 and 2.
 
-`scripts/art/export_lantern.py` recolours the first box with the `home` palette variant, which turns its
-orange wood brown. The cabinet here uses ramps which that variant hardly changes (sage, azure, gold,
-cream), so it looks the same either way. Export the top bar icons and the sign on the shared palette:
+`scripts/art/export_lantern.py` recolours both cabinets with the `home` palette variant, so the wood
+and the outlines of the two match in the inn. Export the top bar icons and the sign on the shared palette:
 `home` would turn the orange of the carrot grey.
 
 ## Top bar
