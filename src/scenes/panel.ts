@@ -468,7 +468,7 @@ export class Menu {
         this.objects.push(
           markImage(
             this.scene,
-            x + 42,
+            x + 40,
             ry + this.rowH / 2 + 8,
             row.badge,
             24,
