@@ -146,6 +146,25 @@ try {
     }
     check(false, `${what} (host ${h}, guest ${g})`);
   };
+  /** How far the last record got, for a failed wait: the host's ticks, and the records that reached the guest. */
+  const delivery = async () => {
+    const ticks = () =>
+      host.evaluate(async () => {
+        const { currentSession } = await import(window.__mod("net/session.ts"));
+        return currentSession()?.host.ticks;
+      });
+    const before = await ticks();
+    await sleepMs(1000);
+    const got = await guest.evaluate(async () => {
+      const { currentSession } = await import(window.__mod("net/session.ts"));
+      const log = currentSession()?.client.log ?? [];
+      const recs = log.filter((m) => m.t === "player");
+      const last = recs.at(-1)?.rec;
+      const farms = log.filter((m) => m.t === "farm").length;
+      return `guest got ${log.length} messages, ${farms} farms, ${recs.length} records, the last with hats ${last?.wardrobe?.owned} and pack ${last?.inventory?.map((s) => s?.id).filter(Boolean)}`;
+    });
+    return `host ticks ${before} then ${await ticks()}; ${got}; page errors ${[...errs, ...gerrs].join(" | ") || "none"}`;
+  };
   /** Put things in the guest's record on the host and wait until the guest has them. */
   const give = async (items, hats = []) => {
     await host.evaluate(
@@ -168,7 +187,11 @@ try {
         [items, hats],
       );
     for (let i = 0; i < 40 && !(await has()); i++) await sleepMs(250);
-    if (!(await has())) check(false, `the guest was not sent ${items} ${hats}`);
+    if (!(await has()))
+      check(
+        false,
+        `the guest has not got ${items} ${hats} (${await delivery()})`,
+      );
   };
   /** Stand the guest on a tile of a map. */
   const goto = async (map, x, y) => {
