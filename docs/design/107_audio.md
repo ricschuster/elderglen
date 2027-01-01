@@ -86,9 +86,18 @@ Ids are the event names used in code (`audio.sfx("tool.hoe")`). Group, then ids.
   or a full flask) `lantern.lamp` `lantern.flame-out` `lantern.out-of-lives` `lantern.all-lamps` `lantern.wind`
   `lantern.crack` `lantern.lever` (the box opens). Levels: land -36, jump -34, up to lamp -19 and all lamps -18.
   Pitched sounds are in D major, the tune's key. `lamp`, `life` and `all-lamps` duck the music.
+- Runaway Cart (note 171), recordings and sampled marimba and recorder, pitched notes in G major:
+  `cart.hop` -33, `cart.land` -35, `cart.land-smooth` -30, `cart.land-hard` -26, `cart.carrot` -33, `cart.pie` -26,
+  `cart.life` -21, `cart.bell` -23, `cart.track-swing` -27, `cart.wheel-water` -28, `cart.chain` -30,
+  `cart.chain-snap` -24, `cart.post` -26, `cart.crash` -19, `cart.goat` -24, `cart.goat-offended` -23,
+  `cart.over` -23, `cart.win` -19, `cart.cellar` -21. `life`, `win` and `cellar` duck the music. Not yet hooked.
+  The rolling wheels are the ambient loop `cart.roll` (9 s, -31 LUFS, gain 0.6; longer than asked because the
+  verifier wants loops of 8 s or more): the cart scene is to play it on its own looping source and set
+  `playbackRate` (about 0.8 to 1.3) and gain by speed, silent in the air. The engine's `setAmbient` cannot
+  change pitch.
 - Festival and weather: `festival.start` `festival.cheer` `weather.thunder` `achievement`
 
-Ambient loops (`ambient.<id>`): `birds` `crickets` `rain` `wind` `waves` `drip` `hearth`.
+Ambient loops (`ambient.<id>`): `birds` `crickets` `rain` `wind` `waves` `drip` `hearth` `cart.roll`.
 
 ## Hook points
 

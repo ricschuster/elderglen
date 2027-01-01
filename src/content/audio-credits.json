@@ -129,6 +129,13 @@
     },
     {
       "file": "sfx",
+      "title": "Goat 1 (C)",
+      "author": "confusion_music",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/103410",
+      "url": "https://freesound.org/s/103410/"
+    },
+    {
+      "file": "sfx",
       "title": "Goat 2 (D)",
       "author": "confusion_music",
       "licence": "CC-BY 3.0, edited, freesound.org/s/103411",
@@ -140,6 +147,20 @@
       "author": "confusion_music",
       "licence": "CC-BY 3.0, edited, freesound.org/s/103412",
       "url": "https://freesound.org/s/103412/"
+    },
+    {
+      "file": "sfx",
+      "title": "Goat 4 (C)",
+      "author": "confusion_music",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/103413",
+      "url": "https://freesound.org/s/103413/"
+    },
+    {
+      "file": "sfx",
+      "title": "Goat 5 (C)",
+      "author": "confusion_music",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/103414",
+      "url": "https://freesound.org/s/103414/"
     },
     {
       "file": "sfx",
@@ -199,6 +220,13 @@
     },
     {
       "file": "sfx",
+      "title": "goat bleat 01",
+      "author": "klankbeeld",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/343025",
+      "url": "https://freesound.org/s/343025/"
+    },
+    {
+      "file": "sfx",
       "title": "HandRubbed_FrotadoManos",
       "author": "rimolvo",
       "licence": "CC-BY 3.0, edited, freesound.org/s/381324",
@@ -206,8 +234,15 @@
     },
     {
       "file": "sfx",
-      "title": "110 more sounds",
-      "author": "63 people on Freesound, from the FSD50K collection",
+      "title": "Horsewagon steady wheel",
+      "author": "lefthandwinnie",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/403159",
+      "url": "https://freesound.org/s/403159/"
+    },
+    {
+      "file": "sfx",
+      "title": "118 more sounds",
+      "author": "64 people on Freesound, from the FSD50K collection",
       "licence": "CC0",
       "url": "https://zenodo.org/records/4060432"
     }

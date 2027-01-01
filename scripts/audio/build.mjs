@@ -124,6 +124,8 @@ for (const t of TRACKS) {
 // Recorded and sampled ids with no synthesised fallback (the lantern box) live in external.json only.
 for (const [id, s] of Object.entries(external.sfx ?? {}))
   manifest.sfx[id] ??= s;
+for (const [id, a] of Object.entries(external.ambient ?? {}))
+  manifest.ambient[id] ??= a;
 for (const [id, m] of Object.entries(external.music)) manifest.music[id] ??= m;
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log(

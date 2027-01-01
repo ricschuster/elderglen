@@ -18,6 +18,9 @@
       "lantern.lamp",
       "lantern.life",
       "lantern.all-lamps",
+      "cart.life",
+      "cart.win",
+      "cart.cellar",
       "festival.start",
       "wedding.bells"
     ]
