@@ -1,0 +1,41 @@
+# 169 Hats and clothes are items
+
+Status: direction set by the owner 2027-01-01 ("we should have hats and clothes be 'normal' backpack items. They can be
+put in a chest or dresser"). One question open, below. Not built. Replaces the wardrobe of notes 10 and 96.
+
+## Why
+
+Hats, shirts and trousers go into a list of their own that only the hat slot in the Pack opens. A player who wins a hat
+looks in the backpack and does not find it. Rings and boots are backpack items already, so the same slots work in two ways.
+No note gives a reason for the list: it was the simple first step of 2026-11-07. Note 10 itself planned clothes as items.
+
+## How it works
+
+Stardew's ways here are from memory, not checked.
+
+1. **Items.** Every hat, shirt and pair of trousers is a backpack item of one to a slot. It goes in the backpack, a chest, a
+   dresser or a slot on the farmer. It can be dropped and, in a shared game, picked up by another player. Two of a kind are
+   allowed (Stardew).
+2. **Wearing.** Pick it up and press its slot beside the farmer in the Pack; what was worn comes into the hand. Press a worn
+   piece with an empty hand to take it off. The same as rings and boots, and as bait on a rod (note 168).
+3. **Getting one.** A prize, gift, purchase or sewn piece goes into the backpack with the usual picture and name. With a full
+   backpack it waits the way any other reward does, never lost.
+4. **The dresser** holds only hats, clothes, rings and boots, as many as you like (Stardew). Its screen is today's Hats
+   screen: the picture grid beside the farmer trying on the picked piece, with Wear, Take out and Put away.
+5. **Dye stays with the piece**, so a red and a blue shirt of one cut are two items.
+6. **Once-only rewards** look at a record of what the player has ever had, not at what they hold now. Losing a hat never
+   gives the prize a second time, and the achievement badges stay lit.
+7. **Selling and losing.** Hats and clothes cannot be sold. Trash asks first. A lost hat can be bought again from Cordelia.
+8. **Old saves.** What is worn stays on. The rest goes into a dresser in the farm house, and a guest's into their cabin's.
+   Nothing is lost.
+9. **The debug menu** gives the picked piece to the backpack, and keeps its Wear button.
+
+## Open
+
+**Does the farm house start with a dresser?** Recommended: yes, one stands there from the first day. Or bought (Stardew,
+from memory).
+
+## Build order
+
+Items and the save with old saves moved over, tested. Then the Pack slots and every place that gives a hat. Then the
+dresser and its screen. Then the shared game. It comes after note 168, since both change the Pack.

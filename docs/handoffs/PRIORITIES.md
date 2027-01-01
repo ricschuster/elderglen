@@ -9,7 +9,8 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-1. **Design with the owner:** the next build work.
+1. **Hats and clothes as backpack items, with a dresser** (note 169): the direction is the owner's, 2027-01-01. Next to build, after note 168.
+   Then design the next build work with the owner.
 2. **Hat art** (note 167): nearly all hats share one drawn shape and differ only in colour. Needs new hat shapes for every body.
    Waits for the owner's Stardew screenshots of 6 to 10 hats with clearly different shapes.
 3. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
