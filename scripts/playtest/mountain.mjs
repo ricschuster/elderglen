@@ -159,9 +159,11 @@ const farmExits = await p.evaluate(() => window.farmDebug().map);
 if (farmExits !== "farm") finding(`expected the farm, on ${farmExits}`);
 
 // ---- the night: the Mountain's own forage lies out again in the morning.
+// Old Greencoat speaks on the farm on day 5, and travel restarts the scene in front.
+await bot.dismissModals();
 await travel("mountain", "from_forest");
 await sleepMs(1200);
-await bot.dismissModals(); // Old Greencoat speaks on the farm on day 5
+await bot.dismissModals();
 const day0 = (await bot.snap()).day;
 await bot.key("z", 500);
 await bot.key("Enter", 800);

@@ -785,7 +785,7 @@ window.WIKI_INDEX = [
     name: "Fishing",
     cat: "How to play",
     path: "howto.html#fishing",
-    kw: "Hold Space, or press and hold, to draw back. Let go to cast. Press when a fish bites. Hold to lift the bar and let go to drop it. Keep the fish inside until the meter fills. What bites depends on the water, season, time and weather.",
+    kw: "Hold to draw back, let go to cast. Press when a fish bites. Hold to lift the bar and let go to drop it. Keep the fish inside until the meter fills. What bites depends on the water, season, time and weather.",
   },
   {
     name: "The weather glass",

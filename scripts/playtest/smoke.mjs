@@ -468,7 +468,7 @@ await step("coop", async () => {
     s.inventory.add("egg", 1);
   });
   await goMap("coop", "door");
-  await pressRoom([4, 2], "hay", /Everyone has eaten/);
+  await pressRoom([4, 2], "hay", /1 of 12 hay on the bench/);
   await pressRoom([12, 2], "egg", /in the incubator/);
   await goMap("farm", "from_coop");
 });
@@ -497,7 +497,7 @@ await step("barn", async () => {
   await buyYoung("cow", /is in the barn/);
   await close();
   await goMap("barn", "door");
-  await pressRoom([4, 2], undefined, /Everyone has eaten/);
+  await pressRoom([4, 2], undefined, /1 of 12 hay on the bench/);
   await shot("barn-inside");
   await goMap("farm", "from_barn");
   await shot("barn-outside");

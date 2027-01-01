@@ -9,13 +9,12 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-1. **Hats and clothes as backpack items, with a dresser** (note 169): the direction is the owner's, 2027-01-01. Next to build, after note 168.
-   Then design the next build work with the owner.
-2. **Art for hats, shirts and trousers**, on the farmer and as icons (owner, 2027-01-01). Today 88 hats share one drawn shape, 13 shirts one
-   and 8 trousers one, and each differs only in colour. The names already ask for shapes (smock, tunic, vest, stripes, breeches). 30 of the hats
-   are villagers' ribbons and ties. Settled 2027-01-01: the 58 proper hats, every shirt and every pair of trousers get their own shape or pattern; the 30 ribbons share one ribbon shape. Waits for Stardew reference pictures. Then a few pieces for a look
-   before the rest. Icons are what the backpack and dresser of note 169 show.
-3. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
+1. **Hats and clothes as backpack items, with a dresser** (note 169): the rules are built on the local branch
+   `worktree-agent-a77052a3115810be6`, not merged. Left: Pack slots, dresser screen, debug menu, guests. Steps in handoff `2027-01-01.md`.
+2. **Art for hats, shirts and trousers** (note 170): seven of 79 drawn, style approved. First a look at hat sizes with the owner, then two
+   fixes, the independent review, the rest, and putting them in the game. Skirts become pieces for the trousers slot.
+3. **Used lures are kept** with their casts left (note 168). Small.
+4. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
