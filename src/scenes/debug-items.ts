@@ -1,4 +1,3 @@
-import { isSkirt } from "../core/clothes";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { giveItem } from "../core/debug";
@@ -44,9 +43,12 @@ function wearPicture(
   at = HAT_AT,
 ) {
   const colour = Phaser.Display.Color.HexStringToColor(e.color).color;
-  const skirt = isSkirt(e.id) && clothIconKey(scene, "wear", e.id, e.color);
-  if (skirt) return scene.add.image(x, y, skirt).setScale(3);
-  if (e.kind !== "hat") return wornShape(scene, e.kind, x, y, colour);
+  if (e.kind !== "hat") {
+    const icon = clothIconKey(scene, "wear", e.id, e.color);
+    return icon
+      ? scene.add.image(x, y, icon).setScale(3)
+      : wornShape(scene, e.kind, x, y, colour);
+  }
   const h = wornHat(scene, e.id, e.color, playerBody(), "down", 0);
   return scene.add
     .image(x, y, h.key, "__BASE")
