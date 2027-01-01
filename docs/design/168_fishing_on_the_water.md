@@ -46,6 +46,9 @@ a lure that has been cast with is thrown away when it comes off (the old rule), 
 a second does it; a lure pressed on a rod with full lure room replaces the last one; a split stack of bait
 goes on whole; a guest still fishes without bait or lures.
 
+**Changed by the owner, 2027-01-01 (Stardew), not built yet:** a used lure is no longer thrown away. Taken off or replaced, it comes back to
+the backpack with the casts it has left, one to a slot, and can go on again.
+
 ## Kept from play (note 148)
 
 - A bite waits 2 seconds, and for 0.8 seconds after a miss a press does nothing.

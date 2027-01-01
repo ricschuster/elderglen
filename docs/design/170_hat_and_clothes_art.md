@@ -38,8 +38,9 @@ Wide Leather Hat, Tricorn, Jester's Cap, Lantern Hood; Stripe Shirt, Rose Vest; 
 - **To fix:** the Lantern Hood is very big and plain from behind; the Stripe Shirt is busy from the side at game size.
 - **Next session, hat size:** show a range of sizes side by side, on the farmer and at game size, for the owner to judge. Do this before
   drawing more hats.
-- **Open, skirts:** on the bodies with a skirt it is part of the shirt and hides the trousers. Recommended (Stardew): shirts end at the
-  waist, and skirts are pieces for the trousers slot that anyone can wear. This means redrawing the shirts on those bodies. Not answered yet.
+- **Skirts, settled 2027-01-01 (Stardew):** shirts end at the waist on every body. Skirts are pieces for the trousers slot that anyone can
+  wear. A farmer with a skirt today gets a plain one, old saves too, so they look the same. To draw: the shirts of those bodies again
+  (the two new ones too) and a few skirts.
 - **Still to do for these seven:** the independent review, long hair under the hats, and a look at the other five bodies.
 
 Wiring, anchors and the work estimate: `art-source/README.md`, `art-source/people/hats/hats.json`.
