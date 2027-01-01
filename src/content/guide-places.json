@@ -63,7 +63,7 @@
     "id": "outpost",
     "name": "The outpost",
     "line": "Where the mail carriers work, at the edge of the village.",
-    "icon": "cloth"
+    "icon": "elf-letter"
   },
   {
     "id": "cove",
@@ -75,7 +75,7 @@
     "id": "secret-woods",
     "name": "The Secret Woods",
     "line": "A hidden wood at the west edge of the Forest.",
-    "icon": "cave-mushroom"
+    "icon": "chanterelle"
   },
   {
     "id": "hedge",
