@@ -5,6 +5,7 @@ behind it. base(body, "shirt") ends at the waist on every body, and base(body, "
 from waist to boots. Both are 64 by 108 sheets: 4 walk frames across, down, right and up below.
 cells(sheet) walks the twelve cells. The sheets in people/walk/ are only read, never written.
 """
+import functools
 import os
 import sys
 
@@ -20,8 +21,13 @@ WOOL = [I[("wool", s)] for s in range(6)]
 BODIES = [f"{race}-{sex}" for race in ("human", "dwarf", "halfling", "elf", "wizard") for sex in "mf"]
 
 
+@functools.lru_cache(None)
+def read(body, layer):
+    return px.read_indexed(os.path.join(HERE, "walk", body, f"{layer}.png"))
+
+
 def sheet(body, layer):
-    return px.read_indexed(os.path.join(HERE, "walk", body, f"{layer}.png")).copy()
+    return read(body, layer).copy()
 
 
 def cell(a, view, frame):
@@ -81,6 +87,12 @@ def split(body, view, frame):
 
 
 def base(body, layer):
+    """A fresh copy to draw on: see whole()."""
+    return whole(body, layer).copy()
+
+
+@functools.lru_cache(None)
+def whole(body, layer):
     """The base shirt ending at the waist, or the trousers whole from waist to boots."""
     a = sheet(body, layer)
     if not skirted(body):
