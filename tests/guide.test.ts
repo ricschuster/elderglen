@@ -224,4 +224,11 @@ describe("the Guide's how-to, festivals and animals (note 146 G28)", () => {
     for (const row of [...howto, ...places])
       expect(itemById(row.icon) ?? toolOfId(row.icon), row.icon).toBeDefined();
   });
+
+  it("gives each how-to page and each place a picture of its own", () => {
+    for (const rows of [howto, places]) {
+      const icons = rows.map((r) => r.icon);
+      expect(new Set(icons).size, icons.join(" ")).toBe(icons.length);
+    }
+  });
 });

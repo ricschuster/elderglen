@@ -15,6 +15,7 @@ import {
   type CounterId,
   type GoodsPrice,
 } from "../core/shopkeepers";
+import type { MarkName } from "../core/marks";
 import { iconKey } from "./art";
 import { BackpackGrid, PACK_COLS, PACK_W } from "./backpack-grid";
 import type { FarmScene } from "./FarmScene";
@@ -55,6 +56,8 @@ export interface CounterRow {
   item?: string;
   /** A texture key. */
   icon?: string;
+  /** A mark over the icon's corner (`Row.badge`). */
+  badge?: MarkName;
   /** How many the player has, shown while the row can be bought. */
   have?: number;
   /** The price in coin. */
@@ -565,6 +568,7 @@ export abstract class CounterScene extends Phaser.Scene {
       ...(row.art
         ? { art: row.art }
         : { icon: row.icon ?? iconKey(row.item ?? "") ?? "" }),
+      badge: row.badge,
       detail: days
         ? ""
         : (why ?? (row.have === undefined ? "" : `have ${row.have}`)),

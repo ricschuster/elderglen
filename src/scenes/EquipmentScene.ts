@@ -222,7 +222,7 @@ export class EquipmentScene extends Phaser.Scene {
     this.showCursor();
   }
 
-  /** The shield with the defense, and the chance to resist bad effects when there is one. */
+  /** The shield with the defense, and the drop with the chance to resist bad effects, if any. */
   private stats(defense: number, resist: number): void {
     const y = WORN_Y + 8;
     const shield = mark(this, 340, y, "shield", `Defense ${defense}`, 48);
@@ -232,11 +232,13 @@ export class EquipmentScene extends Phaser.Scene {
     tipOn(value, `Defense ${defense}`);
     this.drawn.push(shield, value);
     if (resist <= 0) return;
+    const words = `Resists ${resist} percent of bad effects`;
+    const drop = mark(this, value.x + value.width + 40, y, "resist", words, 48);
     const percent = this.add
-      .text(value.x + value.width + 40, y + 24, `${resist}%`, TEXT.title)
+      .text(value.x + value.width + 100, y + 24, `${resist}%`, TEXT.title)
       .setOrigin(0, 0.5);
-    tipOn(percent, `Resists ${resist} percent of bad effects`);
-    this.drawn.push(percent);
+    tipOn(percent, words);
+    this.drawn.push(drop, percent);
   }
 
   private close(): void {

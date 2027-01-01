@@ -179,6 +179,7 @@ One sheet of 16x16 pictures in the look of the kit: `clock`, `day` (a day pip, f
 `unpetted`, `mood-good`, `mood-fine`, `mood-low`, `shield`, `damage`, `tick`, `pin`, `fish`, `mine`, `visit`, `skill-farming`,
 `skill-foraging`, `skill-mining`, `skill-fishing`, `skill-combat`, `withered`, `sound`, `screen`, `controls`, `game`, `players`,
 and the key caps `key` (blank, for a letter), `key-wide` (blank, 32x16), `key-arrows`, `key-enter`, `key-esc`, `key-space`.
+Added later: `key-updown`, `key-leftright`, `letter`, `letter-open`, `resist`, `move`, `take-down`.
 
 ## Work packages
 
@@ -317,3 +318,8 @@ row; the mend question shows the broken bridge. The heater's picture was judged 
 `visual-screens-two.mjs` as a guest. A held finger on a Cake Day dish, a sewing slot or a Showing place no longer
 acts (`onTap` in `marks.ts`). A guest's rings and boots now stay on: wearing goes through the host (intent `equip`),
 on the rings screen and in the Pack tab.
+
+**Leftovers (2027-01-01).** Resistance is a struck drop (`resist`) beside the number on Rings and boots. A carpenter row
+that moves a building wears a `move` arrow over its picture and one that takes it down or demolishes it a red cross
+(`take-down`, through `Row.badge`). Each how-to page and place in the Guide has a picture of its own. The Pack's
+"backpack ends here" line is put away while a tooltip covers it (`Tooltip.avoid`).

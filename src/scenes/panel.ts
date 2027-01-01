@@ -5,6 +5,8 @@ import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
 import { KeyHelp } from "./keyhelp";
+import type { MarkName } from "../core/marks";
+import { markImage } from "./keyhelp";
 import { heldForWords } from "./marks";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { titleZoom } from "../core/titleview";
@@ -120,6 +122,8 @@ export interface Row {
    * leaves its place empty, so the labels of a list stay in line.
    */
   icon?: string;
+  /** A small mark over the icon's corner: what the row does to the thing pictured. */
+  badge?: MarkName | undefined;
   /** A picture drawn in place of `icon`, in a 40 unit square at (x, y). */
   art?: (x: number, y: number) => { destroy(): void }[];
   /** The village hall still needs it (note 148): the mark sits on the icon. */
@@ -458,6 +462,16 @@ export class Menu {
             this.scene.add.image(x + 28, ry + this.rowH / 2 - 2, row.icon),
             row.icon,
             32,
+          ).setAlpha(alpha),
+        );
+      if (row.badge)
+        this.objects.push(
+          markImage(
+            this.scene,
+            x + 40,
+            ry + this.rowH / 2 + 8,
+            row.badge,
+            24,
           ).setAlpha(alpha),
         );
       if (row.wanted)

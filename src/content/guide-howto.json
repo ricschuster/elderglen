@@ -51,7 +51,7 @@
   {
     "id": "ground",
     "name": "Things on the ground",
-    "icon": "wood",
+    "icon": "stone",
     "lines": [
       {
         "text": "Wood, stone and other goods fall to the ground.",
@@ -226,7 +226,7 @@
   {
     "id": "courting",
     "name": "Courting and marriage",
-    "icon": "tulip",
+    "icon": "bouquet",
     "lines": [
       {
         "text": "Some people can be courted. Give a bouquet from the general store at eight hearts.",
@@ -333,7 +333,7 @@
   {
     "id": "pet",
     "name": "Your pet",
-    "icon": "egg",
+    "icon": "milk",
     "lines": [
       {
         "text": "A pet finds its way to your farm in the first days, on a dry morning.",
@@ -352,7 +352,7 @@
   {
     "id": "saves",
     "name": "Your saves",
-    "icon": "quartz-crystal",
+    "icon": "lamp-wick-tin",
     "lines": [
       {
         "text": "Saves is on the title screen and in Options.",

@@ -43,6 +43,9 @@ export const MARKS = [
   "key-leftright",
   "letter",
   "letter-open",
+  "resist",
+  "move",
+  "take-down",
 ] as const;
 export type MarkName = (typeof MARKS)[number];
 

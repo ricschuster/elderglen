@@ -38,7 +38,10 @@
     "key-updown",
     "key-leftright",
     "letter",
-    "letter-open"
+    "letter-open",
+    "resist",
+    "move",
+    "take-down"
   ],
   "sizes": {
     "clock": [16, 16],
@@ -78,6 +81,9 @@
     "key-updown": [16, 16],
     "key-leftright": [16, 16],
     "letter": [16, 16],
-    "letter-open": [16, 16]
+    "letter-open": [16, 16],
+    "resist": [16, 16],
+    "move": [16, 16],
+    "take-down": [16, 16]
   }
 }
