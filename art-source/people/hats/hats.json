@@ -3,10 +3,12 @@
   "views": ["down", "right", "up"],
   "anchor": [4, 10],
   "brim": {
-    "lantern-hood": 12
+    "lantern-hood": 12,
+    "mine-mouth-hood": 12
   },
   "tuck": {
-    "lantern-hood": [5, 18]
+    "lantern-hood": [5, 18],
+    "mine-mouth-hood": [4, 19]
   },
   "head_top": {
     "dwarf-f": 9,
