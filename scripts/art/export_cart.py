@@ -2,7 +2,7 @@
 """export_cart: The Runaway Cart's sheets (note 171) from art-source/runaway-cart/ into art/cart/.
 
 The sheets hold the pictures of play/, things/ and scenery/, and the top bar icons of box/.
-They are grouped by size, so a grid wastes little; each picture is cut to its own size by the
+And the name board of box/. They are grouped by size, so a grid wastes little; each picture is cut to its own size by the
 name file's "sizes". Every key carries `rc-`. They are on the shared palette, as the sources
 are, and are loaded only when the box is opened (`src/scenes/cart-art.ts`).
 Run again after a source picture changes: `python3 scripts/art/export_cart.py`.
@@ -18,8 +18,8 @@ import export_glimpse as glimpse  # noqa: E402
 
 px = glimpse.px
 SRC = os.path.join(glimpse.SRC, "runaway-cart")
-# Of box/, only the top bar: the cabinet, its icon and the name board are not part of the ride.
-BAR = ("icon-life", "icon-carrot", "icon-pie", "mark-")
+# Of box/, the top bar and the title's name board: the cabinet and its icon are the inn's.
+BAR = ("icon-life", "icon-carrot", "icon-pie", "mark-", "sign")
 
 
 def sources():
@@ -34,6 +34,8 @@ def sources():
 
 
 def group(name, w, h):
+    if name == "sign":
+        return "sign"
     if w >= 384 and h > 140:
         return "screens"
     if w >= 256:
