@@ -1,0 +1,32 @@
+{
+  "cell": [
+    24,
+    28
+  ],
+  "views": [
+    "down",
+    "right",
+    "up"
+  ],
+  "anchor": [
+    4,
+    10
+  ],
+  "brim": {
+    "lantern-hood": 12
+  },
+  "head_top": {
+    "dwarf-f": 9,
+    "dwarf-m": 9,
+    "elf-f": 3,
+    "elf-m": 3,
+    "halfling-child-f": 14,
+    "halfling-child-m": 14,
+    "halfling-f": 9,
+    "halfling-m": 9,
+    "human-f": 6,
+    "human-m": 6,
+    "wizard-f": 6,
+    "wizard-m": 6
+  }
+}
