@@ -10,7 +10,7 @@ The cloth ramp (0 to 5) takes the hat's colour; every other letter is fixed trim
 The grids are the source: change a pixel here and run this again.
 Hats are size B, "a little smaller", the owner's choice for all of them (2027-01-01, hats-sizes.py).
 More hats: a file hats_set_<name>.py beside this one, with HATS in the same form and, where a hat
-needs them, BRIM and TUCK by hat id. This script draws them all.
+needs them, BRIM and TUCK by hat id. Extra letters go in a KEY of the set's own, so sets never clash. This script draws them all.
 """
 import glob
 import importlib.util
@@ -276,7 +276,7 @@ cba04433vyxxxvcb
 }
 
 
-def grid(text, width, first, height):
+def grid(text, width, first, height, key=KEY):
     rows = [r.replace(" ", "") for r in text.strip("\n").split("\n")]
     out = np.zeros((height, width), np.uint8)
     for y, r in enumerate(rows):
@@ -284,10 +284,11 @@ def grid(text, width, first, height):
             print("width", len(r), first + y, r)
         for x, c in enumerate(r[:width]):
             if c != ".":
-                out[first + y, x] = px.INDEX_OF[KEY[c]]
+                out[first + y, x] = px.INDEX_OF[key[c]]
     return out
 
 
+SET_KEY = {}  # hat id: the letters of its set, where the set adds its own
 BRIM = {"lantern-hood": TOP + 2}
 TUCK = {"lantern-hood": [5, 18]}
 
@@ -299,6 +300,7 @@ def add_sets():
         more = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(more)
         HATS.update(more.HATS)
+        SET_KEY.update({hat: {**KEY, **getattr(more, "KEY", {})} for hat in more.HATS})
         BRIM.update(getattr(more, "BRIM", {}))
         TUCK.update(getattr(more, "TUCK", {}))
 
@@ -307,10 +309,11 @@ def main():
     add_sets()
     os.makedirs(os.path.join(HERE, "hats"), exist_ok=True)
     for name, v in HATS.items():
-        cells = [grid(v[d][1], W, v[d][0], H) for d in ("down", "right", "up")]
+        key = SET_KEY.get(name, KEY)
+        cells = [grid(v[d][1], W, v[d][0], H, key) for d in ("down", "right", "up")]
         px.write_indexed(np.hstack(cells), os.path.join(HERE, "hats", f"{name}.png"))
         icon = v["icon"].strip("\n").split("\n")
-        px.write_indexed(grid(v["icon"], 16, (16 - len(icon)) // 2, 16),
+        px.write_indexed(grid(v["icon"], 16, (16 - len(icon)) // 2, 16, key),
                          os.path.join(SRC, "icons-wear", f"icon-hat-{name}.png"))
     tops = {}
     for b in sorted(os.listdir(os.path.join(HERE, "walk"))):

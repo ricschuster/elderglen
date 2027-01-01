@@ -3,12 +3,20 @@
   "views": ["down", "right", "up"],
   "anchor": [4, 10],
   "brim": {
+    "elderfruit-circlet": 0,
     "lantern-hood": 12,
-    "mine-mouth-hood": 12
+    "linen-bonnet": 12,
+    "mine-mouth-hood": 12,
+    "seed-wreath": 0,
+    "summit-crown": 0,
+    "sun-bonnet": 12,
+    "tailored-hood": 12,
+    "tailored-pillbox": 0
   },
   "tuck": {
     "lantern-hood": [5, 18],
-    "mine-mouth-hood": [4, 19]
+    "mine-mouth-hood": [4, 19],
+    "tailored-hood": [6, 17]
   },
   "head_top": {
     "dwarf-f": 9,
