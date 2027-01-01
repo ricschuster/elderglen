@@ -107,8 +107,6 @@ export class PackScene extends Phaser.Scene {
   private worn!: WornPanel;
   /** Bait and lures are the farm's, and a guest fishes without them (note 109). */
   private guest = false;
-  /** The rod change that would throw a worn lure away, asked for once. */
-  private wornAsked: string | undefined;
   /** A finger held on a rod with an empty hand. */
   private holding: Phaser.Time.TimerEvent | undefined;
 
@@ -128,7 +126,7 @@ export class PackScene extends Phaser.Scene {
     this.dragging = undefined;
     this.cells = [];
     this.guest = currentSession() instanceof GuestSession;
-    this.wornAsked = this.holding = undefined;
+    this.holding = undefined;
   }
 
   create(): void {
@@ -271,20 +269,13 @@ export class PackScene extends Phaser.Scene {
       this.flash = "A guest fishes without bait or lures.";
       return true;
     }
-    const asked = `${from}>${rod.id}`;
-    const r = fitFromSlot(
-      this.state.tackle,
-      this.state.inventory,
-      rod,
-      from,
-      this.wornAsked === asked,
-    );
+    const r = fitFromSlot(this.state.tackle, this.state.inventory, rod, from);
     // What came off stays in the hand; else the hand is empty.
     const now = this.state.inventory.slot(from);
     this.selected =
       r.kind !== "done" || (now && now.id !== stack.id) ? from : undefined;
     this.splitting = false;
-    this.rigSaid(r, asked);
+    this.rigSaid(r);
     return true;
   }
 
@@ -292,21 +283,14 @@ export class PackScene extends Phaser.Scene {
   private takeOffRod(i: number): boolean {
     const rod = this.rodAt(i);
     if (!rod || this.selected !== undefined) return false;
-    const asked = `off>${rod.id}`;
-    const r = takeOffRig(
-      this.state.tackle,
-      this.state.inventory,
-      rod,
-      this.wornAsked === asked,
-    );
+    const r = takeOffRig(this.state.tackle, this.state.inventory, rod);
     if (!r) return false;
     this.cursor = i;
-    this.rigSaid(r, asked);
+    this.rigSaid(r);
     return true;
   }
 
-  private rigSaid(r: RigResult, asked: string): void {
-    this.wornAsked = r.kind === "ask" ? asked : undefined;
+  private rigSaid(r: RigResult): void {
     this.flash = r.kind === "done" ? r.said : r.why;
   }
 

@@ -26,6 +26,8 @@ import {
   removeLure,
   pickTreasure,
 } from "../src/core/tackle";
+import { itemTip } from "../src/core/itemtip";
+import { Inventory } from "../src/core/inventory";
 import { startGame } from "../src/core/toolbar";
 
 const reed = rodById("reed-pole")!;
@@ -165,7 +167,7 @@ describe("a rig", () => {
     expect(g.tackle.rig(heron.id).bait).toBeUndefined();
   });
 
-  it("returns an unused lure when taken off, and loses a worn one", () => {
+  it("returns a lure when taken off, a used one with the casts it has left", () => {
     const g = startGame();
     g.inventory.add("glint-lure", 2);
     equipLure(g.tackle, g.inventory, hearth, "glint-lure");
@@ -175,6 +177,17 @@ describe("a rig", () => {
     g.tackle.spend(hearth.id);
     removeLure(g.tackle, g.inventory, hearth, 0);
     expect(g.inventory.count("glint-lure")).toBe(1);
+    expect(g.inventory.count("glint-lure#19")).toBe(1);
+    expect(itemById("glint-lure#19")?.name).toBe(itemById("glint-lure")?.name);
+    expect(itemTip("glint-lure#19").text).toContain("19 casts left");
+    expect(itemById("glint-lure#20")).toBeUndefined();
+    const loaded = new Inventory();
+    loaded.load(g.inventory.save());
+    expect(loaded.count("glint-lure#19")).toBe(1);
+    equipLure(g.tackle, loaded, hearth, "glint-lure#19");
+    expect(g.tackle.rig(hearth.id).lures).toEqual([
+      { id: "glint-lure", left: 19 },
+    ]);
   });
 
   it("multiplies bait and lure effects, and keeps rods apart", () => {

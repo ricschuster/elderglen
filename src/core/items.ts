@@ -67,6 +67,7 @@ import {
   roePrice,
 } from "./pondspecies";
 import { BAITS, LURES, TRINKETS } from "./tackle";
+import { lureParts } from "./tackleid";
 import { JUNK, POT_ITEM, POT_NAME, POT_PRICE, SHELLFISH } from "./pots";
 import { ENERGY_MULTIPLIER, QUALITY_MULTIPLIER, splitQuality } from "./quality";
 
@@ -781,6 +782,11 @@ export function itemById(id: string): ItemDef | undefined {
     // A dyed hat, shirt or pair of trousers (note 169) is made, not listed.
     const name = wearName(base);
     if (name) def = { id: base, name, sellPrice: 0, keep: true };
+  }
+  if (!def) {
+    // A used lure (note 168) is made, not listed.
+    const lure = items.get(lureParts(base)?.id ?? "");
+    if (lure) def = { ...lure, id: base };
   }
   if (!def || quality === "normal") return def;
   return {

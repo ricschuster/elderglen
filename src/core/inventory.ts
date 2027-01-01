@@ -1,14 +1,18 @@
 import { isWearItem } from "./hats";
 import { QUALITIES, withQuality } from "./quality";
+import { isUsedLure } from "./tackleid";
 
 export const SLOT_COUNT = 12;
 /** Slots after each backpack upgrade, as in Stardew (12, 24, 36). */
 export const BACKPACK_SIZES = [12, 24, 36];
 export const MAX_SLOTS = 36;
 export const STACK_SIZE = 999;
-/** The most of an item one slot holds: a hat, shirt or pair of trousers has a slot of its own (note 169). */
+/**
+ * The most of an item one slot holds: a hat, shirt or pair of trousers has a slot of its own (note 169), and so does
+ * a used lure (note 168).
+ */
 export const stackSize = (id: string): number =>
-  isWearItem(id) ? 1 : STACK_SIZE;
+  isWearItem(id) || isUsedLure(id) ? 1 : STACK_SIZE;
 
 /** The player's backpack: a fixed number of slots, each a stack of one item. */
 export class Inventory {

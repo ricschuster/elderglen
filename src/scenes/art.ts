@@ -1,4 +1,5 @@
 import { POT_ITEM } from "../core/pots";
+import { lureParts } from "../core/tackleid";
 import { isKeepsake } from "../core/keepsakes";
 import { toolOfId } from "../core/toolitems";
 import { isBomb } from "../core/bombs";
@@ -603,7 +604,9 @@ export function setWearIcons(make: typeof wearIcon): void {
 
 /** The texture key for a backpack item, or undefined if it has no picture. */
 export function iconKey(itemId: string): string | undefined {
-  const { base } = splitQuality(itemId);
+  const { base: held } = splitQuality(itemId);
+  // A used lure looks like its kind.
+  const base = lureParts(held)?.id ?? held;
   const tool = toolOfId(base);
   if (tool) return TOOL_ICONS[tool];
   // The deluxe kind has no picture of its own yet.
