@@ -1,4 +1,5 @@
 import { loadLanternBox, saveLanternBox, type LanternBox } from "./lanternbox";
+import { loadCartBox, saveCartBox, type CartBox } from "./cartbox";
 import { BerryBushes, type BerrySave } from "./berrybushes";
 import { postKeepsakes } from "./keepsakepost";
 import { cropById } from "./crops";
@@ -267,6 +268,8 @@ export interface WorldState {
   showTokens: { year: number; count: number };
   /** The lantern box's lamps and scores. The local player's own (`players.local.lanternBox`, note 157). */
   lanternBox: LanternBox;
+  /** The local player's box of The Runaway Cart (note 171). */
+  cartBox: CartBox;
   /** The farm cave: earnings, the offer and what grows there. */
   cave: FarmCave;
   /** Hats and clothes worn, and every piece ever had (note 169). The local player's own (`players.local.wardrobe`, note 53). */
@@ -418,6 +421,7 @@ export function newGame(
     festivalsJoined: [],
     showTokens: { year: 0, count: 0 },
     lanternBox: players.get(LOCAL_PLAYER).lanternBox,
+    cartBox: players.get(LOCAL_PLAYER).cartBox,
     cave: new FarmCave(),
     wardrobe: players.get(LOCAL_PLAYER).wardrobe,
     meals: players.get(LOCAL_PLAYER).meals,
@@ -638,6 +642,8 @@ interface SaveData {
   showTokens?: { year: number; count: number };
   /** Absent while the player has not touched a lantern box (note 157). */
   lanternBox?: LanternBox;
+  /** Absent while the player has not touched the box of The Runaway Cart (note 171). */
+  cartBox?: CartBox;
   /** Absent in saves made before the farm cave. */
   cave?: CaveSave;
   /** Absent in saves made before hats. */
@@ -975,6 +981,9 @@ export function serialize(
       ? {
           lanternBox: saveLanternBox(g.players.get(LOCAL_PLAYER).lanternBox),
         }
+      : {}),
+    ...(saveCartBox(g.players.get(LOCAL_PLAYER).cartBox)
+      ? { cartBox: saveCartBox(g.players.get(LOCAL_PLAYER).cartBox) }
       : {}),
     cave: g.cave.save(),
     wardrobe: g.players.get(LOCAL_PLAYER).wardrobe.save(),
@@ -1548,6 +1557,7 @@ export function deserialize(text: string): GameState | undefined {
   if (isObject(tokens) && isCount(tokens.year) && isCount(tokens.count))
     g.showTokens = { year: tokens.year, count: tokens.count };
   g.lanternBox = loadLanternBox(raw.lanternBox);
+  g.cartBox = loadCartBox(raw.cartBox);
   g.cave.load(raw.cave as Partial<CaveSave> | undefined);
   g.players.get(LOCAL_PLAYER).wardrobe.load(raw.wardrobe);
   g.players.get(LOCAL_PLAYER).equipment.load(raw.equipment);

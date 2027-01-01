@@ -4,6 +4,7 @@
 import { maps } from "../content/maps";
 import { roomBuilding, roomPress } from "./animal-room";
 import { keepLanternBox } from "./lanternbox";
+import { keepCartBox } from "./cartbox";
 import * as actions from "./actions";
 import { useTravel } from "./travel";
 import { resolveAction, resolveUse } from "./interact";
@@ -134,6 +135,11 @@ function applyOn(
     case "lantern-box":
       return asPlayer(g, by, () => {
         keepLanternBox(g, intent.box);
+        return undefined;
+      });
+    case "cart-box":
+      return asPlayer(g, by, () => {
+        keepCartBox(g, intent.box);
         return undefined;
       });
     case "till":

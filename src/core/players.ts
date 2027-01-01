@@ -16,6 +16,7 @@ import {
   saveLanternBox,
   type LanternBox,
 } from "./lanternbox";
+import { loadCartBox, newCartBox, saveCartBox, type CartBox } from "./cartbox";
 import { Friendship } from "./friendship";
 import { HeartEvents, type HeartEventsSave } from "./heartevents";
 import { Marriage, type MarriageSave } from "./marriage";
@@ -70,6 +71,8 @@ export interface PlayerRecord {
   showTokens: { year: number; count: number };
   /** What the lantern box remembers for this player: lamps, lives and scores (note 157). */
   lanternBox: LanternBox;
+  /** The same for the box of The Runaway Cart (note 171). */
+  cartBox: CartBox;
 }
 
 export function newPlayer(
@@ -96,6 +99,7 @@ export function newPlayer(
     festivalsJoined: [],
     showTokens: { year: 0, count: 0 },
     lanternBox: newLanternBox(),
+    cartBox: newCartBox(),
   };
 }
 
@@ -209,6 +213,7 @@ export function localView(players: Players): {
   festivalsJoined: string[];
   showTokens: { year: number; count: number };
   lanternBox: LanternBox;
+  cartBox: CartBox;
 } {
   return {
     get money() {
@@ -307,6 +312,12 @@ export function localView(players: Players): {
     set lanternBox(v: LanternBox) {
       players.local.lanternBox = v;
     },
+    get cartBox() {
+      return players.local.cartBox;
+    },
+    set cartBox(v: CartBox) {
+      players.local.cartBox = v;
+    },
   };
 }
 
@@ -345,6 +356,8 @@ export interface PlayerSave {
   tokens?: { year: number; count: number };
   /** The lantern box (note 157; the host's is the save's flat `lanternBox`). Optional: absent while untouched. */
   lanternBox?: LanternBox;
+  /** The box of The Runaway Cart (note 171), the same way. */
+  cartBox?: CartBox;
 }
 
 export function savePlayer(p: PlayerRecord): PlayerSave {
@@ -371,6 +384,7 @@ export function savePlayer(p: PlayerRecord): PlayerSave {
     ...(saveLanternBox(p.lanternBox)
       ? { lanternBox: saveLanternBox(p.lanternBox) }
       : {}),
+    ...(saveCartBox(p.cartBox) ? { cartBox: saveCartBox(p.cartBox) } : {}),
     ...(p.id !== LOCAL_PLAYER
       ? {
           mail: p.mail.save(),
@@ -443,6 +457,7 @@ function fillPlayer(p: PlayerRecord, raw: Record<string, unknown>): void {
     p.mail.load(raw.mail);
     if (raw.lanternBox !== undefined)
       p.lanternBox = loadLanternBox(raw.lanternBox);
+    if (raw.cartBox !== undefined) p.cartBox = loadCartBox(raw.cartBox);
     if (Array.isArray(raw.festivals))
       p.festivalsJoined = raw.festivals.filter(
         (k): k is string => typeof k === "string",

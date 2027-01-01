@@ -7,6 +7,10 @@ import content from "../content/runaway-cart.json";
 import type { CartGame, CartSave } from "./cartgame";
 import { isObject } from "./guards";
 import { readRun } from "./runawaycart";
+import type { GameState } from "./save";
+
+/** The furniture piece won from the box, and the service kind of the box in the inn. */
+export const CART_BOX = "cart-box";
 
 export interface CartBox {
   /** True once the player has opened the box. */
@@ -78,6 +82,11 @@ export function mergeCartBox(old: CartBox, raw: unknown): CartBox {
   next.feast ||= old.feast;
   next.best = Math.max(next.best, old.best);
   return next;
+}
+
+/** What a guest's game left, taken into their record. */
+export function keepCartBox(g: GameState, raw: unknown): void {
+  g.cartBox = mergeCartBox(g.cartBox, raw);
 }
 
 /** Keeps the run of a game in its setting's place, and what it has won. */
