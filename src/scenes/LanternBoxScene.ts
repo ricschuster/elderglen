@@ -816,13 +816,14 @@ export class LanternBoxScene extends Phaser.Scene {
   }
 }
 
-const onTouch = (): boolean => loadDeviceSettings().profile === "touch";
+export const onTouch = (): boolean => loadDeviceSettings().profile === "touch";
 
 /** The cards' body text: a step larger on touch, where the screen is small in the hand. */
-const bodyText = () => (onTouch() ? { ...TEXT.body, ...fontPx(3) } : TEXT.body);
+export const bodyText = () =>
+  onTouch() ? { ...TEXT.body, ...fontPx(3) } : TEXT.body;
 
 /** The buttons down on any gamepad, by their standard numbers. */
-function heldOnPads(): Set<number> {
+export function heldOnPads(): Set<number> {
   const down = new Set<number>();
   for (const pad of navigator.getGamepads?.() ?? [])
     pad?.buttons.forEach((b, i) => b.pressed && down.add(i));

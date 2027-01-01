@@ -58,6 +58,8 @@ import { shownName, VILLAGERS } from "../core/villagers";
 import { maps } from "../content/maps";
 import { gradedIconKey, iconKey } from "./art";
 import { artSources, glimpseArtOff, setGlimpseArtOff } from "./art-sheets";
+import { RUNAWAY_CART } from "./cart-art";
+import { cartRideNames } from "./RunawayCartScene";
 import type { Row, RowButton } from "./panel";
 import { addPortrait } from "./portrait";
 
@@ -742,6 +744,32 @@ function artSummary(counts: { source: string; count: number }[]): string {
   return `${sheets.length} sheets, ${keys} sheet keys, painter ${painter}`;
 }
 
+/** The Runaway Cart (note 171): play any ride. Nothing is saved yet. */
+function cartRows(h: DebugHost): Row[] {
+  const rides: Page = {
+    title: "Runaway Cart: play a ride",
+    rows: () =>
+      cartRideNames().map((name, ride) => ({
+        label: `${ride + 1}. ${name}`,
+        detail: "a new run from here",
+        buttons: [
+          {
+            text: "Play",
+            // The farm stays paused under the box, as under this menu.
+            run: () => h.scene.scene.start(RUNAWAY_CART, { ride }),
+          },
+        ],
+      })),
+  };
+  return [
+    {
+      label: "Runaway Cart",
+      detail: "play any ride, nothing is saved",
+      buttons: [opener(h, "Rides", () => rides)],
+    },
+  ];
+}
+
 /** The lantern box (note 157): start the twelve lamps at any stretch, or count them as lit. */
 function lanternRows(h: DebugHost): Row[] {
   const g = h.state;
@@ -851,7 +879,11 @@ export function groupPage(h: DebugHost, id: RowsGroupId): Page {
     world: worldRows,
     farm: farmRows,
     people: peopleRows,
-    story: (host: DebugHost) => [...lanternRows(host), ...storyRows(host)],
+    story: (host: DebugHost) => [
+      ...lanternRows(host),
+      ...cartRows(host),
+      ...storyRows(host),
+    ],
     mine: mineRows,
     art: artRows,
   };

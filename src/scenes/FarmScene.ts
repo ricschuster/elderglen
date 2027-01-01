@@ -1,5 +1,6 @@
 import { joinLine } from "./join-line";
 import { LANTERN_BOX } from "../core/lanternbox";
+import { RUNAWAY_CART } from "./cart-art";
 import { itemWords } from "../core/itemwords";
 import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
 import { deckLift } from "../core/decklift";
@@ -1244,6 +1245,7 @@ export class FarmScene extends Phaser.Scene {
         this.inBed = false;
         // A guest at the lantern box puts it down for the night's report (note 157).
         this.scene.stop(LANTERN_BOX);
+        this.scene.stop(RUNAWAY_CART);
         this.open("report", { lines: n.lines, day: n.day });
       };
       const guest = this.net;
