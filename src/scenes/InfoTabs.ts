@@ -19,7 +19,7 @@ import type { Taste } from "../core/friendship";
 import type { GameState } from "../core/save";
 import { currentSession, HostSession, sendWorldIntent } from "../net/session";
 import { buildRuleLabel, buildRuleOf, nextBuildRule } from "../core/buildrule";
-import type { Animal } from "../core/animals";
+import { type Animal, mealOf } from "../core/animals";
 import { hasHorse } from "../core/horse";
 import { ANIMAL_CARD_SMALL, animalWords, drawAnimalCard } from "./animal-card";
 import { escTaken, takeEsc } from "./escape";
@@ -681,7 +681,15 @@ export class AnimalsScene extends Phaser.Scene {
       const animal = "species" in card ? card : undefined;
       if (animal)
         this.drawn.push(
-          ...drawAnimalCard(this, x, y, animal, undefined, ANIMAL_CARD_SMALL),
+          ...drawAnimalCard(
+            this,
+            x,
+            y,
+            animal,
+            mealOf(this.registry.get(STATE_KEY) as GameState, animal),
+            undefined,
+            ANIMAL_CARD_SMALL,
+          ),
         );
       else this.drawHorse(x, y, card.name);
       if (!withCursor || page * PER_PAGE + i !== this.cursor) return;
@@ -692,7 +700,12 @@ export class AnimalsScene extends Phaser.Scene {
           .setStrokeStyle(4, COLOR.gold),
       );
       this.tip.words(
-        animal ? animalWords(animal) : `${card.name}, your horse`,
+        animal
+          ? animalWords(
+              animal,
+              mealOf(this.registry.get(STATE_KEY) as GameState, animal),
+            )
+          : `${card.name}, your horse`,
         { x, y, w: 400, h: ANIMAL_CARD_SMALL },
         { w: 960, h: 540 },
       );

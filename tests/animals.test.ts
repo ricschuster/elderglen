@@ -455,6 +455,7 @@ describe("saves", () => {
       heaterSpots: {},
       gates: { coop: false, barn: false },
       animals: [],
+      bench: { coop: 0, barn: 0 },
       hay: 0,
       silo: false,
       siloDays: 0,

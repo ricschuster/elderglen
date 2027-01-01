@@ -139,11 +139,12 @@ async function run(touch) {
       (f, s) => s.inventory.count("egg") === 2,
     );
     await work("takes hay from the hopper", [7, 2], (f, s) => {
-      return s.inventory.count("hay") === 4 && s.animals.hay === 27;
+      return s.inventory.count("hay") === 8 && s.animals.hay === 23;
     });
-    await work("lays the hay", [5, 2], (f, s) =>
-      s.animals.animals.every((a) => a.fed),
-    );
+    await work("lays one hay", [5, 2], (f, s) => s.animals.bench.coop === 1);
+    await work("lays a second", [5, 2], (f, s) => s.animals.bench.coop === 2);
+    await work("lays a third", [4, 2], (f, s) => s.animals.bench.coop === 3);
+    await work("lays a fourth", [6, 2], (f, s) => s.animals.bench.coop === 4);
     await hold("egg");
     await work(
       "puts the egg in, on the picture up the wall",
@@ -232,8 +233,10 @@ async function run(touch) {
       [3, 2],
       (f, s) => s.inventory.count("milk") === 1,
     );
-    await work("feeds the barn from the silo", [6, 2], (f, s) =>
-      s.animals.animals.every((a) => a.fed),
+    await work(
+      "puts hay on the barn bench",
+      [6, 2],
+      (f, s) => s.animals.bench.barn === 1,
     );
     await read((f, s) => {
       s.animals.heaters.barn = true;

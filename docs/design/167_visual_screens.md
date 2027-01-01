@@ -164,7 +164,7 @@ the tracker's arrows, or Lost and found with things in it. Those rows are judged
 | An animal, not yet petted today | Pets it: the heart puff and its sound, as on the farm |
 | An animal, petted already | Opens its small card: picture, name, drawn hearts, mood face, fed mark, and a Name button. Nothing else |
 | An animal with something to collect by tool | The tool works as today |
-| The feeding bench | Holding hay, or with hay in the pack: lays one hay in each empty place, as many as there are. The hay is seen on the bench, one a fed animal |
+| The feeding bench | Holding hay, or with hay in the pack: lays one hay a press (Stardew; owner, 2027-01-01), until the bench is full, also with fewer animals than places |
 | The hopper (with a silo) | Takes hay out of the silo into the hand; holding hay, puts it in |
 | The incubator (big coop) | Holding a fitting egg: puts it in. The egg is seen in it, and hovering tells the nights left |
 | The heater | Placed and picked up as a thing in the room, like other placed goods |
@@ -236,10 +236,15 @@ written help line, the centred "Enter: yes   Esc: no" ones and the Journal foot 
 
 **V3, the coop and barn room (2026-12-31).** `CoopScene` and `BarnScene` are gone. What a press on each thing does and says
 is one plan in `src/core/animal-room.ts` (`roomPress`, `roomTip`), sent as the intent `animal-room`, so a guest does the same.
-Pack hay goes on the bench first, then the silo's; the hopper hands out only what the hungry animals still need; goods lying
+Pack hay goes on the bench first, then the silo's; the hopper hands out what the bench still has room for; goods lying
 on the bench are taken there. The heater stands on any free floor tile, blocks the way and keeps its place in the save
 (`heaterSpots`); its picture is new. The card is `drawAnimalCard` in `src/scenes/animal-card.ts`, for the Animals tab too.
 Playtest: `scripts/playtest/animal-room.mjs` (mouse and touch).
+
+**Hay one at a time (owner, 2027-01-01).** Hay now lies on the bench (`AnimalsState.bench`, saved) until night, when each
+animal that is in and has not grazed eats one; the rest stays for the next day. A bench holds one hay for each place
+(coop 4, barn 6), or one for each animal the building houses when that is more, so a big coop's four places hold eight.
+The auto-feeder and the spouse lay only what is missing, from the silo. Taking the building down gives the hay back.
 
 **V4, furnace, wall list, requests, orders (2026-12-31).** Picture rows through a new `Row.draw` hook of `Menu`
 (`panel.ts`), which also leaves a held finger's release alone. The furnace's first row fills a bar; the wall list shows the

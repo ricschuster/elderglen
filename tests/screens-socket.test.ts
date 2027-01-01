@@ -356,9 +356,9 @@ describe("guest screens, group 3, over real sockets", () => {
     g.animals.hay = 5;
     for (const w of [g, copy]) w.animals.hay = 5;
     expect(await ask(ann, bench)).toBeUndefined();
-    expect(g.animals.animals[0]!.fed).toBe(true);
+    expect(g.animals.bench.coop).toBe(1);
     expect(g.animals.hay).toBe(4);
-    await until(() => copy.animals.animals[0]!.fed);
+    await until(() => copy.animals.bench.coop === 1);
     g.animals.animals[0]!.product = "normal";
     copy.animals.animals[0]!.product = "normal";
     expect(await ask(bo, bench)).toBeUndefined();

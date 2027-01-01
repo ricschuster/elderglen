@@ -154,11 +154,17 @@ export function setBuildingTier(
   if (b === "coop") {
     a.coopBuilt = tier > 0;
     a.tier = Math.max(1, tier);
-    if (tier === 0) a.heaters.coop = false;
+    if (tier === 0) {
+      a.heaters.coop = false;
+      a.bench.coop = 0;
+    }
   } else if (b === "barn") {
     a.barnBuilt = tier > 0;
     a.barnTier = Math.max(1, tier);
-    if (tier === 0) a.heaters.barn = false;
+    if (tier === 0) {
+      a.heaters.barn = false;
+      a.bench.barn = 0;
+    }
   } else {
     a.stableBuilt = tier > 0;
     if (tier === 0) {
@@ -211,9 +217,10 @@ export function removeAnimal(g: GameState, species: Species): boolean {
   return true;
 }
 
-/** Make every animal hungry and not petted today, to try both again. */
+/** Make every animal hungry and not petted today, with empty benches, to try both again. */
 export function resetAnimalDay(g: GameState): void {
   for (const a of g.animals.animals) a.fed = a.petted = a.fresh = false;
+  g.animals.bench = { coop: 0, barn: 0 };
 }
 
 /** Give every animal full hearts and the best mood. */

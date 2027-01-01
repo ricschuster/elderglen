@@ -2,6 +2,7 @@ import type Phaser from "phaser";
 import {
   type Animal,
   animalSheet,
+  type mealOf,
   FRIENDSHIP_PER_HEART,
   hearts as heartsOf,
   isAdult,
@@ -29,6 +30,14 @@ export const moodMark = (a: Animal): MarkName =>
       ? "mood-low"
       : "mood-fine";
 
+type Meal = ReturnType<typeof mealOf>;
+
+const MEAL_WORDS: Record<Meal, string> = {
+  eaten: "Has eaten today",
+  waiting: "Hay is on the bench",
+  hungry: "Hungry",
+};
+
 /** What kind of animal it is: "Hen", or "Young chicken". */
 export function kindWords(a: Animal): string {
   const s = isAdult(a)
@@ -38,12 +47,12 @@ export function kindWords(a: Animal): string {
 }
 
 /** The card's words in one piece, for the key cursor. */
-export function animalWords(a: Animal): string {
+export function animalWords(a: Animal, meal: Meal): string {
   return [
     `${a.name}, ${kindWords(a).toLowerCase()}`,
     `${heartsOf(a)} of ${MAX_FRIENDSHIP / FRIENDSHIP_PER_HEART} hearts`,
     `Mood: ${moodWord(a)}`,
-    a.fed ? "Has eaten today" : "Hungry",
+    MEAL_WORDS[meal],
     a.petted ? "Petted today" : "Not petted today",
   ].join("\n");
 }
@@ -59,6 +68,7 @@ export function drawAnimalCard(
   x: number,
   y: number,
   a: Animal,
+  meal: Meal,
   onName?: () => void,
   well = WELL,
 ): Phaser.GameObjects.GameObject[] {
@@ -84,8 +94,8 @@ export function drawAnimalCard(
     scene,
     at + 44,
     y + 72,
-    a.fed ? "fed" : "hungry",
-    a.fed ? "Has eaten today" : "Hungry",
+    meal === "hungry" ? "hungry" : "fed",
+    MEAL_WORDS[meal],
   );
   mark(
     scene,
