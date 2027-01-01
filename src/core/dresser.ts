@@ -13,7 +13,7 @@ import {
   type PlacedFurniture,
   type Tile,
 } from "./furniture";
-import { wearParts, isWearKind, type WearKind } from "./hats";
+import { wearParts, isWearKind, WEAR_KINDS, type WearKind } from "./hats";
 import { homeMapOf } from "./homeplace";
 import { bedsIn, homeData, homeMapId, ownHomeMap } from "./homes";
 import { houseTile5 } from "./house";
@@ -66,6 +66,41 @@ function drop(p: PlacedFurniture, item: string): boolean {
   p.holds!.splice(at, 1);
   if (p.holds!.length === 0) delete p.holds;
   return true;
+}
+
+/** The order the screen shows kinds in. */
+const kindRank = (item: string): number => {
+  const kind = wearParts(item)?.kind;
+  if (kind) return kind === "hat" ? 0 : kind === "shirt" ? 1 : 2;
+  return bootsById(item) ? 3 : 4;
+};
+
+/** A dresser's pieces as its screen shows them: by kind, each one its own cell, two alike as two. */
+export const dresserCells = (p: PlacedFurniture): string[] =>
+  dresserItems(p).sort((a, b) => kindRank(a) - kindRank(b));
+
+/** One thing the acting player can put away: worn (with its slot) or in the pack. */
+export interface OwnPiece {
+  item: string;
+  slot?: WornSlot;
+}
+
+/** What the acting player can put away: first what is worn, then the pack's hats, clothes, rings and boots. */
+export function ownPieces(g: GameState): OwnPiece[] {
+  const out: OwnPiece[] = [];
+  const add = (item: string | undefined, slot: WornSlot) => {
+    if (item) out.push({ item, slot });
+  };
+  for (const kind of WEAR_KINDS) add(g.wardrobe.wornItem(kind), kind);
+  add(g.equipment.wornBoots(), "boots");
+  g.equipment.worn().forEach(add);
+  const packed: string[] = [];
+  for (let i = 0; i < g.inventory.size; i++) {
+    const id = g.inventory.slot(i)?.id;
+    if (id && isWearable(id)) packed.push(id);
+  }
+  packed.sort((a, b) => kindRank(a) - kindRank(b));
+  return [...out, ...packed.map((item) => ({ item }))];
 }
 
 /** A slot beside the farmer: a ring slot, the boots, or a hat, shirt or trousers. */

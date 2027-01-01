@@ -38,6 +38,7 @@ import { isTravelItem } from "../core/travel";
 import { travelBy } from "./farm-travel";
 import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
+import { isDresser } from "../core/furniture";
 import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
 import { creatureTileTest } from "./farm-creatures";
 import { atWater, fightState } from "./farm-combat";
@@ -1105,6 +1106,7 @@ export function tapActs(farm: FarmScene, tile: Vec): boolean {
   const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   if (tile.x === here.x && tile.y === here.y) return true;
   if (farm.map.exitAt(tile.x, tile.y)) return true;
+  if (liftsDresser(farm, tile)) return false;
   const held = heldAt(farm.state, farm.selected);
   const blocked = farm.walkBlocked(tile.x, tile.y);
   if (!tapObject(farm, tile.x, tile.y) || !blocked) return false;
@@ -1117,6 +1119,11 @@ export function tapActs(farm: FarmScene, tile: Vec): boolean {
     (tapper || farm.map.isWater(tile.x, tile.y))
   );
 }
+
+const liftsDresser = (farm: FarmScene, tile: Vec): boolean =>
+  isHouseMap(farm.mapId) &&
+  isDresser(farm.state.furniture.at(farm.mapId, tile.x, tile.y)) &&
+  isLiftTool(heldAt(farm.state, farm.selected));
 
 /** Whether the home mirror hangs on this tile. */
 export const mirrorAt = (farm: FarmScene, tile: Vec): boolean =>
@@ -1133,6 +1140,8 @@ export function actOn(farm: FarmScene, tile: Vec): void {
   )
     return farm.use();
   if (tapHand(farm, tile)) return farm.action();
+  // The axe or pickaxe tapped on a dresser takes it up; any other tap opens it (note 169).
+  if (liftsDresser(farm, tile)) return farm.use();
   const tree = farm.treeAt(tile.x, tile.y);
   const rock = farm.rocks()?.at(tile.x, tile.y);
   // A branch lies in the way like a tree: a tap on one did nothing at all, axe in hand (note 148, player n3).

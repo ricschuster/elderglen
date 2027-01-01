@@ -132,7 +132,7 @@ export function controlLines(d: HelpDevice): string[] {
     `Tools: ${k("slot1")} to ${k("slot9")}    Next row: ${k("nextRow")} (Shift: back)`,
     `Menu: ${k("menu")} or Esc    Map: ${k("map")}`,
     `Journal: ${k("journal")}    Skills: ${k("skills")}`,
-    `Crafting: ${k("craft")}    Hats: ${k("hats")}`,
+    `Crafting: ${k("craft")}    Clothes: ${k("hats")}`,
     `Sleep: your bed, or ${k("endDay")}`,
     `This card: ${k("hints")}`,
   ];

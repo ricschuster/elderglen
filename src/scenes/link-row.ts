@@ -23,13 +23,14 @@ export function linkRow(
   y: number,
   w: number,
   links: { text: string; run: () => void }[],
+  h = H,
 ): LinkRow {
   const each = Math.floor((w - GAP * (links.length - 1)) / links.length);
   const rings = links.map((link, i) => {
     const left = x + i * (each + GAP);
-    button(scene, left, y, each, H, link.text, link.run);
+    button(scene, left, y, each, h, link.text, link.run);
     return scene.add
-      .rectangle(left, y, each, H)
+      .rectangle(left, y, each, h)
       .setOrigin(0)
       .setStrokeStyle(3, COLOR.gold)
       .setVisible(false);
