@@ -35,7 +35,15 @@ HORN = [  # rows -6 to 1 of the head; the darker steps are the ridges
     ".........hHHh.",
     "..........hh..",
 ]
-FAR = ["..hhhh...", ".hhjhhh..", ".h...hjh.", "......hhh", ".......jh", ".......hh"]
+FAR = [  # the far horn, a darker sliver behind the near one
+    "....hhhh......",
+    "..hhhhhhhh....",
+    "......hhjhh...",
+    "........hhhj..",
+    ".........hhhh.",
+    "..........hjh.",
+    "..........hhh.",
+]
 EARS = {  # top left, rows
     "calm": (0, 2, ["..ww....", "pppwwWW.", ".pppwww.", "...sss.."]),
     "stir": (0, 1, ["ww......", "ppww.WW.", ".pppwww.", "...sss.."]),
@@ -86,7 +94,7 @@ def finish(b, x, y, ear="calm", eye="calm", mouth="calm", hair="calm", legs=None
     a = canvas()
     if under is not None:
         over(a, under)
-    over(a, outline(layer(canvas(), FAR, x + 4, y - 5), "E"))
+    over(a, outline(layer(canvas(), FAR, x + 2, y - 6), "E"))
     if legs:
         over(a, outline(legs[0]))
     blown = hair.startswith("blown")
@@ -259,13 +267,6 @@ PICS["goat-eat-0"] = in_cart(eye="glad", ear="calm", mouth="flat")
 PICS["goat-eat-1"] = in_cart(hy=1, eye="glad", ear="stir", mouth="calm", hair="stir")
 PICS["goat-eat-pie-0"] = PICS["goat-eat-0"].copy()
 PICS["goat-eat-pie-1"] = PICS["goat-eat-1"].copy()
-for n, dy in (("0", 0), ("1", 1)):
-    a = PICS["goat-eat-" + n]
-    layer(a, (["OOO..OO", "BBAOOlG", "ABBAllO", "OOAOOGl"], ["....OO", "..OOlG", "..AllO", "..OOGl"])[dy],
-          44, 20 + dy)
-    layer(PICS["goat-eat-pie-" + n],
-          (["..OOOO.", ".OYTYTO", "OTYTTTO", "OtPrtO.".replace("r", "P"), ".OOOO.."],
-           [".......", "..OOO..", ".OYTO..", ".OtPO..", "..OO..."])[dy], 44, 19 + dy)
 PICS["goat-fast-0"] = in_cart(dx=1, hx=4, hy=3, ear="back", hair="blown")
 PICS["goat-fast-1"] = in_cart(dx=1, hx=4, hy=3, ear="back", hair="blown2", tl=1)
 for k in range(4):
@@ -275,8 +276,6 @@ PICS["goat-look-1"] = standing(hd=front_head(33, 20, True), tl=1)
 PICS["goat-hay-0"] = standing(hx=8, hy=25, low=True, ear="calm", mouth="flat", hair="tuck")
 PICS["goat-hay-1"] = standing(eye="glad", mouth="flat")
 PICS["goat-hay-2"] = standing(hy=6, eye="glad", mouth="calm", ear="stir", hair="stir", tl=1)
-layer(PICS["goat-hay-1"], [".Y..T...", "..TY.Y.T", "TYTYTYT.", "tTYtT.YT", ".T.tTY..", "..t..T.t"], 44, 24)
-layer(PICS["goat-hay-2"], ["....T.", "TYTYt.", "..tT.Y"], 45, 27)
 
 
 # ---------------------------------------------------------------- the cart
@@ -305,19 +304,27 @@ def back():
 
 
 def wheel(k):
-    """Iron tyre and four spokes, turned an eighth of its quarter each frame, clear between."""
+    """Iron tyre and timber spokes: a plus, a blur, a cross, a blur. Four bolts on the tyre go
+    round clockwise by a quarter of their spacing each frame, which gives the direction."""
     a = canvas(11, 11)
     yy, xx = np.mgrid[0:11, 0:11] - 5
     r = np.hypot(xx, yy)
     a[r < 5.6] = IDX["I"]
-    a[(r < 4.7)] = IDX["J"]
-    a[(r < 4.7) & (xx + yy < -3)] = IDX["L"]
-    a[(r < 4.7) & (xx + yy >= -3) & (xx + yy < 2)] = IDX["K"]
+    a[r < 4.7] = IDX["J"]
+    a[(r < 4.7) & (xx + yy < 1)] = IDX["K"]
     a[r < 3.7] = IDX["I"]
-    for q in range(4):
-        t = np.pi / 2 * (q + k / 4)
-        for s in (1, 2, 3):
-            a[5 + round(s * np.sin(t)), 5 + round(s * np.cos(t))] = IDX["4"]
+    plus = ((xx == 0) | (yy == 0)) & (r < 3.5)
+    cross = (abs(xx) == abs(yy)) & (r < 3.5)
+    if k % 2:
+        a[plus | cross] = IDX["2"]
+        a[(plus | cross) & (r < 1.5)] = IDX["3"]
+    else:
+        a[plus if k == 0 else cross] = IDX["4"]
+    bolts = ([(0, -4)], [(2, -4)], [(3, -3)], [(4, -2)])[k]
+    for x, y in bolts:
+        for _ in range(4):
+            x, y = -y, x
+            a[5 + y, 5 + x] = IDX["L"]
     a[5, 5] = IDX["L"]
     return a
 
@@ -334,8 +341,9 @@ def crash():
     a[49, 16:48], a[50, 16:48], a[51, 16:48] = IDX["L"], IDX["K"], IDX["J"]
     a = outline(a, "0")
     a[52:] = 0
-    over(a, wheel(1), 19, 27)
-    over(a, wheel(2), 47, 41)
+    layer(a, ["JKKJ", "IJJI"], 38, 33)
+    over(a, wheel(2), 19, 27)
+    over(a, wheel(0), 47, 41)
     return a
 
 
@@ -343,7 +351,7 @@ PICS["cart-front"], PICS["cart-back"], PICS["cart-crash"] = front(), back(), cra
 for k in range(4):
     PICS[f"wheel-{k}"] = wheel(k)
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # without --force it only writes what is missing
     for name, a in PICS.items():
         if os.path.exists(path(name)) and "--force" not in sys.argv:
             print("kept", name)

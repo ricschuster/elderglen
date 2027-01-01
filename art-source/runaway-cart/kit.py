@@ -26,13 +26,13 @@ KEY = {
     # nose, ear, cheek
     "p": ("blossom", 1), "P": ("blossom", 0), "q": ("blossom", 2),
     # cart timber
-    "0": ("timber", 0), "1": ("thatch", 1), "2": ("timber", 1), "3": ("skin", 2),
+    "0": ("timber", 0), "1": ("thatch", 1), "2": ("timber", 1), "3": ("thatch", 2),
     "4": ("timber", 2), "5": ("timber", 3),
     # dull iron
     "I": ("silver", 0), "J": ("silver", 1), "K": ("silver", 2), "L": ("silver", 3),
     # carrot, leaf, pie, hay
     "a": ("amber", 2), "A": ("siding", 4), "B": ("siding", 5), "l": ("leaf", 3), "G": ("leaf", 2),
-    "t": ("thatch", 3), "T": ("thatch", 5), "Y": ("thatch", 6),
+    "t": ("thatch", 3), "r": ("fruit", 2), "R": ("fruit", 3), "T": ("thatch", 5), "Y": ("thatch", 6),
 }
 IDX = {c: px.INDEX_OF[v] for c, v in KEY.items()}
 
