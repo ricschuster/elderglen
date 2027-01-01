@@ -3,9 +3,18 @@
   "views": ["down", "right", "up"],
   "anchor": [4, 10],
   "brim": {
-    "lantern-hood": 12
+    "buttercup-wreath": 0,
+    "dockside-band": 0,
+    "fur-lined-hood": 12,
+    "hen-mask": 12,
+    "lantern-hood": 12,
+    "spotted-bow": 0,
+    "spyglass-band": 0,
+    "thatch-pin": 0
   },
   "tuck": {
+    "fur-lined-hood": [5, 18],
+    "hen-mask": [7, 16],
     "lantern-hood": [5, 18]
   },
   "head_top": {
