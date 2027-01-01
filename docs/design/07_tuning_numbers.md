@@ -99,7 +99,8 @@ Lightning Rod pages where marked, otherwise ours and unchecked):
   or winter, never day 1 or a festival day. Gusts have 2.5 to 7.5 s of calm between them (`WIND.windyCalmMs`), a tree
   sways about every 5 s (`CROWN.windy`, as in a storm). Petals and leaves (`DRIFT`): 3.4 per 100 by 100 px, at most 240,
   42 to 70 px a second downwind, 2.6 to 4.6 s a flight, 30 percent land and lie 1.4 s, a gust pushes up to 14 px. The
-  wind sound is at 0.5 (storm 0.8, winter 1).
+  wind sound is at 2 (storm 2.8, winter and the mountain 1), times the loop's gain of 0.5. Footsteps are levelled at
+  -30 dB in their recipes (sand -31), manifest gains 0.22 to 0.49 (`107_audio.md`).
 - Storms: a rain day in spring, summer or fall is a thunderstorm 25 percent of
   the time (ours). A storm waters the plots like rain and the forecast names
   it. Storms never happen in winter, and a festival day is always sunny, so a

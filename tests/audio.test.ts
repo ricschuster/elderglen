@@ -148,9 +148,9 @@ describe("recorded effects and loops (note 107)", () => {
         row[1],
       ).toBe(true);
   });
-  it("steps stay far quieter than the big moments", () => {
+  it("steps stay quieter than the big moments", () => {
     for (const s of ["grass", "dirt", "wood", "stone", "sand", "water"])
-      expect(SFX[`step.${s}`]!.gain).toBeLessThan(0.3);
+      expect(SFX[`step.${s}`]!.gain).toBeLessThan(0.5);
   });
 });
 
@@ -538,6 +538,15 @@ describe("ambient selection", () => {
   it("has wind in winter and storms, waves at the shore, drip below ground", () => {
     expect(ids(info({ season: "winter" }))).toEqual(["wind"]);
     expect(ids(info({ weather: "stormy" }))).toContain("wind");
+    // A windy day's wind is above the plain loop, and under a storm's (note 166).
+    const wind = (over: Parameters<typeof info>[0]) =>
+      chooseAmbient(info(over)).find((a) => a.id === "wind")!.level;
+    for (const mapId of ["farm", "mountain"]) {
+      expect(wind({ mapId, weather: "windy" })).toBeGreaterThan(1);
+      expect(wind({ mapId, weather: "windy" })).toBeLessThan(
+        wind({ mapId, weather: "stormy" }),
+      );
+    }
     expect(ids(info({ mapId: "cove" }))).toContain("waves");
     expect(ids(info({ mapId: "mine", floor: 2 }))).toEqual(["drip"]);
     expect(ids(info({ mapId: "cellar" }))).toEqual(["drip"]);
