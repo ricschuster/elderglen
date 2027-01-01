@@ -151,12 +151,11 @@ export function wheelHeight(w: Wheel, x: number): number {
 /** What drawing a wheel needs while the cart is at `x`. */
 export function wheelAt(w: Wheel, x: number) {
   const f = Math.min(1, Math.max(0, (x - w.x0) / (w.x1 - w.x0)));
-  const way = w.over || w.rise >= 0 ? 1 : -1;
   return {
     /** The level bucket. */
     y: wheelHeight(w, x),
-    /** How far the wheel has turned, in radians. */
-    angle: way * f * (w.over ? 2 : 1) * Math.PI,
+    /** How far the wheel has turned, in radians: always clockwise, lifting or lowering. */
+    angle: f * (w.over ? 2 : 1) * Math.PI,
     hubX: (w.x0 + w.x1) / 2,
     hubY: w.y0 + w.rise / 2,
     radius: Math.max(Math.abs(w.rise) / 2 + 1, (w.x1 - w.x0) * 0.3),
