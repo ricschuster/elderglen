@@ -37,6 +37,8 @@ import { currentSession, GuestSession } from "../net/session";
 import { takeEsc } from "./escape";
 import { drawCabinetFrame } from "./lantern-art";
 import { bodyText, boxTimeWords, heldOnPads, onTouch } from "./LanternBoxScene";
+import { cardZoom, pictureScale, type BoxCard } from "../core/boxscreen";
+import { keepBlended } from "./box-picture";
 import { centreView, WINDOW_FILL } from "./panel";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
@@ -139,7 +141,7 @@ export class RunawayCartScene extends Phaser.Scene {
   /** The time of day on the title, while it is up. */
   private timeLine: Phaser.GameObjects.Text | undefined;
   private things: { destroy(): void }[] = [];
-  private cardSize: { w: number; h: number } | undefined;
+  private cardSize: BoxCard | undefined;
   private zoom = 0;
   private buttons: { ui: UiButton; choice: Choice }[] = [];
   private focus = 0;
@@ -190,6 +192,7 @@ export class RunawayCartScene extends Phaser.Scene {
     this.picture = this.add
       .image(MENU_W / 2, MENU_H / 2, this.art.key)
       .setDepth(-0.8);
+    keepBlended(this, this.picture);
     this.marker = this.add.graphics().setDepth(10);
     this.timeTag = this.add
       .text(0, 0, "", {
@@ -506,23 +509,26 @@ export class RunawayCartScene extends Phaser.Scene {
 
   // ---- the screen
 
-  /** The picture at a whole number of screen pixels, in its cabinet. */
+  /** The picture as large as the window takes cleanly, in its cabinet. */
   private layout(): void {
     centreView(this);
     const { width, height } = this.scale.gameSize;
     let zoom = this.cameras.main.zoom;
-    const room = Math.min((width - 16) / PICTURE_W, (height - 16) / PICTURE_H);
-    const k = room >= 1 ? Math.floor(room) : room;
+    const { k, smooth } = pictureScale(width, height, PICTURE_W, PICTURE_H);
     this.k = k;
-    const card = this.cardSize;
-    const fit = card
-      ? Math.min(
-          1,
-          (PICTURE_W * k - 8) / (card.w * zoom),
-          (PICTURE_H * k - 8) / (card.h * zoom),
-        )
-      : 1;
-    zoom *= fit;
+    const { texture } = this.picture;
+    texture.setSmoothPixelArt(smooth);
+    if (!smooth) texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    // A card may need another zoom. The picture is sized from the zoom, so it stays as it is on
+    // the screen.
+    if (this.cardSize)
+      zoom = cardZoom(
+        this.cardSize,
+        zoom,
+        onTouch(),
+        { w: width, h: height },
+        { w: PICTURE_W * k, h: PICTURE_H * k },
+      );
     this.cameras.main.setZoom(zoom);
     this.zoom = zoom;
     const scale = k / zoom;
@@ -615,7 +621,7 @@ export class RunawayCartScene extends Phaser.Scene {
       MENU_W / 2 + w / 2 - 112,
       MENU_H / 2 - h / 2 + (h * 21) / PICTURE_H,
       104,
-      52,
+      onTouch() ? 56 : 52,
       "Pause",
       () => this.pause(),
     );
@@ -623,8 +629,9 @@ export class RunawayCartScene extends Phaser.Scene {
   }
 
   /**
-   * The top of a card that must stay within `rows` of the picture from `first` down: the
-   * camera steps back if need be.
+   * The top of a card that should stay within `rows` of the picture from `first` down: the
+   * camera steps back if need be. Where that makes the buttons too small, the card runs on
+   * below the picture, and moves up only as far as the window makes it.
    */
   private place(
     w: number,
@@ -632,13 +639,15 @@ export class RunawayCartScene extends Phaser.Scene {
     first: number,
     rows: number,
   ): { y: number; room: number } {
-    this.cardSize = { w, h: (h * PICTURE_H) / rows };
+    this.cardSize = { w, h, share: rows / PICTURE_H };
     this.layout();
     const picture = this.picture.displayHeight;
-    return {
-      y: MENU_H / 2 - picture / 2 + (picture * first) / PICTURE_H,
-      room: (picture * rows) / PICTURE_H,
-    };
+    const room = (picture * rows) / PICTURE_H;
+    const y = MENU_H / 2 - picture / 2 + (picture * first) / PICTURE_H;
+    if (h <= room + 8) return { y, room };
+    const half = this.scale.gameSize.height / this.zoom / 2;
+    const low = MENU_H / 2 + half - h - 4;
+    return { y: Math.max(MENU_H / 2 - half + 4, Math.min(y, low)), room: h };
   }
 
   private board(x: number, y: number, w: number, h: number): void {
@@ -662,9 +671,15 @@ export class RunawayCartScene extends Phaser.Scene {
     this.drawMarker(!onTouch());
   }
 
-  private choice(choice: Choice, x: number, y: number, w: number): void {
+  private choice(
+    choice: Choice,
+    x: number,
+    y: number,
+    w: number,
+    h = 48,
+  ): void {
     const i = this.buttons.length;
-    const ui = button(this, x, y, w, 48, choice.label, () => {
+    const ui = button(this, x, y, w, h, choice.label, () => {
       this.focus = i;
       this.choose(i);
     });
@@ -813,6 +828,7 @@ export class RunawayCartScene extends Phaser.Scene {
       (MENU_W - 220) / 2,
       y + h - 68,
       220,
+      onTouch() ? 56 : 48,
     );
     this.drawMarker(!onTouch());
   }

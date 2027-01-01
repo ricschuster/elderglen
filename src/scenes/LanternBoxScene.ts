@@ -34,6 +34,8 @@ import {
   type Word,
 } from "./lantern-art";
 import { centreView, WINDOW_FILL } from "./panel";
+import { cardZoom, pictureScale, type BoxCard } from "../core/boxscreen";
+import { keepBlended } from "./box-picture";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
 import {
@@ -110,7 +112,7 @@ export class LanternBoxScene extends Phaser.Scene {
   private timeTag!: Phaser.GameObjects.Text;
   private timeLine: Phaser.GameObjects.Text | undefined;
   private things: { destroy(): void }[] = [];
-  private cardSize: { w: number; h: number } | undefined;
+  private cardSize: BoxCard | undefined;
   private zoom = 0;
   /** What moves on the card that is up, given the milliseconds it has been up. */
   private flourish: ((ms: number) => void) | undefined;
@@ -151,6 +153,7 @@ export class LanternBoxScene extends Phaser.Scene {
     this.picture = this.add
       .image(MENU_W / 2, MENU_H / 2, this.art.key)
       .setDepth(-0.8);
+    keepBlended(this, this.picture);
     this.marker = this.add.graphics().setDepth(10);
     this.timeTag = this.add
       .text(0, 0, "", {
@@ -426,25 +429,26 @@ export class LanternBoxScene extends Phaser.Scene {
 
   // ---- the screen
 
-  /** The picture at a whole number of screen pixels, in its cabinet. */
+  /** The picture as large as the window takes cleanly, in its cabinet. */
   private layout(): void {
     centreView(this);
     const { width, height } = this.scale.gameSize;
     let zoom = this.cameras.main.zoom;
-    const room = Math.min((width - 16) / PICTURE_W, (height - 16) / PICTURE_H);
-    const k = room >= 1 ? Math.floor(room) : room;
+    const { k, smooth } = pictureScale(width, height, PICTURE_W, PICTURE_H);
     this.k = k;
-    // A card larger than the box's frame (a small tablet) is seen from further off. The picture
-    // is sized from the zoom, so it stays as it is on the screen.
-    const card = this.cardSize;
-    const fit = card
-      ? Math.min(
-          1,
-          (PICTURE_W * k - 8) / (card.w * zoom),
-          (PICTURE_H * k - 8) / (card.h * zoom),
-        )
-      : 1;
-    zoom *= fit;
+    const { texture } = this.picture;
+    texture.setSmoothPixelArt(smooth);
+    if (!smooth) texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    // A card may need another zoom. The picture is sized from the zoom, so it stays as it is on
+    // the screen.
+    if (this.cardSize)
+      zoom = cardZoom(
+        this.cardSize,
+        zoom,
+        onTouch(),
+        { w: width, h: height },
+        { w: PICTURE_W * k, h: PICTURE_H * k },
+      );
     this.cameras.main.setZoom(zoom);
     this.zoom = zoom;
     const scale = k / zoom;
@@ -528,7 +532,7 @@ export class LanternBoxScene extends Phaser.Scene {
       MENU_W / 2 + w / 2 - 112,
       MENU_H / 2 - h / 2 + 8,
       104,
-      52,
+      onTouch() ? 56 : 52,
       "Pause",
       () => this.pause(),
     );
@@ -564,7 +568,8 @@ export class LanternBoxScene extends Phaser.Scene {
         (MENU_W - w) / 2,
         y + i * step,
         w,
-        48,
+        // Taller by touch, where a large card has a zoom under 1.
+        onTouch() ? 56 : 48,
         choice.label,
         () => {
           this.focus = i;
