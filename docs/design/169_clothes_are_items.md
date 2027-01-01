@@ -1,7 +1,7 @@
 # 169 Hats and clothes are items
 
 Status: direction set by the owner 2027-01-01 ("we should have hats and clothes be 'normal' backpack items. They can be
-put in a chest or dresser"). One question open, below. Not built. Replaces the wardrobe of notes 10 and 96.
+put in a chest or dresser"). All settled the same day. Being built. Replaces the wardrobe of notes 10 and 96.
 
 ## Why
 
@@ -26,14 +26,11 @@ Stardew's ways here are from memory, not checked.
 6. **Once-only rewards** look at a record of what the player has ever had, not at what they hold now. Losing a hat never
    gives the prize a second time, and the achievement badges stay lit.
 7. **Selling and losing.** Hats and clothes cannot be sold. Trash asks first. A lost hat can be bought again from Cordelia.
-8. **Old saves.** What is worn stays on. The rest goes into a dresser in the farm house, and a guest's into their cabin's.
+8. **Old saves.** What is worn stays on. The rest goes into the dresser of ruling 10, and a guest's into their cabin's.
    Nothing is lost.
 9. **The debug menu** gives the picked piece to the backpack, and keeps its Wear button.
-
-## Open
-
-**Does the farm house start with a dresser?** Recommended: yes, one stands there from the first day. Or bought (Stardew,
-from memory).
+10. **Every farm house starts with a dresser** (owner, 2027-01-01), on a free spot by the wall, and so does a guest's cabin. An old save
+   gets one on the first free spot. It can be moved like other furniture, but not taken up while anything is in it.
 
 ## Build order
 
