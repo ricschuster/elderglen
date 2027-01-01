@@ -198,7 +198,8 @@ try {
       const v = f.villagers.find((v) => v.id === "odette");
       return { x: v.x, y: v.y };
     });
-    await tap(o.x + 0.5, o.y - 1.4);
+    // On the hair: higher is air over the head, where the name tag hung until note 150 took the tags away.
+    await tap(o.x + 0.5, o.y - 0.6);
     await sleepMs(4500);
     const open = await scenes();
     check(
