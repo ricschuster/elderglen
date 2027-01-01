@@ -4,6 +4,7 @@
 //   BASE_URL=http://localhost:5191/ node scripts/playtest/hats-all.mjs
 // Writes hats-in-game.png and hats-whole-head-in-game.png to art-source/build/review/ (REVIEW=<folder> for another
 // place), hats-worn.png to playtest-out/shots/ and every measured fault to playtest-out/hats-all.json.
+// Restart a dev server that runs in a git worktree after a change or a merge: it may serve the old files.
 // FAIL is a fault of the code or a missing picture, and exits 1, as a page error does. LOOK is for the eye: eyes
 // covered, hair or ears outside, bare scalp. Those lines do not fail the run.
 import fs from "node:fs";
@@ -317,7 +318,8 @@ try {
   };
   let cells = 0;
   let painted = 0;
-  for (const body of info.bodies) {
+  // QUICK=1 measures one body, to try the later parts.
+  for (const body of process.env.QUICK ? ["human-m"] : info.bodies) {
     const r = await ev((body) => {
       const lab = window.lab;
       const { H, L, art, xy } = lab;
@@ -414,7 +416,8 @@ try {
                 if (
                   hair &&
                   !brimless &&
-                  (y < (tops.get(x) ?? -99) || (tuck && !inside(x, y)))
+                  !inside(x, y) &&
+                  (tuck || y < (tops.get(x) ?? -99))
                 )
                   (hairOut[style] ??= {})[`${dir} ${f}`] =
                     (hairOut[style][`${dir} ${f}`] ?? 0) + 1;
@@ -585,8 +588,10 @@ try {
       if (j && ![...j.values()].some((c) => tones.has(c))) out.grid.push(id);
       // The shop's picture and the pack's are the same one.
       const g = hatPicture(farm, id, color, "human-m");
-      if (!lab.isGiftRibbon(id) && g.key !== `icon-hat-${id}-${color}`)
-        out.icon.push(`${id} grid`);
+      const drawn = lab.isGiftRibbon(id)
+        ? `icon-${id}`
+        : `icon-hat-${id}-${color}`;
+      if (g.key !== drawn) out.icon.push(`${id} grid`);
       // A trim on no ramp keeps its colours.
       const own = [...a.values()].filter((c) => ramp.has(c)).length;
       if (own && color !== "#bd2d32") out.trim.push(`${id} ${own}`);
@@ -748,14 +753,19 @@ try {
       () =>
         window.__game.registry.get("state").wardrobe.wornItem("hat") ?? null,
     );
-  /** Every sprite on a screen that shows a hat's own picture. */
+  /** Every sprite on a screen that shows a hat as it is worn. */
   const hatsOn = (key) =>
     ev(
       (key) =>
         window.__game.scene
           .getScene(key)
           .children.list.flatMap((o) => (o.list ? o.list : [o]))
-          .filter((o) => o.visible && o.texture?.key.startsWith("worn-hat-"))
+          .filter(
+            (o) =>
+              o.visible &&
+              o.texture?.key.startsWith("worn-hat-") &&
+              o.frame.name === "__BASE",
+          )
           .map((o) => o.texture.key),
       key,
     );
@@ -789,15 +799,22 @@ try {
         shown: f.hat.visible,
         above: f.hat.depth >= f.player.depth,
       };
+      return r;
+    }, what);
+  /** The farmer's place on the page, once the camera has followed. */
+  const around = () =>
+    ev(() => {
+      const f = window.__game.scene.getScene("farm");
       const cam = f.cameras.main;
-      r.clip = {
-        x: (f.player.x - cam.worldView.x - 26) * cam.zoom,
-        y: (f.player.y - cam.worldView.y - 52) * cam.zoom,
+      cam.centerOn(f.player.x, f.player.y - 12);
+      cam.preRender();
+      return {
+        x: cam.x + (f.player.x - cam.worldView.x - 26) * cam.zoom,
+        y: cam.y + (f.player.y - cam.worldView.y - 52) * cam.zoom,
         width: 52 * cam.zoom,
         height: 64 * cam.zoom,
       };
-      return r;
-    }, what);
+    });
   const good = (r) =>
     r.shown &&
     r.above &&
@@ -813,7 +830,9 @@ try {
     await ev(
       ([item, body]) => {
         const g = window.__game.registry.get("state");
-        Object.assign(g.look, { body, hairStyle: "long" });
+        // A tone of that people: a load puts another one right.
+        const skin = window.lab.L.skinTonesFor(body)[2];
+        Object.assign(g.look, { body, skin, hairStyle: "long" });
         g.inventory.grow(36);
         g.inventory.add(item, 1);
       },
@@ -848,9 +867,11 @@ try {
     await open("dresser", at);
     const pick = async (own) => {
       await ev(
-        ([own, item]) => {
+        async ([own, item]) => {
           const s = window.__game.scene.getScene("dresser");
           s.setTab(own);
+          // The screen fills its list a moment later.
+          await new Promise((r) => setTimeout(r, 300));
           const i = s.entries.findIndex((e) => e.item === item);
           s.grid.cursor = i;
           s.grid.hover = undefined;
@@ -863,7 +884,14 @@ try {
     await pick(true);
     await p.keyboard.press("Enter");
     await sleepMs(400);
-    check((await packAt(item)) < 0, `${item}: put away in the dresser`);
+    const put = await ev(() => {
+      const s = window.__game.scene.getScene("dresser");
+      return `${s.own} ${s.entries.map((e) => e.item)} ${s.grid.cursor} ${s.message.text}`;
+    });
+    check(
+      (await packAt(item)) < 0,
+      `${item}: put away in the dresser (${put})`,
+    );
     await pick(false);
     check(
       (await hatsOn("dresser")).length === 1,
@@ -882,11 +910,11 @@ try {
     const tryPose = async (name, what, picture) => {
       const r = await pose(what);
       count++;
-      if (!good(r))
-        faults.push(`${name}: ${JSON.stringify({ ...r, clip: undefined })}`);
+      if (!good(r)) faults.push(`${name}: ${JSON.stringify(r)}`);
       if (picture) {
+        const clip = await around();
         await sleepMs(120);
-        await shot(r.clip);
+        await shot(clip);
       }
     };
     await ev(() => window.farmState({ map: "farm" }));
@@ -1033,7 +1061,7 @@ try {
     check((await worn()) === item, `${item}: still worn after a reload`);
     const now = await pose({ facing: "down" });
     check(good(now), `${item}: drawn after a reload (${now.hat})`);
-    await ev(() => window.__game.scene.getScene("farm").scene.resume());
+    await ev(() => void window.__game.scene.getScene("farm").scene.resume());
     await open("saves");
     check((await hatsOn("saves")).length >= 1, `${item}: on the save card`);
     await shot();
@@ -1043,7 +1071,7 @@ try {
     );
   }
   // The pictures of the real thing in one: small ones in rows, screens below each other.
-  await stitch.setViewportSize({ width: 1440, height: 4200 });
+  await stitch.setViewportSize({ width: 1440, height: 200 });
   await stitch.setContent(
     `<body style="margin:0;background:#222">${shots
       .map(
