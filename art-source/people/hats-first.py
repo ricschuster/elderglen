@@ -32,6 +32,7 @@ KEY.update({c: ("gold", s) for s, c in enumerate("abcde")})
 KEY.update({c: ("silver", s) for s, c in enumerate("ABCDEF")})
 KEY.update({c: ("cream", s) for s, c in enumerate("pqrst")})
 KEY.update({c: ("amber", s) for s, c in enumerate("vwxyz")})
+KEY.update({c: ("fruit", s) for s, c in enumerate("fghij")} | {c: ("leaf", s + 1) for s, c in enumerate("klmno")})
 
 # id: views as (first row, grid), then the icon
 HATS = {

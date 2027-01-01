@@ -3,7 +3,10 @@
   "views": ["down", "right", "up"],
   "anchor": [4, 10],
   "brim": {
-    "lantern-hood": 12
+    "brass-bow": 0,
+    "harvest-crown": 0,
+    "lantern-hood": 12,
+    "parade-ribbon": 0
   },
   "tuck": {
     "lantern-hood": [5, 18]
