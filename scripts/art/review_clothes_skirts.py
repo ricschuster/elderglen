@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Review sheet of the skirts and trousers (note 170): clothes-skirts-trousers.png, clothes-skirts-walk.gif.
+"""Review sheet of the skirts and trousers (note 170): clothes-skirts-trousers.png, clothes-skirts-walk.gif;
+and clothes-walk.gif, the trousers and shirts whose trim has to follow the walk.
 
 Also checks that the plain skirt with the waist-length shirt draws the skirted farmers as today.
 Usage: review_clothes_skirts.py [out folder]
@@ -42,8 +43,27 @@ def check():
         print(f"{b}: plain skirt against today: {n} pixels differ in 12 cells, by at most {big} of 255")
 
 
+def walk():
+    names = ["rust-trousers", "plum-trousers", "river-breeches", "work-trousers", "night-trousers", "slate-trousers",
+             "rose-vest", "moss-jerkin", "stripe-shirt"]
+    shirts = {p["id"]: p["color"] for p in json.load(open(os.path.join(rv.ROOT, "src", "content", "tailoring.json")))["shirts"]}
+    rv.CLOTHES.update({n: ("shirt", shirts[n]) for n in names if n in shirts})
+    bodies, frames = ["human-m", "elf-f", "dwarf-m"], []
+    for f in range(4):
+        g = Image.new("RGBA", (len(names) * 2 * 72, len(bodies) * 122), rv.GRASS)
+        for i, n in enumerate(names):
+            for j, b in enumerate(bodies):
+                for d in range(2):
+                    legs = "base-trousers" if b.endswith("-f") else None
+                    one = rv.figure(b, d, f, shirt=n, trousers=legs, colours={"trousers": rv.LOOK["trousers"]}) if n in shirts else fig(n, b, d, f)
+                    g.alpha_composite(rv.zoom(rv.grounded(one), 3), ((i * 2 + d) * 72, j * 122))
+        frames.append(g.convert("P"))
+    frames[0].save(os.path.join(rv.OUT, "clothes-walk.gif"), save_all=True, append_images=frames[1:], duration=150, loop=0)
+
+
 def main():
     check()
+    walk()
     step, row = 3 * 50 + 10, 118
     im = Image.new("RGBA", (130 + len(BODIES) * step + 20, 24 + len(PIECES) * (row + 44)), rv.GRASS)
     dr = ImageDraw.Draw(im)

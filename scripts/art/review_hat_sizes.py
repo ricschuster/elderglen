@@ -80,6 +80,13 @@ def hat_sizes():
     return im
 
 
+def piece(name, body, d):
+    """One piece with the plain other half: the skirted bodies' own sheets have no waist or legs of their own."""
+    worn = {"shirt": "base-shirt", "trousers": "base-trousers"} if body.endswith("-f") else {}
+    worn[r.CLOTHES[name][0]] = name
+    return r.figure(body, d, colours={k: r.LOOK[k] for k in ("shirt", "trousers") if worn.get(k) != name}, **worn)
+
+
 def ten_bodies():
     w, top, row = 16 + 10 * 232, 60, 136
     pieces = [*r.HATS, *r.CLOTHES]
@@ -93,7 +100,7 @@ def ten_bodies():
         for j, b in enumerate(BODIES):
             s = style or LONG[j]
             for d in range(3):
-                fig = r.figure(b, d, hat=n, style=s) if n in r.HATS else r.figure(b, d, **{r.CLOTHES[n][0]: n})
+                fig = r.figure(b, d, hat=n, style=s) if n in r.HATS else piece(n, b, d)
                 im.alpha_composite(r.zoom(r.grounded(fig), 3), (8 + j * 232 + d * 74, y + 14))
             if style is None:
                 dr.text((180 + j * 232, y), s.replace("-", " "), fill="white", font=font(13))
