@@ -7,7 +7,7 @@ import { DAY_START } from "../core/clock";
 import { cabinSpawnTile } from "../core/cabins";
 import { farmMapOf } from "../core/farmtypes";
 import { isHouseMap } from "../core/house";
-import { LOCAL_PLAYER, type PlayerId } from "../core/players";
+import { LOCAL_PLAYER, localView, type PlayerId } from "../core/players";
 import type {
   FestivalView,
   Intent,
@@ -275,6 +275,12 @@ export class GuestSession implements NetSession {
     const cur = this.farm;
     if (!g || !cur) return;
     g.players.localId = this.client.id;
+    // The flat fields (money, pack, wardrobe) are accessors over the old player list: point them at the new one,
+    // or the records the host sends from here on would not show in them.
+    Object.defineProperties(
+      cur,
+      Object.getOwnPropertyDescriptors(localView(g.players)),
+    );
     Object.assign(cur, g);
     this.onChange?.();
   }
