@@ -51,6 +51,9 @@ The screens, the same day:
 
 - **Pack:** the hat, shirt and trousers slots work as the ring and boots slots do: pick up and press or drag, or the Wear button. What
   comes off is in the hand, rings and boots too. The Pack no longer opens the Hats screen. Hover words are for the mouse only.
+- **Dresser:** Action, a tap or Use opens it; an axe or pickaxe takes an empty one up. Two tabs, "In the dresser" and "Your things", beside
+  the farmer trying the piece on. Guests too. The Hats key (H) opens the Pack now and the Hats button is gone; Rings, Achievements and
+  Requests are linked from Collections.
 - **Pictures:** hats and clothes have their own pack pictures, dye included, wherever an item is drawn.
 - **Debug menu:** Enter gives the picked piece to the backpack; the Wear button stays.
 - **Cordelia:** lost hats are listed after the achievement badges on her hat page. A guest's purchase goes through the host (`hat-buy`).

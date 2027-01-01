@@ -122,6 +122,18 @@ export function takeOffItem(g: GameState, kind: WearKind): string | undefined {
   return undefined;
 }
 
+/** The pieces of a kind worn or in the pack, by their own ids, once each: what the Pack's empty slots ask for. */
+export function wearInReach(g: GameState, kind: WearKind): string[] {
+  const out = new Set<string>();
+  const worn = g.wardrobe.wornOf(kind);
+  if (worn) out.add(worn);
+  for (const item of idsIn(g.inventory)) {
+    const p = wearParts(item);
+    if (p?.kind === kind) out.add(p.id);
+  }
+  return [...out];
+}
+
 /** The pack item for a piece named by its own id or its item id, if one is there. */
 export function packWearOf(
   g: GameState,
