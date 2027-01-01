@@ -25,6 +25,9 @@ show it when the build list is done. Checked against the code and the notes on 2
    in their place as they come. The shop keepers first (names in `src/content/shop-keepers.json`), then everyone else; the shops, dialogue,
    Social page and guide all draw from `src/scenes/portrait.ts`, so one change there reaches them all.
 
+11. **Multiplayer, to settle:** should the world keep running while the host has a window open (note 53)?
+12. **Two small pictures:** the Animal Catalog has none, and the deluxe speed fertilizer borrows the speed fertilizer's.
+
 ## Layout track leftovers (note 81)
 
 - The layout page (`/layout.html`, note 87) waits for the owner's look. One known gap between maps is listed in
