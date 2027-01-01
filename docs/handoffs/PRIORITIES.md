@@ -17,7 +17,7 @@ What is not built yet is in `PRIORITIES_LATER.md`.
 
 In this order. Nothing here blocks the build work above.
 
-1. **Clothes as items** (notes 169, 170), in the game: wear from the Pack, the dresser in the house, Cordelia's lost hats. Art: all the hats (`hats-all.png`), the shirts,
+1. **Clothes as items** (notes 169, 170), in the game: wear from the Pack, the dresser in the house, Cordelia's lost hats. Art: all the hats (`hats-whole-head-in-game.png`, `hats-in-game.png`), the shirts,
    trousers and skirts (`clothes-shirts.png`, `clothes-skirts-trousers.png`, `skirts-in-game.png`, `clothes-walk.gif`), the travel cart
    (`travel-cart.png`).
 2. **Fishing without a panel** (note 168, built 2027-01-01): one cast per round, bait and lures on the rod in the Pack. Judge: is it
