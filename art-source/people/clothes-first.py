@@ -43,31 +43,31 @@ def swap(row, xs, to, frm=CLOTH):
             row[x] = to[frm.index(row[x])]
 
 
-def skirt(c, view):
-    """First row of the skirt on the bodies that have one: below the gap the belt leaves."""
-    on = (c if view == 1 else c[:, 6:10]).any(1)  # the arms hang past the belt
+def skirt_row(front):
+    """First row of the skirt on the bodies that have one: below the gap the belt leaves in front."""
+    on = front[:, 6:10].any(1)  # the arms hang past the belt
     top = int(np.nonzero(on)[0][0])
     gaps = [y for y in range(top, 36) if not on[y] and on[y:].any()]
     return gaps[0] + 1 if gaps else 99
 
 
-def stripe(c, view, _frame):
+def stripe(c, view, _frame, skirt):
     top = int(np.nonzero(c.any(1))[0][0])
     for y in (top + 2, top + 4):
         swap(c[y], range(16), LINEN)
     low = int(np.nonzero(c.any(1))[0][-1])
-    if skirt(c, view) < 99:  # a skirt: one pale band above its hem
+    if skirt < 99:  # a skirt: one pale band above its hem
         swap(c[low - 2], range(16), LINEN)
     if view == 0:
         swap(c[top], range(16), LINEN)
 
 
-def vest(c, view, frame):
+def vest(c, view, frame, skirt):
     top = int(np.nonzero(c.any(1))[0][0])
     low = int(np.nonzero(c.any(1))[0][-1])
     for y in range(top, low + 1):
         r, k = c[y], y - top
-        if y >= skirt(c, view):
+        if y >= skirt:
             swap(r, range(16), LINEN)
         elif view != 1:
             spans = runs(r)
@@ -89,7 +89,7 @@ def vest(c, view, frame):
                 swap(r, s, LINEN)
 
 
-def breeches(c, _view, _frame):
+def breeches(c, _view, _frame, _skirt):
     for y in range(30, 33):
         swap(c[y], range(16), SOCK, WOOL)
     for x in range(16):
@@ -163,9 +163,10 @@ def main():
         os.makedirs(os.path.join(HERE, "clothes", body), exist_ok=True)
         for name, (layer, draw) in PIECES.items():
             a = px.read_indexed(os.path.join(HERE, "walk", body, f"{layer}.png")).copy()
+            skirts = [skirt_row(a[:36, f * 16:f * 16 + 16]) for f in range(4)]
             for view in range(3):
                 for f in range(4):
-                    draw(a[view * 36:view * 36 + 36, f * 16:f * 16 + 16], view, f)
+                    draw(a[view * 36:view * 36 + 36, f * 16:f * 16 + 16], view, f, skirts[f])
             px.write_indexed(a, os.path.join(HERE, "clothes", body, f"{name}.png"))
     for name, text in ICONS.items():
         px.write_indexed(hf.grid(text, 16, 0, 16), os.path.join(HERE, "..", "icons-wear", f"icon-wear-{name}.png"))

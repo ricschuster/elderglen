@@ -11,6 +11,7 @@ The grids are the source: change a pixel here and run this again.
 """
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -329,10 +330,11 @@ def main():
         a = px.read_indexed(os.path.join(HERE, "walk", b, "body.png"))[:36, :16]
         tops[b] = int(np.nonzero((a[:, 5:11] != 0).any(1))[0][0])
     with open(os.path.join(HERE, "hats", "hats.json"), "w") as f:
-        json.dump({"cell": [W, H], "views": ["down", "right", "up"], "anchor": [4, TOP],
+        text = json.dumps({"cell": [W, H], "views": ["down", "right", "up"], "anchor": [4, TOP],
                    # Hair above this cell row is left out; where none is given, the hat's lowest widest row.
                    "brim": {"lantern-hood": TOP + 2},
-                   "head_top": tops}, f, indent=2)
+                   "head_top": tops}, indent=2)
+        f.write(re.sub(r"\[[^\]]*\]", lambda m: " ".join(m[0].split()).replace("[ ", "[").replace(" ]", "]"), text))
         f.write("\n")
 
 

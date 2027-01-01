@@ -1,17 +1,7 @@
 {
-  "cell": [
-    24,
-    28
-  ],
-  "views": [
-    "down",
-    "right",
-    "up"
-  ],
-  "anchor": [
-    4,
-    10
-  ],
+  "cell": [24, 28],
+  "views": ["down", "right", "up"],
+  "anchor": [4, 10],
   "brim": {
     "lantern-hood": 12
   },
