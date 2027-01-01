@@ -1,5 +1,6 @@
 import toolText from "../content/tool-text.json";
 import { chestById } from "./chestdefs";
+import { bootsById, gearLines } from "./equipment";
 import { cropOfSeed, itemById } from "./items";
 import { splitQuality } from "./quality";
 import { seedFacts } from "./seedfacts";
@@ -62,6 +63,9 @@ export function itemTip(
     const text = described ?? `${eat} it to gain ${def.energy} energy.`;
     return tip("Food", effect ? `${text}\n${effect}` : text);
   }
+  const gear = gearLines(base);
+  if (gear.length > 0)
+    return tip(bootsById(base) ? "Boots" : "Ring", gear.join("\n"));
   return tip(
     "Item",
     described ??

@@ -1,5 +1,5 @@
 // Fishing rods: load each fishing stage (note 42), hold the rod, cast on the delta
-// river and check the fishing screen opens with that rod's bar width and the cast lands.
+// river and check the round begins with that rod and the cast lands.
 // Run with `npm run dev` going: node scripts/playtest/rods.mjs
 import {
   launch,
@@ -60,22 +60,20 @@ for (const [stage, rodId] of STAGES) {
   await bot.select(have.slot);
   await bot.walkTo(61, 10);
   await bot.face("right");
-  await p.keyboard.press("KeyC");
-  await sleepMs(600);
+  // The river is 4 tiles wide. A charge of 2 tiles past the bank (1.2 s to full) lands on tile 3, in the one press that
+  // starts the round (note 168); past the far bank the line drops in the nearest water.
+  const hold = Math.round((2 / (rod.range - 1)) * 1200);
+  await p.keyboard.down("KeyC");
+  await sleepMs(hold);
   let f = await fishing();
+  await p.keyboard.up("KeyC");
   if (!f) {
-    finding(`${stage}: the fishing screen did not open`);
+    finding(`${stage}: no cast began`);
     continue;
   }
   log(`${stage}: cfg ${f.cfg}`);
   if (!f.cfg.includes(`"rod":"${rodId}"`))
     finding(`${stage}: the cast config names another rod: ${f.cfg}`);
-  // The river is 4 tiles wide, so a long rod must charge less (a full charge lands
-  // on dry ground, by design). Aim for tile 3: power (3 - 1) / (range - 1), 1.2 s to full.
-  const hold = Math.round((2 / (rod.range - 1)) * 1200);
-  await p.keyboard.down("Space");
-  await sleepMs(hold);
-  await p.keyboard.up("Space");
   await sleepMs(500);
   f = await fishing();
   if (!f || (f.phase !== "wait" && f.phase !== "hook"))

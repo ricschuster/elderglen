@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { placedChestTip, itemTip } from "../src/core/itemtip";
+import { BOOTS, comboId, gearLines, RINGS } from "../src/core/equipment";
 import { allItems } from "../src/core/items";
 
 describe("itemTip", () => {
@@ -18,6 +19,20 @@ describe("itemTip", () => {
       expect(t.name).not.toBe("");
       expect(t.kind).not.toBe("");
     }
+  });
+  it("says what every ring and pair of boots does", () => {
+    for (const def of [...RINGS, ...BOOTS]) {
+      const t = itemTip(def.id);
+      expect(t.kind, def.id).toMatch(/^(Ring|Boots)$/);
+      expect(gearLines(def.id).length, def.id).toBeGreaterThan(0);
+      expect(t.text).toBe(gearLines(def.id).join("\n"));
+    }
+    expect(itemTip("savage-ring").text).toBe(
+      "Beat a creature: walk 30 percent faster for 3 seconds.",
+    );
+    // A combined ring does what both of its rings do.
+    expect(gearLines(comboId("glow-ring", "thorns-ring"))).toHaveLength(2);
+    expect(gearLines("wood")).toEqual([]);
   });
   it("knows seeds and unknown ids", () => {
     const seed = allItems().find((i) => i.id.endsWith("-seed"))!;

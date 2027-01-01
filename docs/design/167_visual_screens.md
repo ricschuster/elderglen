@@ -164,7 +164,7 @@ the tracker's arrows, or Lost and found with things in it. Those rows are judged
 | An animal, not yet petted today | Pets it: the heart puff and its sound, as on the farm |
 | An animal, petted already | Opens its small card: picture, name, drawn hearts, mood face, fed mark, and a Name button. Nothing else |
 | An animal with something to collect by tool | The tool works as today |
-| The feeding bench | Holding hay, or with hay in the pack: lays one hay in each empty place, as many as there are. The hay is seen on the bench, one a fed animal |
+| The feeding bench | Holding hay, or with hay in the pack: lays one hay a press (Stardew; owner, 2027-01-01), until the bench is full, also with fewer animals than places |
 | The hopper (with a silo) | Takes hay out of the silo into the hand; holding hay, puts it in |
 | The incubator (big coop) | Holding a fitting egg: puts it in. The egg is seen in it, and hovering tells the nights left |
 | The heater | Placed and picked up as a thing in the room, like other placed goods |
@@ -179,6 +179,7 @@ One sheet of 16x16 pictures in the look of the kit: `clock`, `day` (a day pip, f
 `unpetted`, `mood-good`, `mood-fine`, `mood-low`, `shield`, `damage`, `tick`, `pin`, `fish`, `mine`, `visit`, `skill-farming`,
 `skill-foraging`, `skill-mining`, `skill-fishing`, `skill-combat`, `withered`, `sound`, `screen`, `controls`, `game`, `players`,
 and the key caps `key` (blank, for a letter), `key-wide` (blank, 32x16), `key-arrows`, `key-enter`, `key-esc`, `key-space`.
+Added later: `key-updown`, `key-leftright`, `letter`, `letter-open`, `resist`, `move`, `take-down`.
 
 ## Work packages
 
@@ -236,10 +237,15 @@ written help line, the centred "Enter: yes   Esc: no" ones and the Journal foot 
 
 **V3, the coop and barn room (2026-12-31).** `CoopScene` and `BarnScene` are gone. What a press on each thing does and says
 is one plan in `src/core/animal-room.ts` (`roomPress`, `roomTip`), sent as the intent `animal-room`, so a guest does the same.
-Pack hay goes on the bench first, then the silo's; the hopper hands out only what the hungry animals still need; goods lying
+Pack hay goes on the bench first, then the silo's; the hopper hands out what the bench still has room for; goods lying
 on the bench are taken there. The heater stands on any free floor tile, blocks the way and keeps its place in the save
 (`heaterSpots`); its picture is new. The card is `drawAnimalCard` in `src/scenes/animal-card.ts`, for the Animals tab too.
 Playtest: `scripts/playtest/animal-room.mjs` (mouse and touch).
+
+**Hay one at a time (owner, 2027-01-01).** Hay now lies on the bench (`AnimalsState.bench`, saved) until night, when each
+animal that is in and has not grazed eats one; the rest stays for the next day. A bench holds one hay for each place
+(coop 4, barn 6), or one for each animal the building houses when that is more, so a big coop's four places hold eight.
+The auto-feeder and the spouse lay only what is missing, from the silo. Taking the building down gives the hay back.
 
 **V4, furnace, wall list, requests, orders (2026-12-31).** Picture rows through a new `Row.draw` hook of `Menu`
 (`panel.ts`), which also leaves a held finger's release alone. The furnace's first row fills a bar; the wall list shows the
@@ -270,7 +276,7 @@ tick on the worn one, and shirts and trousers behind a Clothes tab (Tab key). Ac
 earned, with a coin on the ones for sale, a goal picture and a bar (`progress` in `achievements.ts`). Down from a grid
 reaches the buttons under it (`link-row.ts`).
 
-**V9, fishing, morning report, farm prompt (2026-12-31).** Fishing: slots for rod, bait and lures (only those the
+**V9, fishing, morning report, farm prompt (2026-12-31).** Fishing (replaced by note 168): slots for rod, bait and lures (only those the
 rod has) with words on each; a click on the bait slot changes the bait, on a lure slot fits or takes off. The how-to
 words show only before the first catch; then key caps at the foot. Report: `newsCard` in `src/core/report.ts` reads
 each line (so a guest's words work too) into a picture and a few words; lines of one kind share a row, the whole line
@@ -312,3 +318,8 @@ row; the mend question shows the broken bridge. The heater's picture was judged 
 `visual-screens-two.mjs` as a guest. A held finger on a Cake Day dish, a sewing slot or a Showing place no longer
 acts (`onTap` in `marks.ts`). A guest's rings and boots now stay on: wearing goes through the host (intent `equip`),
 on the rings screen and in the Pack tab.
+
+**Leftovers (2027-01-01).** Resistance is a struck drop (`resist`) beside the number on Rings and boots. A carpenter row
+that moves a building wears a `move` arrow over its picture and one that takes it down or demolishes it a red cross
+(`take-down`, through `Row.badge`). Each how-to page and place in the Guide has a picture of its own. The Pack's
+"backpack ends here" line is put away while a tooltip covers it (`Tooltip.avoid`).

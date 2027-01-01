@@ -290,6 +290,8 @@ export class CollectionsScene extends Phaser.Scene {
   private openGallery(): void {
     this.scene.pause();
     this.scene.launch("gallery", { readOnly: true, back: "collections" });
+    // The menu puts its tab above every scene, so the shelf opened unseen behind it (owner, 2027-01-01).
+    this.scene.bringToTop("gallery");
   }
 
   private show(c: CategoryProgress | undefined): void {

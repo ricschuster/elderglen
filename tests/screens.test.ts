@@ -806,25 +806,27 @@ describe("animals and ponds (note 108, group 3)", () => {
     expect(t.send(t.ann, bench)).toBe("Too far away.");
     t.stand(t.ann, "coop", 5, 3);
     expect(t.send(t.ann, { ...bench, map: "barn" })).toBe("Too far away.");
-    // Two are taken for the three hungry ones, one hay being carried.
+    // Three are taken: the bench has four places and one hay is carried.
     t.stand(t.ann, "coop", 7, 3);
     expect(t.send(t.ann, hopper)).toBeUndefined();
-    expect(bag.count("hay")).toBe(3);
-    expect(t.g.animals.hay).toBe(2);
-    expect(t.send(t.ann, hopper)).toMatch(/holds 2 of/);
+    expect(bag.count("hay")).toBe(4);
+    expect(t.g.animals.hay).toBe(1);
+    expect(t.send(t.ann, hopper)).toMatch(/holds 1 of/);
     t.stand(t.ann, "coop", 5, 3);
-    expect(t.send(t.ann, bench)).toBeUndefined();
-    expect(t.g.animals.animals.every((a) => a.fed)).toBe(true);
-    expect(t.g.animals.hay).toBe(2);
+    for (let n = 1; n <= 4; n++) {
+      expect(t.send(t.ann, bench)).toBeUndefined();
+      expect(t.g.animals.bench.coop).toBe(n);
+    }
+    expect(t.g.animals.hay).toBe(1);
     expect(bag.count("hay")).toBe(0);
-    expect(t.send(t.ann, bench)).toBe("Everyone has eaten.");
+    expect(t.send(t.ann, bench)).toBe("The bench is full of hay.");
     t.stand(t.ann, "coop", 7, 3);
     expect(t.send(t.ann, { ...hopper, item: "hay" })).toBe(
       "You do not have that.",
     );
     bag.add("hay", 5);
     expect(t.send(t.ann, { ...hopper, item: "hay" })).toBeUndefined();
-    expect(t.g.animals.hay).toBe(7);
+    expect(t.g.animals.hay).toBe(6);
   });
 
   it("gives what lies on the bench to whoever takes it, and names from the card", () => {
@@ -840,7 +842,7 @@ describe("animals and ponds (note 108, group 3)", () => {
     expect(t.send(t.bo, bench)).toBeUndefined();
     expect(t.g.players.get(t.bo).inventory.count("egg")).toBe(1);
     expect(t.g.players.get(t.ann).inventory.count("egg")).toBe(0);
-    expect(t.send(t.ann, bench)).toBe("Everyone has eaten.");
+    expect(t.send(t.ann, bench)).toBe("Everyone has food.");
     // A full pack keeps the product.
     an.product = "normal";
     const full = t.g.players.get(t.ann).inventory;

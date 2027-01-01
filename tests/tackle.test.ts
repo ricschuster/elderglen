@@ -151,6 +151,20 @@ describe("a rig", () => {
     expect(g.tackle.rig(heron.id).lures).toEqual([]);
   });
 
+  it("spends sea bait at the sea only", () => {
+    const g = startGame();
+    const salted = BAITS.find((b) => b.sea)!;
+    g.inventory.add(salted.id, 1);
+    g.inventory.add("whirligig");
+    equipBait(g.tackle, g.inventory, heron, salted.id);
+    equipLure(g.tackle, g.inventory, heron, "whirligig");
+    expect(g.tackle.spend(heron.id)).toEqual([]);
+    expect(g.tackle.rig(heron.id).bait?.count).toBe(1);
+    expect(g.tackle.rig(heron.id).lures[0]?.left).toBe(LURE_CASTS - 1);
+    expect(g.tackle.spend(heron.id, true)).toEqual([salted.name]);
+    expect(g.tackle.rig(heron.id).bait).toBeUndefined();
+  });
+
   it("returns an unused lure when taken off, and loses a worn one", () => {
     const g = startGame();
     g.inventory.add("glint-lure", 2);

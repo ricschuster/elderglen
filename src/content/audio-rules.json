@@ -149,8 +149,8 @@
     "rain": 1,
     "rainIndoors": 0.35,
     "wind": 1,
-    "windStorm": 0.8,
-    "windDay": 0.5,
+    "windStorm": 2.8,
+    "windDay": 2,
     "waves": 1,
     "drip": 1,
     "hearth": 1

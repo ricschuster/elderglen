@@ -47,7 +47,6 @@ import {
   farmPlan,
   farmLantern,
   farmWindows,
-  filledPlaces,
   troughRun,
   FARM_PREFIX,
 } from "../core/farm-interior";
@@ -498,11 +497,11 @@ function farmInsideState(farm: FarmScene) {
   const plan = farmPlan(farm.mapId);
   if (!plan) return undefined;
   const places = farm.map.services.filter((s) => s.kind === plan.bench);
-  const { animals, silo, incubator } = farm.state.animals;
+  const { bench, silo, incubator } = farm.state.animals;
   const egg = incubator !== undefined;
-  const filled = filledPlaces(animals, plan.building, places.length);
   const goods = waitingGoods(farm.state, plan.building);
   const b = roomBuilding(farm.mapId);
+  const filled = b ? Math.min(bench[b], places.length) : 0;
   const heater =
     b && hasHeater(farm.state.animals, b)
       ? heaterSpot(farm.state.animals, b)
@@ -519,7 +518,7 @@ function farmInsideState(farm: FarmScene) {
   };
 }
 
-/** Redraw when an animal eats, goes out or comes in, or an egg goes in the incubator, while the player is inside. */
+/** Redraw when hay is laid or eaten, an animal goes out or comes in, or an egg goes in the incubator, while the player is inside. */
 export function syncFarmInside(farm: FarmScene): void {
   const now = farmInsideState(farm);
   if (now && now.sig !== farm.farmInsideSig) farm.render();

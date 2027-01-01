@@ -146,6 +146,25 @@ try {
     }
     check(false, `${what} (host ${h}, guest ${g})`);
   };
+  /** How far the last record got, for a failed wait: the host's ticks, and the records that reached the guest. */
+  const delivery = async () => {
+    const ticks = () =>
+      host.evaluate(async () => {
+        const { currentSession } = await import(window.__mod("net/session.ts"));
+        return currentSession()?.host.ticks;
+      });
+    const before = await ticks();
+    await sleepMs(1000);
+    const got = await guest.evaluate(async () => {
+      const { currentSession } = await import(window.__mod("net/session.ts"));
+      const log = currentSession()?.client.log ?? [];
+      const recs = log.filter((m) => m.t === "player");
+      const last = recs.at(-1)?.rec;
+      const farms = log.filter((m) => m.t === "farm").length;
+      return `guest got ${log.length} messages, ${farms} farms, ${recs.length} records, the last with hats ${last?.wardrobe?.owned} and pack ${last?.inventory?.map((s) => s?.id).filter(Boolean)}`;
+    });
+    return `host ticks ${before} then ${await ticks()}; ${got}; page errors ${[...errs, ...gerrs].join(" | ") || "none"}`;
+  };
   /** Put things in the guest's record on the host and wait until the guest has them. */
   const give = async (items, hats = []) => {
     await host.evaluate(
@@ -168,7 +187,11 @@ try {
         [items, hats],
       );
     for (let i = 0; i < 40 && !(await has()); i++) await sleepMs(250);
-    if (!(await has())) check(false, `the guest was not sent ${items} ${hats}`);
+    if (!(await has()))
+      check(
+        false,
+        `the guest has not got ${items} ${hats} (${await delivery()})`,
+      );
   };
   /** Stand the guest on a tile of a map. */
   const goto = async (map, x, y) => {
@@ -297,6 +320,71 @@ try {
         (p) => p.inventory.count("fried-egg"),
         (v) => v === 0,
         `cake: the guest's dish is on the table (${said})`,
+      );
+    },
+
+    async fishing() {
+      // The whole round on the guest's own screen (note 168); the bite and the catch are the host's.
+      await give([["hazel-rod", 1]]);
+      await goto("delta", 61, 32);
+      const fish = (src) =>
+        guest.evaluate(
+          (src) =>
+            new Function("f", `return ${src}`)(
+              window.__game.scene.getScene("fishing"),
+            ),
+          src,
+        );
+      const until = async (src) => {
+        for (let i = 0; i < 60 && !(await fish(src)); i++) await sleepMs(100);
+        return fish(src);
+      };
+      const cast = () =>
+        guest.evaluate(() => {
+          const f = window.__game.scene.getScene("farm");
+          const bag = f.state.inventory.save();
+          f.select(bag.findIndex((x) => x?.id === "hazel-rod"));
+          f.facing = "right";
+          f.use();
+        });
+      // The catches are the farm's, not one player's.
+      const caught = (page) =>
+        page.evaluate(() => window.__game.registry.get("state").fishing.total);
+      const before = await caught(host);
+      await cast();
+      check(
+        await until("f.hostBite?.kind === 'fish'"),
+        "fishing: the host says what bites on the guest's line",
+      );
+      check(
+        await until("f.phase === 'hook'"),
+        "fishing: the bite comes after a wait of the guest's own",
+      );
+      const spot = kit.toPage("fishing", [480, 300]);
+      await kit.tap(spot);
+      check(await until("f.phase === 'fight'"), "fishing: a tap hooks it");
+      await fish("f.fight.state = 'caught'");
+      check(await until("f.phase === 'card'"), "fishing: the card shows");
+      await sleepMs(900);
+      await kit.tap(spot);
+      // The guest's copy of the shared log is refreshed only on joining and each morning, so ask the host.
+      await sleepMs(1000);
+      const now = await caught(host);
+      check(
+        now === before + 1,
+        `fishing: the host counts the catch (${before} to ${now})`,
+      );
+      check(
+        !(await kit.scene("fishing")) && (await kit.scene("farm")),
+        "fishing: then the guest stands on the bank",
+      );
+      await cast();
+      await until("f.hostBite");
+      await kit.tap(spot);
+      await sleepMs(600);
+      check(
+        !(await kit.scene("fishing")) && (await kit.scene("farm")),
+        "fishing: a tap takes the line in",
       );
     },
 

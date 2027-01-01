@@ -34,6 +34,8 @@ export class Tooltip {
   private readonly name: Phaser.GameObjects.Text;
   private readonly kind: Phaser.GameObjects.Text;
   private readonly body: Phaser.GameObjects.Text;
+  /** Words on the screen that are put away while a tip covers them. */
+  avoid?: Phaser.GameObjects.Text;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -53,6 +55,7 @@ export class Tooltip {
   }
 
   hide(): void {
+    this.avoid?.setVisible(true);
     for (const o of this.objects)
       (o as Phaser.GameObjects.Text).setVisible(false);
   }
@@ -133,6 +136,14 @@ export class Tooltip {
       finger,
       below,
     );
+    const words = this.avoid?.getBounds();
+    const covered =
+      words !== undefined &&
+      this.at.x < words.right &&
+      this.at.x + w > words.left &&
+      this.at.y < words.bottom &&
+      this.at.y + h > words.top;
+    this.avoid?.setVisible(!covered);
   }
 
   /**

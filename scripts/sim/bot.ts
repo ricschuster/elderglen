@@ -2066,7 +2066,7 @@ class Bot {
     );
     g.day.act(cost, 0);
     this.walker.spend(CAST_MINUTES);
-    g.tackle.spend(rodId);
+    g.tackle.spend(rodId, water === "sea");
     const at = this.walker.pos;
     // A bite is sometimes missed in the hook window.
     if (b.kind === "none" || this.random() < this.p.fumble * 0.15) return true;

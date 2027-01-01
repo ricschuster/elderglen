@@ -126,7 +126,7 @@ The rules every rewritten line follows. They go before the older voice rules (no
 | 7, 9, 21, 22, 23 | Built and checked in the game (`scripts/playtest/round5.mjs`). 21: the prompt now also names the person pointed at |
 | 8 | Rewritten everywhere: talk, letters, heart events, story scenes, spouses, festivals, lore, songs, goals, code lines; US spelling. Five talks opened in the game: text fits |
 | 12 | Built (`swingpose`, `toolswing`): effects land at the impact, tested on real digging, watering, chopping and stone. Facing down and up: own tool views (`swingart`), approved 2026-12-31. The watering can has its own front and back views facing down and up (owner: "do the watering can too"), held in both hands, the water leaving its rose; approved 2026-12-31 |
-| 13 | Built and unit tested: steps follow the tile (`src/core/surface.ts`; snow uses the sand recording), fertilizer, sitting, getting off the horse, placing a building and the ledge chest have sounds. Not yet heard by the owner |
+| 13 | Built and unit tested: steps follow the tile (`src/core/surface.ts`; snow uses the sand recording), fertilizer, sitting, getting off the horse, placing a building and the ledge chest have sounds. The owner found them very faint (2026-12-31): now about 7 dB louder (water 5), still under the tools, and approved by the owner on 2027-01-01 |
 | 14 | Built and seen in the game: bar shakes, words below 20 and 10, a box at 0, pass-out at -15 |
 | 16 | Built: starter in the store for 100g, name tips, tall grass redrawn, the spiky weed is now a broad-leaved dock, icon |
 | 17 | Built and tested: Steel pickaxe, 10 stone |

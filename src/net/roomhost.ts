@@ -90,7 +90,9 @@ export class RoomHost {
       },
     });
     host.refreshAnnounce();
-    host.timer = setInterval(() => host.tick(), 1000 / (opts.tickHz ?? 10));
+    const period = 1000 / (opts.tickHz ?? 10);
+    host.timer = setInterval(() => host.tick(), period);
+    host.tickOnFrames(period);
     return host;
   }
 
@@ -129,6 +131,20 @@ export class RoomHost {
     const lat = this.opts.latencyMs ?? 0;
     for (const [id, c] of this.conns)
       for (const m of this.room.drain(id)) this.sendTo(c, m, lat);
+  }
+
+  /**
+   * A browser busy drawing slow frames back to back can hold the timer off for many seconds, and the guests would
+   * hear nothing. A frame that finds a tick missed runs it. Node has no frames and keeps the timer alone.
+   */
+  private tickOnFrames(period: number): void {
+    if (typeof requestAnimationFrame !== "function") return;
+    const frame = () => {
+      if (this.closed) return;
+      if (performance.now() - this.lastTick >= 2 * period) this.tick();
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
 
   private tick(): void {

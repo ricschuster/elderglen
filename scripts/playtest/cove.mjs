@@ -96,16 +96,16 @@ const slot = await state((s) =>
 await bot.select(slot);
 await bot.walkTo(30, 9);
 await bot.face("down");
-await p.keyboard.press("KeyC");
+// The press that starts the round charges it (note 168).
+await p.keyboard.down("KeyC");
 await sleepMs(600);
 let f = await fishing();
-if (!f) finding("the fishing screen did not open");
+if (!f) finding(`no cast began: ${(await bot.dbg()).message}`);
 else {
   log(`fishing: ${JSON.stringify(f)}`);
   if (f.kind !== "cove") finding(`fished ${f.kind}, wanted cove`);
-  await p.keyboard.down("Space");
-  await sleepMs(1500);
-  await p.keyboard.up("Space");
+  await sleepMs(900);
+  await p.keyboard.up("KeyC");
   await sleepMs(500);
   f = await fishing();
   log(`cast: ${JSON.stringify(f)}`);

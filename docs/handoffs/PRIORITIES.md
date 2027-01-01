@@ -9,14 +9,14 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-1. **Three play comments of 2026-12-31, noted and not started** (owner: note them, act next session):
-   - **No petals in summer** on a windy day. Summer has no windy days in play, only through the debug menu's button (note 166).
-   - **The wind cannot be heard** on a windy day (note 166; it is set to 0.5, a storm's to 0.8).
-   - **Footsteps are very faint** as well (note 150, comment 13). Look at both sounds together.
-2. **Design with the owner:** the next build work.
-3. **Hat art** (note 167): nearly all hats share one drawn shape and differ only in colour, so the new hat grid looks samey. Needs new hat shapes
-   for every body. Small leftovers of the visual screens are in handoff `2026-12-31c.md`.
-4. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
+1. **Hats and clothes as backpack items, with a dresser** (note 169): the rules are built on the local branch
+   `worktree-agent-a77052a3115810be6`, not merged. Left: Pack slots, dresser screen, debug menu, guests. Steps in handoff `2027-01-01.md`.
+2. **Art for hats, shirts and trousers** (note 170): seven of 79 drawn, style approved. First a look at hat sizes with the owner, then two
+   fixes, the independent review, the rest, and putting them in the game. Skirts become pieces for the trousers slot.
+3. **Used lures are kept** with their casts left (note 168). Small.
+4. **Two playtest failures, also on older code:** an empty goal line in the hall and village (`ways`), and a tap on the store keeper's head that
+   does not open the shop (`new-player-3s`). Find out whether it is the game or the script.
+5. **Pencil portraits, as they come** (note 15): 24 people still show Claude's version. Scan, draw, match the walking figure.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
@@ -24,8 +24,10 @@ What is not built yet is in `PRIORITIES_LATER.md`.
 
 In this order. Nothing here blocks the build work above.
 
-1. **The visual screens** (note 167, built 2026-12-31): open the Journal, the coop and barn, hats, achievements, sewing and fishing. Judge: can you
-   read each screen from its pictures, and which picture did you not understand? Sheets: `art-source/build/review/visual-final-*.png`.
+1. **Fishing without a panel** (note 168, built 2027-01-01): one cast per round, bait and lures on the rod in the Pack. Judge: is it
+   clear what to press, and is there still too much on the screen? Sheets: `art-source/build/review/fishing-1.png`, `fishing-pack.png`.
+   Then the rest of **the visual screens** (note 167): achievements and special items, sewing and dye, furnace, chest, bin, shops,
+   carpenter, morning report. Also new: what rings and boots do, in words, and the Farming icon.
 2. **Play comments, round two** (note 150): all 25 built or answered. List in handoff `2026-12-28b.md`.
 3. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.

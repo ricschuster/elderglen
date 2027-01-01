@@ -5,13 +5,14 @@
 import {
   animalsIn,
   BARN_MAP,
-  type Building,
+  capacityOf,
   collect,
   COOP_MAP,
   depositHay,
   hasHeater,
   HATCHES,
   HAY,
+  hungryCount,
   heaterProblem,
   heaterSpot,
   incubatorProblem,
@@ -25,7 +26,6 @@ import {
   tierOf,
   waitingList,
 } from "./animals";
-import { animalCue } from "./audio";
 import { farmPlan, INCUBATOR_PIECE } from "./farm-interior";
 import { COOP_HEATER, itemById } from "./items";
 import { itemWords } from "./itemwords";
@@ -160,8 +160,15 @@ export function heaterSpotProblem(
   return undefined;
 }
 
-const hungry = (g: GameState, b: Building) =>
-  animalsIn(g, b).filter((a) => !a.fed && !a.outside);
+/** How much hay a bench holds: one in each place, and never less than one for each animal the building houses. */
+export function benchSize(g: GameState, map: FarmMap, mapId: string): number {
+  const b = roomBuilding(mapId);
+  if (!b) return 0;
+  return Math.max(
+    benchPlaces(map, mapId).length,
+    capacityOf(b, tierOf(g.animals, b)),
+  );
+}
 
 const plural = (n: number, one: string, many: string) =>
   `${n} ${n === 1 ? one : many}`;
@@ -170,27 +177,25 @@ function benchPress(
   g: GameState,
   b: "coop" | "barn",
   place: number,
+  size: number,
   held: string | undefined,
 ): RoomPress {
   const goods = waitingList(g, b);
-  const want = hungry(g, b);
+  const laid = g.animals.bench[b];
   const hay = g.inventory.count(HAY) + g.animals.hay;
-  const lay = (): RoomPress => {
-    const n = Math.min(want.length, hay);
-    const left = want.length - n;
+  // One hay a press, until the bench is full (as Stardew).
+  if (laid < size && hay > 0 && (held === HAY || !goods[place])) {
+    const short = hungryCount(g, b) - 1;
     return {
       kind: "bench",
       words: "Put out hay",
       line:
-        left > 0
-          ? `Hay for ${n}. ${left} still hungry. The keeper sells hay.`
-          : `Hay for ${n}. Everyone has eaten.`,
-      cue: animalCue(want[0]!.species),
+        `${laid + 1} of ${size} hay on the bench.` +
+        (short > 0 ? ` ${short} still hungry.` : ""),
+      cue: HAY_CUE,
       run: () => void layHay(g, b),
     };
-  };
-  if (want.length > 0 && hay > 0 && (held === HAY || !goods[place]))
-    return lay();
+  }
   const take = goods[place] ?? goods[0];
   if (take) {
     const name = itemWords(take.item);
@@ -208,15 +213,18 @@ function benchPress(
   const line =
     animalsIn(g, b).length === 0
       ? "No animals yet. The keeper in the Forest sells young animals."
-      : want.length > 0
-        ? "Out of hay. The keeper sells hay."
-        : "Everyone has eaten.";
+      : laid >= size
+        ? "The bench is full of hay."
+        : hungryCount(g, b) > 0
+          ? "Out of hay. The keeper sells hay."
+          : "Everyone has food.";
   return { kind: "bench", words: "Look at the feeding bench", line };
 }
 
 function hopperPress(
   g: GameState,
   b: "coop" | "barn",
+  size: number,
   held: string | undefined,
 ): RoomPress {
   const cap = siloCapacity(g);
@@ -233,9 +241,9 @@ function hopperPress(
         }
       : { kind: "hopper", words: "Tip the hay in", line: "The silo is full." };
   }
-  // One for each hungry animal, less what is carried: the hopper is for feeding, not for emptying the silo.
+  // What the bench has room for, less what is carried: the hopper is for feeding, not for emptying the silo.
   const n = Math.min(
-    hungry(g, b).length - carried,
+    size - g.animals.bench[b] - carried,
     g.animals.hay,
     g.inventory.room(HAY),
   );
@@ -305,9 +313,11 @@ export function roomPress(
       g,
       b,
       benchPlaces(map, mapId).findIndex((p) => p.x === x),
+      benchSize(g, map, mapId),
       held,
     );
-  if (kind === "hopper") return hopperPress(g, b, held);
+  if (kind === "hopper")
+    return hopperPress(g, b, benchSize(g, map, mapId), held);
   if (kind === "incubator") return incubatorPress(g, held);
   if (kind === "heater") {
     const fits = g.inventory.room(COOP_HEATER) > 0;
@@ -343,14 +353,14 @@ export function roomTip(
   if (!at || !b) return undefined;
   switch (roomKindAt(g, map, mapId, at.x, at.y)) {
     case "bench": {
-      const home = animalsIn(g, b).filter((a) => !a.outside).length;
-      const n = hungry(g, b).length;
+      const n = hungryCount(g, b);
       return {
         name: "Feeding bench",
         text:
-          n > 0
-            ? `${n} of ${home} hungry. You carry ${g.inventory.count(HAY)} hay.`
-            : "Everyone has eaten.",
+          `${g.animals.bench[b]} of ${benchSize(g, map, mapId)} hay. ` +
+          (n > 0
+            ? `${n} hungry. You carry ${g.inventory.count(HAY)} hay.`
+            : "Everyone has food."),
       };
     }
     case "hopper":

@@ -11,10 +11,8 @@ import {
   farmStraw,
   farmStrip,
   farmWindows,
-  filledPlaces,
   troughRun,
 } from "../src/core/farm-interior";
-import type { Animal } from "../src/core/animals";
 import { layersAtTier, type TiledMapJson } from "../src/core/map";
 
 const sheets = import.meta.glob<{ names: string[] }>(
@@ -158,20 +156,6 @@ describe("barn and coop inside (note 142 N2f)", () => {
       // No brace or post behind it.
       expect(farmStrip(plan, tier, 12)).toMatch(/^plain-/);
     }
-  });
-
-  it("fills a place for each animal of the building that is in and fed", () => {
-    const hen = (fed: boolean, outside = false) =>
-      ({ species: "chicken", fed, outside }) as Animal;
-    const herd = [
-      hen(true),
-      hen(true, true),
-      hen(false),
-      { species: "cow", fed: true, outside: false } as Animal,
-    ];
-    expect(filledPlaces(herd, "coop", 4)).toBe(1);
-    expect(filledPlaces(herd, "barn", 6)).toBe(1);
-    expect(filledPlaces([hen(true), hen(true)], "coop", 1)).toBe(1);
   });
 
   it("lays the trough run with the two hay middles in turn", () => {

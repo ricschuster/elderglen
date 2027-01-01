@@ -233,9 +233,6 @@ export function nextBites(water: Water, c: Conditions): number | undefined {
   return undefined;
 }
 
-/** The longest a player may wait at the water for the fish, in game minutes: a morning's start, not half a day. */
-export const WAIT_FOR_FISH = 180;
-
 /** Odds multipliers from lures, among the fish the conditions allow (`tackle.ts`). */
 export interface Odds {
   rare?: number;

@@ -863,3 +863,8 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Tools facing up** (note 150): watering can, hoe, axe and pickaxe straight on the middle line. Approved 2026-12-31.
 - **Windy days in spring and fall** (note 166): the look approved 2026-12-31. Open: petals in summer and the wind's sound (`PRIORITIES.md`).
 - **Tree sway in the wild areas** (note 163): approved in play, 2026-12-31.
+- **Windy days by ear, and footsteps** (note 166, note 150 comment 13): both louder, and no petals on a summer windy day. Approved in play,
+  2027-01-01.
+- **Visual screens, first part** (note 167): the Journal, coop, barn, animal card, hat picking, collections, skills, and rings and boots
+  approved in play, 2027-01-01. Comments built the same day: hay one at a time with the whole bench to fill, the hat on the head in the
+  Pack, the Shelf in front, effect words on rings and boots, a new Farming icon.

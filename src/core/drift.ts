@@ -40,13 +40,14 @@ export const DRIFT = {
 
 export type DriftKind = "petal" | "leaf";
 
-/** What flies in this weather and season, if anything. Summer (debug only) has petals, winter nothing. */
+/** What flies in this weather and season, if anything: nothing in summer (debug only) or winter. */
 export function driftKind(
   weather: Weather,
   season: Season,
 ): DriftKind | undefined {
-  if (weather !== "windy" || season === "winter") return undefined;
-  return season === "fall" ? "leaf" : "petal";
+  if (weather !== "windy") return undefined;
+  if (season === "spring") return "petal";
+  return season === "fall" ? "leaf" : undefined;
 }
 
 const [, TOP_SPEED] = DRIFT.speed;

@@ -14,7 +14,7 @@ import { isLight } from "../core/lights";
 import { LIGHTNING_ROD } from "../core/lightning";
 import { chestById } from "../core/chestdefs";
 import { MAHOGANY_SEED } from "../core/mahogany";
-import { decorById } from "../core/decor";
+import { DECOR, decorById } from "../core/decor";
 import { furnitureFrameKey } from "../core/furnitureart";
 import {
   FURNITURE,
@@ -482,6 +482,26 @@ export function makeFurnitureIcons(scene: Phaser.Scene): void {
   }
 }
 
+/**
+ * Once at boot, after the sheets: a wallpaper or flooring without an icon drawn for it gets a 16 by 16
+ * swatch of its own pattern, edged in dark, as `decor-<id>`, the key `iconKey` gives.
+ */
+export function makeDecorIcons(scene: Phaser.Scene): void {
+  for (const def of DECOR) {
+    const key = `decor-${def.id}`;
+    const src = `int-${def.id}`;
+    if (scene.textures.exists(key) || !scene.textures.exists(src)) continue;
+    const tex = scene.textures.createCanvas(key, 16, 16);
+    if (!tex) continue;
+    const ctx = tex.getContext();
+    ctx.fillStyle = "#38090c";
+    ctx.fillRect(0, 0, 16, 16);
+    const img = scene.textures.get(src).getSourceImage() as CanvasImageSource;
+    ctx.drawImage(img, 1, 17, 14, 14, 1, 1, 14, 14);
+    tex.refresh();
+  }
+}
+
 /** The placeholder block of a furniture piece at a turn (note 130 F2): `furniture-box-<id>-<rot>`. */
 export const furnitureBoxKey = (id: string, rot: number) =>
   `furniture-box-${id}-${rot}`;
@@ -580,6 +600,8 @@ export function iconKey(itemId: string): string | undefined {
   const { base } = splitQuality(itemId);
   const tool = toolOfId(base);
   if (tool) return TOOL_ICONS[tool];
+  // The deluxe kind has no picture of its own yet.
+  if (base === "deluxe-speed-fertilizer") return "icon-speed-fertilizer";
   if (fertilizerById(base)) return `icon-${base}`;
   if (base === MAHOGANY_SEED) return "icon-mahogany-seed";
   if (sprinklerById(base)) return sprinklerKey(base);

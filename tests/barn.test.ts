@@ -193,8 +193,7 @@ describe("barn species", () => {
     buyAnimal(g, "chicken", "a");
     buyAnimal(g, "cow", "b");
     expect(feedAll(g, "barn")).toEqual({ fed: 1, short: 0 });
-    expect(g.animals.animals[0]!.fed).toBe(false);
-    expect(g.animals.animals[1]!.fed).toBe(true);
+    expect(g.animals.bench).toEqual({ coop: 0, barn: 1 });
   });
 
   it("makes milk every day and goat milk every second", () => {
@@ -226,7 +225,7 @@ describe("barn species", () => {
     const g = barnGame();
     const cow = buyAnimal(g, "cow", "Moo")!;
     adult(g, cow);
-    cow.fed = false;
+    g.animals.bench.barn = 0;
     endDay(g, () => 0);
     expect(cow.product).toBeUndefined();
   });

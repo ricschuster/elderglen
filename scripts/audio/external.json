@@ -468,7 +468,7 @@
         "sfx/step.grass_3.ogg",
         "sfx/step.grass_4.ogg"
       ],
-      "gain": 0.1,
+      "gain": 0.22,
       "pitch": 0.08,
       "gainJitter": 0.12,
       "cooldownMs": 110
@@ -480,7 +480,7 @@
         "sfx/step.dirt_3.ogg",
         "sfx/step.dirt_4.ogg"
       ],
-      "gain": 0.14,
+      "gain": 0.31,
       "pitch": 0.08,
       "gainJitter": 0.12,
       "cooldownMs": 110
@@ -492,7 +492,7 @@
         "sfx/step.wood_3.ogg",
         "sfx/step.wood_4.ogg"
       ],
-      "gain": 0.2,
+      "gain": 0.45,
       "pitch": 0.06,
       "gainJitter": 0.12,
       "cooldownMs": 110
@@ -503,7 +503,7 @@
         "sfx/step.stone_2.ogg",
         "sfx/step.stone_3.ogg"
       ],
-      "gain": 0.22,
+      "gain": 0.49,
       "pitch": 0.06,
       "gainJitter": 0.12,
       "cooldownMs": 110
@@ -515,7 +515,7 @@
         "sfx/step.sand_3.ogg",
         "sfx/step.sand_4.ogg"
       ],
-      "gain": 0.18,
+      "gain": 0.4,
       "pitch": 0.08,
       "gainJitter": 0.12,
       "cooldownMs": 110
@@ -526,7 +526,7 @@
         "sfx/step.water_2.ogg",
         "sfx/step.water_3.ogg"
       ],
-      "gain": 0.26,
+      "gain": 0.46,
       "pitch": 0.08,
       "gainJitter": 0.12,
       "cooldownMs": 120

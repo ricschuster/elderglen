@@ -96,9 +96,9 @@ describe("the wind on a windy day", () => {
 });
 
 describe("petals and leaves", () => {
-  it("fly only on a windy day outside winter", () => {
+  it("fly only on a windy day in spring and fall", () => {
     expect(driftKind("windy", "spring")).toBe("petal");
-    expect(driftKind("windy", "summer")).toBe("petal");
+    expect(driftKind("windy", "summer")).toBeUndefined();
     expect(driftKind("windy", "fall")).toBe("leaf");
     expect(driftKind("windy", "winter")).toBeUndefined();
     expect(driftKind("sunny", "spring")).toBeUndefined();

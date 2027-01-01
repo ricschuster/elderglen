@@ -4,7 +4,7 @@
 // down to the mine hall, and back out onto the Mountain. Then pass the night.
 // Run with `npm run dev` going: node scripts/playtest/mountain.mjs
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.)
-// A cast here means the fishing screen opens on that water kind, a charged cast
+// A cast here means a round begins on that water kind, a charged cast
 // lands and a bite is rolled; the bar fight itself is covered by the unit tests.
 import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
 
@@ -90,14 +90,17 @@ await bot.select(slot);
 async function castOn(name, kind, tx, ty, dir) {
   await bot.walkTo(tx, ty);
   await bot.face(dir);
-  await p.keyboard.press("KeyC");
+  // The press that starts the round charges it (note 168).
+  await p.keyboard.down("KeyC");
   await sleepMs(600);
   let f = await fishing();
-  if (!f) return finding(`${name}: the fishing screen did not open`);
+  if (!f) {
+    await p.keyboard.up("KeyC");
+    return finding(`${name}: no cast began: ${(await bot.dbg()).message}`);
+  }
   if (f.kind !== kind) finding(`${name}: fished ${f.kind}, wanted ${kind}`);
-  await p.keyboard.down("Space");
-  await sleepMs(1500);
-  await p.keyboard.up("Space");
+  await sleepMs(900);
+  await p.keyboard.up("KeyC");
   await sleepMs(500);
   f = await fishing();
   log(`${name}: ${JSON.stringify(f)}`);
@@ -156,9 +159,11 @@ const farmExits = await p.evaluate(() => window.farmDebug().map);
 if (farmExits !== "farm") finding(`expected the farm, on ${farmExits}`);
 
 // ---- the night: the Mountain's own forage lies out again in the morning.
+// Old Greencoat speaks on the farm on day 5, and travel restarts the scene in front.
+await bot.dismissModals();
 await travel("mountain", "from_forest");
 await sleepMs(1200);
-await bot.dismissModals(); // Old Greencoat speaks on the farm on day 5
+await bot.dismissModals();
 const day0 = (await bot.snap()).day;
 await bot.key("z", 500);
 await bot.key("Enter", 800);

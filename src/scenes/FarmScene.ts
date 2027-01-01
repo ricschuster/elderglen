@@ -1,3 +1,4 @@
+import { joinLine } from "./join-line";
 import { LANTERN_BOX } from "../core/lanternbox";
 import { itemWords } from "../core/itemwords";
 import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
@@ -181,7 +182,7 @@ import {
 import { FERRY_LINE, takeTreasure } from "../core/cove";
 import { isBomb } from "../core/bombs";
 import { cropOfSeed, itemById } from "../core/items";
-import { distanceShare, rodById, waterAhead } from "../core/fishing";
+import { rodById } from "../core/fishing";
 import { MIXED_SEED } from "../core/weeds";
 import { isIdleUse, reasonText } from "../core/tools";
 
@@ -365,11 +366,11 @@ import {
   facingFrom,
   facingTile,
   tileOf,
-  FACING_STEP,
   type Facing,
   type Vec,
 } from "../core/movement";
 import { aimAt } from "../core/aim";
+import { rowBeds } from "../core/rowwork";
 import { createControls, type Controls } from "./controls";
 import {
   DEFAULT_SCHEME,
@@ -743,6 +744,8 @@ export class FarmScene extends Phaser.Scene {
   private exitArmed = false;
   /** The last tile a held hoe or can worked by mouse drag. */
   private dragTile: { x: number; y: number } | undefined;
+  /** Where the farmer stood when the held Use or mouse began. */
+  private dragFrom: { x: number; y: number } | undefined;
   /** The tile the held key works just now, when it is not the faced one (`dragSoilWork`). */
   private rowAim: Vec | undefined;
   /** The row a held key works: a y for a walk to the side, an x for one up or down. */
@@ -762,6 +765,13 @@ export class FarmScene extends Phaser.Scene {
     this.lastLine = text;
     if (text) this.news.post(text);
   }
+  /** A line of news with an item's picture. */
+  say(text: string, item?: string): void {
+    this.lastLine = text;
+    this.news.post(text, item);
+  }
+  /** Till then (`performance.now`) a press with a rod does nothing: the last fish has just got away (note 168). */
+  rodRest = 0;
   private lastLine = "";
   private readonly news = new NewsLog();
   private boxLines: string[] = [];
@@ -1258,8 +1268,9 @@ export class FarmScene extends Phaser.Scene {
       };
     } else if (this.net instanceof HostSession) {
       // The typed-address fallback (a router that blocks broadcasts) needs the real port.
-      const { address, port } = this.net.host;
-      if (address) this.tell(`Others can join at ${address}:${port}`);
+      const line = joinLine(this.net);
+      if (line?.first) this.tell(line.text);
+      else if (line) this.news.post(line.text);
     }
     this.swingFx = this.add.graphics().setDepth(900);
     world.push(this.swingFx);
@@ -1334,6 +1345,7 @@ export class FarmScene extends Phaser.Scene {
     // Esc opens the menu (fixed key, note 45).
     this.events.on("resume", () => {
       this.resumedAt = performance.now();
+      this.hud.dropUse();
       this.campScreenOpen = false; // never stale: closed unless its screen is up
       if (this.chestLid?.open) setChestLid(this, this.chestLid.key, false);
     });
@@ -1344,7 +1356,13 @@ export class FarmScene extends Phaser.Scene {
       this,
       settings,
       {
-        use: () => (this.keyAim(), this.use()),
+        use: (again) => {
+          // Every cast is a press of its own: a key still held from the last catch throws no line (note 168).
+          const held = heldAt(this.state, this.selected);
+          if (again && held.kind === "item" && rodById(held.id)) return;
+          this.keyAim();
+          this.use();
+        },
         action: () => this.actionKey(),
         eat: () => this.eatHeld(),
         rotate: () => this.rotateHeld(),
@@ -3372,6 +3390,7 @@ export class FarmScene extends Phaser.Scene {
       this.controls.profile !== "desktop"
     ) {
       this.dragTile = undefined;
+      this.dragFrom = undefined;
       this.farDragTold = false;
       this.rowLine = undefined;
       const miss = this.rowMiss;
@@ -3382,6 +3401,7 @@ export class FarmScene extends Phaser.Scene {
     const held = heldAt(this.state, this.selected);
     const needs = (v: Vec): boolean =>
       tapUse(this.state, this.map, held, v.x, v.y) === "use";
+    const from = (this.dragFrom ??= { ...this.pos });
     const t = this.aimTile();
     // Not at the press itself: a click that dug the bed beside the farmer said so as well (note 148, player n6).
     if (
@@ -3403,7 +3423,10 @@ export class FarmScene extends Phaser.Scene {
       if (last && needs(t)) this.workRow(t);
       return;
     }
-    const row = this.rowTiles(t, needs, this.rowLine);
+    const stepped = !!last || from.x !== this.pos.x || from.y !== this.pos.y;
+    // Still at the press: the row begins with the first step.
+    if (!stepped) this.dragTile = undefined;
+    const row = this.rowTiles(t, needs, this.rowLine, stepped);
     this.rowLine = row.line;
     for (const at of row.tiles)
       if ((last || at.x !== t.x || at.y !== t.y) && needs(at)) this.workRow(at);
@@ -3435,7 +3458,12 @@ export class FarmScene extends Phaser.Scene {
     // The press itself did its own work: the row begins with the first step.
     if (!last) return;
     const { soil } = this.store;
-    const row = this.rowTiles(t, (v) => soil.isRipe(v.x, v.y), this.pickLine);
+    const row = this.rowTiles(
+      t,
+      (v) => soil.isRipe(v.x, v.y),
+      this.pickLine,
+      true,
+    );
     this.pickLine = row.line;
     for (const at of row.tiles) {
       if (!soil.isRipe(at.x, at.y)) continue;
@@ -3461,38 +3489,20 @@ export class FarmScene extends Phaser.Scene {
     }
   }
 
-  /**
-   * The beds a held can or seed packet reaches while the farmer walks: the one underfoot and the one ahead, in the row
-   * walked along, else in the row beside it. The row once begun is kept till the key comes up. A step too high or too
-   * low watered nothing at all (note 148, player n2). Not for the hoe, which would dig up the ground beside.
-   */
+  /** The beds of the row walked along that a held key reaches from here (`rowBeds`). */
   private rowTiles(
     ahead: Vec,
     needs: (v: Vec) => boolean,
     kept: number | undefined,
+    stepped: boolean,
   ): { tiles: Vec[]; line?: number } {
     const ts = this.map.tileSize;
     const here = tileOf(this.pos, PLAYER, ts);
     const flat = this.facing === "left" || this.facing === "right";
-    const own = flat ? here.y : here.x;
-    const both = (line: number): Vec[] =>
-      flat
-        ? [
-            { x: here.x, y: line },
-            { x: ahead.x, y: line },
-          ]
-        : [
-            { x: line, y: here.y },
-            { x: line, y: ahead.y },
-          ];
-    const foot = (flat ? this.pos.y - PLAYER.h / 2 : this.pos.x) / ts - own;
-    const near = foot < 0.5 ? -1 : 1;
-    const lines =
-      kept === undefined ? [own, own + near, own - near] : [own, kept];
-    const line = lines.find((l) => both(l).some(needs));
-    if (line === undefined)
-      return { tiles: [], ...(kept === undefined ? {} : { line: kept }) };
-    return { tiles: both(line), line };
+    const foot = flat
+      ? (this.pos.y - PLAYER.h / 2) / ts - here.y
+      : this.pos.x / ts - here.x;
+    return rowBeds({ here, ahead, flat, foot, stepped }, needs, kept);
   }
 
   /** The third bed worked with a press of its own: say that a row can be done in one go. */
@@ -4557,8 +4567,7 @@ export class FarmScene extends Phaser.Scene {
         ? weaponById(held.id)
         : undefined;
     if (weapon) return guestSwing(this, net, weapon);
-    if (held.kind === "item" && rodById(held.id))
-      return this.guestCast(held.id);
+    if (held.kind === "item" && rodById(held.id)) return cast(this, held.id);
     // A bomb: the host places it, counts the fuse and blasts as this player (note 109).
     if (held.kind === "item" && isBomb(held.id))
       return void net.sendIntent({ kind: "bomb", ...at, item: held.id });
@@ -4580,55 +4589,6 @@ export class FarmScene extends Phaser.Scene {
       this.message = "Only the host can do that for now.";
       this.render();
     }
-  }
-
-  /**
-   * A guest casts: the host rolls the bite and answers with `bite`; the guest then plays the catch bar on their
-   * own screen and sends `catch {perfect}` or `catch {miss}` (note 109, "Fishing").
-   */
-  private guestCast(rodId: string): void {
-    const net = this.net;
-    if (!(net instanceof GuestSession)) return;
-    const rod = rodById(rodId)!;
-    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
-    const step = FACING_STEP[this.facing];
-    const water = waterAhead(
-      this.map,
-      here.x,
-      here.y,
-      step.x,
-      step.y,
-      rod.range,
-    );
-    const first = water[0];
-    if (first === undefined) {
-      this.message = "Face the water to fish.";
-      return this.render();
-    }
-    net.onBite = (b) => {
-      if (b.kind === "none") {
-        this.message = "Nothing is biting.";
-        return this.render();
-      }
-      this.open("fishing", {
-        rod: rodId,
-        water: [],
-        at: here,
-        guest: {
-          kind: b.kind,
-          ...(b.item ? { item: b.item } : {}),
-          ...(b.chest ? { chest: b.chest } : {}),
-        },
-      });
-    };
-    net.sendIntent({
-      kind: "cast",
-      map: this.mapId,
-      x: here.x + step.x * first,
-      y: here.y + step.y * first,
-      rod: rodId,
-      distance: distanceShare(first, rod.range),
-    });
   }
 
   /** A guest sees the host's bombs on their map: blink for the fuse, then the blast (note 109). */
@@ -4676,7 +4636,7 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
-  /** The rod goes back for a cast, out with the line, and is lowered when the fishing screen closes. */
+  /** The rod goes back for a cast, out with the line, and is lowered when the round ends. */
   showRod(rodId: string, held: "back" | "out" | undefined): void {
     if (!held) return this.toolSwing.start("rod", iconKey(rodId), this.facing);
     this.toolSwing.rod(iconKey(rodId), this.facing, held);
@@ -4692,19 +4652,19 @@ export class FarmScene extends Phaser.Scene {
 
   /**
    * The fishing line in the water, `tiles` out from the farmer, or while the cast charges a ring where it would land
-   * (note 148): the panel used to hide all of it. `bites`: the float is pulled under.
+   * (note 148). `bites`: the float is pulled under. Answers where the ring or the float lies in the world.
    */
   drawCast(
     what: "aim" | "out" | undefined,
     tiles: number,
     bites = false,
-  ): void {
+  ): Vec | undefined {
     if (!this.castLine?.scene) {
       this.castLine = this.add.graphics().setDepth(DEPTH.glow);
       this.uiCamera.ignore(this.castLine);
     }
     const g = this.castLine.clear();
-    if (!what || tiles <= 0) return;
+    if (!what || tiles <= 0) return undefined;
     const ts = this.map.tileSize;
     const here = tileOf(this.pos, PLAYER, ts);
     const by = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[
@@ -4719,7 +4679,7 @@ export class FarmScene extends Phaser.Scene {
     if (what === "aim") {
       g.lineStyle(3, 0x2e0217, 0.6).strokeEllipse(x, y, 14, 9);
       g.lineStyle(1, 0xf7f2e1, 1).strokeEllipse(x, y, 14, 9);
-      return;
+      return { x, y };
     }
     const down = bites ? 2 : 0;
     g.lineStyle(1, 0xf7f2e1, 0.8).lineBetween(
@@ -4731,6 +4691,7 @@ export class FarmScene extends Phaser.Scene {
     g.fillStyle(0xf7f2e1, 0.35).fillEllipse(x, y + 1, bites ? 14 : 8, 4);
     g.fillStyle(0xc23b2e, 1).fillRect(x - 1, y - 3 + down, 3, 3);
     g.fillStyle(0xf7f2e1, 1).fillRect(x - 1, y + down, 3, bites ? 1 : 2);
+    return { x, y };
   }
 
   /**

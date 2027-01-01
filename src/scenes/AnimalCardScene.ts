@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import type { Animal } from "../core/animals";
+import { type Animal, mealOf } from "../core/animals";
 import type { GameState } from "../core/save";
 import { ANIMAL_CARD, drawAnimalCard } from "./animal-card";
 import { dispatch, followGuest } from "./guestlive";
@@ -62,7 +62,14 @@ export class AnimalCardScene extends Phaser.Scene {
     const a = this.animal;
     // Sold by the other player meanwhile.
     if (!a) return this.close();
-    this.drawn = drawAnimalCard(this, X + PAD, Y + PAD, a, () => this.name());
+    this.drawn = drawAnimalCard(
+      this,
+      X + PAD,
+      Y + PAD,
+      a,
+      mealOf(this.registry.get(STATE_KEY) as GameState, a),
+      () => this.name(),
+    );
   }
 
   private name(): void {

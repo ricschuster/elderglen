@@ -322,7 +322,10 @@ export async function launch({
       };
     }, process.env.SEED);
   const errs = [];
-  p.on("pageerror", (e) => errs.push(e.message));
+  p.on("pageerror", (e) => {
+    errs.push(e.message);
+    console.log((e.stack ?? "").split("\n").slice(0, 6).join("\n"));
+  });
   p.on("console", (m) => {
     if (m.type() === "error" || m.type() === "warning") {
       const t = m.text();

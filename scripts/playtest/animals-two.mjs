@@ -167,6 +167,23 @@ const enter = (page, map, minutes) =>
     { map, minutes },
   );
 await enter(host, "farm", 600);
+// The first map a host walks into shows "Others can join at ..." in a box over the paused farm.
+// Wait for it and close it, as a player does: nothing moves on a paused farm.
+const boxShown = await host
+  .waitForFunction(
+    () => window.__game.scene.getScene("farm").scene.isPaused(),
+    null,
+    { timeout: 10000 },
+  )
+  .then(
+    () => true,
+    () => false,
+  );
+await host.evaluate(() => {
+  window.__game.scene.stop("dialogue");
+  window.__game.scene.getScene("farm").scene.resume();
+});
+log({ case: "0-host-reads-address", boxShown, pass: boxShown });
 await sleepMs(1500);
 
 // Guest: join through the stand-in socket, take the host's farm, start on it.

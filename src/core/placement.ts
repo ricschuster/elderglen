@@ -3,6 +3,7 @@ import {
   BUILDINGS,
   COOP_SITES,
   FOOTPRINTS,
+  HAY,
   IRON_BAR,
   SILO_COST,
   isBuilt,
@@ -533,12 +534,17 @@ export function removeProblem(
     return b === "stable"
       ? "Make room in your pack for the hardwood and iron bars."
       : "Make room in your pack for the wood and stone.";
+  if (
+    (b === "coop" || b === "barn") &&
+    g.inventory.room(HAY) < g.animals.bench[b]
+  )
+    return "Make room in your pack for the hay on the bench.";
   return undefined;
 }
 
 /**
  * Hay leaves a silo only for the animals: fed from it, or taken from the hopper
- * for the hungry ones (note 167). So a silo with hay stays, and nothing is lost (note 23).
+ * for the bench (note 167). So a silo with hay stays, and nothing is lost (note 23).
  */
 function siloRemoveProblem(g: GameState): string | undefined {
   if (!g.animals.silo)
@@ -583,6 +589,11 @@ export function removeBuilding(g: GameState, b: Building | "silo"): boolean {
     g.animals.barnTier = 1;
   }
   delete g.animals.sites[b];
+  // The hay on its bench comes back (nothing is lost, note 23).
+  if (b === "coop" || b === "barn") {
+    if (g.animals.bench[b] > 0) g.inventory.add(HAY, g.animals.bench[b]);
+    g.animals.bench[b] = 0;
+  }
   return true;
 }
 

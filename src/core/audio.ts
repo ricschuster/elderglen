@@ -249,7 +249,10 @@ export interface AmbientLayer {
   level: number;
 }
 
-/** The ambient loops for a situation, each with a level from 0 to 1. Not played outside the farm scene. */
+/**
+ * The ambient loops for a situation, each with a level that multiplies the loop's manifest gain (1 is as it stands;
+ * the weather wind goes above it). Not played outside the farm scene.
+ */
 export function chooseAmbient(info: AudioInfo): AmbientLayer[] {
   if (info.scene !== "farm") return [];
   const cls = areaOf(info.mapId, info.floor);

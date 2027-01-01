@@ -316,6 +316,8 @@ export const GROW_DAYS = 4;
 /** Hay is a pack item. One silo holds this much, and the carpenter sells hay at this price (note 23). */
 export const HAY = "hay";
 export const SILO_CAPACITY = 240;
+/** The most hay a feeding bench can hold in a save: one for each animal of the biggest building. */
+export const MAX_BENCH_HAY = 12;
 export const HAY_PRICE = 50;
 /** The silo: a farm building the carpenter makes, 3 by 3, as Stardew's (clay comes from tilling soil, note 23). */
 export const SILO_COST = {
@@ -502,6 +504,8 @@ export interface AnimalsState {
   /** The animal gate of each building, true when open. A new building starts shut (note 140 ruling 4). */
   gates: { coop: boolean; barn: boolean };
   animals: Animal[];
+  /** Hay lying on each feeding bench. It stays there until an animal eats it at night. */
+  bench: { coop: number; barn: number };
   /** Hay in the silo. Always 0 with no silo. */
   hay: number;
   /** True once the carpenter has built the silo. */
@@ -535,6 +539,7 @@ export function newAnimals(): AnimalsState {
     heaterSpots: {},
     gates: { coop: false, barn: false },
     animals: [],
+    bench: { coop: 0, barn: 0 },
     hay: 0,
     silo: false,
     siloDays: 0,
@@ -566,6 +571,7 @@ export function saveAnimals(a: AnimalsState): AnimalsState {
     heaterSpots: copySpots(a.heaterSpots),
     gates: { ...a.gates },
     animals: a.animals.map((x) => ({ ...x })),
+    bench: { ...a.bench },
     hay: a.hay,
     silo: a.silo,
     siloDays: a.siloDays,
@@ -615,6 +621,12 @@ export function loadAnimals(raw: unknown): AnimalsState {
     coop: out.coopBuilt && hs?.coop === true,
     barn: out.barnBuilt && hs?.barn === true,
   };
+  const laid = r.bench as Record<string, unknown> | undefined;
+  for (const b of ["coop", "barn"] as const) {
+    const n = laid?.[b];
+    if (isBuilt(out, b) && isNum(n))
+      out.bench[b] = clamp(Math.floor(n), 0, MAX_BENCH_HAY);
+  }
   const at = r.heaterSpots as Record<string, unknown> | undefined;
   for (const b of ["coop", "barn"] as const) {
     const v = at?.[b] as Record<string, unknown> | undefined;
@@ -1410,11 +1422,36 @@ export function advanceSilo(g: GameState): boolean {
   return true;
 }
 
+/** The animals of a building that have not eaten today. One that is in, and not bought today, comes first. */
+function unfed(g: GameState, b: Building): Animal[] {
+  const last = (a: Animal) => (a.outside ? 2 : a.fresh ? 1 : 0);
+  return animalsIn(g, b)
+    .filter((a) => !a.fed)
+    .sort((x, y) => last(x) - last(y));
+}
+
+/** How many animals of a building have neither eaten today nor have hay waiting on the bench. */
+export function hungryCount(g: GameState, b: "coop" | "barn"): number {
+  return Math.max(0, unfed(g, b).length - g.animals.bench[b]);
+}
+
+/** Whether an animal has eaten today, has hay waiting on the bench for the night, or goes hungry. */
+export function mealOf(
+  g: GameState,
+  a: Animal,
+): "eaten" | "waiting" | "hungry" {
+  if (a.fed) return "eaten";
+  const b = SPECIES[a.species].building;
+  if (b === "stable") return "hungry";
+  return unfed(g, b).findIndex((x) => x.id === a.id) < g.animals.bench[b]
+    ? "waiting"
+    : "hungry";
+}
+
 /**
- * Put hay out for every animal that is in and not yet fed, in one building or
- * all. The hopper draws on the silo first. With `fromPack` the farmer drops
- * hay from the pack when the silo has none; the night auto-feeder does not.
- * Returns how many ate and how many went without for lack of hay.
+ * Put hay on the bench for every animal that is in and has none yet, in one building or all. The silo
+ * gives first. With `fromPack` the farmer's hay is used when the silo has none; the night auto-feeder
+ * and the spouse use the silo's only. Returns how many were given hay and how many go without.
  */
 export function feedAll(
   g: GameState,
@@ -1423,18 +1460,30 @@ export function feedAll(
 ): { fed: number; short: number } {
   let fed = 0;
   let short = 0;
-  for (const a of g.animals.animals) {
-    if (building && SPECIES[a.species].building !== building) continue;
-    if (a.fed || a.outside) continue;
-    if (g.animals.hay > 0) g.animals.hay -= 1;
-    else if (!(fromPack && g.inventory.remove(HAY, 1))) {
-      short += 1;
-      continue;
+  for (const b of ["coop", "barn"] as const) {
+    if (building && b !== building) continue;
+    const home = unfed(g, b).filter((a) => !a.outside).length;
+    for (let want = home - g.animals.bench[b]; want > 0; want--) {
+      if (g.animals.hay > 0) g.animals.hay -= 1;
+      else if (!(fromPack && g.inventory.remove(HAY, 1))) {
+        short += want;
+        break;
+      }
+      g.animals.bench[b] += 1;
+      fed += 1;
     }
-    a.fed = true;
-    fed += 1;
   }
   return { fed, short };
+}
+
+/** At night each animal that is in and has not eaten takes one hay from the bench. The rest stays there. */
+function eatFromBench(g: GameState): void {
+  for (const b of ["coop", "barn"] as const)
+    for (const a of unfed(g, b)) {
+      if (a.outside || g.animals.bench[b] <= 0) break;
+      g.animals.bench[b] -= 1;
+      a.fed = true;
+    }
 }
 
 /** Take up to `n` hay out of the silo into the pack. Returns how many bales came out. */
@@ -1445,29 +1494,14 @@ export function takeHay(g: GameState, n: number): number {
   return out;
 }
 
-/**
- * The farmer puts hay on the bench: one for every hungry animal that is in, first what is carried (it may have just
- * come out of the hopper), then from the silo.
- */
-export function layHay(
-  g: GameState,
-  b: Building,
-): { fed: number; short: number } {
-  let fed = 0;
-  let short = 0;
-  for (const a of animalsIn(g, b)) {
-    if (a.fed || a.outside) continue;
-    if (!g.inventory.remove(HAY, 1)) {
-      if (g.animals.hay <= 0) {
-        short += 1;
-        continue;
-      }
-      g.animals.hay -= 1;
-    }
-    a.fed = true;
-    fed += 1;
+/** The farmer lays one hay on the bench (as Stardew), a carried one first, then the silo's. False with no hay. */
+export function layHay(g: GameState, b: "coop" | "barn"): boolean {
+  if (!g.inventory.remove(HAY, 1)) {
+    if (g.animals.hay <= 0) return false;
+    g.animals.hay -= 1;
   }
-  return { fed, short };
+  g.animals.bench[b] += 1;
+  return true;
 }
 
 /** Pet an animal: friendship and mood, once a day. Returns false if already petted. */
@@ -1656,6 +1690,7 @@ export function endDay(g: GameState, random: () => number): AnimalNews {
   if (g.animals.tier >= COOP_MAX_TIER) feedAll(g, "coop", false);
   if (g.animals.barnBuilt && g.animals.barnTier >= BARN_MAX_TIER)
     feedAll(g, "barn", false);
+  eatFromBench(g);
   const winterNight = dateOf(g.day.clock.day).season === "winter";
   for (const a of g.animals.animals) {
     const ate = a.fed || a.fresh;

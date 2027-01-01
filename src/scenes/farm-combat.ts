@@ -4,7 +4,20 @@ import { isAreaMap } from "../core/areas";
 import { creatureSpawnsOf } from "../core/mapcreatures";
 import { heldAt } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
-import { rodById, waterAhead } from "../core/fishing";
+import { dateOf } from "../core/calendar";
+import { ENERGY_FLOOR } from "../core/energy";
+import {
+  castEnergy,
+  emptyWaterLine,
+  legendGates,
+  rodById,
+  TOO_TIRED_TO_CAST,
+  waterAhead,
+} from "../core/fishing";
+import { toolEnergy } from "../core/meals";
+import { isRaining } from "../core/weather";
+import { isGuest } from "../net/session";
+import type { FishingData } from "./FishingScene";
 import { isPierCast, pierCastProblem } from "../core/marketpier";
 import { isRainPool, RAIN_POOL_LINE } from "../core/quarry";
 import { itemLabel } from "../core/items";
@@ -158,46 +171,89 @@ export function updateAttack(farm: FarmScene, parts: Parts): void {
   swing(farm, weapon);
 }
 
-/** Use a rod: it needs water in front of the player within the rod's range (note 21). */
-export function cast(farm: FarmScene, rodId: string): void {
-  const rod = rodById(rodId)!;
+/** Distances from the player to the water a cast of this rod would cross. None: there is nothing to fish ahead. */
+function castWater(farm: FarmScene, rodId: string): number[] {
   const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const step = FACING_STEP[farm.facing];
   // Any outdoor map with water can be fished: Hearthwell's river arm (the
   // Night Market pier, note 14) is one; its water kind drives the fish table.
-  const water =
-    isFarmMap(farm.mapId) ||
+  return isFarmMap(farm.mapId) ||
     isAreaMap(farm.mapId) ||
     mineFloorOf(farm.mapId) !== undefined ||
     !farm.map.indoors
-      ? waterAhead(farm.map, here.x, here.y, step.x, step.y, rod.range)
-      : [];
-  if (water.length === 0) {
-    farm.message = "Face the water to fish.";
-    return farm.render();
-  }
-  if (isRainPool(farm.mapId)) {
-    farm.tell(RAIN_POOL_LINE);
-    return farm.render();
-  }
-  const first = water[0]!;
-  const kind = farm.map.waterKindAt(
-    here.x + step.x * first,
-    here.y + step.y * first,
+    ? waterAhead(
+        farm.map,
+        here.x,
+        here.y,
+        step.x,
+        step.y,
+        rodById(rodId)!.range,
+      )
+    : [];
+}
+
+/** True with a rod in hand at the water: a press there is a cast, from the moment it goes down. */
+export function atWater(farm: FarmScene): boolean {
+  const held = heldAt(farm.state, farm.selected);
+  return (
+    held.kind === "item" &&
+    !!rodById(held.id) &&
+    castWater(farm, held.id).length > 0
   );
-  const ice = farm.iceFor(here.x + step.x * first, here.y + step.y * first);
-  if (ice === "shut") {
-    farm.tell("The lake opens at noon.");
-    return farm.render();
-  }
+}
+
+/**
+ * Use a rod: it needs water in front of the player within the rod's range (note 21). Each press is one round
+ * (note 168): what stands in the way of it is said here, before the charge, and costs nothing.
+ */
+export function cast(farm: FarmScene, rodId: string): void {
+  // A late press for the fish that just got away (note 148, player 29).
+  if (performance.now() < farm.rodRest) return;
+  const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  const step = FACING_STEP[farm.facing];
+  const water = castWater(farm, rodId);
+  const no = (line: string): void => {
+    farm.message = line;
+    farm.render();
+  };
+  if (water.length === 0) return no("Face the water to fish.");
+  if (isRainPool(farm.mapId)) return no(RAIN_POOL_LINE);
+  const first = water[0]!;
+  const spot = { x: here.x + step.x * first, y: here.y + step.y * first };
+  const kind = farm.map.waterKindAt(spot.x, spot.y);
+  const g = farm.state;
+  const open = (more: Partial<FishingData>): void => {
+    // The press goes to the round now, and its release never comes back here.
+    farm.tapDown = false;
+    farm.hud.hidePrompt();
+    farm.open("fishing", { rod: rodId, water, at: here, kind, ...more });
+  };
+  // A guest casts the same way, and the host says what it may fish and what bites (note 109).
+  if (isGuest()) return open({ guest: { map: farm.mapId, ...spot } });
+  const ice = farm.iceFor(spot.x, spot.y);
+  if (ice === "shut") return no("The lake opens at noon.");
   // The Night Market pier needs a permit and closes at 23:00 (note 14).
-  const pierProblem = pierCastProblem(farm.state, here.x, here.y);
-  if (pierProblem) {
-    farm.tell(pierProblem);
-    return farm.render();
-  }
-  const pier = isPierCast(farm.state, here.x, here.y);
-  farm.open("fishing", { rod: rodId, water, at: here, kind, ice, pier });
+  const pierProblem = pierCastProblem(g, here.x, here.y);
+  if (pierProblem) return no(pierProblem);
+  const pier = isPierCast(g, here.x, here.y);
+  const cost = toolEnergy(
+    g.meals,
+    castEnergy(g.skills.level("fishing")),
+    g.day.clock,
+  );
+  if (g.day.energy.current - cost <= ENERGY_FLOOR) return no(TOO_TIRED_TO_CAST);
+  // The first catch of all never fails, so there is nothing to warn of.
+  const empty =
+    !ice && !pier && g.fishing.total > 0
+      ? emptyWaterLine(kind ?? "river", {
+          season: dateOf(g.day.clock.day).season,
+          minutes: g.day.clock.minutes,
+          raining: isRaining(g.weather),
+          ...legendGates(g, rodId),
+        })
+      : undefined;
+  if (empty) return no(empty);
+  open({ ice, pier });
 }
 
 /** Tick the fuses, blink the lit bombs and set off the ones that are due. */

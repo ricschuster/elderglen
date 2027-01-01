@@ -20,7 +20,7 @@ Every recording and track is CC0 or CC-BY with a row in `docs/audio/LICENCES.md`
 | The lantern box tune (note 157) | Our own notes (`scripts/audio/music/lantern.mjs`) on the sampled harp and glockenspiel, made by `ingest-recorded.mjs` | The tune is a small machine's own |
 
 The feel is short, soft, warm and natural: wood, soil, water, cloth, leaves. No beeps. Menus are quiet wood and
-paper, footsteps are the quietest of all. The old synthesised recipes stay in `scripts/audio/sfx/` and
+paper, footsteps stay under the tools. The old synthesised recipes stay in `scripts/audio/sfx/` and
 `scripts/audio/music/` as a fallback for a slot that is taken out of `external.json`.
 
 Every slot is swappable: drop a file at `public/audio/<kind>/<id>.ogg` and list the id in
@@ -42,7 +42,7 @@ Buses: `master` -> `music`, `sfx`, `ambient`. Settings (saved with the other dev
 in Options) and `muted`. Defaults: music 60, effects 80, ambient 60. A slider maps to gain by a square
 curve (`(v/100)^2`) so the low end is usable. Music tracks are normalised to about -18 LUFS, ambient
 loops to -29 to -36 LUFS. For effects the recipe names the level in the game (`db`: loudest 100 ms, ear weighted):
-steps -37, menus about -30, tools about -23, the rare big moments -20 to -17. The ingest script sets every take
+steps -30 (sand -31), menus about -30, tools about -22 to -29, the rare big moments -20 to -17. The ingest script sets every take
 of an id to one level and works out the manifest `gain` from it, so frequent sounds stay under rare ones.
 
 Ducking: music drops by 40 percent (`duckMusic` in the rules) for 1.6 s under a stinger (level up,
@@ -140,7 +140,7 @@ Priority, first match wins (`chooseMusic`):
 The map to class table is `areas` in `audio-rules.json`; unknown maps are `farm`. A tab or menu opened
 over the farm does not change the music (the farm scene is paused, not gone).
 
-Ambience (`chooseAmbient`, several layers at once, each with a level 0 to 1): birds outdoors by day
+Ambience (`chooseAmbient`, several layers at once, each with a level that multiplies the loop's gain): birds outdoors by day
 (not in rain or winter); crickets outdoors at night (not winter, not rain); rain when raining (quieter
 indoors); wind in winter, in storms and on the mountain; waves on beach class maps; drip in mines and
 the cellar; hearth in interiors. Layers cross-fade over 1.5 s.

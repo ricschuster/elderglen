@@ -325,6 +325,12 @@ core ramp. Seeded once by `people/body-seed.py` (refuses to write over the PNGs 
 `--force`); `people/review.py` writes `build/review/player-body.png` and
 `player-walk.gif`. A shape pass edits the PNGs directly.
 
+Note 170's first hats and clothes: `people/hats/<id>.png` (72 by 28: front, side, back, one drawing for
+every body, placed by `hats.json`) from the grids in `people/hats-first.py`, and
+`people/clothes/<body>/<id>.png` (64 by 108, as the base shirt and trousers) from `people/clothes-first.py`;
+icons in `icons-wear/icon-hat-*` and `icon-wear-*`. The scripts are the source: change a pixel there and run
+them again. Not exported to the game yet. Review sheet: `scripts/art/review_clothes_first.py`.
+
 ## Who does what
 
 Three passes, decided 2026-11-29 after the tree rounds (ADR 0018):

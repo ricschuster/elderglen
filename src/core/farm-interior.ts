@@ -5,7 +5,7 @@
  * `interior-shell.ts`. Drawing only. Free of Phaser and the DOM.
  */
 import data from "../content/farm-interiors.json";
-import { SPECIES, type Animal, type Building } from "./animals";
+import type { Building } from "./animals";
 import { composeShell, TS, type CellArt, type Shell } from "./interior-shell";
 import {
   GROUND_LAYER,
@@ -139,21 +139,6 @@ export function farmShell(
       return art && keyed(art, x, y);
     },
   };
-}
-
-/**
- * How many trough places show hay: one for each animal of the building that is in and has eaten
- * today (`Animal.fed`, the only record of feeding), up to the places there are.
- */
-export function filledPlaces(
-  animals: readonly Animal[],
-  building: Building,
-  places: number,
-): number {
-  const fed = animals.filter(
-    (a) => SPECIES[a.species].building === building && a.fed && !a.outside,
-  ).length;
-  return Math.min(fed, places);
 }
 
 /** A standing picture: its bottom left corner in map pixels and whether it is mirrored. */

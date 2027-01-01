@@ -92,7 +92,9 @@ row now stands in its group.
   take, and jumps to rings, boots and bait on the Items page. The scythe has no grades.
 - **Farmer:** money, energy, health, skills (+100 XP or one level; never lower).
 - **World:** next morning, hour, season, weather, Quick go, Go to.
-- **Farm:** ripen all crops, water all, clear weeds, twigs and rocks, wood and stone, house, buildings.
+- **Farm:** ripen all crops, water all, clear weeds, twigs and rocks, wood and stone, house, buildings,
+  and animals: add a grown or young one of any kind free (the coop or barn is built or raised to fit), take one away, make
+  all hungry and unpetted again, or give all full hearts.
 - **People:** hearts per villager or all (above 8 a candidate gets the bouquet), meet all, reset the
   day's talk and the gift limits, and watch a heart event (a replay, which changes nothing).
 - **Story:** stages, and finishing a hall bundle through the hand-in (no reward; a closed room refuses).

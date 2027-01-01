@@ -80,12 +80,12 @@ export const SFX = {
   "money.buy": { db: -26, v: [[[407143, 0.45, 0.75, { lp: 7000, fo: 250 }], [389170, 0.12, 0.25, { hp: 120, g: -6, t: 0.3 }]]] },
 
   // Footsteps: very quiet, short, dull.
-  "step.grass": { db: -37, pitch: 0.08, gainJitter: 0.12, v: [0.07, 0.33, 0.58, 0.84].map((at) => [[411148, at, 0.2, { hp: 120, lp: 4200, fi: 15, fo: 90 }]]) },
-  "step.dirt": { db: -37, pitch: 0.08, gainJitter: 0.12, v: [0.3, 1.28, 3.18, 4.14].map((at) => [boot(at, { lp: 2600 })].map(([s, a, , o]) => [s, a, 0.2, { ...o, fo: 90 }])) },
-  "step.wood": { db: -37, pitch: 0.06, gainJitter: 0.12, v: [0.05, 0.97, 2.35, 3.47].map((at) => [[405114, at, 0.2, { hp: 60, lp: 3000, fo: 90 }]]) },
-  "step.stone": { db: -37, pitch: 0.06, gainJitter: 0.12, v: [[422756, 0.02], [422762, 0.02], [422756, 0.5]].map(([s, at]) => [[s, at, 0.1, { hp: 90, lp: 3500, fo: 50 }]]) },
-  "step.sand": { db: -38, pitch: 0.08, gainJitter: 0.12, v: [0.26, 0.72, 1.23, 2.33].map((at) => [[187381, at, 0.24, { hp: 150, lp: 3500, fi: 20, fo: 110 }]]) },
-  "step.water": { db: -35, pitch: 0.08, gainJitter: 0.12, v: [204013, 204014, 204017].map((s) => [[s, 0, 0.32, { lp: 5000, fo: 160 }]]) },
+  "step.grass": { db: -30, pitch: 0.08, gainJitter: 0.12, v: [0.07, 0.33, 0.58, 0.84].map((at) => [[411148, at, 0.2, { hp: 120, lp: 4200, fi: 15, fo: 90 }]]) },
+  "step.dirt": { db: -30, pitch: 0.08, gainJitter: 0.12, v: [0.3, 1.28, 3.18, 4.14].map((at) => [boot(at, { lp: 2600 })].map(([s, a, , o]) => [s, a, 0.2, { ...o, fo: 90 }])) },
+  "step.wood": { db: -30, pitch: 0.06, gainJitter: 0.12, v: [0.05, 0.97, 2.35, 3.47].map((at) => [[405114, at, 0.2, { hp: 60, lp: 3000, fo: 90 }]]) },
+  "step.stone": { db: -30, pitch: 0.06, gainJitter: 0.12, v: [[422756, 0.02], [422762, 0.02], [422756, 0.5]].map(([s, at]) => [[s, at, 0.1, { hp: 90, lp: 3500, fo: 50 }]]) },
+  "step.sand": { db: -31, pitch: 0.08, gainJitter: 0.12, v: [0.26, 0.72, 1.23, 2.33].map((at) => [[187381, at, 0.24, { hp: 150, lp: 3500, fi: 20, fo: 110 }]]) },
+  "step.water": { db: -30, pitch: 0.08, gainJitter: 0.12, v: [204013, 204014, 204017].map((s) => [[s, 0, 0.32, { lp: 5000, fo: 160 }]]) },
 
   // Doors.
   "door.open": { db: -25, pitch: 0.04, v: [[[381865, 1.25, 0.95, { lp: 5000, fo: 250 }]], [[153558, 0.38, 0.6, { lp: 5000, fo: 200 }]]] },

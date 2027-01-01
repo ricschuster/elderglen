@@ -147,6 +147,18 @@ const CASES = {
     );
     await tap(label("hats", "Wear"));
     check((await worn())[0] !== "", "hats: a tap on Wear puts the hat on");
+    // The hat screen adds a cropped frame to the hat's picture; the Pack must still draw the whole cell.
+    await kit.closeAll();
+    await open("menu", { tab: "pack" });
+    const size = await ev(() => {
+      const { hat } = window.__game.scene.getScene("pack").worn;
+      return [hat.visible, hat.frame.width, hat.frame.height].join();
+    });
+    check(
+      size === "true,16,36",
+      `hats: the Pack draws the new hat on the head (${size})`,
+    );
+    await open("hats");
     await tap(label("hats", "Clothes"));
     await tap(kit.cell("hats", 0));
     await tap(label("hats", "Wear"));
@@ -302,18 +314,118 @@ const CASES = {
   },
 
   async fishing() {
-    await give([["plain-bait", 20]]);
-    await get((g) => g.tackle.load(undefined));
+    // A round has no panel (note 168): a tap that is over casts, and nothing but the line and its one word shows.
+    await give([["hazel-rod", 1]]);
     await open("fishing", {
-      rod: "heron-rod",
+      rod: "hazel-rod",
       water: [2, 3, 4, 5],
       at: { x: 10, y: 10 },
     });
-    const bait = () => get((g) => g.tackle.rig("heron-rod").bait?.count ?? 0);
-    const slot = () => pic("fishing", "ui-slot", 1);
-    await holds("fishing", slot(), "the bait slot", bait);
-    await tap(slot());
-    check((await bait()) > 0, "fishing: a tap on the bait slot fits bait");
+    const f = (src) =>
+      ev(
+        (src) =>
+          new Function("f", `return ${src}`)(
+            window.__game.scene.getScene("fishing"),
+          ),
+        src,
+      );
+    check((await f("f.phase")) === "wait", "fishing: a tap casts");
+    check(
+      (await f("f.frame.visible || !!f.card")) === false,
+      "fishing: no panel stands by the water",
+    );
+    await ev(() => {
+      const f = window.__game.scene.getScene("fishing");
+      f.pending = { kind: "trash", item: "driftwood" };
+      f.timer = 0;
+    });
+    await sleepMs(300);
+    const spot = kit.toPage("fishing", [480, 300]);
+    await tap(spot);
+    check((await f("f.phase")) === "card", "fishing: a tap hauls it in");
+    await sleepMs(900);
+    await tap(spot);
+    await sleepMs(300);
+    check(
+      !(await scene("fishing")) && (await scene("farm")),
+      "fishing: a tap closes the card and the farm runs",
+    );
+  },
+
+  async packrod() {
+    await give([
+      ["heron-rod", 1],
+      ["plain-bait", 20],
+      ["fine-bait", 5],
+      ["moth-lure", 1],
+    ]);
+    await get((g) => g.tackle.load(undefined));
+    await open("menu", { tab: "pack" }, "pack");
+    const rig = () =>
+      get((g) => {
+        const r = g.tackle.rig("heron-rod");
+        return [r.bait?.id ?? "", ...r.lures.map((l) => l.id)].join();
+      });
+    const cellOf = (id) =>
+      ev((id) => {
+        const s = window.__game.scene.getScene("pack");
+        const i = s.state.inventory.save().findIndex((x) => x?.id === id);
+        const b = s.cells[i].slot.hit.getBounds();
+        return [b.centerX, b.centerY];
+      }, id).then((at) => kit.toPage("pack", at));
+    const fit = async (id) => {
+      await tap(cellOf(id));
+      await tap(cellOf("heron-rod"));
+    };
+    await fit("plain-bait");
+    check(
+      (await rig()) === "plain-bait" && (await count("plain-bait")) === 0,
+      "pack rod: a tap puts the held bait on",
+    );
+    // What came off would stay in the hand: let go of it before the next stack.
+    await fit("fine-bait");
+    check(
+      (await rig()) === "fine-bait" && (await count("plain-bait")) === 20,
+      "pack rod: another bait swaps, the first comes back",
+    );
+    await tap(cellOf("plain-bait"));
+    await fit("moth-lure");
+    check(
+      (await rig()) === "fine-bait,moth-lure" &&
+        (await count("moth-lure")) === 0,
+      "pack rod: a lure goes on",
+    );
+    const words = await kit.hold(cellOf("heron-rod"), null);
+    check(
+      /Fine Bait x5/.test(words) && (await rig()) === "fine-bait,moth-lure",
+      `pack rod: a held finger shows what is on it (${words})`,
+    );
+    // The lift picked the rod up: put it down, then hold on past the words.
+    await tap(cellOf("heron-rod"));
+    const longHold = async () => {
+      const [x, y] = await cellOf("heron-rod");
+      const cdp = await p.context().newCDPSession(p);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchStart",
+        touchPoints: [{ x, y }],
+      });
+      await sleepMs(1800);
+      await cdp.send("Input.dispatchTouchEvent", {
+        type: "touchEnd",
+        touchPoints: [],
+      });
+      await sleepMs(500);
+    };
+    await longHold();
+    check(
+      (await rig()) === "fine-bait" && (await count("moth-lure")) === 1,
+      "pack rod: holding on takes the lure off",
+    );
+    await longHold();
+    check(
+      (await rig()) === "" && (await count("fine-bait")) === 5,
+      "pack rod: and then the bait",
+    );
   },
 
   async report() {
