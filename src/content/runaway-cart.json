@@ -34,6 +34,20 @@
     "piesForLife": 2,
     "rides": 6
   },
+  "board": [
+    { "name": "Podge", "score": 40 },
+    { "name": "Alder", "score": 90 },
+    { "name": "Toby", "score": 150 },
+    { "name": "Cuthbert", "score": 230 },
+    { "name": "Maren", "score": 330 },
+    { "name": "Wren", "score": 450 },
+    { "name": "Pim", "score": 600 },
+    { "name": "Marl", "score": 790 },
+    { "name": "Hattie", "score": 1000 },
+    { "name": "Korvi", "score": 1300 },
+    { "name": "Dilly", "score": 1750 },
+    { "name": "Rundahl", "score": 2400 }
+  ],
   "rides": [
     {
       "name": "The Pit Head",
