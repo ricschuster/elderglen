@@ -54,11 +54,15 @@ class Ride(Scene):
         for k, (x, y) in enumerate(spots):
             self.put(f"carrot-{k % 2}", x, y, 5, 9)
 
-    def pie(self, x, y, inside):
+    def crag(self, x, y, light=""):
+        """The rock under a pie outdoors; `light` is "-day", "-gold" or "-dusk" on the Last Mile."""
+        self.piece(f"pie-crag{light}", x - 23, y - 12), self.down(f"pie-crag-down{light}", x - 23, y + 28)
+
+    def pie(self, x, y, inside, light=""):
         if inside:
             self.piece("pie-nook", x - 23, y - 34), self.down("pie-nook-down", x - 23, y + 18)
         else:
-            self.piece("pie-crag", x - 23, y - 12), self.down("pie-crag-down", x - 23, y + 28)
+            self.crag(x, y, light)
         self.put("pie-ledge", x, y, 15, -6), self.put("pie", x, y, 12, 5), self.put("pie-steam-0", x, y, 7, 13)
 
     def bell(self, x, y, inside):
@@ -94,10 +98,10 @@ def rides():
     road(b, "goat-fast-0")
     c = Ride("gorge-wall")
     for k, x in enumerate((92, 300)):
-        for y in range(0, 168 - 10 * k, 48):
-            c.piece(f"gorge-fall-{k}", x, y + 18 * k)
-    c.wall("gorge-far", 14, 0), c.piece("gorge-fern", 208, 0), c.strip("gorge-near", 0, 150)
-    c.piece("gorge-lip", 292, 10), c.piece("gorge-foam-0", 78, 168), c.piece("gorge-foam-1", 286, 158)
+        c.down(f"gorge-fall-{k}", x, 18 * k)
+        c.piece(f"gorge-foam-{k}", x - 14, 150 + 32)  # 32 below the top row of gorge-near, which hides its foot
+    c.piece("gorge-lip", 292, 10)
+    c.wall("gorge-far", 14, 0), c.piece("gorge-fern", 208, 0), c.strip("gorge-near", -32, 150)
     c.pie(344, 72, False)
     road(c)
     d = Ride("hall-wall")
@@ -122,7 +126,7 @@ def rides():
         m.strip(f"mile-{n}-far", -150, 90), m.strip(f"mile-{n}-mid", -60, 118)
         m.piece(f"mile-{n}-farm", 312, 112), m.strip(f"mile-{n}-near", -20, 160)
         m.piece(f"mile-{n}-pines", 6, 130), m.piece(f"mile-{n}-scarecrow", 176, 156)
-        m.bell(184, 56, False), m.pie(338, 76, False)
+        m.bell(184, 56, False), m.pie(338, 76, False, f"-{n}")
         road(m, "goat-rise" if n == "gold" else "goat-ride-0")
         out.append(m)
     g = Ride("cellar-wall")
@@ -148,7 +152,7 @@ def seams():
     for f in sorted(os.listdir(SCENERY)):
         a = read(f[:-4])
         ways = [1] if a.shape[1] >= 384 else []
-        if f[:-4].endswith(("-wall", "-down", "-up", "-pillar", "-rod")) or "-fall-" in f or f == "gorge-far.png":
+        if f[:-4].endswith(("-wall", "-down", "-up", "-pillar", "-rod")) or "-down-" in f or "-fall-" in f or f == "gorge-far.png":
             ways.append(0)
         for axis in ways:
             d = (a != np.roll(a, -1, axis)).sum(1 - axis)  # changes between each line and the next

@@ -142,7 +142,9 @@ heap then hides the muzzle of `goat-hay-0`.
 
 A look of its own for each ride. Made the same way: `scenery_seed.py` drew the drafts (frozen),
 `scenery_hand.py` is the hand pass, `scenery_kit.py` holds the shared helpers. The PNGs are the source and
-both scripts refuse to overwrite them without `--force`. `python3 art-source/runaway-cart/scenery_review.py`
+both scripts refuse to overwrite them without `--force`. Never force them: a later review changed the PNGs
+themselves (foam, crags, nook, cave and gorge wall, glow, day sun, pillar, skies, shelf), and the scripts
+would bring the old pictures back. `python3 art-source/runaway-cart/scenery_review.py`
 writes `cart-scenery.png` (2x) and `cart-scenery-1x.png` to `art-source/build/review/`; with `pieces` it also
 checks every strip for a seam. Its `Ride` class shows how the pictures are placed.
 
@@ -213,9 +215,9 @@ row stands on that layer's ground, a few pixels into it.
 | `drop-cloud` | 96 x 22 | `drop-far` | may drift, 2 pixels a second |
 | `drop-spire` | 48 x 120 | before `drop-near` | foot hidden by the strip |
 | `drop-hut` | 56 x 44 | before `drop-near` | on a crag of its own, foot hidden |
-| `gorge-fall-0` to `-2` | 20 x 48 | `gorge-wall` | repeats down; loop, 110 ms each |
+| `gorge-fall-0` to `-2` | 20 x 48 | `gorge-wall` | repeats down to the foot of the picture, behind the boulders; loop, 110 ms each |
 | `gorge-lip` | 36 x 14 | `gorge-wall` | over the top of a fall, 8 left of it and 8 above; a fall from above the picture needs none |
-| `gorge-foam-0` to `-2` | 48 x 20 | after `gorge-near` | at the foot of a fall, 14 left of it; loop, 140 ms each |
+| `gorge-foam-0` to `-2` | 48 x 20 | `gorge-wall` | right after its fall, before `gorge-far` and `gorge-near`; see below; loop, 140 ms each |
 | `gorge-fern` | 44 x 34 | `gorge-far` | hangs from the top of the picture or from rock |
 | `hall-lantern`, `hall-rod` | 17 x 30, 3 x 16 | `hall-wall` | the rod repeats upwards from column 7 of the lantern |
 | `hall-glow`, `hall-glow-core` | 63 x 63, 35 x 35 | with the lantern | soft light, drawn first: alpha 0.22 and 0.3, middle on the flame (8, 14); let it breathe by 0.04 over 2 s |
@@ -231,6 +233,9 @@ row stands on that layer's ground, a few pixels into it.
 | `cellar-lamp`, `cellar-glow` | 17 x 30, 63 x 63 | `cellar-wall` | as in the hall, with `hall-rod` and `hall-glow-core` |
 | `cellar-sacks`, `cellar-barrel` | 64 x 36, 34 x 40 | `cellar-low` | foot |
 
+**The foam** goes sideways with its fall (14 left of it, speed 0.1), but up and down with the boulders: its top
+row is always 32 below the top row of `gorge-near`. So the boulders hide its lower edge at any height.
+
 ### What holds the bells and pies up
 
 In the play layer, at full speed, drawn before the track. Places are from the bell's pivot and the pie's place to the
@@ -244,5 +249,7 @@ picture's top left corner.
 | `bell-beam-up` | 46 x 16 | pivot (-23, -42) | repeats up to the top of the picture |
 | `pie-crag` | 46 x 40 | pie (-23, -12) | outdoors: a tooth of rock, the ledge in front of it |
 | `pie-crag-down` | 46 x 32 | pie (-23, +28) | repeats down |
-| `pie-nook` | 46 x 52 | pie (-23, -34) | inside: a pillar with a small lit window, the ledge is its sill |
+| `pie-crag-day`, `-gold`, `-dusk` | 46 x 40 | as `pie-crag` | the Last Mile's three lights, faded like the `mile-` pictures |
+| `pie-crag-down-day`, `-gold`, `-dusk` | 46 x 32 | as `pie-crag-down` | the same |
+| `pie-nook` | 46 x 52 | pie (-23, -34) | inside: a pillar with a small square lit window, the ledge is its sill |
 | `pie-nook-down` | 46 x 16 | pie (-23, +18) | repeats down |
