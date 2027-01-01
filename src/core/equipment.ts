@@ -161,6 +161,47 @@ export function ringById(id: string): RingDef | undefined {
   return def;
 }
 
+const percent = (share: number): number => Math.round(share * 100);
+
+/** What a ring or a pair of boots does when worn, one plain line for each effect. Empty for any other id. */
+export function gearLines(id: string): string[] {
+  const ring = ringById(id);
+  const def: Partial<RingDef> | undefined = ring ?? bootsById(id);
+  if (!def) return [];
+  const lines: string[] = [];
+  if (def.light)
+    lines.push(`Lights up the dark for ${def.light} tiles around you.`);
+  if (def.magnet)
+    lines.push(
+      `Picks up goods from ${def.magnet} ${def.magnet === 1 ? "tile" : "tiles"} farther away.`,
+    );
+  if (def.defense)
+    lines.push(
+      `Defense ${def.defense}: each hit takes ${def.defense} less health.`,
+    );
+  if (def.immunity)
+    lines.push(
+      `Resists ${percent(resistChance(def.immunity))} percent of bad effects.`,
+    );
+  if (def.slimeProof) lines.push("You cannot be slimed.");
+  if (def.halfEffects) lines.push("Bad effects last half as long.");
+  if (def.dropTwice) lines.push("Creatures get a second chance to drop goods.");
+  if (def.healOnKill)
+    lines.push(`Gives ${def.healOnKill} health for each creature you beat.`);
+  if (def.killSpeed)
+    lines.push(
+      `Beat a creature: walk ${percent(def.killSpeed.factor - 1)} percent faster for ${def.killSpeed.seconds} seconds.`,
+    );
+  if (def.killDamage)
+    lines.push(
+      `Beat a creature: hit ${percent(def.killDamage.factor - 1)} percent harder for ${def.killDamage.seconds} seconds.`,
+    );
+  if (def.grace)
+    lines.push(`After a hit you are safe for ${def.grace} seconds longer.`);
+  if (def.thorns) lines.push("A creature that hits you takes the same damage.");
+  return lines;
+}
+
 /** A ring that is itself a combination (it cannot be combined again). */
 export function isCombo(id: string): boolean {
   return comboParts(id) !== undefined;

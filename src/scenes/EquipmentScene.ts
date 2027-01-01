@@ -1,8 +1,7 @@
 import Phaser from "phaser";
-import { resistChance } from "../core/effects";
-import { bootsById, RING_SLOTS, RINGS, ringById } from "../core/equipment";
+import { gearLines, RING_SLOTS, RINGS, ringById } from "../core/equipment";
 import { packRings } from "../core/forge";
-import { itemById } from "../core/items";
+import { itemTip } from "../core/itemtip";
 import type { GameState } from "../core/save";
 import { packBoots } from "../core/tailoring";
 import { keyboardLast, onInputMode } from "./input-mode";
@@ -20,6 +19,8 @@ const WORN_Y = 132;
 const PACK_Y = 240;
 const PACK_X = 48;
 const COLS = 12;
+/** Where the words on the worn things start, right of the shield and the drop. */
+const EFFECTS_X = 580;
 /** The worn places: the two rings, then the boots. */
 const WORN = RING_SLOTS + 1;
 
@@ -31,21 +32,9 @@ interface Spot {
   tip: Tip;
 }
 
-/** What a ring or a pair of boots is, in words. */
+/** What a ring or a pair of boots is and does, in words. */
 function about(id: string): string {
-  const ring = ringById(id);
-  const boots = bootsById(id);
-  const def = ring ?? boots;
-  if (!def) return id;
-  const lines = [def.name];
-  const text = itemById(id)?.description;
-  if (text) lines.push(text);
-  if (def.defense) lines.push(`Defense ${def.defense}`);
-  if (def.immunity)
-    lines.push(
-      `Resist ${Math.round(resistChance(def.immunity) * 100)} percent`,
-    );
-  return lines.join("\n");
+  return [itemTip(id).name, ...gearLines(id)].join("\n");
 }
 
 /**
@@ -180,6 +169,7 @@ export class EquipmentScene extends Phaser.Scene {
     });
 
     this.stats(eq.defense(), eq.resistPercent());
+    this.effects([...eq.worn(), boots]);
 
     const rings = [
       ...RINGS,
@@ -239,6 +229,19 @@ export class EquipmentScene extends Phaser.Scene {
       .setOrigin(0, 0.5);
     tipOn(percent, words);
     this.drawn.push(drop, percent);
+  }
+
+  /** What the worn things do together, beside the marks, which already give the defense and the resistance. */
+  private effects(worn: readonly (string | null | undefined)[]): void {
+    const lines = worn.flatMap((id) =>
+      gearLines(id ?? "").filter((l) => !/^(Defense|Resists) /.test(l)),
+    );
+    this.drawn.push(
+      this.add.text(EFFECTS_X, WORN_Y - 8, [...new Set(lines)].join("\n"), {
+        ...TEXT.small,
+        wordWrap: { width: 912 - EFFECTS_X },
+      }),
+    );
   }
 
   private close(): void {

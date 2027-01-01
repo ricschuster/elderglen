@@ -8,6 +8,7 @@ import {
   takeOffWear,
   wearNow,
 } from "../core/debugedit";
+import { gearLines } from "../core/equipment";
 import { hatById } from "../core/hats";
 import { canHaveQuality } from "../core/hasquality";
 import { STACK_SIZE } from "../core/inventory";
@@ -198,7 +199,7 @@ export class ItemsPage {
         BAR_Y + 19,
         query
           ? `${query}_`
-          : `Type to search all ${this.wear ? "wear" : "items"}`,
+          : `Type to search all ${this.wear ? "clothes" : "items"}`,
         { ...TEXT.body, color: query ? INK.ink : INK.inkSoft },
       )
       .setOrigin(0, 0.5);
@@ -296,10 +297,15 @@ export class ItemsPage {
     const worn = w.wornOf(item.kind) === item.id;
     this.detail = detailPanel(this.scene, GRID_Y, BOTTOM, {
       title: item.name,
-      about: `id: ${item.id}\n${worn ? "worn" : this.owns(item) ? "owned" : "not owned"}\nTap a picture to wear it.`,
+      about: `${worn ? "worn" : this.owns(item) ? "owned" : "not owned"}`,
       art: (x, y) => [wearPicture(this.scene, item, x + 32, y + 32)],
     });
     const rows: [string, () => void, string][] = [
+      [
+        `Wear this ${item.kind === "pants" ? "pair" : item.kind}`,
+        () => wearNow(this.state, item.kind, item.id),
+        `You wear the ${item.name}.`,
+      ],
       [
         `Give all ${group}`,
         () => giveAllWear(this.state, item.kind),
@@ -313,7 +319,7 @@ export class ItemsPage {
         button(
           this.scene,
           DETAIL_X + 16,
-          BOTTOM - 160 + i * 52,
+          BOTTOM - 212 + i * 52,
           DETAIL_W - 32,
           44,
           text,
@@ -347,7 +353,8 @@ export class ItemsPage {
     this.detail = detailPanel(this.scene, GRID_Y, BOTTOM, {
       item: id,
       title: itemById(id)?.name ?? item.name,
-      about: `id: ${id}\nheld ${this.state.inventory.count(id)}\n${item.group ?? "Other"}`,
+      about: `id: ${id}\nheld ${this.state.inventory.count(id)}\n${[item.group ?? "Other", ...gearLines(id)].join("\n")}`,
+      aboutLines: 8,
     });
     const x = DETAIL_X + 16;
     const w = (DETAIL_W - 32 - 8) / 3;

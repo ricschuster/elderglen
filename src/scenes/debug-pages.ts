@@ -827,7 +827,7 @@ export const DEBUG_GROUPS: readonly {
   icon: () => string;
 }[] = [
   { id: "items", label: "Items", icon: () => "parsnip" },
-  { id: "hats", label: "Hats", icon: () => "cloth" },
+  { id: "hats", label: "Clothes", icon: () => "cloth" },
   { id: "tools", label: "Tools", icon: () => toolItemId("axe") },
   { id: "farmer", label: "Farmer", icon: () => firstOf("Dishes") },
   { id: "world", label: "World", icon: () => "sunflower" },

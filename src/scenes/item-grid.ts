@@ -182,6 +182,8 @@ export interface Detail {
   item?: string;
   title: string;
   about: string;
+  /** How many lines of `about` may show; 3 when not said. */
+  aboutLines?: number;
   /** Not known yet: the icon is a dark shape. */
   hidden?: boolean;
   /** Ingredients as have / need. */
@@ -219,7 +221,7 @@ export function detailPanel(
     scene.add.text(x + 16, y + 86, d.about, {
       ...TEXT.small,
       wordWrap: { width: DETAIL_W - 32 },
-      maxLines: 3,
+      maxLines: d.aboutLines ?? 3,
     }),
   );
   if (d.art) parts.push(...d.art(x + 14, y + 14));
