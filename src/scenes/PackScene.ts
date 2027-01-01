@@ -6,6 +6,17 @@ import { isDrag } from "../core/dragscroll";
 import { dateText } from "../core/calendar";
 import { farmTypeById } from "../core/farmtypes";
 import { itemById } from "../core/items";
+import { rodById, type RodDef } from "../core/fishing";
+import {
+  fitFromSlot,
+  isTackle,
+  lastOnRod,
+  onRod,
+  rigLines,
+  takeOffRig,
+  type RigResult,
+} from "../core/rodfit";
+import { currentSession, GuestSession } from "../net/session";
 import {
   dropOnTrash,
   dropStack,
@@ -51,6 +62,8 @@ const HINT =
   "Tap or drag a stack to a slot. Tap a worn thing to take it off.   Esc or E: close";
 /** Send home shows while no more than this many slots are free. */
 const HOME_FREE = 3;
+/** A finger held this long on a rod takes a lure or the bait off it: later than the words come up. */
+const TAKE_OFF_MS = 1300;
 const HINT_FULL =
   "The backpack is full. Send home takes what you can spare to your shipping bin, or a stack you choose.   Esc or E: close";
 
@@ -75,6 +88,7 @@ export class PackScene extends Phaser.Scene {
     count: Phaser.GameObjects.Text;
     can: CanBar;
     mark: Phaser.GameObjects.Image;
+    rig: Phaser.GameObjects.Image[];
   }[] = [];
   private tooltip!: Tooltip;
   private info!: Phaser.GameObjects.Text;
@@ -91,6 +105,12 @@ export class PackScene extends Phaser.Scene {
   private press: { slot: number; x: number; y: number } | undefined;
   private dragging: number | undefined;
   private worn!: WornPanel;
+  /** Bait and lures are the farm's, and a guest fishes without them (note 109). */
+  private guest = false;
+  /** The rod change that would throw a worn lure away, asked for once. */
+  private wornAsked: string | undefined;
+  /** A finger held on a rod with an empty hand. */
+  private holding: Phaser.Time.TimerEvent | undefined;
 
   constructor() {
     super("pack");
@@ -107,6 +127,8 @@ export class PackScene extends Phaser.Scene {
     this.press = undefined;
     this.dragging = undefined;
     this.cells = [];
+    this.guest = currentSession() instanceof GuestSession;
+    this.wornAsked = this.holding = undefined;
   }
 
   create(): void {
@@ -116,6 +138,8 @@ export class PackScene extends Phaser.Scene {
       this.scene.resume("farm");
     });
     this.note = message;
+    // The second action is a press of its own here, not the browser's menu.
+    this.input.mouse?.disableContextMenu();
     this.tooltip = new Tooltip(this);
     for (let i = 0; i < this.state.inventory.size; i++) {
       const x = LEFT + (i % COLS) * (CELL + GAP);
@@ -125,20 +149,7 @@ export class PackScene extends Phaser.Scene {
       box.on("pointerdown", (p: Phaser.Input.Pointer) => this.down(i, p));
       this.tooltip.attach(
         box,
-        () => {
-          const id = this.state.inventory.slot(i)?.id;
-          if (!id) return undefined;
-          const base = splitQuality(id).base;
-          const tiers = this.state.toolTiers as Record<string, number>;
-          return itemTip(
-            id,
-            base.startsWith("tool:") ? (tiers[base.slice(5)] ?? 0) : 0,
-            base === "tool:can"
-              ? canWaterLine(this.state)
-              : hallLine(this.state, id),
-            this.state.day.clock.day,
-          );
-        },
+        () => this.tipFor(i),
         () => ({ w: 960, h: 540 }),
       );
       const icon = this.add
@@ -150,7 +161,13 @@ export class PackScene extends Phaser.Scene {
         .setOrigin(1, 1);
       const can = new CanBar(this);
       const mark = hallMark(this, x, y, CELL);
-      this.cells.push({ slot: cell, icon, count, can, mark });
+      // What a rod carries, small along the foot of its cell.
+      const rig = [0, 1, 2].map((n) =>
+        this.add
+          .image(x + 13 + n * 19, y + CELL - 13, "__DEFAULT")
+          .setVisible(false),
+      );
+      this.cells.push({ slot: cell, icon, count, can, mark, rig });
     }
 
     this.info = this.add.text(276, LOW + 4, "", {
@@ -209,6 +226,93 @@ export class PackScene extends Phaser.Scene {
     if (this.worn.hatWaiting)
       this.flash = "You have a hat to wear. Pick the hat slot by your farmer.";
     this.refresh();
+  }
+
+  /** The rod in a pack slot, when bait can be shown or changed on it here. */
+  private rodAt(i: number): RodDef | undefined {
+    const stack = this.state.inventory.slot(i);
+    return stack && !this.guest ? rodById(stack.id) : undefined;
+  }
+
+  private tipFor(i: number) {
+    const id = this.state.inventory.slot(i)?.id;
+    if (!id) return undefined;
+    const base = splitQuality(id).base;
+    const tiers = this.state.toolTiers as Record<string, number>;
+    const rod = this.rodAt(i);
+    let extra =
+      base === "tool:can" ? canWaterLine(this.state) : hallLine(this.state, id);
+    if (rod) {
+      const lines = rigLines(this.state.tackle, rod.id);
+      const last = lastOnRod(this.state.tackle, rod.id);
+      if (last && this.selected === undefined)
+        lines.push(
+          this.sys.game.device.input.touch && this.input.activePointer.wasTouch
+            ? `Keep holding to take off the ${last}.`
+            : `Right click to take off the ${last}.`,
+        );
+      extra = lines.join("\n");
+    }
+    return itemTip(
+      id,
+      base.startsWith("tool:") ? (tiers[base.slice(5)] ?? 0) : 0,
+      extra,
+      this.state.day.clock.day,
+    );
+  }
+
+  /** Bait or a lure from slot `from` pressed or dropped on slot `to`. False when that is not what this is. */
+  private fitRod(from: number, to: number): boolean {
+    const stack = this.state.inventory.slot(from);
+    if (from === to || !stack || !isTackle(stack.id)) return false;
+    if (!rodById(this.state.inventory.slot(to)?.id)) return false;
+    const rod = this.rodAt(to);
+    if (!rod) {
+      this.flash = "A guest fishes without bait or lures.";
+      return true;
+    }
+    const asked = `${from}>${rod.id}`;
+    const r = fitFromSlot(
+      this.state.tackle,
+      this.state.inventory,
+      rod,
+      from,
+      this.wornAsked === asked,
+    );
+    // What came off stays in the hand; else the hand is empty.
+    const now = this.state.inventory.slot(from);
+    this.selected =
+      r.kind !== "done" || (now && now.id !== stack.id) ? from : undefined;
+    this.splitting = false;
+    this.rigSaid(r, asked);
+    return true;
+  }
+
+  /** The second action with an empty hand: the last lure off a rod, then the bait. False when there is none. */
+  private takeOffRod(i: number): boolean {
+    const rod = this.rodAt(i);
+    if (!rod || this.selected !== undefined) return false;
+    const asked = `off>${rod.id}`;
+    const r = takeOffRig(
+      this.state.tackle,
+      this.state.inventory,
+      rod,
+      this.wornAsked === asked,
+    );
+    if (!r) return false;
+    this.cursor = i;
+    this.rigSaid(r, asked);
+    return true;
+  }
+
+  private rigSaid(r: RigResult, asked: string): void {
+    this.wornAsked = r.kind === "ask" ? asked : undefined;
+    this.flash = r.kind === "done" ? r.said : r.why;
+  }
+
+  private letGo(): void {
+    this.holding?.remove();
+    this.holding = undefined;
   }
 
   /** The rows a bigger backpack would add, faded: they take no stack (note 146 G32). */
@@ -344,17 +448,39 @@ export class PackScene extends Phaser.Scene {
    */
   private down(i: number, p: Phaser.Input.Pointer): void {
     this.wornKey = undefined;
+    this.letGo();
     if (!this.state.inventory.slot(i)) {
       this.tap(i);
       return;
     }
+    if (!p.wasTouch && p.rightButtonDown() && this.takeOffRod(i)) {
+      this.refresh();
+      // The words under the mouse follow the rod.
+      const b = this.cells[i]!.slot.hit.getBounds();
+      const tip = this.tipFor(i);
+      if (tip)
+        this.tooltip.show(
+          tip,
+          { x: b.x, y: b.y, w: b.width, h: b.height },
+          { w: 960, h: 540 },
+        );
+      return;
+    }
     this.press = { slot: i, x: p.worldX, y: p.worldY };
+    if (p.wasTouch && this.selected === undefined && this.rodAt(i))
+      this.holding = this.time.delayedCall(TAKE_OFF_MS, () => {
+        if (this.dragging !== undefined || !this.takeOffRod(i)) return;
+        this.press = undefined;
+        this.tooltip.hide();
+        this.refresh();
+      });
   }
 
   private move(p: Phaser.Input.Pointer): void {
     if (!this.press) return;
     if (this.dragging === undefined) {
       if (!isDrag(p.worldX - this.press.x, p.worldY - this.press.y)) return;
+      this.letGo();
       this.dragging = this.press.slot;
       const key = gradedIconKey(
         this.state.inventory.slot(this.dragging)!.id,
@@ -369,6 +495,7 @@ export class PackScene extends Phaser.Scene {
   private up(p: Phaser.Input.Pointer): void {
     const press = this.press;
     this.press = undefined;
+    this.letGo();
     if (!press) return;
     const from = this.dragging;
     this.dragging = undefined;
@@ -394,7 +521,11 @@ export class PackScene extends Phaser.Scene {
     const to = this.cells.findIndex((c) =>
       c.slot.hit.getBounds().contains(p.worldX, p.worldY),
     );
-    if (dropStack(this.state.inventory, from, to < 0 ? undefined : to)) {
+    if (to >= 0 && this.fitRod(from, to)) {
+      // A drag has no hand to hold what came off: it lies in its slot.
+      this.selected = undefined;
+      this.cursor = to;
+    } else if (dropStack(this.state.inventory, from, to < 0 ? undefined : to)) {
       this.cursor = to;
     }
     this.refresh();
@@ -409,7 +540,7 @@ export class PackScene extends Phaser.Scene {
     } else if (this.selected === i) {
       this.selected = undefined;
       this.splitting = false;
-    } else {
+    } else if (!this.fitRod(this.selected, i)) {
       const from = this.selected;
       const ok = this.splitting
         ? splitStack(inv, from, i)
@@ -553,6 +684,18 @@ export class PackScene extends Phaser.Scene {
       const frac = stack?.id === "tool:can" ? canFraction(this.state) : -1;
       const { x, y } = c.slot.hit;
       c.can.draw(x + 4, y + CELL - 8, CELL - 8, 4, frac);
+      const carried =
+        stack && !this.guest ? onRod(this.state.tackle, stack.id) : [];
+      // The rod stands smaller and higher, so what it carries has a row of its own.
+      const loaded = carried.length > 0;
+      c.icon.setY(y + CELL / 2 - (loaded ? 11 : 3));
+      if (key && loaded) fitIcon(c.icon, key, 40);
+      c.rig.forEach((img, n) => {
+        const small =
+          carried[n] && gradedIconKey(carried[n], this.state.toolTiers);
+        img.setVisible(!!small);
+        if (small) fitIcon(img, small, 20);
+      });
     });
     const { look, farmType } = this.state;
     const farm = look.farmName
