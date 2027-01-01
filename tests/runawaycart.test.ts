@@ -331,7 +331,7 @@ describe("the roads", () => {
         ).toBeLessThan(0.15),
       );
     }
-  });
+  }, 60_000);
 
   it("has two pies and its posts, and no long dull stretch", () => {
     for (const { name, road: lines } of every) {

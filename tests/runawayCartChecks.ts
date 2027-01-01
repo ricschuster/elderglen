@@ -42,9 +42,9 @@ const QUIET: Record<string, number> = {
   "The Pit Head": 3.4,
   "The Long Drop": 5.7,
   "The Water Wheels": 3.2,
-  "The Bell Line": 5.5,
+  "The Bell Line": 3.2,
   "The Hanging Track": 3.2,
-  "The Last Mile": 5.9,
+  "The Last Mile": 3,
   "The Root Cellar": 17,
 };
 /** The new rides are proved from their posts in every way too. */
@@ -58,6 +58,15 @@ const bellsOf = (ride: Ride) =>
 
 /** The share of runs that finish with presses off by 60 ms. */
 export function rateOf(name: string) {
+  let known = rated.get(name);
+  if (!known) rated.set(name, (known = measure(name)));
+  return known;
+}
+
+/** Each ride is measured once for each test file. */
+const rated = new Map<string, ReturnType<typeof measure>>();
+
+function measure(name: string) {
   const ride = buildRide(find(name).road, tuning);
   const w: World = { ride, tuning, bells: bellsOf(ride).at(-1) };
   const plan = solve(w).jumps!;

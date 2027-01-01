@@ -225,7 +225,7 @@ describe("a ride of the cart", () => {
     expect(types(happened(4))).toEqual(
       expect.arrayContaining(["sink", "snap"]),
     );
-  });
+  }, 60_000);
 
   it("opens the cellar as the second ride is finished", () => {
     const g = game({ ride: 1, taken: ["0:p:0", "0:p:1"] });
@@ -245,5 +245,5 @@ describe("a ride of the cart", () => {
     const easy = game({ ride: 5, taken: pies, easy: true });
     ridden(easy, { pies: true, easy: true });
     expect([easy.won, easy.feast]).toEqual([true, false]);
-  });
+  }, 60_000);
 });

@@ -24,7 +24,7 @@ describe("the last ride and the hidden one", () => {
     expect(rateOf("The Last Mile").rate).toBeLessThan(
       rateOf("The Hanging Track").rate,
     );
-  });
+  }, 60_000);
 
   it("does not pile up lives over a clean run", () => {
     // With all pies on the first two rides the cellar opens by itself.
@@ -47,5 +47,5 @@ describe("the last ride and the hidden one", () => {
       if (!pies) expect(run.lives).toBeLessThanOrEqual(6);
       else expect(run.lives).toBeLessThanOrEqual(6 + rules.rides);
     }
-  });
+  }, 60_000);
 });

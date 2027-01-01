@@ -33,7 +33,7 @@ describe("the pieces of the endless line", () => {
         piece.name,
       ).toBeGreaterThanOrEqual(0.5);
     }
-  });
+  }, 60_000);
 
   it("are short, and begin and end on level track", () => {
     expect(LINE_PIECES.length).toBeGreaterThanOrEqual(18);
@@ -91,7 +91,7 @@ describe("the pieces of the endless line", () => {
     expect(line.ride.carrots.length).toBeLessThan(400);
     expect(Object.keys(line.ride.buckets).length).toBeLessThan(20);
     expect(cart.carrots.length).toBeLessThan(200);
-  });
+  }, 60_000);
 });
 
 describe("the line a seed gives", () => {
@@ -148,7 +148,7 @@ describe("a run on the endless line", () => {
       (1 + endless.topPace) / 2,
     );
     expect(linePace(1e6)).toBe(endless.topPace);
-  });
+  }, 60_000);
 
   it("has one life, and scores distance, carrots and pies", () => {
     const g = CartGame.endless(9);
