@@ -32,6 +32,8 @@ KEY.update({c: ("gold", s) for s, c in enumerate("abcde")})
 KEY.update({c: ("silver", s) for s, c in enumerate("ABCDEF")})
 KEY.update({c: ("cream", s) for s, c in enumerate("pqrst")})
 KEY.update({c: ("amber", s) for s, c in enumerate("vwxyz")})
+KEY.update({c: ("leaf", s) for c, s in zip("ijkm", (1, 2, 3, 4))})
+KEY.update(n=("azure", 2), o=("azure", 4))
 
 # id: views as (first row, grid), then the icon
 HATS = {
