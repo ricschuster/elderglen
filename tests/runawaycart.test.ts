@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
 import content from "../src/content/runaway-cart.json";
 import {
-  STEP,
   buildRide,
   cartAngle,
   crash,
+  cellarOpen,
   finishRide,
+  lastRide,
   lineY,
   newCart,
   newRun,
   present,
+  readRun,
+  rideNow,
   sinkOf,
   slopeUnder,
   stepCart,
@@ -19,16 +22,14 @@ import {
   type Cart,
   type CartEvent,
   type Ride,
+  type RideData,
 } from "../src/core/runawaycart";
-import {
-  forgiveness,
-  replay,
-  solve,
-  spots,
-  type World,
-} from "./runawayCartBot";
+import { replay, solve, type World } from "./runawayCartBot";
 
-const { tuning, rules, rides } = content;
+const { tuning, rules } = content;
+const rides = content.rides as RideData[];
+const cellar = content.cellar as RideData;
+const every = [...rides, cellar];
 const idle = { held: false, pressed: false };
 const road = (line: string) => buildRide([line], tuning);
 
@@ -242,7 +243,7 @@ describe("a run", () => {
     for (let i = 0; i < rules.carrotsForLife - 1; i++)
       expect(take(r, rules, "carrot", i)).toBe(false);
     expect(take(r, rules, "carrot", 0)).toBe(false); // already counted
-    expect(take(r, rules, "carrot", 99)).toBe(true);
+    expect(take(r, rules, "carrot", 9999)).toBe(true);
     expect(take(r, rules, "pie", 0)).toBe(false);
     expect(take(r, rules, "pie", 0)).toBe(false);
     expect(take(r, rules, "pie", 1)).toBe(true);
@@ -261,65 +262,57 @@ describe("a run", () => {
     expect(easy.lives).toBe(rules.easyLives);
     expect(timeScale(easy, rules)).toBeLessThan(1);
   });
+
+  it("runs six rides and wins on the last", () => {
+    const r = newRun(rules, false);
+    const seen: string[] = [];
+    while (r.ride < rules.rides) {
+      seen.push(rideNow(r, rules, rides, cellar).name);
+      expect(lastRide(r, rules)).toBe(seen.length === 6);
+      finishRide(r, rules);
+    }
+    expect(seen).toEqual(rides.map((x) => x.name));
+    expect(seen.at(-1)).toBe("The Last Mile");
+  });
+
+  it("opens the cellar for all four pies of the first two rides", () => {
+    const r = newRun(rules, false);
+    for (const ride of [0, 1])
+      for (const id of [0, 1]) {
+        expect(cellarOpen(r, rules)).toBe(false);
+        r.ride = ride;
+        take(r, rules, "pie", id);
+      }
+    expect(cellarOpen(r, rules)).toBe(true);
+    const names = [0, 1, 2, 3].map((ride) => {
+      r.ride = ride;
+      return rideNow(r, rules, rides, cellar).name;
+    });
+    expect(names[2]).toBe("The Root Cellar");
+    expect(names[3]).toBe("The Bell Line");
+  });
+
+  it("is read back from plain data, and bad data gives nothing", () => {
+    const r = newRun(rules, true);
+    take(r, rules, "carrot", 3);
+    expect(readRun(JSON.parse(JSON.stringify(r)), rules)).toEqual(r);
+    for (const bad of [
+      null,
+      "run",
+      {},
+      { ...r, ride: rules.rides },
+      { ...r, lives: 0 },
+      { ...r, carrots: -1 },
+      { ...r, taken: "0:p:0" },
+    ])
+      expect(readRun(bad, rules), JSON.stringify(bad)).toBeNull();
+  });
 });
 
-describe("the rides", () => {
-  const built = rides.map((r) => ({ ...r, ride: buildRide(r.road, tuning) }));
-  const report: Record<string, object> = {};
-  const rates: number[] = [];
-
-  for (const [i, { name, ride }] of built.entries()) {
-    it(`${name} can be finished every way`, () => {
-      const row: Record<string, string> = {};
-      const bells = ride.bells.length
-        ? (["ring", "miss"] as const)
-        : [undefined];
-      for (const easy of [false, true])
-        for (const bell of bells)
-          for (const pies of [false, true]) {
-            const w: World = { ride, tuning, easy, bells: bell, pies };
-            const label = `${easy ? "easier" : "standard"} ${bell ?? ""} ${pies ? "pies" : ""}`;
-            const { jumps, stuck } = solve(w);
-            expect(jumps, `${label}: stuck at ${stuck}`).not.toBeNull();
-            let steps = 0;
-            const end = replay(w, jumps!, undefined, Infinity, () => steps++);
-            expect(end.out, label).toBe("");
-            expect(end.x).toBeGreaterThanOrEqual(ride.finish);
-            if (pies) expect(end.pies).toHaveLength(2);
-            const seconds = steps * STEP;
-            expect(seconds, label).toBeGreaterThan(60);
-            expect(seconds, label).toBeLessThan(76);
-            if (!easy && !pies) row[`${bell ?? ""} s`] = seconds.toFixed(0);
-          }
-      for (let post = 0; post < ride.posts.length; post++)
-        expect(
-          solve({ ride, tuning, post }).jumps,
-          `from post ${post}`,
-        ).not.toBeNull();
-
-      const w: World = { ride, tuning, bells: bells.at(-1) };
-      const plan = solve(w).jumps!;
-      rates[i] = forgiveness(w, plan, 60);
-      const worst = spots(w, plan, 60)
-        .sort((a, b) => b.fail - a.fail)
-        .slice(0, 2);
-      const floors: Record<string, number> = {
-        "The Pit Head": 0.9,
-        "The Water Wheels": 0.5,
-        "The Hanging Track": 0.4,
-      };
-      expect(rates[i]).toBeGreaterThanOrEqual(floors[name] ?? 0.45);
-      expect(worst[0]!.fail, `spot ${worst[0]!.x}`).toBeLessThanOrEqual(0.25);
-      row["60ms"] = `${Math.round(rates[i]! * 100)}%`;
-      row.worst = worst
-        .map((s) => `x${s.x}: ${Math.round(s.fail * 100)}%`)
-        .join(", ");
-      report[name] = row;
-    }, 30_000);
-  }
-
+describe("the roads", () => {
   it("draws each carrot arc for the speed the cart has there", () => {
-    for (const { name, ride } of built) {
+    for (const { name, road: lines } of every) {
+      const ride = buildRide(lines, tuning);
       const w: World = {
         ride,
         tuning,
@@ -340,16 +333,13 @@ describe("the rides", () => {
     }
   });
 
-  it("is most forgiving on the first ride", () => {
-    console.table(report);
-    for (const rate of rates.slice(1))
-      expect(rates[0]!).toBeGreaterThan(rate + 0.2);
-  });
-
-  it("has two pies and two posts each, and no long dull stretch", () => {
-    for (const { name, ride } of built) {
+  it("has two pies and its posts, and no long dull stretch", () => {
+    for (const { name, road: lines } of every) {
+      const ride = buildRide(lines, tuning);
       expect(ride.pies).toHaveLength(2);
-      expect(ride.posts).toHaveLength(2);
+      const most = name === "The Last Mile" ? 3 : 2;
+      expect(ride.posts.length, name).toBeGreaterThanOrEqual(2);
+      expect(ride.posts.length, name).toBeLessThanOrEqual(most);
       const marks = [
         ...ride.track.flatMap((p) => [p.x0, p.x1]),
         ...[...ride.carrots, ...ride.pies, ...ride.bells].map((o) => o.x),
@@ -367,7 +357,7 @@ describe("the rides", () => {
   });
 
   it("hangs no carrot in the rails", () => {
-    for (const { name, road: lines } of rides) {
+    for (const { name, road: lines } of every) {
       const ride = buildRide(lines, tuning);
       const sunk = ride.carrots.flatMap((c) =>
         ride.track

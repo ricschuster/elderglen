@@ -32,13 +32,20 @@ export interface World {
 const HOLDS = [1, 10, 18, 48];
 const idle = { held: false, pressed: false };
 
+/** Where this attempt began: what lies behind it cannot be missed. */
+const from = (w: World) => w.ride.posts[w.post ?? -1]?.x ?? 0;
+
 const failed = (w: World, c: Cart) =>
   !!c.out ||
   (w.bells === "miss" && c.bells.length > 0) ||
   (w.bells === "ring" &&
-    w.ride.bells.some((b) => c.x > b.x + 1 && !c.bells.includes(b.id))) ||
+    w.ride.bells.some(
+      (b) => b.x > from(w) && c.x > b.x + 1 && !c.bells.includes(b.id),
+    )) ||
   (!!w.pies &&
-    w.ride.pies.some((p) => c.x > p.x + 1 && !c.pies.includes(p.id)));
+    w.ride.pies.some(
+      (p) => p.x > from(w) && c.x > p.x + 1 && !c.pies.includes(p.id),
+    ));
 
 /** Runs on without pressing until trouble, `until` or the finish. */
 function coast(w: World, from: Cart, until: number) {

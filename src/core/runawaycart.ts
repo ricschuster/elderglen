@@ -58,6 +58,16 @@ export interface RunRules {
   easyPace: number;
   carrotsForLife: number;
   piesForLife: number;
+  /** Rides in a run. */
+  rides: number;
+}
+
+/** A ride as the content file holds it. */
+export interface RideData {
+  name: string;
+  road: string[];
+  /** The time of day for the page's sky, when not the usual one. */
+  time?: "sunset";
 }
 
 export interface Piece {
@@ -645,6 +655,52 @@ export function newRun(rules: RunRules, easy: boolean): Run {
     lives: easy ? rules.easyLives : rules.lives,
     carrots: 0,
     taken: [],
+  };
+}
+
+/** Where in a run, from 0, the hidden ride can take a ride's place. */
+export const CELLAR_PLACE = 2;
+
+/** Whether both pies of the first ride and of the second were caught. */
+export const cellarOpen = (run: Run, rules: RunRules) =>
+  [0, 1].every(
+    (ride) =>
+      run.taken.filter((k) => k.startsWith(`${ride}:p:`)).length >=
+      rules.piesForLife,
+  );
+
+/**
+ * The ride to run now. The hidden one takes the third place, so its carrots
+ * and pies are counted as that place's, and a run always has as many pies.
+ */
+export const rideNow = (
+  run: Run,
+  rules: RunRules,
+  rides: RideData[],
+  cellar: RideData,
+): RideData =>
+  run.ride === CELLAR_PLACE && cellarOpen(run, rules)
+    ? cellar
+    : rides[run.ride]!;
+
+/** Whether arriving on this ride wins the run. */
+export const lastRide = (run: Run, rules: RunRules) =>
+  run.ride === rules.rides - 1;
+
+/** A saved run read back as plain data, or null when it is no good. */
+export function readRun(raw: unknown, rules: RunRules): Run | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const r = raw as Partial<Run>;
+  const whole = (n: unknown) => Number.isInteger(n) && (n as number) >= 0;
+  if (!whole(r.ride) || !whole(r.lives) || !whole(r.carrots)) return null;
+  if (r.ride! >= rules.rides || r.lives! < 1 || !Array.isArray(r.taken))
+    return null;
+  return {
+    easy: r.easy === true,
+    ride: r.ride!,
+    lives: r.lives!,
+    carrots: r.carrots!,
+    taken: r.taken.filter((k): k is string => typeof k === "string"),
   };
 }
 
