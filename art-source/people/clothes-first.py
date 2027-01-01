@@ -3,20 +3,27 @@
 
 Each is a full sheet in the 64 by 108 layout of the base shirt or trousers, for the adult
 bodies, made from that body's own sheet: the cut, shading and arm swing stay, and the pattern is
-counted from the top of the cloth in each cell, so it moves with the walk.
-Writes people/clothes/<body>/<id>.png and icons-wear/icon-wear-<id>.png.
+counted from the top of the cloth in each cell, so it moves with the walk. The shirt and trousers
+come from clothes_base.py: shirts end at the waist on every body.
+Writes people/clothes/<body>/<id>.png and icons-wear/icon-wear-<id>.png, and base-shirt.png and
+base-trousers.png for the bodies whose own base shirt runs on into a skirt.
 The piece's colour goes on the base layer's ramp (cloth; wool for trousers); trim is fixed.
 """
 import os
 
 import importlib.util
+import sys
+
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 spec = importlib.util.spec_from_file_location("hats_first", os.path.join(HERE, "hats-first.py"))
 hf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(hf)
 px = hf.px
+import clothes_base as cb  # noqa: E402
+
 I = px.INDEX_OF
 CLOTH = [I[("cloth", s)] for s in range(6)]
 LINEN = [I[("cream", s)] for s in (0, 1, 2, 3, 4, 4)]
@@ -43,34 +50,21 @@ def swap(row, xs, to, frm=CLOTH):
             row[x] = to[frm.index(row[x])]
 
 
-def skirt_row(front):
-    """First row of the skirt on the bodies that have one: below the gap the belt leaves in front."""
-    on = front[:, 6:10].any(1)  # the arms hang past the belt
-    top = int(np.nonzero(on)[0][0])
-    gaps = [y for y in range(top, 36) if not on[y] and on[y:].any()]
-    return gaps[0] + 1 if gaps else 99
-
-
-def stripe(c, view, _frame, skirt, _short):
+def stripe(c, view, _frame, _short):
     top = int(np.nonzero(c.any(1))[0][0])
     # From the side the arm breaks the stripes up, so there is only one.
     for y in (top + 2,) if view == 1 else (top + 2, top + 4):
         swap(c[y], range(16), LINEN)
-    low = int(np.nonzero(c.any(1))[0][-1])
-    if skirt < 99:  # a skirt: one pale band above its hem
-        swap(c[low - 2], range(16), LINEN)
     if view == 0:
         swap(c[top], range(16), LINEN)
 
 
-def vest(c, view, frame, skirt, _short):
+def vest(c, view, frame, _short):
     top = int(np.nonzero(c.any(1))[0][0])
     low = int(np.nonzero(c.any(1))[0][-1])
     for y in range(top, low + 1):
         r, k = c[y], y - top
-        if y >= skirt:
-            swap(r, range(16), LINEN)
-        elif view != 1:
+        if view != 1:
             spans = runs(r)
             if k and len(spans) >= 3:
                 for s in (spans[0], spans[-1]):
@@ -90,7 +84,7 @@ def vest(c, view, frame, skirt, _short):
                 swap(r, s, LINEN)
 
 
-def breeches(c, _view, _frame, _skirt, short):
+def breeches(c, _view, _frame, short):
     cuff = 31 if short else 29  # short legs show more cream and less stocking
     for y in range(cuff + 1, 33):
         swap(c[y], range(16), SOCK, WOOL)
@@ -159,18 +153,17 @@ ICONS = {
 
 
 def main():
-    for body in sorted(os.listdir(os.path.join(HERE, "walk"))):
-        if "child" in body:
-            continue
-        os.makedirs(os.path.join(HERE, "clothes", body), exist_ok=True)
+    for body in cb.BODIES:
+        out = os.path.join(HERE, "clothes", body)
+        os.makedirs(out, exist_ok=True)
+        if cb.skirted(body):
+            for layer in ("shirt", "trousers"):
+                px.write_indexed(cb.base(body, layer), os.path.join(out, f"base-{layer}.png"))
         for name, (layer, draw) in PIECES.items():
-            a = px.read_indexed(os.path.join(HERE, "walk", body, f"{layer}.png")).copy()
-            skirts = [skirt_row(a[:36, f * 16:f * 16 + 16]) for f in range(4)]
-            for view in range(3):
-                for f in range(4):
-                    draw(a[view * 36:view * 36 + 36, f * 16:f * 16 + 16], view, f, skirts[f],
-                         body.startswith(("dwarf", "halfling")))
-            px.write_indexed(a, os.path.join(HERE, "clothes", body, f"{name}.png"))
+            a = cb.base(body, layer)
+            for view, frame, c in cb.cells(a):
+                draw(c, view, frame, body.startswith(("dwarf", "halfling")))
+            px.write_indexed(a, os.path.join(out, f"{name}.png"))
     for name, text in ICONS.items():
         px.write_indexed(hf.grid(text, 16, 0, 16), os.path.join(HERE, "..", "icons-wear", f"icon-wear-{name}.png"))
 
