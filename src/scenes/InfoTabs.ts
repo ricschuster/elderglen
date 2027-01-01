@@ -239,6 +239,8 @@ export class SocialScene extends Phaser.Scene {
   private replay(id: string): void {
     this.hideTip();
     this.scene.launch("heart-event", { id, replay: true, returnTo: "social" });
+    // The menu puts its tab above every scene.
+    this.scene.bringToTop("heart-event");
     this.scene.pause();
   }
 
