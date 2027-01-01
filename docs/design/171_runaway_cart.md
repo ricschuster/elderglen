@@ -1,7 +1,7 @@
 # 171 The Runaway Cart
 
-Status: the four rulings below are settled by the owner, 2027-01-01. Everything under "Proposed" waits for the owner's yes.
-The prototype is built; stage 2 is under way. This is the second lantern box promised in note 157, and it follows the rules for small games in note 11:
+Status: the rulings below are settled by the owner, 2027-01-01. The rest was Claude's proposal; the owner made it the goal
+(below) and played the prototype the same day. Their comments still change it. Stage 2 is under way. This is the second lantern box promised in note 157, and it follows the rules for small games in note 11:
 cozy, optional, short, playable by touch, and losing costs nothing.
 
 ## Settled with the owner (2027-01-01)
@@ -14,7 +14,7 @@ cozy, optional, short, playable by touch, and losing costs nothing.
 
 The Stardew side is from the saved wiki page on its cart game. We take the shape, not its levels, names, creatures or art (ADR 0002).
 
-## Proposed: what makes it its own game
+## What makes it its own game
 
 **Speed is the game.** The cart gains speed downhill and loses it uphill, and a faster cart jumps further. Coming down on a
 downhill slope keeps the speed; a hard landing on the flat loses some. The player learns to read the hill before a gap. The cart never stops, so nobody can get stuck.
@@ -26,7 +26,7 @@ foot the cart lands in a hay wagon, and the goat eats the hay.
 **Carrots and pies.** Carrots lie along the track. Two pies on each ride cool on ledges and window sills, reachable but harder: catch
 both for one more life. A run is won by arriving, pies or not.
 
-## Proposed: the rides
+## The rides
 
 Six rides of about 60 to 75 seconds, so a clean run takes 6 to 8 minutes. Each has one idea of its own.
 
@@ -42,13 +42,16 @@ Six rides of about 60 to 75 seconds, so a clean run takes 6 to 8 minutes. Each h
 
 - **Carrots.** 200 give one more life. With a hundred, a clean run of six rides without pies ended with nine lives; with 200 it ends with six (2027-01-01).
 - **Signal posts.** Two on each ride. A crash goes back to the last one passed.
-- **Lives.** 3 to start, and filled up to at least 3 after each ride. The easier setting has 5, a slower cart and wider
+- **Lives.** 3 to start, and three lives are three tries: the count never shows 0, and the third crash ends the run. Filled up to at least 3 after each ride. The easier setting has 5, a slower cart and wider
   landings, and wins the same prize.
 - **The endless line.** One life, no easier setting, speed rising slowly. Score is distance plus carrots and pies, with the
   villagers' best scores to beat.
+- **Lessons and tips.** Ride 2 opens with a wide gap over a lower road, so a short jump costs nothing. The first carrot, pie and
+  lost life each show one line, one at a time. Falling just short twice at the same gap gives a tip.
+- **Leaving.** On the ground it is free and the run waits at the last post. In the air it counts as the fall, as in the first box.
 - **No enemies.** Only the track, the hills and the machinery.
 
-## Proposed: in the world
+## In the world
 
 - **Place.** A cabinet is two tiles wide and only one tile is free beside the first box. The two tiles on the other side of the
   hearth, (16,15) and (17,15), are free, so the boxes stand left and right of it. To check in the game: the way to the guest
@@ -112,11 +115,11 @@ An AI player that had read nothing. It pressed the button through a script, so i
 
 | Found | What we do |
 | --- | --- |
-| "Go on" after a finished ride started that ride again | Bug, to fix: the run moves on as soon as a ride is finished |
-| "Lives 0" while still playing looks dead; 4 lives lost after starting with 3 | To fix: three lives are three tries, and none left is the end |
-| What carrots and pies give was only clear from How to play | To fix: say it on the picture at the first catch |
-| It never used speed on purpose, and fell often at ride 2's first wide gap | To fix: an easy wide gap with a road underneath teaches it first; a fall just short says so |
-| The life lost is written over the hint | To fix in the finished screen |
+| "Go on" after a finished ride started that ride again | Fixed: the run moves on as soon as a ride is finished |
+| "Lives 0" while still playing looks dead; 4 lives lost after starting with 3 | Fixed: three lives are three tries, and none left is the end |
+| What carrots and pies give was only clear from How to play | Fixed: said on the picture at the first catch |
+| It never used speed on purpose, and fell often at ride 2's first wide gap | Built: an easy wide gap with a road underneath, and a tip after falling short twice. The second tester judges if it teaches |
+| The life lost is written over the hint | Fixed: lines wait for each other, the life lost stands below |
 | Gap marks and carrots are close in colour | To check with the finished art |
 | Long and much alike in ride 1, same backdrop in ride 2 | Scenery of its own for each ride; more variety in the rides |
 | Losing all lives means ride 1 again | Stays: the owner's ruling (Stardew) |
