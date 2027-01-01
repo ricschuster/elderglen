@@ -53,6 +53,7 @@ import {
   type CounterId,
   type GoodsPrice,
 } from "../core/shopkeepers";
+import type { MarkName } from "../core/marks";
 import { iconKey } from "./art";
 import { ask } from "./ask";
 import { carpenterPictures } from "./carpenter-pictures";
@@ -155,6 +156,7 @@ export class CarpenterScene extends CounterScene {
       /** A building's own picture (a texture key), in place of `icon`. */
       picture?: string | undefined;
       big?: string | undefined;
+      badge?: MarkName;
       have?: number;
       coin?: number;
       goods?: readonly GoodsPrice[];
@@ -321,6 +323,7 @@ export class CarpenterScene extends CounterScene {
       rows.push(
         this.row(`Move the ${noun}`, () => this.placeCabin(c.id), {
           ...look,
+          badge: "move",
           about: "Free, and everything in it comes along.",
         }),
       );
@@ -331,6 +334,7 @@ export class CarpenterScene extends CounterScene {
             () => this.demolish(c.id, who),
             {
               ...look,
+              badge: "take-down",
               about:
                 who === undefined
                   ? "Free to take down."
@@ -382,6 +386,7 @@ export class CarpenterScene extends CounterScene {
       rows.push(
         this.row(`Move the ${info.noun}`, () => this.place(id, "move"), {
           ...stands,
+          badge: "move",
           about: "Free, and everything in it comes along.",
           problem: moveProblem(g, id),
         }),
@@ -392,6 +397,7 @@ export class CarpenterScene extends CounterScene {
           () => this.remove(id),
           {
             ...stands,
+            badge: "take-down",
             about:
               id === "stable"
                 ? `You get back ${back.coin}g, ${back.hardwood} hardwood and ${back.iron} iron bars, and the horse leaves.`
@@ -420,6 +426,7 @@ export class CarpenterScene extends CounterScene {
           () => this.place("greenhouse", "move"),
           {
             ...both((p) => p.greenhouse()),
+            badge: "move",
             about:
               "Free, and its soil, crops, sprinklers and trees come along.",
           },
@@ -476,6 +483,7 @@ export class CarpenterScene extends CounterScene {
       rows.push(
         this.row("Move the silo", () => this.place("silo", "move"), {
           ...look,
+          badge: "move",
           about: "Free, and the hay comes along.",
           problem: moveProblem(g, "silo"),
         }),
@@ -484,6 +492,7 @@ export class CarpenterScene extends CounterScene {
           () => this.remove("silo"),
           {
             ...look,
+            badge: "take-down",
             about: `You get back ${back.coin}g, ${back.stone} stone, ${back.clay} clay and ${back.copper} copper bars.`,
             problem: removeProblem(g, "silo"),
           },
