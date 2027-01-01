@@ -1,14 +1,15 @@
 import Phaser from "phaser";
 import {
   ACHIEVEMENTS,
-  buyHat,
   GOAL_PICTURE,
   hatsOnSale,
+  lostHats,
   progress,
   type AchievementDef,
   type AchievementKind,
 } from "../core/achievements";
-import { HAT_HOW } from "../core/hats";
+import { HAT_HOW, hatById } from "../core/hats";
+import { dispatch, followGuest } from "./guestlive";
 import { playerLook } from "../core/mirror";
 import type { GameState } from "../core/save";
 import { frame, hintLine, LIST_BOTTOM } from "./panel";
@@ -22,6 +23,8 @@ import { picture } from "./pixel-marks";
 import { COLOR, TEXT } from "./ui-kit";
 import { itemIcon, type CellLook } from "./ui-items";
 import { hatPicture, pictureImage } from "./wear-art";
+
+type LostHat = ReturnType<typeof lostHats>[number];
 
 const TOP = 84;
 const COLS = 8;
@@ -85,7 +88,10 @@ export class AchievementsScene extends Phaser.Scene {
       y: TOP,
       cols: COLS,
       bottom: 350,
-      cells: () => this.shown.map((a) => this.cell(a)),
+      cells: () => [
+        ...this.shown.map((a) => this.cell(a)),
+        ...lostHats(g).map((h) => this.lostCell(h)),
+      ],
       onShow: () => this.drawDetail(),
     });
     const earned = this.shown.filter((a) => g.achievements.has(a.id)).length;
@@ -109,6 +115,11 @@ export class AchievementsScene extends Phaser.Scene {
     kb?.on("keydown-DOWN", () => this.step(0, 1));
     kb?.on("keydown-ENTER", () =>
       this.links.active ? this.links.press() : this.buyShown(),
+    );
+    followGuest(
+      this,
+      () => this.refresh(),
+      (text) => this.message.setText(text),
     );
     this.refresh();
   }
@@ -140,7 +151,7 @@ export class AchievementsScene extends Phaser.Scene {
 
   /** The hat the goal earns, in a square of `box`. */
   private hat(
-    hat: NonNullable<AchievementDef["hat"]>,
+    hat: { id: string; color: string },
     x: number,
     y: number,
     box: number,
@@ -182,6 +193,37 @@ export class AchievementsScene extends Phaser.Scene {
     };
   }
 
+  /** A lost hat that no goal earns, after the badges: Cordelia sells it again (note 169, ruling 7). */
+  private lostCell(h: LostHat): CellLook {
+    return {
+      art: (x, y) => {
+        const image = this.hat(hatById(h.id)!, x, y, 32);
+        const coin = this.add
+          .image(x + 22, y - 22, picture(this, "mark-coin"))
+          .setScale(2)
+          .setDepth(1)
+          .setAlpha(this.state.money < h.price ? 0.4 : 1);
+        image.once("destroy", () => coin.destroy());
+        return image;
+      },
+    };
+  }
+
+  private drawLost(h: LostHat): void {
+    const mid = DETAIL_X + DETAIL_W / 2;
+    this.detail = detailPanel(this, TOP, LIST_BOTTOM, {
+      title: h.name,
+      about: "Lost. Cordelia has another.",
+      art: (ax, ay) => [this.hat(hatById(h.id)!, ax + 32, ay + 32, 48)],
+      button: {
+        text: `Buy  ${h.price}g`,
+        enabled: this.state.money >= h.price,
+        run: () => this.buyShown(),
+      },
+    });
+    this.detail.push(this.hat(hatById(h.id)!, mid, TOP + 216, 96));
+  }
+
   /** The goal's picture: a mark, an item, or the coin. */
   private goalImage(
     a: AchievementDef,
@@ -206,7 +248,11 @@ export class AchievementsScene extends Phaser.Scene {
     for (const o of this.detail) o.destroy();
     this.detail = [];
     const a = this.shown[this.grid.shown];
-    if (!a) return;
+    if (!a) {
+      const lost = lostHats(this.state)[this.grid.shown - this.shown.length];
+      if (lost) this.drawLost(lost);
+      return;
+    }
     const g = this.state;
     const earned = g.achievements.has(a.id);
     const owned = this.owned(a);
@@ -246,16 +292,22 @@ export class AchievementsScene extends Phaser.Scene {
     this.detail.push(name);
   }
 
-  /** Buy the hat of the badge the panel shows. */
+  /** Buy the hat the panel shows; a guest asks the host. */
   private buyShown(): void {
-    const a = this.shown[this.grid.shown];
-    if (!a?.hat || !this.onSale(a)) return;
-    const { id, name } = a.hat;
+    const at = this.grid.shown;
+    const a = this.shown[at];
+    const hat = a
+      ? this.onSale(a)
+        ? a.hat
+        : undefined
+      : lostHats(this.state)[at - this.shown.length];
+    if (!hat) return;
+    const { id, name } = hat;
     // Deferred: the redraw destroys the button that may have called this.
     this.time.delayedCall(0, () => {
-      this.message.setText(
-        buyHat(this.state, id) ?? `You bought the ${name}. ${HAT_HOW}`,
-      );
+      const why = dispatch(this.state, { kind: "hat-buy", hat: id });
+      if (why !== "sent")
+        this.message.setText(why ?? `You bought the ${name}. ${HAT_HOW}`);
       this.refresh();
     });
   }
