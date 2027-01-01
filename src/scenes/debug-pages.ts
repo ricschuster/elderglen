@@ -1,6 +1,10 @@
 import lamplighter from "../content/lamplighter.json";
 import Phaser from "phaser";
 import {
+  addAnimal,
+  gladAnimals,
+  removeAnimal,
+  resetAnimalDay,
   addCabin,
   DEBUG_QUICK_GO,
   debugBuildingTier,
@@ -31,7 +35,7 @@ import {
   setHearts,
   setToolTier,
 } from "../core/debugedit";
-import type { Building } from "../core/animals";
+import { SPECIES, SPECIES_ORDER, type Building } from "../core/animals";
 import { CABIN_STYLES, CABIN_STYLE_NAMES, freeCabins } from "../core/cabins";
 import { dateOf } from "../core/calendar";
 import { canWaterLine, fillCan } from "../core/canwater";
@@ -377,6 +381,56 @@ function stackRow(h: DebugHost, label: string, id: string): Row {
   };
 }
 
+/** Farm animals: add and take away by species, and the day's care to try again. */
+function animalPage(h: DebugHost): Page {
+  const g = h.state;
+  const shows = " It shows when you close the menu.";
+  const done = (problem: string | undefined) => {
+    if (problem === undefined) h.changed();
+    return problem ?? `Done.${shows}`;
+  };
+  const care = (text: string, run: () => void): RowButton =>
+    edit(
+      h,
+      text,
+      () => {
+        run();
+        return done(undefined);
+      },
+      g.animals.animals.length > 0,
+    );
+  return {
+    title: "Farm animals (the coop and barn grow to fit)",
+    rows: () => [
+      {
+        label: "All animals",
+        detail: `${g.animals.animals.length} on the farm`,
+        buttons: [
+          care("Hungry, unpetted", () => resetAnimalDay(g)),
+          care("Full hearts", () => gladAnimals(g)),
+        ],
+      },
+      ...SPECIES_ORDER.map((id): Row => {
+        const n = g.animals.animals.filter((a) => a.species === id).length;
+        return {
+          label: SPECIES[id].name,
+          detail: `${n}, lives in the ${SPECIES[id].building}`,
+          buttons: [
+            edit(h, "+1 grown", () => done(addAnimal(g, id, true))),
+            edit(h, "+1 young", () => done(addAnimal(g, id, false))),
+            edit(
+              h,
+              "Remove",
+              () => done(removeAnimal(g, id) ? undefined : "There is none."),
+              n > 0,
+            ),
+          ],
+        };
+      }),
+    ],
+  };
+}
+
 function farmRows(h: DebugHost): Row[] {
   const g = h.state;
   const shows = " It shows when you close the menu.";
@@ -445,6 +499,11 @@ function farmRows(h: DebugHost): Row[] {
     },
     tiered("Coop", "coop", 3),
     tiered("Barn", "barn", 3),
+    {
+      label: "Animals",
+      detail: `${g.animals.animals.length} on the farm`,
+      buttons: [opener(h, "Open", () => animalPage(h))],
+    },
     tiered("Stable", "stable", 1),
     {
       label: "Silo",

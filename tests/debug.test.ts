@@ -1,10 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { buyAnimal, isBuilt, siteOf } from "../src/core/animals";
+import {
+  buyAnimal,
+  isAdult,
+  isBuilt,
+  siteOf,
+  SPECIES,
+  tierOf,
+} from "../src/core/animals";
 import { cabinRect, MAX_CABINS } from "../src/core/cabins";
 import { farmMapOf, farmTypeById, FARM_TYPES } from "../src/core/farmtypes";
 import { greenhouseRepaired } from "../src/core/greenhouse";
 import { doorAt, placementProblem } from "../src/core/placement";
 import {
+  addAnimal,
+  gladAnimals,
+  removeAnimal,
+  resetAnimalDay,
   addCabin,
   debugBuildingTier,
   removeFreeCabin,
@@ -211,5 +222,39 @@ describe("Farm buildings (note 42)", () => {
     expect(g.money).toBe(money);
     expect(removeFreeCabin(g)).toBe(true);
     expect(g.cabins!.cabins).toHaveLength(MAX_CABINS - 1);
+  });
+});
+
+describe("Farm animals (note 42)", () => {
+  it("adds a pig for free on a farm with no barn, and builds the barn it needs", () => {
+    const g = newGame();
+    const money = g.money;
+    expect(addAnimal(g, "pig", true, () => 0)).toBeUndefined();
+    expect(tierOf(g.animals, "barn")).toBe(SPECIES.pig.tier);
+    expect(isAdult(g.animals.animals[0]!)).toBe(true);
+    expect(g.money).toBe(money);
+    expect(addAnimal(g, "cow", false, () => 0)).toBeUndefined();
+    expect(isAdult(g.animals.animals[1]!)).toBe(false);
+  });
+  it("grows the coop as it fills, and refuses past the last tier", () => {
+    const g = newGame();
+    for (let i = 0; i < 12; i++)
+      expect(addAnimal(g, "chicken", true, () => 0)).toBeUndefined();
+    expect(tierOf(g.animals, "coop")).toBe(3);
+    expect(addAnimal(g, "chicken", true, () => 0)).toMatch(/full/);
+    expect(g.animals.animals).toHaveLength(12);
+  });
+  it("takes one away, and resets and raises the care", () => {
+    const g = newGame();
+    addAnimal(g, "chicken", true, () => 0);
+    expect(removeAnimal(g, "duck")).toBe(false);
+    const a = g.animals.animals[0]!;
+    a.fed = a.petted = true;
+    resetAnimalDay(g);
+    expect([a.fed, a.petted]).toEqual([false, false]);
+    gladAnimals(g);
+    expect(a.friendship).toBe(1000);
+    expect(removeAnimal(g, "chicken")).toBe(true);
+    expect(g.animals.animals).toHaveLength(0);
   });
 });

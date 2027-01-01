@@ -1,11 +1,18 @@
 import {
   BUILDINGS,
+  GROW_DAYS,
+  MAX_FRIENDSHIP,
+  MAX_MOOD,
   SPECIES,
   animalsIn,
+  buyAnimal,
+  capacityOf,
   isBuilt,
+  rollCoat,
   siteOf,
   tierOf,
   type Building,
+  type Species,
 } from "./animals";
 import {
   CABIN_PRICE,
@@ -161,6 +168,60 @@ export function setBuildingTier(
   }
   if (tier === 0) delete a.sites[b];
   return undefined;
+}
+
+/**
+ * Add an animal free of charge, young or grown (note 42). Its coop or barn is built, or raised a tier, when
+ * the animal needs it. Returns why not, or undefined when done.
+ */
+export function addAnimal(
+  g: GameState,
+  species: Species,
+  grown: boolean,
+  random: () => number = Math.random,
+): string | undefined {
+  const { building, tier: needs, price, name } = SPECIES[species];
+  const { noun, maxTier } = BUILDINGS[building];
+  const living = animalsIn(g, building).length;
+  let tier = Math.max(needs, debugBuildingTier(g, building));
+  while (tier <= maxTier && capacityOf(building, tier) <= living) tier++;
+  if (tier > maxTier) return `The ${noun} is full.`;
+  if (tier !== debugBuildingTier(g, building)) {
+    const problem = setBuildingTier(g, building, tier);
+    if (problem !== undefined) return problem;
+  }
+  const money = g.money;
+  g.money = money + price;
+  const a = buyAnimal(g, species, "", rollCoat(species, random));
+  g.money = money;
+  if (!a) return `${name} could not be added.`;
+  if (grown) {
+    a.age = GROW_DAYS;
+    a.fresh = false;
+  }
+  return undefined;
+}
+
+/** Take away the newest animal of a species. False if there is none. */
+export function removeAnimal(g: GameState, species: Species): boolean {
+  const list = g.animals.animals;
+  const at = list.map((a) => a.species).lastIndexOf(species);
+  if (at < 0) return false;
+  list.splice(at, 1);
+  return true;
+}
+
+/** Make every animal hungry and not petted today, to try both again. */
+export function resetAnimalDay(g: GameState): void {
+  for (const a of g.animals.animals) a.fed = a.petted = a.fresh = false;
+}
+
+/** Give every animal full hearts and the best mood. */
+export function gladAnimals(g: GameState): void {
+  for (const a of g.animals.animals) {
+    a.friendship = MAX_FRIENDSHIP;
+    a.mood = MAX_MOOD;
+  }
 }
 
 /** Put the silo up on the free spot nearest its usual one, or take it down with its hay. */
