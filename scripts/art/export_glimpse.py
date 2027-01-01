@@ -562,7 +562,9 @@ SCENERY = {
         "market-lanterns", "market-lanterns-lit", "market-curios", "market-curios-lit", "market-trader",
         "market-trader-lit", "market-hats", "market-hats-lit", "pier-booth", "pier-booth-lit",
         "hall-spread-a", "hall-spread-a-lit", "hall-spread-b", "hall-spread-b-lit", "hall-candles",
-        "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland", "hall-mantel"],
+        "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland", "hall-mantel",
+        # the carts' stop (note 147, "Left, can wait")
+        "travel-cart"],
     "scenery-large-spring": [
         "wedding-garland",
         "giant-oak",

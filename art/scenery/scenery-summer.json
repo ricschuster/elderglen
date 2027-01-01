@@ -122,7 +122,8 @@
     "scenery-summer-stairs-brown-3-low",
     "scenery-summer-stairs-brown-3-short",
     "scenery-summer-costume-stall",
-    "scenery-summer-cake-board"
+    "scenery-summer-cake-board",
+    "scenery-summer-travel-cart"
   ],
   "anchors": {
     "scenery-summer-wedding-arch": [36, 63],
@@ -246,6 +247,7 @@
     "scenery-summer-stairs-brown-3-low": [36, 63],
     "scenery-summer-stairs-brown-3-short": [36, 63],
     "scenery-summer-costume-stall": [36, 63],
-    "scenery-summer-cake-board": [36, 63]
+    "scenery-summer-cake-board": [36, 63],
+    "scenery-summer-travel-cart": [36, 63]
   }
 }

@@ -616,6 +616,14 @@ const PIECES = {
     footprint: [1, 1],
     shadow: 24,
   },
+  // The carts' stop at Hearthwell's inn and on the farms. Its wheel, not the picture's middle, stands on
+  // the marker's tile; the shafts and the bed's end reach over the open tiles beside it.
+  "travel-cart": {
+    size: [40, 27],
+    footprint: [1, 1],
+    shadow: 34,
+    offset: [-2, -2],
+  },
   "rail-across": {
     size: [16, 16],
     footprint: null,

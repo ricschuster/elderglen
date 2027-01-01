@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 9,
-  "nextobjectid": 963,
+  "nextobjectid": 964,
   "properties": [
     {
       "name": "waterKind",
@@ -2868,6 +2868,26 @@
               "name": "art",
               "type": "string",
               "value": "fern-medium"
+            }
+          ]
+        },
+        {
+          "id": 963,
+          "name": "travel-cart",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 584,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "travel-cart"
             }
           ]
         }

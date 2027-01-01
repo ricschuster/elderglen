@@ -128,7 +128,8 @@
     "scenery-spring-hat-stand-a",
     "scenery-spring-hat-stand-b",
     "scenery-spring-hat-mirror",
-    "scenery-spring-parade-standard"
+    "scenery-spring-parade-standard",
+    "scenery-spring-travel-cart"
   ],
   "anchors": {
     "scenery-spring-wedding-arch": [36, 63],
@@ -258,6 +259,7 @@
     "scenery-spring-hat-stand-a": [36, 63],
     "scenery-spring-hat-stand-b": [36, 63],
     "scenery-spring-hat-mirror": [36, 63],
-    "scenery-spring-parade-standard": [36, 63]
+    "scenery-spring-parade-standard": [36, 63],
+    "scenery-spring-travel-cart": [36, 63]
   }
 }
