@@ -1,3 +1,4 @@
+import { isSkirt } from "../core/clothes";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { giveItem } from "../core/debug";
@@ -17,7 +18,7 @@ import { allItems, itemById, ITEM_GROUPS, type ItemDef } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
 import type { GameState } from "../core/save";
 import { playerBody } from "./art-body";
-import { wornHat } from "./art-hats";
+import { clothIconKey, wornHat } from "./art-hats";
 import { wornShape } from "./pack-worn";
 import { CellGrid, DETAIL_W, DETAIL_X, detailPanel } from "./item-grid";
 import { button, inset, INK, TEXT } from "./ui-kit";
@@ -30,7 +31,7 @@ const COLS = 6;
 type Wear = (typeof DEBUG_WEAR)[number];
 type Entry = ItemDef | Wear;
 const isWear = (e: Entry): e is Wear => "kind" in e;
-const WEAR_GROUPS = ["Hats", "Shirts", "Trousers"];
+const WEAR_GROUPS = ["Hats", "Shirts", "Trousers and skirts"];
 /** Where the hat sits in its body cell, as a share of the cell's height. */
 const HAT_AT = 0.17;
 
@@ -43,6 +44,8 @@ function wearPicture(
   at = HAT_AT,
 ) {
   const colour = Phaser.Display.Color.HexStringToColor(e.color).color;
+  const skirt = isSkirt(e.id) && clothIconKey(scene, "wear", e.id, e.color);
+  if (skirt) return scene.add.image(x, y, skirt).setScale(3);
   if (e.kind !== "hat") return wornShape(scene, e.kind, x, y, colour);
   const h = wornHat(scene, e.id, e.color, playerBody(), "down", 0);
   return scene.add

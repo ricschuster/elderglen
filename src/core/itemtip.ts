@@ -1,3 +1,4 @@
+import { isSkirt } from "./clothes";
 import toolText from "../content/tool-text.json";
 import { chestById } from "./chestdefs";
 import { bootsById, gearLines } from "./equipment";
@@ -78,7 +79,10 @@ export function itemTip(
     return tip("Item", `${lureParts(base)!.left} casts left. Not for sale.`);
   const wear = wearParts(base);
   if (wear)
-    return tip(WEAR_WORDS[wear.kind], "Wear it for its look. Not for sale.");
+    return tip(
+      isSkirt(wear.id) ? "Skirt" : WEAR_WORDS[wear.kind],
+      "Wear it for its look. Not for sale.",
+    );
   return tip(
     "Item",
     described ??

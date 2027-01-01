@@ -25,6 +25,7 @@ import {
   startingHair,
   stepColour,
   withBody,
+  startingLook,
 } from "../core/look";
 import { saveSettings, type Settings } from "../core/bindings";
 import { startGame } from "../core/toolbar";
@@ -147,7 +148,7 @@ export class CreatorScene extends Phaser.Scene {
     inset(this, 56, 92, 384, 256);
     // The preview ground is world art, a patch of meadow in the well.
     this.add.rectangle(248, 220, 360, 232, 0x4e8f46, 1);
-    paintLook(this, PLAYER_KEY, this.look);
+    paintLook(this, PLAYER_KEY, startingLook(this.look));
     this.sprite = this.add
       .image(210, FEET, PLAYER_BODY_KEY, "down-0")
       .setOrigin(0.5, 1)
@@ -353,7 +354,7 @@ export class CreatorScene extends Phaser.Scene {
   }
 
   private refreshAll(): void {
-    paintLook(this, PLAYER_KEY, this.look);
+    paintLook(this, PLAYER_KEY, startingLook(this.look));
     paintPet(this, this.look.pet);
     this.face();
     for (const r of this.rows) r.refresh();

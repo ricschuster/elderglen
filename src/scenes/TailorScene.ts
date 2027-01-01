@@ -2,7 +2,7 @@ import { HAT_HOW } from "../core/hats";
 import { withArticle } from "../core/itemwords";
 import Phaser from "phaser";
 import { paintPlayer } from "./art";
-import { pieceById, type TailorKind } from "../core/clothes";
+import { isSkirt, pieceById, type TailorKind } from "../core/clothes";
 import { CLOTH } from "../core/artisan";
 import { bootsById } from "../core/equipment";
 import { hatById } from "../core/hats";
@@ -393,8 +393,8 @@ export class TailorScene extends Phaser.Scene {
     const pieces = PIECES.map((kind, i) => {
       const at = w.wornOf(kind);
       const words = at
-        ? `Your ${kind}: ${pieceName(kind, at)}${w.tintOf(kind, at) ? ", dyed" : ""}`
-        : `Wear ${kind === "pants" ? "pants" : `a ${kind}`} to dye ${kind === "pants" ? "them" : "it"}.`;
+        ? `Your ${isSkirt(at) ? "skirt" : kind}: ${pieceName(kind, at)}${w.tintOf(kind, at) ? ", dyed" : ""}`
+        : `Wear ${kind === "pants" ? "pants or a skirt" : `a ${kind}`} to dye ${kind === "pants" ? "them" : "it"}.`;
       return this.place(
         48 + i * 76,
         112,
@@ -425,7 +425,7 @@ export class TailorScene extends Phaser.Scene {
       },
       piece && id
         ? `${pieceName(piece, id)} in the new color`
-        : "Wear a hat, shirt or pants to dye it",
+        : "Wear a hat, shirt, pants or skirt to dye it",
       () => {},
     );
     this.label(

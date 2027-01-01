@@ -31,6 +31,7 @@ import {
   playerBody,
   playerHair,
   playerShirtLayer,
+  playerSkirtLayer,
   playerLook,
 } from "./art-body";
 import { liftFigure } from "./depth";
@@ -345,11 +346,13 @@ export class ToolSwing {
   /** The first row under the shirt's chest, and the first under its whole length (a skirt's hem). */
   private belt(facing: BodyDir, top: number): { waist: number; hem: number } {
     const d = this.layer(playerShirtLayer(), facing);
-    const mid = (y: number) => d[(y * BODY_W + 8) * 4 + 3]! > 0;
+    const mid = (y: number, of = d) => of[(y * BODY_W + 8) * 4 + 3]! > 0;
     let waist = top + 2;
     while (waist < top + 7 && mid(waist)) waist++;
     let hem = BODY_H - 4;
-    while (hem > waist && !mid(hem - 1)) hem--;
+    const skirt = playerSkirtLayer();
+    const long = skirt ? this.layer(skirt, facing) : d;
+    while (hem > waist && !mid(hem - 1, long)) hem--;
     return { waist, hem };
   }
 

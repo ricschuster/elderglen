@@ -16,6 +16,8 @@ export interface Worn {
   hat?: string | boolean;
   shirt?: string;
   pants?: string;
+  /** A player's farmer: shirts end at the waist, a skirt is a piece. Other people keep the shared cut. */
+  farmer?: boolean;
 }
 
 /** The layer name of a piece's own sheet, `people-<body>-<layer>`. */
@@ -24,7 +26,7 @@ export const pieceLayer = (id: string): string => `wear-${id}`;
 /**
  * The sheets to draw the shirt and trousers from. A piece with no picture for this body keeps the
  * shared cut. The shared shirt of some bodies runs on into a skirt and their shared trousers stop
- * behind it, so beside a piece with a picture the other one is the whole `base-` cut, where it is drawn.
+ * behind it, so on a farmer, and beside a piece with a picture, the whole `base-` cut is drawn, where there is one.
  */
 export function clothLayers(
   worn: Worn,
@@ -34,7 +36,8 @@ export function clothLayers(
     id !== undefined && has(pieceLayer(id)) ? pieceLayer(id) : undefined;
   const shirt = own(worn.shirt);
   const trousers = own(worn.pants);
-  if (!shirt && !trousers) return { shirt: "shirt", trousers: "trousers" };
+  if (!shirt && !trousers && !worn.farmer)
+    return { shirt: "shirt", trousers: "trousers" };
   return {
     shirt: shirt ?? own("base-shirt") ?? "shirt",
     trousers: trousers ?? own("base-trousers") ?? "trousers",
@@ -95,4 +98,23 @@ export const HAT_BAND = ["#6b0f2b", "#941b2f"];
 export function dyeSharedHat(data: Uint8ClampedArray, colour: string): void {
   const t = lookTones(colour, undefined);
   recolourPixels(data, [...STRAW, ...HAT_BAND], [...t, t[1]!, t[2]!]);
+}
+
+/** The four tones a skirt sheet draws the legs in (`art/people/<body>/people-<body>-wear-*-skirt.png`). */
+const LEGS = ["#170f0b", "#382922", "#5c4e40", "#80715c"].map((t) =>
+  [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16)),
+);
+
+/** Put the farmer's own trousers on the legs under a skirt. Both are RGBA pixel data of one cell. */
+export function legsUnderSkirt(
+  skirt: Uint8ClampedArray,
+  trousers: Uint8ClampedArray,
+): void {
+  for (let i = 0; i < skirt.length; i += 4)
+    if (
+      skirt[i + 3] &&
+      trousers[i + 3] &&
+      LEGS.some((t) => t.every((v, c) => v === skirt[i + c]))
+    )
+      skirt.set(trousers.subarray(i, i + 4), i);
 }

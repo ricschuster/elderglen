@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import {
   type BodyDir,
+  type BodyFrame,
   lookTones,
   recolourPixels,
   sheetCell,
@@ -23,7 +24,13 @@ import {
   villagerLooks,
 } from "../core/villager-look";
 import { PLAYER_LOOK, villagerKey } from "./art-people";
-import { clothLayers, type Worn } from "../core/wearpic";
+import { isSkirt } from "../core/clothes";
+import {
+  clothLayers,
+  legsUnderSkirt,
+  pieceLayer,
+  type Worn,
+} from "../core/wearpic";
 import { drawHatForTrim } from "./art-hats";
 import {
   hairSheets,
@@ -74,6 +81,12 @@ let activeShirt = "shirt";
 /** The layer the player's shirt is drawn from: the shared cut or the piece's own. */
 export function playerShirtLayer(): string {
   return activeShirt;
+}
+
+let activeSkirt: string | undefined;
+/** The layer of the skirt the player has on, if any. */
+export function playerSkirtLayer(): string | undefined {
+  return activeSkirt;
 }
 
 export {
@@ -183,9 +196,11 @@ export function paintBody(
     });
     hairStyle = DEFAULT_HAIR_STYLE;
   }
+  const skirt = isSkirt(worn.pants) && cloth.trousers.startsWith("wear-");
   if (key === PLAYER_BODY_KEY) {
     activeHair = [hairStyle, worn.hat, cloth.shirt, cloth.trousers].join("/");
     activeShirt = cloth.shirt;
+    activeSkirt = skirt ? cloth.trousers : undefined;
   }
   const sig = JSON.stringify([
     bodyId,
@@ -194,6 +209,7 @@ export function paintBody(
     look.hair,
     look.shirt,
     look.pants,
+    look.legs,
     look.boots,
     look.eyes,
     worn.hat,
@@ -231,6 +247,20 @@ export function paintBody(
     extras?.outfit?.name,
   );
 
+  /** The whole trousers of a cell in the colour worn under a skirt. */
+  const legCell = (f: BodyFrame, l: BodyColours) => {
+    const base = pieceLayer("base-trousers");
+    const sheet = layerReady(scene, bodyId, base) ? base : "trousers";
+    const img = cellImage(scene, sheetCell(f, sheet, bodyId).key);
+    const m = LAYER_META[sheet];
+    if (!img || !m) return undefined;
+    sc.clearRect(0, 0, BODY_W, BODY_H);
+    sc.drawImage(img, 0, 0);
+    const { data } = sc.getImageData(0, 0, BODY_W, BODY_H);
+    recolourPixels(data, m.tones, lookTones(l.legs ?? l.pants, m.ramp));
+    return data;
+  };
+
   DIRS.forEach((dir, row) => {
     for (let frame = 0; frame < WALK_FRAMES; frame++) {
       const f = bodyFrame(dir, true, frame * WALK_FRAME_MS, false);
@@ -256,6 +286,8 @@ export function paintBody(
         const cell = sheetCell(f, sheet, bodyId);
         const img = cellImage(scene, cell.key);
         if (!img) continue;
+        const legs =
+          skirt && layer === "trousers" ? legCell(f, look) : undefined;
         sc.clearRect(0, 0, BODY_W, BODY_H);
         sc.drawImage(img, 0, 0);
         const m = LAYER_META[sheet];
@@ -271,6 +303,7 @@ export function paintBody(
               lookTones(layerColour(layer, look, extras), m.ramp),
             );
           if (tint) tintPixels(data.data, tint);
+          if (legs) legsUnderSkirt(data.data, legs);
           sc.putImageData(data, 0, 0);
         }
         // A garment's cut sheet erases what it covers.
@@ -443,6 +476,10 @@ const jsons = {
       "!/art/people/*/*-outfit-*",
       "!/art/people/*/*-wear-*",
     ],
+    { import: "default", eager: true },
+  ),
+  ...import.meta.glob<{ ramp?: string; tones?: string[] }>(
+    "/art/people/*/people-*-wear-base-*.json",
     { import: "default", eager: true },
   ),
   ...import.meta.glob<{ ramp?: string; tones?: string[] }>(

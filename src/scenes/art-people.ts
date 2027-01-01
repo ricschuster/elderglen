@@ -14,6 +14,8 @@ export interface PersonLook {
   /** Apron, vest, dress or collar colour, by outfit. */
   accent: string;
   pants: string;
+  /** The trousers under a skirt worn in `pants`. */
+  legs?: string;
   boots: string;
   /** Eye colour (the eye layer of the shared bodies). */
   eyes?: string;

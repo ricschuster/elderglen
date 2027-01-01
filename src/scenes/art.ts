@@ -677,13 +677,14 @@ const TEST_BODY_PARAM =
 const TEST_BODY = parseBodyId(TEST_BODY_PARAM);
 
 /** The player's colours from a saved look (the default colours are `PLAYER_LOOK`). */
-export function personLookOf(look: PlayerLook): PersonLook {
+export function personLookOf(look: DressedLook): PersonLook {
   return {
     ...PLAYER_LOOK,
     skin: look.skin,
     hair: look.hair,
     shirt: look.shirt,
     pants: look.pants,
+    ...(look.legs ? { legs: look.legs } : {}),
     boots: look.boots,
     eyes: look.eyes,
   };
@@ -701,6 +702,7 @@ export function paintLook(
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
   paintPlayerBody(scene, playerKey, body, personLookOf(look), look.hairStyle, {
+    farmer: true,
     hat,
     ...look.cut,
   });
@@ -718,6 +720,7 @@ export function paintFigure(
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
   paintBody(scene, key, body, personLookOf(look), look.hairStyle, undefined, {
+    farmer: true,
     hat,
     ...look.cut,
   });

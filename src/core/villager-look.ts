@@ -13,6 +13,8 @@ export interface BodyColours {
   hair: string;
   shirt: string;
   pants: string;
+  /** The trousers under a skirt worn in `pants`. */
+  legs?: string;
   boots: string;
   /** Eye colour (the eye layer); the default look's when absent. */
   eyes?: string;

@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import type { PieceKind } from "../core/clothes";
+import { isSkirt, type PieceKind } from "../core/clothes";
 import { bootsById, ringById } from "../core/equipment";
 import { hatById, wearName } from "../core/hats";
 import { wornColour } from "../core/look";
@@ -143,7 +143,10 @@ export class WornPanel {
       id === undefined
         ? undefined
         : (wearName(id) ?? (ringById(id) ?? bootsById(id))?.name);
-    const slotName = EMPTY_NAMES[key]!;
+    const slotName =
+      key === "pants" && isSkirt(this.state.wardrobe.pantsWorn)
+        ? "Skirt"
+        : EMPTY_NAMES[key]!;
     if (name) return `${slotName}: ${name}`;
     if (key === "shirt" || key === "pants") return `${slotName}: everyday`;
     return `${slotName}: nothing`;

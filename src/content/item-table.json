@@ -3740,8 +3740,20 @@
     "sellPrice": 100
   },
   {
+    "id": "pants:apron-skirt",
+    "name": "Apron Skirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "pants:cream-breeches",
     "name": "Cream Breeches",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:long-skirt",
+    "name": "Long Skirt",
     "sellPrice": 0,
     "keep": true
   },
@@ -3754,6 +3766,18 @@
   {
     "id": "pants:night-trousers",
     "name": "Night Pants",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:plain-skirt",
+    "name": "Plain Skirt",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "pants:pleated-skirt",
+    "name": "Pleated Skirt",
     "sellPrice": 0,
     "keep": true
   },
