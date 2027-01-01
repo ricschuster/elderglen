@@ -4,10 +4,10 @@
  */
 import type Phaser from "phaser";
 import type { PieceKind } from "../core/clothes";
-import type { PlayerLook } from "../core/look";
-import { hatById } from "../core/hats";
-import { paintFigure } from "./art";
-import { BODY_H, BODY_W, hatCell } from "./art-body";
+import { DEFAULT_LOOK, tintHex, type PlayerLook } from "../core/look";
+import { hatById, wearDef, wearParts } from "../core/hats";
+import { paintFigure, setWearIcons } from "./art";
+import { BODY_H, BODY_W, hatCell, playerBody } from "./art-body";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 
 export interface Picture {
@@ -160,4 +160,56 @@ export function pictureImage(
   const image = scene.add.image(x, y, p.key, p.frame).setTint(p.tint);
   const { width, height } = image.frame;
   return image.setScale(Math.max(1, Math.floor(box / Math.max(width, height))));
+}
+
+/** The 16 by 16 pack picture of a wear item: the hat or garment in its colour, made the first time it is asked for. */
+function wearIconKey(scene: Phaser.Scene, item: string): string | undefined {
+  const parts = wearParts(item);
+  if (!parts) return undefined;
+  const body = playerBody();
+  const key = `wear-icon-${item}-${body}`;
+  if (scene.textures.exists(key)) return key;
+  const { kind, id, tint } = parts;
+  const colour = tint ? tintHex(tint) : wearDef(kind, id)!.color;
+  const p =
+    kind === "hat"
+      ? hatPicture(scene, id, colour, body)
+      : garmentPicture(scene, kind, colour, { ...DEFAULT_LOOK, body });
+  const frame = scene.textures.getFrame(p.key, p.frame);
+  const tex = scene.textures.createCanvas(key, 16, 16);
+  if (!frame || !tex) return undefined;
+  const k = Math.min(1, 16 / frame.cutWidth, 16 / frame.cutHeight);
+  const w = Math.max(1, Math.round(frame.cutWidth * k));
+  const h = Math.max(1, Math.round(frame.cutHeight * k));
+  const x = (16 - w) >> 1;
+  const y = (16 - h) >> 1;
+  const ctx = tex.getContext();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(
+    frame.source.image as CanvasImageSource,
+    frame.cutX,
+    frame.cutY,
+    frame.cutWidth,
+    frame.cutHeight,
+    x,
+    y,
+    w,
+    h,
+  );
+  // The tint a sprite would be drawn with is multiplied into the pixels, so any image can show the icon.
+  if (p.tint !== 0xffffff) {
+    const out = ctx.getImageData(0, 0, 16, 16);
+    const by = [p.tint >> 16, (p.tint >> 8) & 255, p.tint & 255];
+    for (let i = 0; i < out.data.length; i += 4)
+      for (let c = 0; c < 3; c++)
+        out.data[i + c] = (out.data[i + c]! * by[c]!) / 255;
+    ctx.putImageData(out, 0, 0);
+  }
+  tex.refresh();
+  return key;
+}
+
+/** Once at boot, after the sheets: let `iconKey` picture hats and clothes. */
+export function makeWearIcons(scene: Phaser.Scene): void {
+  setWearIcons((item) => wearIconKey(scene, item));
 }

@@ -51,7 +51,7 @@ import { paintBody, paintPlayerBody, paintVillagers } from "./art-body";
 import { dressedLook } from "../core/look";
 import { playerLook } from "../core/mirror";
 import type { Players } from "../core/players";
-import type { Wardrobe } from "../core/hats";
+import { isWearItem, type Wardrobe } from "../core/hats";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { ALL_CROPS } from "../core/crops";
 import { FORAGE } from "../core/forage";
@@ -595,6 +595,12 @@ export function gradedIconKey(
   return key && tool ? toolTierKey(key, toolTiers[tool] ?? 0) : key;
 }
 
+/** Makes the picture of a hat, shirt or trousers, dye included (note 169); `wear-art.ts` gives it at boot. */
+let wearIcon: ((item: string) => string | undefined) | undefined;
+export function setWearIcons(make: typeof wearIcon): void {
+  wearIcon = make;
+}
+
 /** The texture key for a backpack item, or undefined if it has no picture. */
 export function iconKey(itemId: string): string | undefined {
   const { base } = splitQuality(itemId);
@@ -619,6 +625,7 @@ export function iconKey(itemId: string): string | undefined {
   if (isLight(base)) return lightStillKey(base);
   if (isBomb(base) || base === LIGHTNING_ROD) return lightKey(base);
   if (base === "tapper" || base === "heavy-tapper") return `icon-${base}`;
+  if (isWearItem(base)) return wearIcon?.(base);
   const tailored = tailoredParts(base);
   if (tailored) return forgeKey(tailored[0]);
   if (

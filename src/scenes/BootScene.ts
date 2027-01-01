@@ -13,6 +13,7 @@ import {
   type Sheet,
 } from "./art-sheets";
 import { makeDecorIcons, makeFurnitureIcons } from "./art";
+import { makeWearIcons } from "./wear-art";
 import { bootDone, bootFailed, bootProgress } from "../boot-screen";
 
 /**
@@ -42,6 +43,7 @@ export class BootScene extends Phaser.Scene {
     registerSheets(this, this.sheets);
     makeFurnitureIcons(this);
     makeDecorIcons(this);
+    makeWearIcons(this);
     // The hair, accessories and garments the villagers wear load on demand, then the game goes on.
     void Promise.all([
       hairSheets(villagerHairPairs()),

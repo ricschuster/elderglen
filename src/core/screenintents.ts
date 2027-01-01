@@ -45,6 +45,7 @@ import {
   restTargetsScreen,
 } from "./restintents";
 import { eat } from "./actions";
+import { buyHat } from "./achievements";
 
 const isIndex = (v: unknown): v is number =>
   typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4096;
@@ -176,6 +177,12 @@ export function applyScreenIntent(
         const r = eat(g, item);
         return r.ok ? undefined : r.reason;
       });
+    }
+    case "hat-buy": {
+      const hat = intent.hat;
+      if (typeof hat !== "string") return "bad hat-buy";
+      // From the hatter's page, which opens anywhere, so no screen is asked of a guest.
+      return asPlayer(g, by, () => buyHat(g, hat));
     }
     case "mirror-face":
       return setFace(g, by, intent);

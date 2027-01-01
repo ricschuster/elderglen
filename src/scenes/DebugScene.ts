@@ -108,7 +108,7 @@ export class DebugScene extends Phaser.Scene {
     this.message.setText("");
     this.hint.setText(
       group === "items" || group === "hats"
-        ? `Type: search   Enter: ${group === "hats" ? "wear" : "give"}   Tab: next group   Esc: clear, close`
+        ? `Type: search   Enter: give   Tab: next group   Esc: clear, close`
         : "Arrows: move   1-5: press   Tab: next group   Esc: back, close",
     );
     this.drawSide();

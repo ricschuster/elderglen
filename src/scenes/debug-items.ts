@@ -71,7 +71,7 @@ export interface ItemsMemory {
 /**
  * The debug menu's Items page (note 146 G30): every item as an icon grid, a
  * search box over all groups, a group filter and give buttons. As the Hats page
- * it shows hats, shirts and trousers, and a tap owns one and puts it on.
+ * it shows hats, shirts and trousers, and a tap puts one in the backpack.
  */
 export class ItemsPage {
   private readonly grid: CellGrid;
@@ -277,8 +277,9 @@ export class ItemsPage {
     const item = this.items[this.grid.shown];
     if (!item) return;
     if (isWear(item)) {
-      giveWearNow(this.state, item.kind, item.id);
-      this.say(`You wear the ${item.name}.`);
+      const ok = giveWearNow(this.state, item.kind, item.id);
+      audio.sfx(ok ? "ui.click" : "ui.error");
+      this.say(ok ? `${item.name} given.` : "No room in the backpack.");
       return this.grid.draw();
     }
     const id = this.idOf(item);

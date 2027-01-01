@@ -223,6 +223,17 @@ describe("the carpenter", () => {
 });
 
 describe("house upgrade and save", () => {
+  it("does not pull furniture out of a guest's cabin", () => {
+    const g = bare();
+    g.furniture.add("house@p2", free.x, free.y, "oak-chair");
+    carryFurniture(g, maps.get("house", 1), "house");
+    expect(g.furniture.pieceAt("house@p2", free.x, free.y)?.id).toBe(
+      "oak-chair",
+    );
+    expect(g.furniture.pieceAt("house", free.x, free.y)).toBeUndefined();
+    expect(g.furniture.stash).toEqual([]);
+  });
+
   it("leaves furniture where it is when the house grows", () => {
     const g = bare();
     g.furniture.add("house", free.x, free.y, "oak-chair");
