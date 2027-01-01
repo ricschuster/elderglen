@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { BODY_IDS, hairUnderHat, lookTones } from "../src/core/body";
+import {
+  BODY_IDS,
+  hairUnderHat,
+  headUnderHood,
+  lookTones,
+} from "../src/core/body";
 import { DEFAULT_LOOK, dressedLook, tintHex, tryOn } from "../src/core/look";
 import { HATS, Wardrobe } from "../src/core/hats";
 import {
@@ -55,6 +60,16 @@ describe("hair under a hat with its own picture (note 170)", () => {
       ".####.",
       "......",
     ]);
+  });
+
+  it("hides ear tips beside a hood, in the hood's rows only", () => {
+    const body = cells(all);
+    headUnderHood(body, cells(hat), 6, { tuck: [1, 4] });
+    const mid = Array(4).fill(".####.") as string[];
+    expect(seen(body, 6)).toEqual([all[0], ...mid, all[5]]);
+    const bare = cells(all);
+    headUnderHood(bare, cells(hat), 6, { brim: 1 });
+    expect(seen(bare, 6)).toEqual(all);
   });
 
   it("takes nothing off for a hat above the cell", () => {

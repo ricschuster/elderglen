@@ -5,6 +5,7 @@ import {
   recolourPixels,
   sheetCell,
   hairUnderHat,
+  headUnderHood,
   bodyFrame,
   type HairTrim,
   type BodyId,
@@ -261,9 +262,12 @@ export function paintBody(
         const m = LAYER_META[sheet];
         const under = layer.startsWith("hair-") ? hat : undefined;
         const tint = extras?.tints?.[layer.slice(4) as FaceItem];
-        if (m || under || tint) {
+        const facing = dir === "down" || dir === "up";
+        const hood = layer === "body" && facing && trim?.tuck ? hat : undefined;
+        if (m || under || tint || hood) {
           const data = sc.getImageData(0, 0, BODY_W, BODY_H);
           if (under) hairUnderHat(data.data, under, BODY_W, trim);
+          if (hood) headUnderHood(data.data, hood, BODY_W, trim);
           if (m)
             recolourPixels(
               data.data,

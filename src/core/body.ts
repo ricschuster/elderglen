@@ -162,6 +162,33 @@ export function hairUnderHat(
 }
 
 /**
+ * Take off what sticks out of a hood on either side (an elf's ear tips): body pixels outside the `tuck` columns, in the
+ * hat's own rows. For the front and back views only; from the side it would cut a nose.
+ */
+export function headUnderHood(
+  body: Uint8ClampedArray,
+  hat: Uint8ClampedArray,
+  width: number,
+  trim: HairTrim = {},
+): void {
+  if (!trim.tuck) return;
+  const [lo, hi] = trim.tuck;
+  const row = (i: number) => Math.floor(i / 4 / width);
+  let first = Infinity;
+  let last = -1;
+  for (let i = 0; i < hat.length; i += 4)
+    if (hat[i + 3]) {
+      first = Math.min(first, row(i));
+      last = row(i);
+    }
+  for (let i = 0; i < body.length; i += 4) {
+    const x = (i / 4) % width;
+    if ((x < lo || x > hi) && row(i) >= first && row(i) <= last)
+      body.fill(0, i, i + 4);
+  }
+}
+
+/**
  * Swap each `from` colour for the same step of `to`, in RGBA pixel data.
  * Other pixels (eye whites, pupils) and alpha are left as drawn.
  */

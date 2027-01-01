@@ -1,6 +1,6 @@
 # 170 Art for hats, shirts and trousers
 
-Status: settled by the owner 2027-01-01, first seven pieces drawn and liked, not in the game yet. Goes with note 169, which makes each piece a backpack item.
+Status: settled by the owner 2027-01-01, shirts, trousers, skirts and four hats drawn and in the game; the other hats wait for the owner's choice of size. Goes with note 169, which makes each piece a backpack item.
 
 ## Rulings
 
@@ -44,3 +44,14 @@ Wide Leather Hat, Tricorn, Jester's Cap, Lantern Hood; Stripe Shirt, Rose Vest; 
 - **Still to do for these seven:** the independent review, long hair under the hats, and a look at the other five bodies.
 
 Wiring, anchors and the work estimate: `art-source/README.md`, `art-source/people/hats/hats.json`.
+
+## Built, 2027-01-01
+
+- **Drawn:** all 13 shirts, all 8 trousers, four skirts (plain, pleated, long, apron) and the four first hats, each with an icon, on all ten
+  bodies. Shirts end at the waist. The Lantern Hood is smaller with marks on its back; the Stripe Shirt is calm from the side.
+- **Independent review** done and its nine must-fix items fixed: mostly trims that blinked in the walk steps.
+- **In the game:** a piece with its own picture is drawn with it, worn and as an icon, on the farmer, other players, the mirror, the Pack,
+  the dresser and tool swings (`src/core/wearpic.ts`, `src/scenes/art-hats.ts`). A hat without one keeps the shared shape. A dye shows
+  the same colour everywhere. A new piece needs only its picture: `python3 scripts/art/export_glimpse.py wear`.
+- **Open:** the owner's choice of hat size (`hat-sizes.png`: A to D, for each hat or one for all), then 54 more hats and the ribbon shape.
+- **Left:** a tool swing in the Rose Vest shows rose sleeves; villagers' parade hats and the summit story's hats are still the shared shape.
