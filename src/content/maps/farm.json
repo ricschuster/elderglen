@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 12,
-  "nextobjectid": 4186,
+  "nextobjectid": 4187,
   "properties": [
     {
       "name": "waterKind",
@@ -20442,6 +20442,26 @@
               "name": "art",
               "type": "string",
               "value": "signpost"
+            }
+          ]
+        },
+        {
+          "id": 4186,
+          "name": "travel-cart",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 1224,
+          "y": 200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "travel-cart"
             }
           ]
         }
