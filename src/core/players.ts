@@ -52,7 +52,7 @@ export interface PlayerRecord {
   meals: Meals;
   /** The rings this player wears (note 109 rule 7: rings stay per player). */
   equipment: Equipment;
-  /** The hats, shirts and pants this player owns and wears, dyes included (note 53: look is per player). */
+  /** The hat, shirt and trousers this player wears, and every piece they have ever had (notes 53 and 169). */
   wardrobe: Wardrobe;
   /** A guest's own hair and eyes (note 158); the host's are the farm's `look`. */
   face?: Face;
@@ -329,7 +329,7 @@ export interface PlayerSave {
   equipment?: unknown;
   /** Food and drink effects at work (optional: absent with none, and in older saves). */
   meals?: Meals;
-  /** Hats and clothes owned and worn (optional: older saves lack it; the host's flat `wardrobe` is the one read for p1). */
+  /** Hats and clothes worn and ever had (optional: older saves lack it; the host's flat `wardrobe` is the one read for p1). */
   wardrobe?: WardrobeSave;
   /** A guest's hair and eyes (optional: absent until one is theirs). */
   face?: Face;

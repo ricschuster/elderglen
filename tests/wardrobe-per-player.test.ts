@@ -17,9 +17,9 @@ describe("a wardrobe for each player", () => {
     const g = mk();
     const host = g.players.get(LOCAL_PLAYER).wardrobe;
     const guest = g.players.get("g2").wardrobe;
-    host.add("straw-boater");
-    host.addPiece("shirt", "plain-shirt");
-    guest.add("wool-beret");
+    g.inventory.add("hat:straw-boater", 1);
+    g.inventory.add("shirt:plain-shirt", 1);
+    g.players.get("g2").inventory.add("hat:wool-beret", 1);
     expect(g.wardrobe).toBe(host);
     // Equip.
     expect(send(g, "g2", { piece: "hat", id: "wool-beret" })).toBeUndefined();
@@ -58,10 +58,10 @@ describe("a wardrobe for each player", () => {
     const g = mk();
     const host = g.players.get(LOCAL_PLAYER).wardrobe;
     const guest = g.players.get("g2").wardrobe;
-    host.add("straw-boater");
-    host.wear("straw-boater");
-    guest.add("wool-beret");
-    guest.wear("wool-beret");
+    host.note("hat:straw-boater");
+    host.setWorn("hat", "hat:straw-boater");
+    guest.note("hat:wool-beret");
+    guest.setWorn("hat", "hat:wool-beret");
     const back = deserialize(serialize(g))!;
     expect(back.players.get(LOCAL_PLAYER).wardrobe.worn).toBe("straw-boater");
     expect(back.players.get(LOCAL_PLAYER).wardrobe.has("wool-beret")).toBe(
@@ -74,8 +74,8 @@ describe("a wardrobe for each player", () => {
 
   it("reads an old save's single wardrobe as the host's", () => {
     const g = newGame("standard", "separate");
-    g.wardrobe.add("straw-boater");
-    g.wardrobe.wear("straw-boater");
+    g.wardrobe.note("hat:straw-boater");
+    g.wardrobe.setWorn("hat", "hat:straw-boater");
     const data = JSON.parse(serialize(g));
     // Before this change: no wardrobe inside the player records.
     for (const p of data.players) delete p.wardrobe;
@@ -88,11 +88,11 @@ describe("a wardrobe for each player", () => {
 
   it("syncs a guest's record to their copy without touching the host", () => {
     const host = mk();
-    host.players.get("g2").wardrobe.add("wool-beret");
-    host.players.get("g2").wardrobe.wear("wool-beret");
-    host.wardrobe.add("straw-boater");
+    host.players.get("g2").wardrobe.note("hat:wool-beret");
+    host.players.get("g2").wardrobe.setWorn("hat", "hat:wool-beret");
+    host.wardrobe.note("hat:straw-boater");
     const copy = mk();
-    copy.wardrobe.add("feathered-cap");
+    copy.wardrobe.note("hat:feathered-cap");
     expect(syncPlayer(copy.players, savePlayer(host.players.get("g2")))).toBe(
       true,
     );

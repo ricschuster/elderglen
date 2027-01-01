@@ -3,6 +3,7 @@ import {
   ACHIEVEMENTS,
   buyHat,
   GOAL_PICTURE,
+  hatsOnSale,
   progress,
   type AchievementDef,
   type AchievementKind,
@@ -132,10 +133,9 @@ export class AchievementsScene extends Phaser.Scene {
     return !!a.hat && this.state.wardrobe.has(a.hat.id);
   }
 
-  /** The hat is for sale: the goal is earned and the hat not yet owned. */
+  /** The hat is for sale: the goal is earned and the hat not had yet, or lost. */
   private onSale(a: AchievementDef): boolean {
-    const g = this.state;
-    return !!a.hat && g.achievements.has(a.id) && !this.owned(a);
+    return !!a.hat && hatsOnSale(this.state).some((s) => s.id === a.id);
   }
 
   /** The hat the goal earns, in a square of `box`. */

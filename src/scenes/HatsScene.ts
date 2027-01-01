@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { pieceById, type PieceKind, type TailorKind } from "../core/clothes";
 import { hatById } from "../core/hats";
+import { wearInReach } from "../core/wear";
 import { dressedLook, tintHex } from "../core/look";
 import { playerLook } from "../core/mirror";
 import type { GameState } from "../core/save";
@@ -87,7 +88,7 @@ export class HatsScene extends Phaser.Scene {
       onShow: () => this.showPick(),
     });
     const hasClothes = (["shirt", "pants"] as const).some(
-      (k) => this.state.wardrobe.listPieces(k).length > 0,
+      (k) => wearInReach(this.state, k).length > 0,
     );
     if (hasClothes)
       ["Hats", "Clothes"].forEach((text, i) => {
@@ -152,7 +153,7 @@ export class HatsScene extends Phaser.Scene {
     this.time.delayedCall(0, () => this.refresh());
   }
 
-  /** Wear or store a piece of the player's own wardrobe; a guest asks the host, who keeps it (note 53). */
+  /** Wear a piece from the pack, or take the worn one off into it; a guest asks the host (notes 53 and 169). */
   private wear(kind: TailorKind, id: string | undefined): void {
     dispatch(this.state, { kind: "wardrobe-wear", piece: kind, id });
     this.refresh();
@@ -160,12 +161,15 @@ export class HatsScene extends Phaser.Scene {
 
   private refresh(): void {
     paintPlayer(this, this.state);
-    const w = this.state.wardrobe;
+    const g = this.state;
     this.entries = this.clothes
       ? (["shirt", "pants"] as const).flatMap((kind) =>
-          w.listPieces(kind).map((id) => ({ kind, id })),
+          wearInReach(g, kind).map((id) => ({ kind, id })),
         )
-      : [undefined, ...w.list()].map((id) => ({ kind: "hat" as const, id }));
+      : [undefined, ...wearInReach(g, "hat")].map((id) => ({
+          kind: "hat" as const,
+          id,
+        }));
     this.tabs.forEach((t, i) => t.setVisible((i === 1) === this.clothes));
     this.grid.draw();
   }

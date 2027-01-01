@@ -10,6 +10,7 @@ import { fishById } from "./fishing";
 import { BARS, COAL, ORES } from "./ore";
 import { QUALITIES, splitQuality } from "./quality";
 import type { GameState } from "./save";
+import { giveHatOnce } from "./wear";
 import { setFlag } from "./worldflags";
 
 /**
@@ -202,7 +203,7 @@ export function judge(g: GameState, ids: string[]): Judged | undefined {
   g.festivalsJoined.push(judgedKey(g.day.clock.day));
   g.showTokens = { year, count: showTokens(g) + place.tokens };
   if (place.place === 1) {
-    g.wardrobe.add(ROSETTE_HAT);
+    giveHatOnce(g, ROSETTE_HAT);
     g.inventory.add(PRIZE_MELON);
   }
   return { score, place };
@@ -283,7 +284,7 @@ export function collectShowingPrize(g: GameState): ShowPrize | undefined {
   g.festivalsJoined.push(collectedKey(g.day.clock.day));
   g.showTokens = { year, count: showTokens(g) + place.tokens };
   if (place.place === 1) {
-    g.wardrobe.add(ROSETTE_HAT);
+    giveHatOnce(g, ROSETTE_HAT);
     g.inventory.add(PRIZE_MELON);
   }
   return { tokens: place.tokens, place, rosette: place.place === 1 };

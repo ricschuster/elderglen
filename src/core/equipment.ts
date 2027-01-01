@@ -1,6 +1,7 @@
 import bootData from "../content/boots.json";
 import ringData from "../content/rings.json";
 import { resistChance } from "./effects";
+import { isWearItem } from "./hats";
 import type { Inventory } from "./inventory";
 
 /**
@@ -202,6 +203,10 @@ export function gearLines(id: string): string[] {
   return lines;
 }
 
+/** A hat, shirt, trousers, ring or boots: what a dresser holds (note 169). */
+export const isWearable = (id: string): boolean =>
+  isWearItem(id) || !!ringById(id) || !!bootsById(id);
+
 /** A ring that is itself a combination (it cannot be combined again). */
 export function isCombo(id: string): boolean {
   return comboParts(id) !== undefined;
@@ -251,6 +256,14 @@ export class Equipment {
     if (!inv.add(id, 1)) return false;
     this.rings[slot] = undefined;
     return true;
+  }
+
+  /** Set a ring slot or the boots as they are. Returns what was there, which the caller must put somewhere. */
+  setWorn(slot: number | "boots", id: string | undefined): string | undefined {
+    const was = slot === "boots" ? this.boots : this.rings[slot];
+    if (slot === "boots") this.boots = id;
+    else this.rings[slot] = id;
+    return was;
   }
 
   /** The boots worn, undefined when none. */

@@ -1,7 +1,9 @@
 import lamplighter from "../content/lamplighter.json";
 import { newRun } from "./lamplighter";
 import { PANTS, SHIRTS, type TailorKind } from "./clothes";
-import { HATS } from "./hats";
+import { homeDresser } from "./dresser";
+import { HATS, isWearItem, wearId, wearParts } from "./hats";
+import { buyWear, takeOffItem } from "./wear";
 import { fillCan } from "./canwater";
 import { cropById } from "./crops";
 import { BACKPACK_SIZES } from "./inventory";
@@ -117,26 +119,58 @@ export const DEBUG_WEAR = (
   list.map(({ id, name, color }) => ({ id, name, color, kind, group })),
 );
 
-/** Own a hat or piece of clothing and put it on. False for an unknown one. */
+/** Put a hat or piece of clothing in the pack. False for an unknown one or a full pack. */
+export function giveWearNow(
+  g: GameState,
+  kind: TailorKind,
+  id: string,
+): boolean {
+  const item = wearId(kind, id);
+  return isWearItem(item) && buyWear(g, item);
+}
+
+/** Put a hat or piece of clothing on. What was worn goes to the pack: false when that is full, or for an unknown one. */
 export function wearNow(g: GameState, kind: TailorKind, id: string): boolean {
-  const w = g.wardrobe;
-  if (kind === "hat") {
-    w.add(id);
-    return w.wear(id);
-  }
-  w.addPiece(kind, id);
-  return w.wearPiece(kind, id);
+  const item = wearId(kind, id);
+  if (!isWearItem(item)) return false;
+  const was = g.wardrobe.wornItem(kind);
+  if (was === item) return true;
+  if (was && !g.inventory.add(was, 1)) return false;
+  g.wardrobe.setWorn(kind, item);
+  return true;
 }
 
-/** Own all of one kind, wearing what was worn before. */
-export function giveAllWear(g: GameState, kind: TailorKind): void {
-  for (const e of DEBUG_WEAR)
+/** Give all of one kind: into the dresser at home, else as many as the pack takes. Returns how many. */
+export function giveAllWear(g: GameState, kind: TailorKind): number {
+  const dresser = homeDresser(g, g.players.localId);
+  let n = 0;
+  for (const e of DEBUG_WEAR) {
     if (e.kind !== kind) continue;
-    else if (kind === "hat") g.wardrobe.add(e.id);
-    else g.wardrobe.addPiece(kind, e.id);
+    const item = wearId(kind, e.id);
+    if (dresser) {
+      (dresser.holds ??= []).push(item);
+      g.wardrobe.note(item);
+    } else if (!buyWear(g, item)) break;
+    n += 1;
+  }
+  return n;
 }
 
-export function takeOffWear(g: GameState, kind: TailorKind): void {
-  if (kind === "hat") g.wardrobe.wear(undefined);
-  else g.wardrobe.wearPiece(kind, undefined);
+/** Take a piece off into the pack. False when nothing is on or the pack is full. */
+export function takeOffWear(g: GameState, kind: TailorKind): boolean {
+  return takeOffItem(g, kind) === undefined;
+}
+
+/** Forget a kind altogether: worn, in the pack, in the dressers, and the record of having had it. */
+export function clearWear(g: GameState, kind: TailorKind): void {
+  g.wardrobe.clear(kind);
+  const gone = (id: string | undefined) =>
+    id !== undefined && wearParts(id)?.kind === kind;
+  for (let i = 0; i < g.inventory.size; i++)
+    if (gone(g.inventory.slot(i)?.id)) g.inventory.swapOne(i, undefined);
+  for (const p of g.furniture.holders()) {
+    const left = p.holds!.filter((id) => !gone(id));
+    if (left.length > 0) p.holds = left;
+    else delete p.holds;
+  }
 }

@@ -4,7 +4,9 @@
 // takes those entries as they are, so a random roll (a drop, a quality, a find) is rolled once, on the host.
 // Free of Phaser and the DOM.
 import { homeWorld, isAreaMap, type World } from "./areas";
+import { isWearable } from "./equipment";
 import { isFarmMap, resolveMapId } from "./farmtypes";
+import { isDresser } from "./furniture";
 import { isHandLit, isLight, setFire } from "./lights";
 import type { GameState } from "./save";
 
@@ -79,7 +81,7 @@ const WORLD_SECTIONS: WorldSection[] = [
 ];
 
 /** Parts of the state the farm intents reach that are not in a map's world. */
-const GLOBAL_SECTIONS: GlobalSection[] = [
+export const GLOBAL_SECTIONS: GlobalSection[] = [
   {
     name: "g:casks",
     read: (g) => g.casks.save(),
@@ -106,6 +108,7 @@ const GLOBAL_SECTIONS: GlobalSection[] = [
     write: (g, v) => g.pots.load(v),
   },
   { name: "g:lights", read: readLights, write: writeLights },
+  { name: "g:dressers", read: readDressers, write: writeDressers },
 ];
 
 /** A placed light as the guests are told of it (note 129): where it stands and, for a campfire or brazier, whether it is lit. */
@@ -115,6 +118,33 @@ interface LightRow {
   y: number;
   id: string;
   lit: boolean;
+}
+
+/** What one dresser holds (note 169). The piece itself is not sent: a guest's copy has it from the farm. */
+interface DresserRow {
+  map: string;
+  x: number;
+  y: number;
+  holds: string[];
+}
+
+function readDressers(g: GameState): DresserRow[] {
+  return g.furniture
+    .holders()
+    .map(({ map, x, y, holds }) => ({ map, x, y, holds: [...holds!] }));
+}
+
+/** Make the dressers of a guest's copy hold what the host's do. */
+function writeDressers(g: GameState, list: unknown[]): void {
+  for (const p of g.furniture.holders()) delete p.holds;
+  for (const v of list) {
+    const r = v as Partial<DresserRow> | null;
+    if (typeof r?.map !== "string" || !isTile(r.x) || !isTile(r.y)) continue;
+    const p = g.furniture.pieceAt(r.map, r.x, r.y);
+    if (!p || !isDresser(p.id) || !Array.isArray(r.holds)) continue;
+    const holds = r.holds.filter((i) => typeof i === "string" && isWearable(i));
+    if (holds.length > 0) p.holds = holds;
+  }
 }
 
 function readLights(g: GameState): LightRow[] {

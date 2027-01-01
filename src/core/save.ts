@@ -4,6 +4,7 @@ import { postKeepsakes } from "./keepsakepost";
 import { cropById } from "./crops";
 import { giveBedroomBeds } from "./bedroombed";
 import { giveTrunk, markTrunkGiven } from "./orieltrunk";
+import { giveDressers, moveOldWardrobes } from "./dresser";
 import { giveMirrors } from "./mirror";
 import { FARM_STORE, GREENHOUSE_STORE } from "./mapstore";
 import {
@@ -263,7 +264,7 @@ export interface WorldState {
   lanternBox: LanternBox;
   /** The farm cave: earnings, the offer and what grows there. */
   cave: FarmCave;
-  /** Hats and clothes owned and worn. The local player's own (`players.local.wardrobe`, note 53). */
+  /** Hats and clothes worn, and every piece ever had (note 169). The local player's own (`players.local.wardrobe`, note 53). */
   wardrobe: Wardrobe;
   /** The food and drink effects at work. The local player's own (`players.local.meals`). */
   meals: Meals;
@@ -456,6 +457,7 @@ export function newGame(
     HOUSE_MAP,
   );
   markTrunkGiven(world as unknown as GameState);
+  giveDressers(world as unknown as GameState);
   giveMirrors(world as unknown as GameState);
   return world as unknown as GameState;
 }
@@ -463,9 +465,10 @@ export function newGame(
 /**
  * 3 added marriage (note 12). 4 added the player list and wallet mode (notes 52
  * and 53). Version 2 and 3 saves load with the defaults: the flat fields are
- * player "p1", shared wallet.
+ * player "p1", shared wallet. 5 made hats and clothes items (note 169): an older
+ * game would drop them and what the dressers hold, so it must not open the save.
  */
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 const OLDEST_SAVE_VERSION = 2;
 
 interface SaveData {
@@ -1285,6 +1288,8 @@ export function deserialize(text: string): GameState | undefined {
       x: Math.min(Math.max(raw.greenhouseSite.x as number, 0), MAX_SITE),
       y: Math.min(Math.max(raw.greenhouseSite.y as number, 0), MAX_SITE),
     };
+  // Only the save's own flags: a new game's say that its first furniture was given, and this house has the save's.
+  delete g.flags;
   if (Array.isArray(raw.flags)) {
     const flags = raw.flags.filter(
       (f): f is string => typeof f === "string" && f !== "",
@@ -1598,6 +1603,9 @@ export function deserialize(text: string): GameState | undefined {
   // A farm from before the trunk gets it here, once (note 148).
   giveTrunk(g);
   stashMisfits(g);
+  // Every home has a dresser (note 169); an older save gets it here, once, and its hats and clothes go in.
+  giveDressers(g);
+  moveOldWardrobes(g);
   // Every home has a mirror (note 158); an older save gets it here, once.
   giveMirrors(g);
   return g;

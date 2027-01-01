@@ -41,11 +41,11 @@ describe("a host whose timer never fires", () => {
     const g = newGame("standard", "separate");
     const host = await RoomHost.start({ world: new GameRoomWorld(g), pipe });
     events.onMessage(1, JSON.stringify({ t: "join", name: "Ada" }));
-    g.players.get("p2").wardrobe.add("clay-cap");
+    g.players.get("p2").wardrobe.note("hat:clay-cap");
     for (let i = 0; i < 10; i++) frame();
     const rec = sent.find((m) => m.t === "player");
-    expect(rec?.t === "player" && rec.rec.wardrobe?.owned).toEqual([
-      "clay-cap",
+    expect(rec?.t === "player" && rec.rec.wardrobe?.ever).toEqual([
+      "hat:clay-cap",
     ]);
 
     await host.close();

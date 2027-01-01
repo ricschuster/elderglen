@@ -1,4 +1,4 @@
-import { STACK_SIZE, type Inventory } from "./inventory";
+import { stackSize, type Inventory } from "./inventory";
 import { isToolId } from "./toolitems";
 
 /**
@@ -38,7 +38,7 @@ export function transfer(
     d[to] = { id: a.id, count: n };
     s[from] = n === a.count ? null : { id: a.id, count: a.count - n };
   } else if (b.id === a.id) {
-    const put = Math.min(n, STACK_SIZE - b.count);
+    const put = Math.min(n, stackSize(a.id) - b.count);
     if (put === 0) return false;
     d[to] = { id: b.id, count: b.count + put };
     s[from] = put === a.count ? null : { id: a.id, count: a.count - put };

@@ -13,6 +13,8 @@ import {
   ringById,
   tailoredParts,
 } from "./equipment";
+import { WEAR_KINDS, HATS, wearId, wearName } from "./hats";
+import { PANTS, SHIRTS } from "./clothes";
 import { FERTILIZERS } from "./fertilizer";
 import { FORAGE } from "./forage";
 import {
@@ -515,6 +517,13 @@ for (const r of RINGS)
   items.set(r.id, { id: r.id, name: r.name, sellPrice: 0, keep: true });
 for (const b of BOOTS)
   items.set(b.id, { id: b.id, name: b.name, sellPrice: 0, keep: true });
+/** Hats, shirts and trousers (note 169): cosmetic, kept. A dyed one is made, not listed (`wearId`). */
+const WEAR_ROWS = { hat: HATS, shirt: SHIRTS, pants: PANTS };
+for (const kind of WEAR_KINDS)
+  for (const d of WEAR_ROWS[kind]) {
+    const id = wearId(kind, d.id);
+    items.set(id, { id, name: d.name, sellPrice: 0, keep: true });
+  }
 for (const [id, name] of [
   [WARP_TOTEM_BEACH, "Beach charm"],
   [MOUNTAIN_CHARM, "Mountain charm"],
@@ -705,6 +714,9 @@ const GROUPS: [string, string[]][] = [
   ],
   ["Rings", RINGS.map((r) => r.id)],
   ["Boots", BOOTS.map((b) => b.id)],
+  ["Hats", HATS.map((h) => wearId("hat", h.id))],
+  ["Shirts", SHIRTS.map((p) => wearId("shirt", p.id))],
+  ["Trousers", PANTS.map((p) => wearId("pants", p.id))],
   [
     "Wood and fiber",
     [
@@ -764,6 +776,11 @@ export function itemById(id: string): ItemDef | undefined {
     const boots = tailoredParts(base) ? bootsById(base) : undefined;
     if (boots)
       def = { id: boots.id, name: boots.name, sellPrice: 0, keep: true };
+  }
+  if (!def) {
+    // A dyed hat, shirt or pair of trousers (note 169) is made, not listed.
+    const name = wearName(base);
+    if (name) def = { id: base, name, sellPrice: 0, keep: true };
   }
   if (!def || quality === "normal") return def;
   return {

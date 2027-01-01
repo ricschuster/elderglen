@@ -1,11 +1,12 @@
 import festivalData from "../content/festivals.json";
 import { DAYS_PER_SEASON, SEASONS, dateOf, type Season } from "./calendar";
-import { hatById } from "./hats";
+import { hatById, wearId } from "./hats";
 import { absorbElderfruit } from "./elderfruit";
 import { ELDERFRUIT, itemById } from "./items";
 import { mazeForYear } from "./maze";
 import { passAnimalTime } from "./animals";
 import type { GameState } from "./save";
+import { buyWear, giveHatOnce } from "./wear";
 import { showTokens, spendTokens } from "./showing";
 import { hasFlag, setFlag } from "./worldflags";
 
@@ -295,7 +296,7 @@ export function enterFestival(g: GameState): Festival | undefined {
   const f = festivalToday(day)!;
   const key = joinKey(f, day);
   if (!g.festivalsJoined.includes(key)) g.festivalsJoined.push(key);
-  if (f.gift) g.wardrobe.add(f.gift.hat);
+  if (f.gift) giveHatOnce(g, f.gift.hat);
   return f;
 }
 
@@ -319,7 +320,6 @@ export function entryProblem(
   g: GameState,
   e: CounterEntry,
 ): string | undefined {
-  if (e.hat && g.wardrobe.has(e.hat)) return "You already have that hat.";
   if (e.recipe && hasFlag(g, recipeFlag(e.recipe)))
     return "You already know that recipe.";
   if (e.once && hasFlag(g, e.once))
@@ -328,6 +328,8 @@ export function entryProblem(
     if (showTokens(g) < e.price)
       return `You need ${e.price - showTokens(g)} more show tokens.`;
   } else if (g.money < e.price) return `You need ${e.price - g.money}g more.`;
+  if (e.hat && g.inventory.room(wearId("hat", e.hat)) < 1)
+    return "Your pack is full.";
   if (e.item && g.inventory.room(e.item) < (e.count ?? 1))
     return "Your pack is full.";
   return undefined;
@@ -335,8 +337,9 @@ export function entryProblem(
 
 /** Hand over a counter line and take its price. Returns false (nothing changed) if the pack has no room. */
 export function takeEntry(g: GameState, e: CounterEntry): boolean {
-  if (e.hat) g.wardrobe.add(e.hat);
-  else if (e.recipe) setFlag(g, recipeFlag(e.recipe));
+  if (e.hat) {
+    if (!buyWear(g, wearId("hat", e.hat))) return false;
+  } else if (e.recipe) setFlag(g, recipeFlag(e.recipe));
   else if (e.item && !g.inventory.add(e.item, e.count ?? 1)) return false;
   if (e.tokens) spendTokens(g, e.price);
   else g.money -= e.price;

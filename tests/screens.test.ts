@@ -1567,8 +1567,8 @@ describe("the rest: carpenter, tailor, smiths, gallery, shrine (note 108, group 
     const t = mk();
     const { g } = t;
     setFlag(g, TAILORING_OPEN);
-    g.players.get(t.ann).wardrobe.addPiece("shirt", "plain-shirt");
-    g.players.get(t.ann).wardrobe.wearPiece("shirt", "plain-shirt");
+    g.players.get(t.ann).wardrobe.note("shirt:plain-shirt");
+    g.players.get(t.ann).wardrobe.setWorn("shirt", "shirt:plain-shirt");
     const pots = refAt("hatter", "tailor", "dye-pots");
     expect(openAt(t, t.ann, { ...pots, stock: "dye" })).toBeUndefined();
     const dye = {

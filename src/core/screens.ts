@@ -5,7 +5,7 @@ import { counterShutLine } from "./shophours";
 import { FURN_STAND_KINDS } from "./furniturecorners";
 import { maps } from "../content/maps";
 import { resolveMapId, farmMapOf, isFarmMap } from "./farmtypes";
-import { furnitureById } from "./furniture";
+import { furnitureById, isDresser } from "./furniture";
 import { isCampFloor, mineMapId } from "./mines";
 import { LOCAL_PLAYER, type PlayerId } from "./players";
 import type { GameState } from "./save";
@@ -18,7 +18,7 @@ import { marketHolds, stallOf } from "./nightmarket";
 /** A screen a player opened: the kind of screen and the service tile it opened from. */
 export interface ScreenRef {
   /**
-   * "shop", "market", "bin", "chest", "camp-chest", "crafting" (a workbench), "cooking", "furnace", "keeper",
+   * "shop", "market", "bin", "chest", "dresser", "camp-chest", "crafting" (a workbench), "cooking", "furnace", "keeper",
    * "pond" (x and y are then the pond's top left tile), "hall" (a hall room's scroll,
    * with `room`), "orders" or "requests", "carpenter", "tailor" (`stock` is "sew" or "dye"), "smith", "smithy",
    * "gallery", "shrine", "walllist" (Maren's slayer list), "lostfound" (the village hall's box for a demolished cabin's things), "showing" (the Harvest Showing table, one lock for the farm) or "mailbox" (a cabin's own, note 110).
@@ -127,6 +127,10 @@ export function parseRef(raw: unknown): ScreenRef | undefined {
   return ref;
 }
 
+/** True when a dresser stands on a tile (note 169). Several players may have it open: each move names its item. */
+const dresserOn = (g: GameState, ref: ScreenRef): boolean =>
+  isDresser(g.furniture.pieceAt(ref.map, ref.x, ref.y)?.id);
+
 /** Why a screen cannot be opened from this tile, or undefined if it can. */
 export function refProblem(g: GameState, ref: ScreenRef): string | undefined {
   switch (ref.kind) {
@@ -156,6 +160,8 @@ export function refProblem(g: GameState, ref: ScreenRef): string | undefined {
         ? undefined
         : "no workbench there";
     }
+    case "dresser":
+      return dresserOn(g, ref) ? undefined : "no dresser there";
     case "shop":
     case "market":
     case "cooking":

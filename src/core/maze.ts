@@ -2,9 +2,10 @@ import mazeData from "../content/maze.json";
 import mazeEvenData from "../content/maze-even.json";
 import lineData from "../content/hollow-eve-lines.json";
 import { dateOf } from "./calendar";
-import { hatById, HAT_HOW } from "./hats";
+import { hatById, HAT_HOW, wearId } from "./hats";
 import { itemById, itemLabel } from "./items";
 import type { GameState } from "./save";
+import { giveHatOnce } from "./wear";
 
 /**
  * The Hollow Eve lantern maze (`docs/design/66_fall_winter_festivals_and_farm_cave.md`).
@@ -122,10 +123,12 @@ export function openChest(g: GameState): string {
     return `The chest holds a ${itemLabel(maze.chestItem, "keepsake")}.`;
   }
   const hatDue = maze.chestHat !== undefined && !g.wardrobe.has(maze.chestHat);
+  if (hatDue && g.inventory.room(wearId("hat", maze.chestHat!)) < 1)
+    return "Your pack is too full for the chest's prize. Make room and come back.";
   if (!hatDue && maze.sack.some((s) => g.inventory.room(s.id) < s.count))
     return "Your pack is too full for the sack. Make room and come back.";
   g.festivalsJoined.push(chestKey(g.day.clock.day));
-  if (hatDue && g.wardrobe.add(maze.chestHat!))
+  if (hatDue && giveHatOnce(g, maze.chestHat!))
     return `The chest holds a ${hatById(maze.chestHat!)?.name ?? "hat"}. ${HAT_HOW}`;
   const parts: string[] = [];
   for (const { id, count } of maze.sack) {

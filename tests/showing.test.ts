@@ -550,7 +550,7 @@ describe("the Hollow Eve maze", () => {
   it("keeps the chest shut while the pack is too full for the sack", () => {
     const g = newGame();
     g.day.clock.day = dayOf("fall", 21);
-    g.wardrobe.add(MAZE.chestHat!);
+    g.wardrobe.note(`hat:${MAZE.chestHat}`);
     while (g.inventory.add("wood", 50)) continue;
     while (g.inventory.add("sap", 1)) continue;
     expect(openChest(g)).toMatch(/too full/);
