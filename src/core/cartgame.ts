@@ -5,6 +5,7 @@
  * happened; it only draws and sounds. Free of Phaser and the DOM.
  */
 import content from "../content/runaway-cart.json";
+import { CartLine, linePace, lineScore } from "./cartline";
 import {
   CELLAR_PLACE,
   STEP,
@@ -36,6 +37,10 @@ const cellar = content.cellar as RideData;
 
 /** Every ride there is: the six of a run, then the hidden one. */
 export const CART_RIDES: RideData[] = [...rides, cellar];
+/** The run with no end, as the title and the ride card name it. */
+export const ENDLESS_NAME = "The Endless Line";
+const ENDLESS_HINT = "One life. How far can you go?";
+
 /** One line for each, in the same order. */
 export const CART_HINTS = [
   "Tap to hop. Hold to jump higher.",
@@ -140,10 +145,21 @@ export class CartGame {
   private wheel: number | undefined;
   private snapped = new Set<number>();
   private events: CartGameEvent[] = [];
+  /** The endless line being run, or null on the rides. */
+  private line: CartLine | null = null;
+  /** Carrots and pies caught on the endless line. */
+  carrotsCaught = 0;
+  piesCaught = 0;
+
+  /** A run on the endless line: one life, never saved. Each run has its own seed. */
+  static endless(seed: number, tuning: Tuning = content.tuning): CartGame {
+    return new CartGame({ ...newCartSave(false), lives: 1 }, tuning, seed);
+  }
 
   constructor(
     saved: CartSave,
     private readonly tuning: Tuning = content.tuning,
+    private readonly seed?: number,
   ) {
     const { post, time, lost, ...run } = saved;
     this.run = { ...run, taken: [...run.taken] };
@@ -155,6 +171,7 @@ export class CartGame {
 
   /** The run to keep, or null when it is over or won. */
   get saved(): CartSave | null {
+    if (this.isEndless) return null;
     if (this.run.lives < 1 || this.run.ride >= rules.rides) return null;
     return {
       ...this.run,
@@ -175,6 +192,24 @@ export class CartGame {
     return this.at;
   }
 
+  get isEndless(): boolean {
+    return this.seed !== undefined;
+  }
+
+  /** Tiles rolled on the endless line. */
+  get distance(): number {
+    return Math.max(0, Math.floor(this.cart.x - 1));
+  }
+
+  get score(): number {
+    return lineScore(this.distance, this.carrotsCaught, this.piesCaught);
+  }
+
+  /** The scenery the endless line has come to. */
+  get scenery(): string | undefined {
+    return this.line?.sceneryAt(this.cart.x);
+  }
+
   get rideName(): string {
     return this.data.name;
   }
@@ -184,6 +219,7 @@ export class CartGame {
   }
 
   get hint(): string {
+    if (this.isEndless) return ENDLESS_HINT;
     return CART_HINTS[CART_RIDES.indexOf(this.data)]!;
   }
 
@@ -197,6 +233,7 @@ export class CartGame {
 
   /** Whether a carrot or pie of this ride has been caught. */
   gone(kind: "carrot" | "pie", id: number): boolean {
+    if (this.isEndless) return this.cart[`${kind}s`].includes(id);
     return this.run.taken.includes(`${this.at}:${kind[0]}:${id}`);
   }
 
@@ -244,14 +281,22 @@ export class CartGame {
 
   /** Builds the ride again, after the tuning has changed. */
   rebuild(): void {
+    if (this.isEndless) return this.load(-1);
     this.ride = buildRide(this.data.road, this.tuning);
     this.place(this.post);
   }
 
   private load(post: number): void {
     this.at = this.run.ride;
-    this.data = rideNow(this.run, rules, rides, cellar);
-    this.ride = buildRide(this.data.road, this.tuning);
+    if (this.seed === undefined) {
+      this.data = rideNow(this.run, rules, rides, cellar);
+      this.ride = buildRide(this.data.road, this.tuning);
+    } else {
+      this.data = { name: ENDLESS_NAME, road: [] };
+      this.line = new CartLine(this.seed, this.tuning);
+      this.ride = this.line.ride;
+      this.carrotsCaught = this.piesCaught = 0;
+    }
     this.lines = [];
     this.message = "";
     this.lineLeft = 0;
@@ -300,7 +345,8 @@ export class CartGame {
       return this.events;
     }
     this.pressed ||= pressed;
-    this.spare += dt * timeScale(this.run, rules);
+    this.spare +=
+      dt * (this.line ? linePace(this.distance) : timeScale(this.run, rules));
     // The last ride ends in the hay wagon.
     if (this.lastRide && this.cart.x >= this.ride.finish + 2) {
       this.spare = 0;
@@ -337,6 +383,8 @@ export class CartGame {
     ))
       this.happened(e, speed);
     if (this.phase !== "ride") return;
+    for (const chain of this.line?.advance(this.cart) ?? [])
+      this.snapped.delete(chain);
     this.watchFlight();
     this.watchMachines();
   }
@@ -362,6 +410,12 @@ export class CartGame {
   }
 
   private catchItem(kind: "carrot" | "pie", id: number): void {
+    if (this.isEndless) {
+      if (kind === "carrot") this.carrotsCaught += 1;
+      else this.piesCaught += 1;
+      this.events.push({ type: kind, id });
+      return;
+    }
     // Past the finish line the ride is counted and closed.
     if (this.run.ride !== this.at || this.gone(kind, id)) return;
     const first = !this.run.taken.some((k) => k.split(":")[1] === kind[0]);
@@ -458,8 +512,10 @@ export class CartGame {
     if (this.cannotLose) return;
     // The life goes now, so that leaving during the tumble does not save it.
     crash(this.run);
-    if (!this.lost.length) this.say("A crash costs a life.");
-    this.lost.push(CART_RIDES.indexOf(this.data));
+    if (!this.isEndless) {
+      if (!this.lost.length) this.say("A crash costs a life.");
+      this.lost.push(CART_RIDES.indexOf(this.data));
+    }
     this.lifeChange = { delta: -1, age: 0 };
     this.events.push({ type: "lost" }, { type: "save" });
   }
@@ -471,7 +527,9 @@ export class CartGame {
       return;
     }
     this.phase = "ride";
-    this.place(this.post);
+    // Only with Debug's "cannot lose": the line behind is gone, so it starts over.
+    if (this.isEndless) this.load(-1);
+    else this.place(this.post);
     this.events.push({ type: "restart" });
   }
 
@@ -499,7 +557,17 @@ export class CartGame {
   leave(byChoice = true): CartGameEvent[] {
     this.events = [];
     const { cart } = this;
-    if (byChoice && this.phase === "ride" && !cart.done && !cart.grounded)
+    // Leaving the endless line ends the run. The score is there to be kept.
+    if (this.isEndless) {
+      if (this.phase !== "over") this.events.push({ type: "over" });
+      this.phase = "over";
+      this.events.push({ type: "save" });
+    } else if (
+      byChoice &&
+      this.phase === "ride" &&
+      !cart.done &&
+      !cart.grounded
+    )
       this.wreck("gap");
     else this.events.push({ type: "save" });
     return this.events;

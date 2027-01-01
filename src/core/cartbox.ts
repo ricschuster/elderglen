@@ -82,6 +82,11 @@ export function mergeCartBox(old: CartBox, raw: unknown): CartBox {
 
 /** Keeps the run of a game in its setting's place, and what it has won. */
 export function keepCartGame(box: CartBox, game: CartGame): void {
+  // The endless line leaves the saved runs alone: only the best is remembered.
+  if (game.isEndless) {
+    box.best = Math.max(box.best, game.score);
+    return;
+  }
   box[game.run.easy ? "easier" : "standard"] = game.saved;
   box.won ||= game.won;
   box.feast ||= game.feast;

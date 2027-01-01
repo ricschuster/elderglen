@@ -6,7 +6,7 @@ export const STEP = 1 / 120;
 const REACH_X = 0.7;
 const REACH_DOWN = 0.4;
 const REACH_UP = 1.8;
-const BUCKET = 16;
+export const BUCKET = 16;
 const RUN_OUT = 30; // track past the finish
 const CARROT_SPACING = 1.3;
 const WHEEL_STEP = 0.5; // length of one slope of a wheel's path
@@ -351,21 +351,24 @@ function follow(track: Piece[], row: Item[]): void {
   }
 }
 
+/** What lies near the i-th stretch of x. */
+export function makeBucket(ride: Ride, i: number): Ride["buckets"][number] {
+  const lo = i * BUCKET - 2;
+  const hi = (i + 1) * BUCKET + 2;
+  const near = (o: Item) => o.x > lo && o.x < hi;
+  const around = ride.track.filter((p) => p.x1 > lo - 12 && p.x0 < hi + 12);
+  return {
+    track: ride.track.filter((p) => p.x1 > lo && p.x0 < hi),
+    carrots: ride.carrots.filter(near),
+    pies: ride.pies.filter(near),
+    bells: ride.bells.filter(near),
+    floor: Math.min(...around.map((p) => Math.min(p.y0, p.y1))),
+  };
+}
+
 function index(ride: Ride): void {
   const count = Math.ceil(ride.track.at(-1)!.x1 / BUCKET) + 1;
-  for (let i = 0; i < count; i++) {
-    const lo = i * BUCKET - 2;
-    const hi = (i + 1) * BUCKET + 2;
-    const near = (o: Item) => o.x > lo && o.x < hi;
-    const around = ride.track.filter((p) => p.x1 > lo - 12 && p.x0 < hi + 12);
-    ride.buckets.push({
-      track: ride.track.filter((p) => p.x1 > lo && p.x0 < hi),
-      carrots: ride.carrots.filter(near),
-      pies: ride.pies.filter(near),
-      bells: ride.bells.filter(near),
-      floor: Math.min(...around.map((p) => Math.min(p.y0, p.y1))),
-    });
-  }
+  for (let i = 0; i < count; i++) ride.buckets.push(makeBucket(ride, i));
 }
 
 export interface Cart {

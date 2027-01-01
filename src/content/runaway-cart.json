@@ -35,19 +35,199 @@
     "rides": 6
   },
   "board": [
-    { "name": "Podge", "score": 40 },
-    { "name": "Alder", "score": 90 },
-    { "name": "Toby", "score": 150 },
-    { "name": "Cuthbert", "score": 230 },
-    { "name": "Maren", "score": 330 },
-    { "name": "Wren", "score": 450 },
-    { "name": "Pim", "score": 600 },
-    { "name": "Marl", "score": 790 },
-    { "name": "Hattie", "score": 1000 },
-    { "name": "Korvi", "score": 1300 },
-    { "name": "Dilly", "score": 1750 },
-    { "name": "Rundahl", "score": 2400 }
+    { "name": "Podge", "score": 150 },
+    { "name": "Alder", "score": 300 },
+    { "name": "Toby", "score": 500 },
+    { "name": "Cuthbert", "score": 750 },
+    { "name": "Maren", "score": 1000 },
+    { "name": "Wren", "score": 1400 },
+    { "name": "Pim", "score": 1900 },
+    { "name": "Marl", "score": 2500 },
+    { "name": "Hattie", "score": 3200 },
+    { "name": "Korvi", "score": 4200 },
+    { "name": "Dilly", "score": 5500 },
+    { "name": "Rundahl", "score": 7500 }
   ],
+  "endless": {
+    "topPace": 1.5,
+    "rampTiles": 2000,
+    "carrotPoints": 5,
+    "piePoints": 50,
+    "restEvery": 7,
+    "sceneTiles": 250,
+    "pieces": [
+      {
+        "name": "hops",
+        "level": 1,
+        "scenery": "pit",
+        "road": ["f8 c4 d8:2 f4", "t9@-1.5 g1.5 d8:2 u4:1 f9"]
+      },
+      {
+        "name": "dips",
+        "level": 1,
+        "scenery": "pit",
+        "road": ["f8 d6:1.5 c3 u6:1.5 d6:1.5", "t8@-1.5 g1.5 d6:1.5 u6:1.5 f6"]
+      },
+      {
+        "name": "step",
+        "level": 1,
+        "scenery": "mile",
+        "road": [
+          "f8 c4 d8:2 f3",
+          "t8@-2 s+0.8 d10:2.5 f4",
+          "t7@-1.5 g2 d8:2 u5:1 f6"
+        ]
+      },
+      {
+        "name": "slide",
+        "level": 1,
+        "scenery": "drop",
+        "road": ["f8 d16:6 c5 u5:1.5 f4", "t9@-1.5 g1.5 d8:2 f6"]
+      },
+      {
+        "name": "sill",
+        "level": 1,
+        "scenery": "pit",
+        "road": ["f10 ^f8@2.2 P3.6@6 c4 f8 d8:2 f3", "t9@-1.5 g2 d8:2 f6"]
+      },
+      {
+        "name": "low road",
+        "level": 1,
+        "scenery": "drop",
+        "road": ["f8 c4 d8:3 u4:1", "d10:4 s-2 f6 ^f11@2 c7@2.6 f14.9 f6"]
+      },
+      {
+        "name": "carrot flat",
+        "level": 1,
+        "scenery": "cellar",
+        "rest": true,
+        "road": ["f8 c8 d10:3 c6 u8:2 c6 f16"]
+      },
+      {
+        "name": "carrot hills",
+        "level": 1,
+        "scenery": "mile",
+        "rest": true,
+        "road": ["f8 c6 d8:2 u8:2 c6 d8:2 c6 f10"]
+      },
+      {
+        "name": "long jump",
+        "level": 2,
+        "scenery": "mile",
+        "road": [
+          "f8 c4 d8:2 u4:1",
+          "a8@-1 g3.5 d12:3 c4 f3",
+          "t9@-1.5 g2 d8:2 f6"
+        ]
+      },
+      {
+        "name": "fast drop",
+        "level": 2,
+        "scenery": "drop",
+        "road": ["f8 d8:3 u4:1", "a9@-1 g5 d12:5 c3 u8:3 f6"]
+      },
+      {
+        "name": "wheel down",
+        "level": 2,
+        "scenery": "wheel",
+        "road": ["f8 c8 w10:-4 d6:1.5", "t9@-1.5 g2.5 d8:2.5 u4:1 f6"]
+      },
+      {
+        "name": "wheel up",
+        "level": 2,
+        "scenery": "wheel",
+        "road": ["f8 c7 w10:3 d6:1.5", "t9@-1.5 g2.5 d10:3 f6"]
+      },
+      {
+        "name": "bell bridge",
+        "level": 2,
+        "scenery": "bell",
+        "road": [
+          "f8 c4 d8:2.5 u4:1 f4",
+          "B3.2@-1 =f20@2 c9@2.6 f5 g2.5 d6:1.5 g2.5 d8:2 f6"
+        ]
+      },
+      {
+        "name": "hanging step",
+        "level": 2,
+        "scenery": "hang",
+        "road": ["f8 d6:2 c5 h7 s-2 f1 d8:2.5", "t10@-1.5 g3 d8:3 u5:1.5 f6"]
+      },
+      {
+        "name": "hanging sill",
+        "level": 2,
+        "scenery": "hang",
+        "road": [
+          "f8 d6:1.5 f3 c3 h11 g-5 ^f10@2.6 P3.6@6 c4@3 g5 g3.3 d10:3 f6"
+        ]
+      },
+      {
+        "name": "gaps",
+        "level": 2,
+        "scenery": "cellar",
+        "road": [
+          "f8 d8:2.5 u4:1",
+          "t8@-1.5 g3 d8:3 u6:2",
+          "t9@-1.5 g2.5 d8:2 f6"
+        ]
+      },
+      {
+        "name": "great leap",
+        "level": 3,
+        "scenery": "drop",
+        "road": ["f8 d14:6 f3", "a12@-1 g7.5 d10:4 u6:2 f6"]
+      },
+      {
+        "name": "double",
+        "level": 3,
+        "scenery": "mile",
+        "road": [
+          "f8 d8:2.5 u4:1",
+          "t11@-1.5 g3.6 d8:3 u4:1",
+          "t11@-1.5 g3.7 d6:2 t11@-1.5 g3.7 d6:2 u4:1 f6"
+        ]
+      },
+      {
+        "name": "over the wheel",
+        "level": 3,
+        "scenery": "wheel",
+        "road": [
+          "f8 d8:2.5 f3 c3 o16:3.5 g-7 ^f11@4.5 P5.4@4 c4@5 g7 d8:2.5",
+          "u5:1.5 f6"
+        ]
+      },
+      {
+        "name": "wheel jump",
+        "level": 3,
+        "scenery": "wheel",
+        "road": [
+          "f8 d6:1.5 f2 c7 w12:4 t10@-1 g3.6 d10:3",
+          "t11@-1.5 g3.6 d8:3 u4:1 f6"
+        ]
+      },
+      {
+        "name": "bell gaps",
+        "level": 3,
+        "scenery": "bell",
+        "road": [
+          "f8 c4 d10:4 f2",
+          "B3@-1 =f23 c8 f3 g3.5 f2.5 g3.5 f2.5 g3.5 f8 d8:2 f6"
+        ]
+      },
+      {
+        "name": "sagging",
+        "level": 3,
+        "scenery": "hang",
+        "road": ["f8 d6:2 v12:1.5 t11@-1 g3 d8:3 u4:1 f6"]
+      },
+      {
+        "name": "two drops",
+        "level": 3,
+        "scenery": "hang",
+        "road": ["f8 d8:2.5 u4:1", "t8@-1.5 g3 h7 t7@-1 g2.6 s-1 d8:3 u4:1 f6"]
+      }
+    ]
+  },
   "rides": [
     {
       "name": "The Pit Head",
